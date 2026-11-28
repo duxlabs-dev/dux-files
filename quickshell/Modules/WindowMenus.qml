@@ -139,6 +139,7 @@ Item {
         extractable: live && menus.selectionIsExtractable()
         inResults: live && menus.mainWindow.activePane.resultsActive
         inTrash: live && menus.mainWindow.activePane.trashActive
+        trashAvailable: !live || NetworkService.trashable(menus.mainWindow.selectedPaths())
         inRecent: live && menus.mainWindow.activePane.recentActive
         inArchive: live && menus.mainWindow.activePane.archiveActive
         selectedBookmarked: live && menus.selectionIsDirectory() && BookmarksService.has(menus.mainWindow.selectedPaths()[0] ?? "")

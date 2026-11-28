@@ -47,6 +47,23 @@ func TestHandleRejectsBadParams(t *testing.T) {
 	}
 }
 
+func TestTrashIsRefusedOnGvfsMounts(t *testing.T) {
+	mountTable(t, `22 1 259:2 / / rw - ext4 /dev/nvme0n1p2 rw
+98 22 0:55 / /mnt/nas rw - nfs nas:/export rw
+99 22 0:56 / /run/user/1000/gvfs rw,nosuid shared:61 - fuse.gvfsd-fuse gvfsd-fuse rw
+`)
+
+	require.Empty(t, firstWithoutTrash([]string{"/home/me/a.txt", "/mnt/nas/a.txt", "/run/user/1000/gvfs-like/a.txt"}))
+
+	remote := "/run/user/1000/gvfs/ftp:host=nas/a.txt"
+	manager, _ := newHarness(t)
+	out := call(t, manager, ipc.Request{Method: "files.op.trash", Params: map[string]any{"paths": []any{"/home/me/a.txt", remote}}})
+
+	require.Equal(t, "NOTSUPPORTED", out["code"])
+	require.Contains(t, out["error"], remote)
+	require.Empty(t, manager.Jobs())
+}
+
 func TestHandleStartsAJobAndLists(t *testing.T) {
 	root := t.TempDir()
 	src := testfs.Write(t, filepath.Join(root, "a.txt"), "a")

@@ -9,6 +9,7 @@ import (
 	"strings"
 	"sync"
 
+	"github.com/duxlabs-dev/dux-files/core/internal/netmount"
 	"github.com/duxlabs-dev/dux-files/core/internal/pathutil"
 
 	"github.com/duxlabs-dev/dux-files/core/internal/atomicfile"
@@ -23,6 +24,16 @@ const (
 )
 
 var listTrash = trash.List
+
+func firstWithoutTrash(sources []string) string {
+	roots := netmount.GvfsRoots(mountinfo())
+	for _, src := range sources {
+		if underAny(src, roots) {
+			return src
+		}
+	}
+	return ""
+}
 
 func (r *runner) trash() error {
 	sources := r.job.spec.sources

@@ -18,6 +18,7 @@ FileMenu {
     property bool extractable: false
     property bool inResults: false
     property bool inTrash: false
+    property bool trashAvailable: true
     property bool inRecent: false
     property bool inArchive: false
     property int trashCount: 0
@@ -97,7 +98,7 @@ FileMenu {
             "enabled": selectionCount > 0
         }), separator, FileActions.row("trash", {
             "enabled": selectionCount > 0,
-            "visible": !inTrash
+            "visible": !inTrash && trashAvailable
         }), FileActions.row("deletePermanently", {
             "enabled": selectionCount > 0
         }), separator, FileActions.row("copyPath", {

@@ -178,6 +178,9 @@ func specOf(req ipc.Request) (spec, error) {
 		if len(s.sources) == 0 {
 			return spec{}, wire.Invalid(req.Method + " requires absolute paths")
 		}
+		if stuck := firstWithoutTrash(s.sources); s.kind == KindTrash && stuck != "" {
+			return spec{}, wire.Fail(files.CodeNotSupported, "trash is not available on network locations: %s", stuck)
+		}
 	case "files.op.restore":
 		s.kind = KindRestore
 		s.sources = wire.StringList(req.Params, "names")

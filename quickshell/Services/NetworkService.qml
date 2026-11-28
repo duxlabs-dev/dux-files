@@ -123,6 +123,11 @@ Singleton {
         });
     }
 
+    function trashable(paths) {
+        const roots = mounts.filter(mount => !mount.kernel && mount.path).map(mount => mount.path + "/");
+        return !paths.some(path => roots.some(root => (path + "/").startsWith(root)));
+    }
+
     function _setBusy(id, busy) {
         const others = busyIds.filter(other => other !== id);
         busyIds = busy ? others.concat([id]) : others;

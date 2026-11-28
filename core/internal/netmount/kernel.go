@@ -18,6 +18,7 @@ import (
 
 const (
 	kernelPrefix        = "kernel:"
+	gvfsFuseFstype      = "fuse.gvfsd-fuse"
 	mountCommandTimeout = time.Minute
 )
 
@@ -26,11 +27,11 @@ var networkFstypes = []string{
 	"fuse.sshfs", "fuse.rclone", "fuse.ceph",
 }
 
-var slowFstypes = []string{"autofs", "fuse.gvfsd-fuse"}
+var slowFstypes = []string{"autofs", gvfsFuseFstype}
 
 var systemFstypes = []string{
 	"autofs", "cgroup", "cgroup2", "configfs", "debugfs", "devpts", "devtmpfs", "ecryptfs",
-	"fuse.gvfsd-fuse", "fuse.portal", "fusectl", "hugetlbfs", "mqueue", "nfsd", "overlay", "proc",
+	gvfsFuseFstype, "fuse.portal", "fusectl", "hugetlbfs", "mqueue", "nfsd", "overlay", "proc",
 	"pstore", "rpc_pipefs", "securityfs", "selinuxfs", "sysfs", "tmpfs",
 }
 
@@ -75,6 +76,16 @@ func MountedNetworkPaths(mountinfo string) []string {
 	var out []string
 	for _, entry := range parseMountinfo(mountinfo) {
 		if networkFs(entry) || slices.Contains(slowFstypes, entry.Fstype) {
+			out = append(out, entry.Path)
+		}
+	}
+	return out
+}
+
+func GvfsRoots(mountinfo string) []string {
+	var out []string
+	for _, entry := range parseMountinfo(mountinfo) {
+		if entry.Fstype == gvfsFuseFstype {
 			out = append(out, entry.Path)
 		}
 	}
