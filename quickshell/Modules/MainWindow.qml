@@ -8,6 +8,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
+import "../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: window
@@ -64,9 +65,9 @@ FloatingWindow {
     Component.onDestruction: FileOpsService.forget(opScope)
 
     title: tabManager.folderTitle(currentPath)
-    implicitWidth: SessionData.windowWidth
-    implicitHeight: SessionData.windowHeight
-    minimumSize: Qt.size(FilesMetrics.windowMinWidth, FilesMetrics.windowMinHeight)
+    implicitWidth: WindowFit.width(window, SessionData.windowWidth)
+    implicitHeight: WindowFit.height(window, SessionData.windowHeight)
+    minimumSize: WindowFit.minimumSize(window, FilesMetrics.windowMinWidth, FilesMetrics.windowMinHeight)
     color: Theme.windowSurface
     surfaceFormat.opaque: false
     visible: true

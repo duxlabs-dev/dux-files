@@ -3,6 +3,7 @@ import Quickshell
 import qs.Common
 import qs.Modules
 import qs.DCommon.Widgets
+import "../../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: settingsModal
@@ -41,9 +42,9 @@ FloatingWindow {
     }
 
     title: I18n.tr("Files Settings", "settings window title")
-    minimumSize: Qt.size(SettingsMetrics.windowMinWidth, SettingsMetrics.windowMinHeight)
-    implicitWidth: screen ? Math.min(SettingsMetrics.windowWidth, screen.width - Theme.spacingXL * 2) : SettingsMetrics.windowWidth
-    implicitHeight: screen ? Math.min(SettingsMetrics.windowHeight, screen.height - Theme.spacingXL * 2) : SettingsMetrics.windowHeight
+    minimumSize: WindowFit.minimumSize(settingsModal, SettingsMetrics.windowMinWidth, SettingsMetrics.windowMinHeight)
+    implicitWidth: WindowFit.width(settingsModal, SettingsMetrics.windowWidth)
+    implicitHeight: WindowFit.height(settingsModal, SettingsMetrics.windowHeight)
     color: Theme.windowSurface
     surfaceFormat.opaque: false
     visible: false

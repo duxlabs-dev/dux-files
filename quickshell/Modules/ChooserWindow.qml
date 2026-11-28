@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
+import "../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: window
@@ -92,9 +93,9 @@ FloatingWindow {
     readonly property bool dialogOpen: overwriteDialog.visible || connectDialog.visible || unlockDialog.visible || conflictDialog.visible || errorDialog.visible || credentialDialog.visible || paneActions.trashDialogOpen
 
     title: (request?.title ?? "") !== "" ? request.title : defaultTitle
-    implicitWidth: Math.min(FileBrowserMetrics.pickerWidth, (screen?.width ?? FileBrowserMetrics.pickerWidth) * FileBrowserMetrics.pickerScreenFraction)
-    implicitHeight: Math.min(FileBrowserMetrics.pickerHeight, (screen?.height ?? FileBrowserMetrics.pickerHeight) * FileBrowserMetrics.pickerScreenFraction)
-    minimumSize: Qt.size(FileBrowserMetrics.pickerMinWidth, FileBrowserMetrics.pickerMinHeight)
+    implicitWidth: WindowFit.width(window, FileBrowserMetrics.pickerWidth)
+    implicitHeight: WindowFit.height(window, FileBrowserMetrics.pickerHeight)
+    minimumSize: WindowFit.minimumSize(window, FileBrowserMetrics.pickerMinWidth, FileBrowserMetrics.pickerMinHeight)
     color: Theme.windowSurface
     surfaceFormat.opaque: false
     visible: request !== null
