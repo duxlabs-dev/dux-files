@@ -44,6 +44,12 @@ Singleton {
         }
     }
 
+    function operationError(code, fallback) {
+        if (code === "ETIMEDOUT")
+            return I18n.tr("The location stopped responding", "file operation error when a network location stops answering");
+        return FileFormat.operationError(code, fallback);
+    }
+
     function mountAction(mount) {
         if (!mount.mounted)
             return I18n.tr("Mount", "device action");

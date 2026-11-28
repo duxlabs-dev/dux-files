@@ -262,7 +262,7 @@ QtObject {
                 if (job.kind === "extract")
                     flow.takeExtractFollow(job.sources);
                 if (job.scope === flow.opScope || (job.scope === "" && flow.lastActive))
-                    ToastService.info(FileFormat.operationError(job.code, job.error));
+                    ToastService.info(FilesFormat.operationError(job.code, job.error));
                 return;
             }
             DevicesService.refreshUsage(true);

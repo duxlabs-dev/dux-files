@@ -127,3 +127,10 @@ test("the transfer hint shows speed and time left", () => {
     assert.equal(ctx.transferHint(progress(119e6, 120e6, 12e6)), "12.0 MB/s · 1 s left");
     assert.equal(ctx.transferHint(progress(0, 90000e6, 12e6)), "12.0 MB/s · 2 h 5 min left");
 });
+
+test("a location that stopped responding gets its own wording", () => {
+    const ctx = vm.createContext({ I18n: { tr: term => term }, FileFormat: { operationError: (code, fallback) => `library:${code}:${fallback}` } });
+    lift(filesFormat, "operationError", ctx);
+    assert.equal(ctx.operationError("ETIMEDOUT", "raw"), "The location stopped responding");
+    assert.equal(ctx.operationError("EACCES", "raw"), "library:EACCES:raw");
+});

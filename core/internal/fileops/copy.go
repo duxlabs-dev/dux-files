@@ -367,6 +367,7 @@ func (r *runner) placeUnnamed(src, dst string, info os.FileInfo, noReplace bool)
 func (r *runner) placeNamed(src, dst string, info os.FileInfo, noReplace bool) error {
 	tmp := r.tempPath(dst)
 	made := &creation{path: tmp}
+	defer r.job.dropTemp(tmp)
 	if err := r.retryLocal(src, func() error {
 		made.discard()
 		return r.copyBytes(src, tmp, info, made)
@@ -413,6 +414,7 @@ func (r *runner) copyBytes(src, tmp string, info os.FileInfo, made *creation) er
 		}
 		out = created
 		made.fs = fs
+		r.job.holdTemp(tmp, fs)
 		return nil
 	}); err != nil {
 		return err

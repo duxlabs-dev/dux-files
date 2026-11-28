@@ -28,7 +28,7 @@ Item {
 
     function detail() {
         if (job.state === "failed")
-            return FileFormat.operationError(job.code, job.error);
+            return FilesFormat.operationError(job.code, job.error);
         if (job.cancelled)
             return I18n.tr("Cancelled", "file operation was cancelled");
         if (job.state === "queued")

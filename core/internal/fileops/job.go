@@ -4,6 +4,7 @@ import (
 	"context"
 	"strconv"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/duxlabs-dev/dux-go/files"
@@ -223,6 +224,10 @@ type job struct {
 	redoable  bool
 	lastTick  time.Time
 	rate      rateMeter
+	stalledAt string
+	temps     map[string]FS
+
+	network atomic.Bool
 }
 
 func (j *job) view() View {

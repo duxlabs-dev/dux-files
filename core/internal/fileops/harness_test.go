@@ -104,6 +104,13 @@ func run(t *testing.T, m *Manager, bus *testBus, s spec) View {
 	return bus.wait(t, m.enqueue(s).id)
 }
 
+func mountTable(t *testing.T, table string) {
+	t.Helper()
+	real := mountinfo
+	mountinfo = func() string { return table }
+	t.Cleanup(func() { mountinfo = real })
+}
+
 func slowCopies(t *testing.T) {
 	t.Helper()
 	chunk, span := copyChunk, rangeChunk

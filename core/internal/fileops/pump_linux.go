@@ -42,6 +42,7 @@ func (b *batch) close() {
 }
 
 func (b *batch) place(srcName, dstName string) bool {
+	defer b.r.job.deadline(b.src)()
 	in, err := openRaw(b.srcFd, srcName, unix.O_RDONLY|unix.O_NOFOLLOW, 0)
 	if err != nil {
 		return false
@@ -253,7 +254,9 @@ func (r *runner) pumpRanges(path string, in, out int, size int64) (bool, error) 
 		if r.job.closed() {
 			return false, context.Canceled
 		}
+		settle := r.job.deadline(path)
 		n, err := copyRange(in, out, int(min(int64(rangeChunk), size-copied)))
+		settle()
 		switch {
 		case err != nil && copied == 0:
 			r.noRange.Store(true)

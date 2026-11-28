@@ -1,6 +1,7 @@
 package fileops
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"slices"
@@ -17,6 +18,8 @@ const (
 	undoCap       = 50
 	tickInterval  = 500 * time.Millisecond
 )
+
+var cancelGrace = 3 * time.Second
 
 type Publisher interface {
 	Publish(topic string, data any)
@@ -204,12 +207,31 @@ func (m *Manager) run(j *job) {
 	defer func() { <-m.slots }()
 
 	j.setState(StateRunning)
-	j.finish(execute(j))
+	result := make(chan error, 1)
+	go func() { result <- execute(j) }()
+	j.finish(j.await(result))
+}
+
+func (j *job) await(result <-chan error) error {
+	select {
+	case err := <-result:
+		return err
+	case <-j.ctx.Done():
+	}
+
+	select {
+	case err := <-result:
+		return cmp.Or(j.stallError(), err)
+	case <-time.After(cancelGrace):
+		log.Warnf("fileops %s: still blocked in a system call, finishing without it", j.id)
+		go j.discardTemps()
+		return j.stallError()
+	}
 }
 
 func (j *job) finish(err error) {
 	j.mu.Lock()
-	j.cancelled = j.cancelled || j.ctx.Err() != nil
+	j.cancelled = j.cancelled || (j.ctx.Err() != nil && j.stalledAt == "")
 	j.terminal = true
 	j.endedMs = time.Now().UnixMilli()
 	j.conflict = nil
@@ -509,7 +531,7 @@ func (e event) answerID() string {
 func (j *job) tick(force bool) {
 	j.mu.Lock()
 	now := time.Now()
-	if !force && now.Sub(j.lastTick) < tickInterval {
+	if j.terminal || (!force && now.Sub(j.lastTick) < tickInterval) {
 		j.mu.Unlock()
 		return
 	}

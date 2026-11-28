@@ -1,6 +1,7 @@
 package fileops
 
 import (
+	"io"
 	"os"
 	"path/filepath"
 	"slices"
@@ -374,6 +375,117 @@ func TestCancelledCrossDeviceMoveReportsTheSplit(t *testing.T) {
 	require.True(t, os.IsNotExist(err), "moved file stays moved")
 	require.FileExists(t, filepath.Join(src, "b.bin"), "unfinished file stays at the source")
 	require.Empty(t, tempsIn(t, filepath.Join(dest, "src")))
+}
+
+type stalledFS struct {
+	FS
+	resume, closed chan struct{}
+}
+
+func (s stalledFS) Open(string) (io.ReadCloser, error) { return stalledSource(s), nil }
+
+type stalledSource stalledFS
+
+func (s stalledSource) Read([]byte) (int, error) {
+	<-s.resume
+	return 0, io.ErrUnexpectedEOF
+}
+
+func (s stalledSource) Close() error {
+	close(s.closed)
+	return nil
+}
+
+func stallReads(t *testing.T) stalledFS {
+	t.Helper()
+	real, grace, timeout := local, cancelGrace, stallTimeout
+	stalled := stalledFS{FS: real, resume: make(chan struct{}), closed: make(chan struct{})}
+	local, cancelGrace, stallTimeout = stalled, 20*time.Millisecond, 20*time.Millisecond
+	t.Cleanup(func() { local, cancelGrace, stallTimeout = real, grace, timeout })
+	return stalled
+}
+
+func replaceOverStalledSource(t *testing.T) (*job, *testBus, string) {
+	t.Helper()
+	root := t.TempDir()
+	src := testfs.Write(t, filepath.Join(root, "big.bin"), "new")
+	dest := filepath.Join(root, "dest")
+	testfs.Write(t, filepath.Join(dest, "big.bin"), "old")
+
+	manager, bus := newHarness(t)
+	bus.onConflict = func(c Conflict) Answer { return Answer{ID: c.ID, Action: ActionReplace} }
+	return manager.enqueue(spec{kind: KindCopy, sources: []string{src}, dest: dest}), bus, dest
+}
+
+func TestCancelFinishesAJobBlockedInARead(t *testing.T) {
+	stalled := stallReads(t)
+	job, bus, dest := replaceOverStalledSource(t)
+
+	require.Eventually(t, func() bool { return len(tempsIn(t, dest)) == 1 }, 10*time.Second, time.Millisecond)
+	require.NoError(t, job.mgr.Cancel(job.id))
+
+	view := bus.wait(t, job.id)
+	require.Equal(t, StateDone, view.State)
+	require.True(t, view.Cancelled)
+	require.Eventually(t, func() bool { return len(tempsIn(t, dest)) == 0 }, 10*time.Second, time.Millisecond, "the temp file goes while the read is still blocked")
+
+	close(stalled.resume)
+	<-stalled.closed
+	require.Equal(t, "old", testfs.Read(t, filepath.Join(dest, "big.bin")))
+}
+
+func TestStalledReadOnANetworkMountFailsTheJob(t *testing.T) {
+	stalled := stallReads(t)
+	share, err := filepath.EvalSymlinks(t.TempDir())
+	require.NoError(t, err)
+	mountTable(t, "98 22 0:55 / "+share+" rw - nfs nas:/export rw\n")
+
+	src := testfs.Write(t, filepath.Join(share, "big.bin"), "new")
+	dest := filepath.Join(t.TempDir(), "dest")
+	testfs.Write(t, filepath.Join(dest, "big.bin"), "old")
+
+	manager, bus := newHarness(t)
+	bus.onConflict = func(c Conflict) Answer { return Answer{ID: c.ID, Action: ActionReplace} }
+	view := run(t, manager, bus, spec{kind: KindCopy, sources: []string{src}, dest: dest})
+
+	require.Equal(t, StateFailed, view.State)
+	require.Equal(t, "ETIMEDOUT", view.Code)
+	require.Contains(t, view.Error, src)
+	require.False(t, view.Cancelled)
+	require.Eventually(t, func() bool { return len(tempsIn(t, dest)) == 0 }, 10*time.Second, time.Millisecond)
+
+	close(stalled.resume)
+	<-stalled.closed
+	require.Equal(t, "old", testfs.Read(t, filepath.Join(dest, "big.bin")))
+}
+
+func TestOnlyNetworkMountsGetADeadline(t *testing.T) {
+	root, err := filepath.EvalSymlinks(t.TempDir())
+	require.NoError(t, err)
+	share := filepath.Join(root, "share")
+	testfs.Write(t, filepath.Join(share, "a.txt"), "")
+	testfs.Write(t, filepath.Join(root, "local", "a.txt"), "")
+	require.NoError(t, os.Symlink(share, filepath.Join(root, "link")))
+	mountTable(t, "98 22 0:55 / "+share+" rw - cifs //nas/share rw\n")
+
+	local := filepath.Join(root, "local")
+	cases := map[string]struct {
+		spec spec
+		want bool
+	}{
+		"local to local":         {spec{sources: []string{filepath.Join(local, "a.txt")}, dest: local}, false},
+		"source on the share":    {spec{sources: []string{filepath.Join(share, "a.txt")}, dest: local}, true},
+		"the share itself":       {spec{sources: []string{share}, dest: local}, true},
+		"dest on the share":      {spec{sources: []string{filepath.Join(local, "a.txt")}, dest: share}, true},
+		"through a symlink":      {spec{sources: []string{filepath.Join(root, "link", "a.txt")}, dest: local}, true},
+		"dest through a symlink": {spec{sources: []string{filepath.Join(local, "a.txt")}, dest: filepath.Join(root, "link")}, true},
+		"replayed pair":          {spec{pairs: []pair{{src: filepath.Join(local, "a.txt"), dst: filepath.Join(share, "b.txt")}}}, true},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			require.Equal(t, tc.want, tc.spec.onNetwork())
+		})
+	}
 }
 
 func TestUniquePathNaming(t *testing.T) {
