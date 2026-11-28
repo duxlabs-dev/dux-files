@@ -1507,6 +1507,14 @@ Item {
                     description: I18n.tr("Mounted network locations and Connect to Server.", "network setting description")
                     settingKey: "showNetworkSection"
                 }
+
+                SettingsToggleRow {
+                    text: I18n.tr("Show unmounted network mounts", "network setting label")
+                    keywords: I18n.tr("fstab cifs nfs sshfs automount sidebar hide", "settings search keywords, space separated, add synonyms in your language")
+                    description: I18n.tr("Network entries in %1 that are not mounted.", "network setting description, %1 is a file path").arg("/etc/fstab")
+                    enabled: SettingsData.showNetworkSection
+                    settingKey: "showUnmountedNetworkMounts"
+                }
             }
 
             SettingsCard {

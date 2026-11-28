@@ -117,6 +117,10 @@ Item {
         placeMenu.present(kind, path, source, pointX, pointY);
     }
 
+    function presentMountMenu(mount, source, pointX, pointY) {
+        placeMenu.presentMount(mount, source, pointX, pointY);
+    }
+
     function presentTabMenu(index, source, pointX, pointY) {
         tabMenu.present(index, source, pointX, pointY);
     }
@@ -160,6 +164,7 @@ Item {
         onRemoveRequested: path => BookmarksService.remove(path)
         onCopyPathRequested: path => menus.mainWindow.paneActions.copyText(path)
         onPropertiesRequested: path => menus.mainWindow.dialogs.showPropertiesFor([path])
+        onMountToggled: mount => NetworkService.toggle(mount)
         onEmptyTrashRequested: menus.mainWindow.dialogs.confirmEmptyTrash()
         onClearRecentRequested: menus.mainWindow.dialogs.confirmClearRecent()
     }

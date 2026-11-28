@@ -9,12 +9,13 @@ import qs.DCommon.FileBrowser
 FilePlaceSection {
     id: section
 
-    property string busyId: ""
+    readonly property var shownMounts: NetworkService.networkMounts.filter(mount => mount.mounted || SettingsData.showUnmountedNetworkMounts)
 
     signal navigateRequested(string path)
     signal tabRequested(string path)
     signal dropRequested(string path, var drop)
     signal connectRequested
+    signal menuRequested(var mount, real pointX, real pointY)
 
     visible: SettingsData.showNetworkSection
     title: I18n.tr("Network", "sidebar section listing remote locations")
@@ -30,10 +31,16 @@ FilePlaceSection {
     showEmpty: true
 
     Repeater {
-        model: NetworkService.networkMounts
+        model: section.shownMounts
 
         NetworkMountRow {
+            id: mountRow
+
             host: section
+            onMenuRequested: (pointX, pointY) => {
+                const point = mountRow.mapToItem(section, pointX, pointY);
+                section.menuRequested(mountRow.modelData, point.x, point.y);
+            }
         }
     }
 

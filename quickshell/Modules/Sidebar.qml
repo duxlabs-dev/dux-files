@@ -15,6 +15,7 @@ DFlickable {
     signal tabRequested(string path)
     signal unlockRequested(var device)
     signal connectRequested
+    signal mountMenuRequested(var mount, real pointX, real pointY)
     signal dropRequested(string path, var drop)
     signal bookmarkMenuRequested(string path, real pointX, real pointY)
     signal bookmarkRenameRequested(string path)
@@ -124,6 +125,10 @@ DFlickable {
             bookmarkRenameRequested(row.dropPath);
             break;
         case Qt.Key_Menu:
+            if (row instanceof NetworkMountRow) {
+                row.menuRequested(row.width / 2, row.height / 2);
+                break;
+            }
             if (row?.kind === "trash") {
                 const point = row.mapToItem(sidebar, row.width / 2, row.height / 2);
                 trashMenuRequested(point.x, point.y);
@@ -188,10 +193,16 @@ DFlickable {
         }
 
         NetworkSection {
+            id: networkSection
+
             width: sections.width
             onNavigateRequested: path => sidebar.navigateRequested(path)
             onTabRequested: path => sidebar.tabRequested(path)
             onConnectRequested: sidebar.connectRequested()
+            onMenuRequested: (mount, pointX, pointY) => {
+                const point = networkSection.mapToItem(sidebar, pointX, pointY);
+                sidebar.mountMenuRequested(mount, point.x, point.y);
+            }
             onDropRequested: (path, drop) => sidebar.dropRequested(path, drop)
         }
 

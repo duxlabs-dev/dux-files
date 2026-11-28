@@ -136,6 +136,8 @@ dfiles ipc list                 # Every IPC method the daemon exposes
 dfiles ipc <method> key=value...
 ```
 
+Network and FUSE mounts made outside dfiles appear in the sidebar, and so do `/etc/fstab` entries for them, mounted or not. `x-gvfs-show`, `x-gvfs-hide`, `x-gvfs-name` and `x-gvfs-icon` in the fstab options are honored. `network.mount id=...` mounts an entry, `network.disconnect id=...` unmounts it, `network.mounts` lists them.
+
 Jobs started from the CLI answer their own prompts. A restore that finds its original path taken keeps both (`--conflict skip|replace` changes that), and a failed item is skipped, reported, and makes the command exit 1.
 
 ## Default file manager

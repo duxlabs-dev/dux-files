@@ -350,6 +350,10 @@ FloatingWindow {
     Connections {
         target: NetworkService
 
+        function onMountsAdded(paths) {
+            tabManager.reloadMounts(paths);
+        }
+
         function onMountsRemoved(paths) {
             tabManager.closeMounts(paths);
         }

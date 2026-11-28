@@ -17,6 +17,7 @@ Singleton {
     property bool available: false
     property string reason: ""
     property bool connecting: false
+    property var busyIds: []
 
     readonly property var networkMounts: mounts.filter(mount => mount.kind === "network")
     readonly property var deviceMounts: mounts.filter(mount => mount.kind === "device")
@@ -24,6 +25,7 @@ Singleton {
     signal askRequested(var ask)
     signal requestFailed(string message, string code)
     signal connected(var mount)
+    signal mountsAdded(var paths)
     signal mountsRemoved(var paths)
 
     readonly property DaemonTopic _network: DaemonTopic {
@@ -84,10 +86,46 @@ Singleton {
         });
     }
 
+    function open(mount, opened) {
+        if (mount.mounted) {
+            opened?.(mount.path);
+            return;
+        }
+        if (busyIds.includes(mount.id))
+            return;
+        _setBusy(mount.id, true);
+        transport.callReporting("network.mount", {
+            "id": mount.id
+        }, root.requestFailed, result => {
+            root._setBusy(mount.id, false);
+            if (!result.error)
+                opened?.(result.path);
+        });
+    }
+
+    function toggle(mount) {
+        if (mount.mounted) {
+            disconnect(mount.id);
+            return;
+        }
+        open(mount, null);
+    }
+
     function disconnect(id, callback) {
+        if (busyIds.includes(id))
+            return;
+        _setBusy(id, true);
         transport.callReporting("network.disconnect", {
             "id": id
-        }, root.requestFailed, callback);
+        }, root.requestFailed, result => {
+            root._setBusy(id, false);
+            callback?.(result);
+        });
+    }
+
+    function _setBusy(id, busy) {
+        const others = busyIds.filter(other => other !== id);
+        busyIds = busy ? others.concat([id]) : others;
     }
 
     function forget(uri) {
@@ -118,21 +156,26 @@ Singleton {
         }
     }
 
+    function _mountedPaths(list, kernelOnly) {
+        return list.filter(mount => mount.mounted && mount.path && (mount.kernel || !kernelOnly)).map(mount => mount.path);
+    }
+
     function _applyMounts(data) {
         const isAvailable = data.available === true;
-        const previousPaths = mounts.map(mount => mount.path).filter(path => path);
         const nextMounts = data.mounts || [];
+        const previousPaths = _mountedPaths(mounts, !isAvailable);
+        const currentPaths = _mountedPaths(nextMounts, !isAvailable);
         available = isAvailable;
         reason = data.reason || "";
         schemes = data.schemes || [];
         mounts = nextMounts;
         if (data.portables !== undefined)
             portables = data.portables || [];
-        if (isAvailable) {
-            const currentPaths = nextMounts.map(mount => mount.path).filter(path => path);
-            const removed = previousPaths.filter(path => !currentPaths.includes(path));
-            if (removed.length > 0)
-                mountsRemoved(removed);
-        }
+        const added = currentPaths.filter(path => !previousPaths.includes(path));
+        const removed = previousPaths.filter(path => !currentPaths.includes(path));
+        if (added.length > 0)
+            mountsAdded(added);
+        if (removed.length > 0)
+            mountsRemoved(removed);
     }
 }

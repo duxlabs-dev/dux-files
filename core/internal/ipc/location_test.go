@@ -5,6 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"github.com/duxlabs-dev/dux-files/core/internal/netmount"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -54,7 +55,7 @@ func TestMissingFoldersSkipsNetworkMounts(t *testing.T) {
 99 22 0:56 / /run/user/1000/gvfs rw,nosuid shared:61 - fuse.gvfsd-fuse gvfsd-fuse rw
 100 22 0:57 / /home/me/remote rw - fuse.sshfs me@host: rw
 `
-	mounts := networkMounts(mountinfo)
+	mounts := netmount.MountedNetworkPaths(mountinfo)
 	assert.Equal(t, []string{"/mnt/nas share", "/run/user/1000/gvfs", "/home/me/remote"}, mounts)
 
 	dir := t.TempDir()

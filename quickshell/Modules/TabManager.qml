@@ -183,6 +183,13 @@ QtObject {
         return inAnyMount(p0);
     }
 
+    function reloadMounts(mountPoints) {
+        for (const pane of panes) {
+            if (pane && mountPoints.some(mount => pathInMount(pane.path, mount)))
+                pane.reloadListing();
+        }
+    }
+
     function closeMounts(mountPoints) {
         if (!Array.isArray(mountPoints) || mountPoints.length === 0 || tabs.length === 0)
             return;
@@ -231,11 +238,9 @@ QtObject {
             const reset1 = p1?.path && inAnyMount(p1.path);
             if (reset0 || reset1) {
                 next[i] = Object.assign({}, state, {
-                    "panes": [
-                        reset0 ? {
+                    "panes": [reset0 ? {
                             "path": fallback
-                        } : p0,
-                        reset1 ? {
+                        } : p0, reset1 ? {
                             "path": fallback
                         } : p1]
                 });
