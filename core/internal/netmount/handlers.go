@@ -19,6 +19,7 @@ func Handles(method string) bool {
 func (s *Service) Handle(w *ipc.ConnWriter, req ipc.Request) {
 	switch req.Method {
 	case "network.mounts":
+		s.refreshKernel()
 		snapshot := s.Snapshot()
 		w.Respond(req.ID, map[string]any{
 			"available": snapshot.Available,
@@ -53,17 +54,12 @@ func (s *Service) handleMount(w *ipc.ConnWriter, req ipc.Request) {
 		wire.RespondError(w, req.ID, wire.Invalid("network.mount requires an id"))
 		return
 	}
-	mount, found := s.find(id)
-	if !found || !mount.Kernel || mount.Mounted {
-		wire.RespondError(w, req.ID, wire.Fail(files.CodeInvalid, "network mount is not available: %s", id))
-		return
-	}
-	if err := mountKernelMount(mount.Path); err != nil {
+	mount, err := s.Mount(id)
+	if err != nil {
 		wire.RespondError(w, req.ID, err)
 		return
 	}
-	s.publishMounts()
-	w.Respond(req.ID, map[string]any{"id": id, "mounted": true, "path": mount.Path})
+	w.Respond(req.ID, map[string]any{"id": mount.ID, "mounted": true, "path": mount.Path})
 }
 
 func (s *Service) handleConnect(w *ipc.ConnWriter, req ipc.Request) {

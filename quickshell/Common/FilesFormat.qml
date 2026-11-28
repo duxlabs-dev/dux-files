@@ -44,6 +44,12 @@ Singleton {
         }
     }
 
+    function mountAction(mount) {
+        if (!mount.mounted)
+            return I18n.tr("Mount", "device action");
+        return mount.kernel ? I18n.tr("Unmount", "device action") : I18n.tr("Disconnect", "network mount action");
+    }
+
     function matching(count, text) {
         return I18n.tr("%1 matching “%2”", "filter bar above a folder listing, count then the typed text").arg(FileFormat.count(count)).arg(text);
     }

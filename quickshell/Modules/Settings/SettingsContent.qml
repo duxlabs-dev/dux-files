@@ -1509,12 +1509,11 @@ Item {
                 }
 
                 SettingsToggleRow {
-                    text: I18n.tr("Show configured network mounts", "configured network mounts setting label")
-                    keywords: I18n.tr("fstab cifs nfs sshfs network mounts sidebar hide", "settings search keywords, space separated, add synonyms in your language")
-                    description: I18n.tr("Show network mounts from /etc/fstab, including ones that are not mounted.", "configured network mounts setting description")
+                    text: I18n.tr("Show unmounted network mounts", "network setting label")
+                    keywords: I18n.tr("fstab cifs nfs sshfs automount sidebar hide", "settings search keywords, space separated, add synonyms in your language")
+                    description: I18n.tr("Network entries in %1 that are not mounted.", "network setting description, %1 is a file path").arg("/etc/fstab")
                     enabled: SettingsData.showNetworkSection
-                    checked: SettingsData.showConfiguredNetworkMounts
-                    onToggled: checked => SettingsData.showConfiguredNetworkMounts = checked
+                    settingKey: "showUnmountedNetworkMounts"
                 }
             }
 

@@ -48,19 +48,20 @@ type wireSource struct {
 }
 
 type Mount struct {
-	ID         string `json:"id"`
-	Name       string `json:"name"`
-	URI        string `json:"uri"`
-	Path       string `json:"path,omitempty"`
-	Scheme     string `json:"scheme"`
-	Kind       string `json:"kind"`
-	IconName   string `json:"iconName"`
-	Kernel     bool   `json:"kernel,omitempty"`
-	Configured bool   `json:"configured,omitempty"`
-	Mounted    bool   `json:"mounted"`
+	ID       string `json:"id"`
+	Name     string `json:"name"`
+	URI      string `json:"uri"`
+	Path     string `json:"path,omitempty"`
+	Source   string `json:"source,omitempty"`
+	Scheme   string `json:"scheme"`
+	Kind     string `json:"kind"`
+	IconName string `json:"iconName"`
+	Kernel   bool   `json:"kernel,omitempty"`
+	Mounted  bool   `json:"mounted"`
 
-	dbusID string
-	object dbus.ObjectPath
+	dbusID    string
+	object    dbus.ObjectPath
+	automount bool
 }
 
 func decodeMount(raw wireMount, mountables []Mountable) Mount {

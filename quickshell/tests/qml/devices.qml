@@ -17,6 +17,8 @@ ShellRoot {
     property var asks: []
     property var failedRequests: []
     property var removedMounts: []
+    property var networkAdded: []
+    property var networkRemoved: []
 
     function check(label, actual, expected) {
         const ok = JSON.stringify(actual) === JSON.stringify(expected);
@@ -59,7 +61,8 @@ ShellRoot {
             "path": "/run/user/1000/gvfs/" + id,
             "scheme": "ftp",
             "kind": kind,
-            "iconName": "folder-remote"
+            "iconName": "folder-remote",
+            "mounted": true
         }, extra || {});
     }
 
@@ -128,6 +131,12 @@ ShellRoot {
         target: NetworkService
         function onAskRequested(ask) {
             fixture.asks = fixture.asks.concat([ask.id]);
+        }
+        function onMountsAdded(paths) {
+            fixture.networkAdded = fixture.networkAdded.concat([paths]);
+        }
+        function onMountsRemoved(paths) {
+            fixture.networkRemoved = fixture.networkRemoved.concat([paths]);
         }
     }
 
@@ -309,6 +318,33 @@ ShellRoot {
             "portables": []
         });
         check("mount events carrying portables replace them", NetworkService.portables.length, 0);
+
+        const share = mount("kernel:/mnt/nas", "network", {
+            "kernel": true,
+            "uri": "",
+            "path": "/mnt/nas",
+            "mounted": false
+        });
+        const withoutGvfs = mounts => ({
+                    "kind": "mounts",
+                    "available": false,
+                    "mounts": mounts
+                });
+        emit("network", withoutGvfs([share]));
+        responses["network.mount"] = {
+            "path": "/mnt/nas"
+        };
+        let opened = "";
+        NetworkService.open(share, path => opened = path);
+        check("opening an unmounted entry mounts it first", [lastRequest().method, opened], ["network.mount", "/mnt/nas"]);
+
+        networkAdded = [];
+        networkRemoved = [];
+        emit("network", withoutGvfs([Object.assign({}, share, {
+                "mounted": true
+            })]));
+        emit("network", withoutGvfs([share]));
+        check("mounting and unmounting a listed entry are announced", [networkAdded, networkRemoved, NetworkService.mounts.length], [[["/mnt/nas"]], [["/mnt/nas"]], 1]);
 
         removedMounts = [];
         emit("devices", {

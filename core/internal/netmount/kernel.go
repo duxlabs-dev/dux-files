@@ -2,188 +2,217 @@ package netmount
 
 import (
 	"context"
+	"net/url"
 	"os"
 	"os/exec"
+	"os/user"
 	"path/filepath"
 	"slices"
 	"strings"
+	"time"
 
+	"github.com/duxlabs-dev/dux-files/core/internal/pathutil"
 	"github.com/duxlabs-dev/dux-files/core/internal/wire"
 	"github.com/duxlabs-dev/dux-go/files"
 )
 
-var kernelNetworkFsTypes = []string{
-	"nfs", "nfs4", "cifs", "smb3", "smbfs", "9p", "afs", "ceph", "glusterfs", "autofs",
-	"davfs", "fuse.sshfs", "fuse.gvfsd-fuse", "fuse.rclone",
+const (
+	kernelPrefix        = "kernel:"
+	mountCommandTimeout = time.Minute
+)
+
+var networkFstypes = []string{
+	"nfs", "nfs4", "cifs", "smb3", "smbfs", "9p", "afs", "ceph", "glusterfs", "davfs",
+	"fuse.sshfs", "fuse.rclone", "fuse.ceph",
 }
 
-var mountEscapes = strings.NewReplacer(`\040`, " ", `\011`, "\t", `\012`, "\n", `\134`, `\`)
+var slowFstypes = []string{"autofs", "fuse.gvfsd-fuse"}
 
-func kernelNetworkMounts() []Mount {
-	return parseKernelNetworkMounts(readMountInfo(), readFstab())
+var systemFstypes = []string{
+	"autofs", "cgroup", "cgroup2", "configfs", "debugfs", "devpts", "devtmpfs", "ecryptfs",
+	"fuse.gvfsd-fuse", "fuse.portal", "fusectl", "hugetlbfs", "mqueue", "nfsd", "overlay", "proc",
+	"pstore", "rpc_pipefs", "securityfs", "selinuxfs", "sysfs", "tmpfs",
 }
 
-func parseKernelNetworkMounts(mountinfo, fstab string) []Mount {
-	mounted := parseMountedNetworkMounts(mountinfo)
-	mounted = slices.DeleteFunc(mounted, func(mount Mount) bool {
-		return excludedKernelMountType(mount.Scheme)
-	})
-	mountedByPath := make(map[string]Mount, len(mounted))
-	for _, mount := range mounted {
-		mountedByPath[mount.Path] = mount
-	}
-
-	seen := make(map[string]bool, len(mounted))
-	var out []Mount
-	for _, configured := range parseFstabNetworkMounts(fstab) {
-		if excludedKernelMountType(configured.Scheme) {
-			continue
-		}
-		if current, ok := mountedByPath[configured.Path]; ok {
-			current.Configured = true
-			out = append(out, current)
-		} else {
-			out = append(out, configured)
-		}
-		seen[configured.Path] = true
-	}
-	for _, mount := range mounted {
-		if !seen[mount.Path] {
-			out = append(out, mount)
-		}
-	}
-	return out
+var systemPaths = []string{
+	"/", "/bin", "/boot", "/dev", "/etc", "/home", "/lib", "/lib64", "/libexec", "/media", "/mnt", "/net",
+	"/opt", "/proc", "/root", "/run", "/sbin", "/srv", "/sys", "/tmp", "/usr", "/usr/local",
+	"/var", "/var/crash", "/var/local", "/var/log", "/var/log/audit", "/var/mail", "/var/run", "/var/tmp",
 }
 
-func excludedKernelMountType(scheme string) bool {
-	switch scheme {
-	case "autofs", "fuse.gvfsd-fuse":
+var blockSources = []string{"/dev/", "UUID=", "LABEL=", "PARTUUID=", "PARTLABEL="}
+
+type viewer struct {
+	home string
+	name string
+}
+
+func currentViewer() viewer {
+	home, _ := os.UserHomeDir()
+	account, err := user.Current()
+	if err != nil {
+		return viewer{home: home}
+	}
+	return viewer{home: home, name: account.Username}
+}
+
+func (v viewer) livesOn(path string) bool {
+	return v.home != "" && pathutil.Within(v.home, path)
+}
+
+func (v viewer) owns(path string) bool {
+	if v.home != "" && pathutil.Under(path, v.home) {
 		return true
-	default:
+	}
+	rest, ok := strings.CutPrefix(strings.TrimPrefix(path, "/run"), "/media/")
+	if !ok || rest == "" {
 		return false
 	}
+	return !strings.Contains(rest, "/") || (v.name != "" && strings.HasPrefix(rest, v.name+"/"))
 }
 
 func MountedNetworkPaths(mountinfo string) []string {
-	mounts := parseMountedNetworkMounts(mountinfo)
-	paths := make([]string, 0, len(mounts))
-	for _, mount := range mounts {
-		paths = append(paths, mount.Path)
-	}
-	return paths
-}
-
-func parseMountedNetworkMounts(mountinfo string) []Mount {
-	var out []Mount
-	for line := range strings.SplitSeq(mountinfo, "\n") {
-		mount, filesystem, ok := strings.Cut(line, " - ")
-		if !ok {
-			continue
+	var out []string
+	for _, entry := range parseMountinfo(mountinfo) {
+		if networkFs(entry) || slices.Contains(slowFstypes, entry.Fstype) {
+			out = append(out, entry.Path)
 		}
-		fields := strings.Fields(mount)
-		kind := strings.Fields(filesystem)
-		if len(fields) < 5 || len(kind) == 0 || !slices.Contains(kernelNetworkFsTypes, kind[0]) {
-			continue
-		}
-		out = append(out, kernelMount(mountEscapes.Replace(fields[4]), sourceOf(kind), kind[0], true, false))
 	}
 	return out
 }
 
-func parseFstabNetworkMounts(fstab string) []Mount {
+func kernelMounts(mounted []mountEntry, configured []fstabEntry, who viewer) []Mount {
+	active := map[string]mountEntry{}
+	automounts := map[string]bool{}
+	for _, entry := range mounted {
+		if entry.Fstype == "autofs" {
+			automounts[entry.Path] = true
+			continue
+		}
+		active[entry.Path] = entry
+	}
+
+	seen := map[string]bool{}
 	var out []Mount
-	for line := range strings.SplitSeq(fstab, "\n") {
-		line = strings.TrimSpace(line)
-		if line == "" || strings.HasPrefix(line, "#") {
+	for _, entry := range configured {
+		if seen[entry.Path] {
 			continue
 		}
-		fields := strings.Fields(line)
-		if len(fields) < 4 || !slices.Contains(kernelNetworkFsTypes, fields[2]) {
+		seen[entry.Path] = true
+		if !listed(entry.mountEntry, entry.Options, who) {
 			continue
 		}
-		path := mountEscapes.Replace(fields[1])
-		if path == "none" || !filepath.IsAbs(path) {
+		mount := kernelMount(entry.mountEntry, entry.Options)
+		mount.automount = automounts[entry.Path]
+		_, mount.Mounted = active[entry.Path]
+		out = append(out, mount)
+	}
+
+	for _, entry := range mounted {
+		if seen[entry.Path] || active[entry.Path] != entry || !listed(entry, nil, who) {
 			continue
 		}
-		out = append(out, kernelMount(path, mountEscapes.Replace(fields[0]), fields[2], false, true))
+		seen[entry.Path] = true
+		mount := kernelMount(entry, nil)
+		mount.Mounted = true
+		out = append(out, mount)
 	}
 	return out
 }
 
-func kernelMount(path, source, scheme string, mounted, configured bool) Mount {
-	name := filepath.Base(path)
-	if name == "." || name == string(filepath.Separator) || name == "" {
-		name = path
+func listed(entry mountEntry, options []string, who viewer) bool {
+	_, shown := optionValue(options, "x-gvfs-show")
+	_, hidden := optionValue(options, "x-gvfs-hide")
+
+	switch {
+	case !filepath.IsAbs(entry.Path), blockBacked(entry.Source), slices.Contains(systemFstypes, entry.Fstype):
+		return false
+	case shown:
+		return true
+	case hidden, systemPath(entry.Path), strings.Contains(entry.Path, "/."), who.livesOn(entry.Path):
+		return false
+	case networkFs(entry):
+		return true
 	}
-	icon := "folder-unmounted"
-	if mounted {
-		icon = "folder-remote"
-	}
-	return Mount{
-		ID:         "kernel:" + path,
-		Name:       name,
-		URI:        source,
-		Path:       path,
-		Scheme:     scheme,
-		Kind:       KindNetwork,
-		IconName:   icon,
-		Kernel:     true,
-		Configured: configured,
-		Mounted:    mounted,
-	}
+	return who.owns(entry.Path)
 }
 
-func sourceOf(fields []string) string {
-	if len(fields) < 2 {
-		return ""
-	}
-	return mountEscapes.Replace(fields[1])
+func networkFs(entry mountEntry) bool {
+	return slices.Contains(networkFstypes, entry.Fstype) || strings.HasPrefix(entry.Source, "//")
 }
 
-func unmountKernelMount(path string) error {
-	if path == "" {
-		return wire.Fail(files.CodeInvalid, "network mount has no mount point")
+func blockBacked(source string) bool {
+	return slices.ContainsFunc(blockSources, func(prefix string) bool {
+		return strings.HasPrefix(source, prefix)
+	})
+}
+
+func systemPath(path string) bool {
+	if slices.Contains(systemPaths, path) {
+		return true
 	}
-	for _, mount := range parseMountedNetworkMounts(readMountInfo()) {
-		if mount.Path != path {
-			continue
-		}
-		cmd := exec.CommandContext(context.Background(), "umount", "--", path)
-		output, err := cmd.CombinedOutput()
-		if err != nil {
-			message := strings.TrimSpace(string(output))
-			if message == "" {
-				message = err.Error()
-			}
-			if strings.Contains(strings.ToLower(message), "busy") {
-				return wire.Fail(files.CodeBusy, "could not unmount %s: %s", path, message)
-			}
-			return wire.Fail(files.CodeIO, "could not unmount %s: %s", path, message)
-		}
+	return strings.HasPrefix(path, "/dev/") || strings.HasPrefix(path, "/proc/") || strings.HasPrefix(path, "/sys/")
+}
+
+func kernelMount(entry mountEntry, options []string) Mount {
+	mount := Mount{
+		ID:       kernelPrefix + entry.Path,
+		Name:     filepath.Base(entry.Path),
+		Path:     entry.Path,
+		Source:   entry.Source,
+		Scheme:   entry.Fstype,
+		Kind:     KindDevice,
+		IconName: "drive-harddisk",
+		Kernel:   true,
+	}
+	if networkFs(entry) {
+		mount.Kind = KindNetwork
+		mount.IconName = "folder-remote"
+	}
+	if name, ok := optionValue(options, "x-gvfs-name"); ok && name != "" {
+		mount.Name = unescapeURI(name)
+	}
+	if icon, ok := optionValue(options, "x-gvfs-icon"); ok && icon != "" {
+		mount.IconName = unescapeURI(icon)
+	}
+	return mount
+}
+
+func unescapeURI(value string) string {
+	decoded, err := url.PathUnescape(value)
+	if err != nil {
+		return value
+	}
+	return decoded
+}
+
+func readHostTables() (string, string) {
+	mountinfo, _ := os.ReadFile(mountinfoPath)
+	fstab, _ := os.ReadFile(fstabPath)
+	return string(mountinfo), string(fstab)
+}
+
+func mountKernel(mount Mount) error {
+	if !mount.automount {
+		return runMountCommand("mount", mount.Path)
+	}
+	dir, err := os.Open(mount.Path)
+	if err != nil {
+		return files.Wrap(mount.Path, err)
+	}
+	return dir.Close()
+}
+
+func runMountCommand(name, path string) error {
+	ctx, cancel := context.WithTimeout(context.Background(), mountCommandTimeout)
+	defer cancel()
+
+	output, err := exec.CommandContext(ctx, name, "--", path).CombinedOutput()
+	if err == nil {
 		return nil
 	}
-	return wire.Fail(files.CodeNotFound, "network mount is no longer mounted: %s", path)
-}
-
-func mountKernelMount(path string) error {
-	for _, mount := range parseFstabNetworkMounts(readFstab()) {
-		if mount.Path != path {
-			continue
-		}
-		if err := exec.CommandContext(context.Background(), "mount", path).Run(); err != nil {
-			return wire.Fail(files.CodeIO, "could not mount %s: %v", path, err)
-		}
-		return nil
+	if reason := strings.TrimSpace(string(output)); reason != "" {
+		return wire.Fail(files.CodeIO, "%s", reason)
 	}
-	return wire.Fail(files.CodeNotFound, "network mount is not configured: %s", path)
-}
-
-func readMountInfo() string {
-	data, _ := os.ReadFile("/proc/self/mountinfo")
-	return string(data)
-}
-
-func readFstab() string {
-	data, _ := os.ReadFile("/etc/fstab")
-	return string(data)
+	return wire.Fail(files.CodeIO, "%s %s: %v", name, path, err)
 }

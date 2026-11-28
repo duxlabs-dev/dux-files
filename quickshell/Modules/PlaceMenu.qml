@@ -8,14 +8,13 @@ FileMenu {
 
     property string path: ""
     property string place: "folder"
-    property string networkMountId: ""
-    property bool networkMountMounted: false
+    property var mount: null
 
     readonly property bool bookmark: place === "bookmark"
     readonly property bool trash: place === "trash"
     readonly property bool recent: place === "recent"
     readonly property bool folder: place === "folder"
-    readonly property bool network: place === "network"
+    readonly property bool unmounted: mount !== null && !mount.mounted
 
     signal tabRequested(string path)
     signal windowRequested(string path)
@@ -23,20 +22,24 @@ FileMenu {
     signal removeRequested(string path)
     signal copyPathRequested(string path)
     signal propertiesRequested(string path)
-    signal unmountRequested(string id)
+    signal mountToggled(var mount)
     signal emptyTrashRequested
     signal clearRecentRequested
 
-    function present(kind, target, source, pointX, pointY, mountId, mountMounted) {
+    function present(kind, target, source, pointX, pointY, targetMount) {
         place = kind;
         path = target;
-        networkMountId = mountId || "";
-        networkMountMounted = mountMounted === true;
+        mount = targetMount ?? null;
         const point = source.mapToItem(anchorItem, pointX, pointY);
         openAt(point.x, point.y);
     }
 
+    function presentMount(target, source, pointX, pointY) {
+        present("mount", target.path, source, pointX, pointY, target);
+    }
+
     FileMenuItem {
+        visible: !menu.unmounted
         text: FileActions.label("openInNewTab")
         iconName: FileActions.icon("openInNewTab")
         onClicked: {
@@ -46,6 +49,7 @@ FileMenu {
     }
 
     FileMenuItem {
+        visible: !menu.unmounted
         text: FileActions.label("openInNewWindow")
         iconName: FileActions.icon("openInNewWindow")
         onClicked: {
@@ -75,16 +79,16 @@ FileMenu {
     }
 
     FileMenuDivider {
-        visible: !menu.bookmark
+        visible: !menu.bookmark && !menu.unmounted
     }
 
     FileMenuItem {
-        visible: menu.network && menu.networkMountMounted
-        text: I18n.tr("Unmount", "context menu action for a mounted network folder")
-        iconName: "eject"
+        visible: menu.mount !== null
+        text: menu.mount ? FilesFormat.mountAction(menu.mount) : ""
+        iconName: menu.unmounted ? "play_arrow" : "eject"
         onClicked: {
             menu.close();
-            menu.unmountRequested(menu.networkMountId);
+            menu.mountToggled(menu.mount);
         }
     }
 
