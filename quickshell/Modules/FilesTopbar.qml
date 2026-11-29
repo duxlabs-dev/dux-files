@@ -668,7 +668,14 @@ Item {
         anchors.rightMargin: FilesMetrics.topbarSpacing
         anchors.verticalCenter: parent.verticalCenter
         visible: !topbar.searchCollapsed
-        width: topbar.searchTakesAll ? topbar.centerWidth : Math.max(FilesMetrics.searchMinWidth, Math.min(FilesMetrics.searchMaxWidth, topbar.centerWidth * FilesMetrics.searchShare))
+        width: {
+            if (topbar.searchTakesAll)
+                return topbar.centerWidth;
+            const shareWidth = Math.max(FilesMetrics.searchMinWidth, Math.min(FilesMetrics.searchMaxWidth, topbar.centerWidth * FilesMetrics.searchShare));
+            if (topbar.searchFocused || topbar.searchForced)
+                return Math.min(topbar.centerWidth, Math.max(shareWidth, FileBrowserMetrics.suggestionMinWidth));
+            return shareWidth;
+        }
         fieldHeight: FilesMetrics.topbarControlSize
         leftIconSize: Theme.iconSizeMedium
         backgroundColor: Theme.surfaceContainerLowest
@@ -816,6 +823,7 @@ Item {
         id: recentPopup
 
         anchorItem: search
+        width: search.width
         rows: topbar.recentSuggestions
         visible: topbar.recentSuggestions.length > 0
         onChosen: row => topbar.openRecent(row.path)
