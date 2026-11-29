@@ -137,6 +137,7 @@ ShellRoot {
             windowObject(windowId)?.confirmQuit();
             return;
         case "quit":
+            WindowService.close(windowId);
             FolderHistory.unload();
             DuxFilesService.quit();
             return;
