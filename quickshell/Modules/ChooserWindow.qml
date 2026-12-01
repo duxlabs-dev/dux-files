@@ -518,6 +518,7 @@ FloatingWindow {
                 showViewControls: false
                 flatNavigation: true
                 hostsPath: true
+                pathEditing: pane.editingPath
                 placeTitle: pane.placeTitle
                 selectionCount: pane.editingPath ? 0 : pane.selection.count
                 selectionBytes: pane.body.selectedBytes()
