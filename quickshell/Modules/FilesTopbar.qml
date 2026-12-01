@@ -49,7 +49,8 @@ Item {
 
     readonly property alias pathSlot: pathSlot
     readonly property real centerWidth: width - leftActions.width - rightActions.width - FilesMetrics.topbarSpacing * 2
-    readonly property bool searchNarrow: hostsPath && centerWidth < FilesMetrics.searchCollapseBelow
+    readonly property real uncollapsedCenterWidth: width - leftActions.width - rightActions.fixedWidth - FilesMetrics.topbarSpacing * 2
+    readonly property bool searchNarrow: hostsPath && uncollapsedCenterWidth < FilesMetrics.searchCollapseBelow
     readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchFocused || searchForced || search.text !== ""))
     readonly property bool searchCollapsed: searchNarrow && !searchTakesAll
     readonly property bool selectionShown: hostsPath && selectionCount > 1
@@ -322,14 +323,24 @@ Item {
         }
     }
 
-    Row {
+    Item {
         id: rightActions
+
+        readonly property real fixedWidth: rightLeading.width + rightTrailing.width + (rightLeading.width > 0 && rightTrailing.width > 0 ? FilesMetrics.topbarSpacing : 0)
 
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        spacing: FilesMetrics.topbarSpacing
+        height: Math.max(rightLeading.height, searchButton.height, rightTrailing.height)
+        width: fixedWidth + (searchButton.visible ? searchButton.width + (fixedWidth > 0 ? FilesMetrics.topbarSpacing : 0) : 0)
 
-        FlatButton {
+        Row {
+            id: rightLeading
+
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: FilesMetrics.topbarSpacing
+
+            FlatButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: topbar.showHiddenToggle
             iconName: topbar.hiddenShown ? "visibility" : "visibility_off"
@@ -400,8 +411,13 @@ Item {
             iconSize: Theme.iconSizeMedium
             backgroundColor: Theme.chipLayer
         }
+        }
 
         FlatButton {
+            id: searchButton
+
+            anchors.left: rightLeading.right
+            anchors.leftMargin: rightLeading.width > 0 ? FilesMetrics.topbarSpacing : 0
             anchors.verticalCenter: parent.verticalCenter
             visible: topbar.searchCollapsed
             iconName: "search"
@@ -409,8 +425,15 @@ Item {
             onClicked: topbar.focusSearch()
         }
 
-        FlatButton {
-            id: overviewButton
+        Row {
+            id: rightTrailing
+
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: FilesMetrics.topbarSpacing
+
+            FlatButton {
+                id: overviewButton
 
             anchors.verticalCenter: parent.verticalCenter
             readonly property color contentColor: overviewDrop.containsDrag ? Theme.onPrimaryContainer : topbar.overviewOpen ? Theme.onSelectedContainer : Theme.surfaceText
@@ -455,15 +478,16 @@ Item {
             }
         }
 
-        FlatButton {
-            id: overflowButton
+            FlatButton {
+                id: overflowButton
 
-            anchors.verticalCenter: parent.verticalCenter
-            visible: topbar.showOverflow
-            iconName: "more_vert"
-            backgroundColor: topbar.restingColor
-            tooltipText: I18n.tr("More actions", "tooltip on the overflow menu button")
-            onClicked: menu.toggle(overflowButton, "more")
+                anchors.verticalCenter: parent.verticalCenter
+                visible: topbar.showOverflow
+                iconName: "more_vert"
+                backgroundColor: topbar.restingColor
+                tooltipText: I18n.tr("More actions", "tooltip on the overflow menu button")
+                onClicked: menu.toggle(overflowButton, "more")
+            }
         }
 
         FileMenu {
@@ -479,8 +503,8 @@ Item {
             readonly property bool viewRows: viewOnly || foldedView
             readonly property bool folderRows: viewRows && topbar.folderRemembered
 
-            x: anchor.x + anchor.width - width
-            y: anchor.y + anchor.height + Theme.spacingXS
+            x: rightActions.mapFromItem(anchor, anchor.width, 0).x - width
+            y: rightActions.mapFromItem(anchor, 0, anchor.height).y + Theme.spacingXS
 
             function toggle(button, which) {
                 if (visible && section === which) {
