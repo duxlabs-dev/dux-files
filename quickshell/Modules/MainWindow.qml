@@ -609,6 +609,7 @@ FloatingWindow {
                     showViewControls: false
                     flatNavigation: true
                     hostsPath: true
+                    pathEditing: window.activePane.editingPath
                     placeTitle: window.splitView ? window.title : window.activePane.placeTitle
                     selectionCount: window.activePane.editingPath ? 0 : window.selectedPaths().length
                     selectionBytes: window.activePane.body.selectedBytes()
