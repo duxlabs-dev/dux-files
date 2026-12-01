@@ -50,8 +50,9 @@ Item {
 
     readonly property alias pathSlot: pathSlot
     readonly property real centerWidth: width - leftActions.width - rightActions.width - FilesMetrics.topbarSpacing * 2
+    readonly property real uncollapsedCenterWidth: width - leftActions.width - rightActions.fixedWidth - FilesMetrics.topbarSpacing * 2
     readonly property real searchShareWidth: Math.max(FilesMetrics.searchMinWidth, Math.min(FilesMetrics.searchMaxWidth, centerWidth * FilesMetrics.searchShare))
-    readonly property bool searchNarrow: hostsPath && centerWidth < FilesMetrics.searchCollapseBelow
+    readonly property bool searchNarrow: hostsPath && uncollapsedCenterWidth < FilesMetrics.searchCollapseBelow
     readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchFocused || searchForced || search.text !== ""))
     readonly property bool searchCollapsed: searchNarrow && !searchTakesAll
     readonly property bool selectionShown: hostsPath && selectionCount > 1
@@ -324,86 +325,101 @@ Item {
         }
     }
 
-    Row {
+    Item {
         id: rightActions
+
+        readonly property real fixedWidth: rightLeading.width + rightTrailing.width + (rightLeading.width > 0 && rightTrailing.width > 0 ? FilesMetrics.topbarSpacing : 0)
 
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
-        spacing: FilesMetrics.topbarSpacing
+        height: Math.max(rightLeading.height, searchButton.height, rightTrailing.height)
+        width: fixedWidth + (searchButton.visible ? searchButton.width + (fixedWidth > 0 ? FilesMetrics.topbarSpacing : 0) : 0)
 
-        FlatButton {
+        Row {
+            id: rightLeading
+
+            anchors.left: parent.left
             anchors.verticalCenter: parent.verticalCenter
-            visible: topbar.showHiddenToggle
-            iconName: topbar.hiddenShown ? "visibility" : "visibility_off"
-            iconColor: topbar.hiddenShown ? Theme.onSelectedContainer : Theme.surfaceText
-            backgroundColor: topbar.hiddenShown ? Theme.selectedLayer : topbar.restingColor
-            tooltipText: FileActions.label("showHidden")
-            onClicked: topbar.hiddenToggled()
+            spacing: FilesMetrics.topbarSpacing
+
+            FlatButton {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: topbar.showHiddenToggle
+                iconName: topbar.hiddenShown ? "visibility" : "visibility_off"
+                iconColor: topbar.hiddenShown ? Theme.onSelectedContainer : Theme.surfaceText
+                backgroundColor: topbar.hiddenShown ? Theme.selectedLayer : topbar.restingColor
+                tooltipText: FileActions.label("showHidden")
+                onClicked: topbar.hiddenToggled()
+            }
+
+            FlatButton {
+                id: viewButton
+
+                anchors.verticalCenter: parent.verticalCenter
+                visible: topbar.showViewControls && !topbar.compact
+                iconName: topbar.currentViewMode.icon
+                backgroundColor: Theme.chipLayer
+                tooltipText: I18n.tr("View", "keyboard shortcut group")
+                onClicked: menu.toggle(viewButton, "view")
+            }
+
+            FlatButton {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: topbar.showViewControls && !topbar.compact
+                iconName: "view_sidebar"
+                iconColor: topbar.previewOpen ? Theme.onPrimary : Theme.surfaceText
+                backgroundColor: topbar.previewOpen ? Theme.primary : Theme.chipLayer
+                tooltipText: topbar.previewLabel
+                onClicked: topbar.previewToggled()
+            }
+
+            FlatButton {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: topbar.showViewControls && !topbar.compact && topbar.previewExpandable
+                iconName: "open_in_full"
+                backgroundColor: Theme.chipLayer
+                tooltipText: topbar.previewExpandLabel
+                onClicked: topbar.previewExpandRequested()
+            }
+
+            FlatButton {
+                anchors.verticalCenter: parent.verticalCenter
+                visible: topbar.showViewControls && !topbar.compact && topbar.showSplit
+                iconName: "splitscreen_vertical_add"
+                iconColor: topbar.splitView ? Theme.onPrimary : Theme.surfaceText
+                backgroundColor: topbar.splitView ? Theme.primary : Theme.chipLayer
+                tooltipText: I18n.tr("Split view", "tooltip on the button showing a second pane")
+                onClicked: topbar.splitToggled()
+            }
+
+            FileSortButton {
+                id: sortButton
+
+                anchors.verticalCenter: parent.verticalCenter
+                visible: topbar.showViewControls
+                keys: topbar.activeSortKeys
+                sortKey: topbar.sortKey
+                descending: topbar.sortDescending
+                showLabel: !topbar.compact
+                onSortKeySelected: key => topbar.sortKeySelected(key)
+                onDirectionToggled: topbar.sortDirectionToggled()
+            }
+
+            JobsButton {
+                anchors.verticalCenter: parent.verticalCenter
+                hosted: topbar.showJobs
+                focusPolicy: Qt.TabFocus
+                buttonSize: FilesMetrics.topbarControlSize
+                iconSize: Theme.iconSizeMedium
+                backgroundColor: Theme.chipLayer
+            }
         }
 
         FlatButton {
-            id: viewButton
+            id: searchButton
 
-            anchors.verticalCenter: parent.verticalCenter
-            visible: topbar.showViewControls && !topbar.compact
-            iconName: topbar.currentViewMode.icon
-            backgroundColor: Theme.chipLayer
-            tooltipText: I18n.tr("View", "keyboard shortcut group")
-            onClicked: menu.toggle(viewButton, "view")
-        }
-
-        FlatButton {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: topbar.showViewControls && !topbar.compact
-            iconName: "view_sidebar"
-            iconColor: topbar.previewOpen ? Theme.onPrimary : Theme.surfaceText
-            backgroundColor: topbar.previewOpen ? Theme.primary : Theme.chipLayer
-            tooltipText: topbar.previewLabel
-            onClicked: topbar.previewToggled()
-        }
-
-        FlatButton {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: topbar.showViewControls && !topbar.compact && topbar.previewExpandable
-            iconName: "open_in_full"
-            backgroundColor: Theme.chipLayer
-            tooltipText: topbar.previewExpandLabel
-            onClicked: topbar.previewExpandRequested()
-        }
-
-        FlatButton {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: topbar.showViewControls && !topbar.compact && topbar.showSplit
-            iconName: "splitscreen_vertical_add"
-            iconColor: topbar.splitView ? Theme.onPrimary : Theme.surfaceText
-            backgroundColor: topbar.splitView ? Theme.primary : Theme.chipLayer
-            tooltipText: I18n.tr("Split view", "tooltip on the button showing a second pane")
-            onClicked: topbar.splitToggled()
-        }
-
-        FileSortButton {
-            id: sortButton
-
-            anchors.verticalCenter: parent.verticalCenter
-            visible: topbar.showViewControls
-            keys: topbar.activeSortKeys
-            sortKey: topbar.sortKey
-            descending: topbar.sortDescending
-            showLabel: !topbar.compact
-            onSortKeySelected: key => topbar.sortKeySelected(key)
-            onDirectionToggled: topbar.sortDirectionToggled()
-        }
-
-        JobsButton {
-            anchors.verticalCenter: parent.verticalCenter
-            hosted: topbar.showJobs
-            focusPolicy: Qt.TabFocus
-            buttonSize: FilesMetrics.topbarControlSize
-            iconSize: Theme.iconSizeMedium
-            backgroundColor: Theme.chipLayer
-        }
-
-        FlatButton {
+            anchors.left: rightLeading.right
+            anchors.leftMargin: rightLeading.width > 0 ? FilesMetrics.topbarSpacing : 0
             anchors.verticalCenter: parent.verticalCenter
             visible: topbar.searchCollapsed
             iconName: "search"
@@ -411,61 +427,69 @@ Item {
             onClicked: topbar.focusSearch()
         }
 
-        FlatButton {
-            id: overviewButton
+        Row {
+            id: rightTrailing
 
+            anchors.right: parent.right
             anchors.verticalCenter: parent.verticalCenter
-            readonly property color contentColor: overviewDrop.containsDrag ? Theme.onPrimaryContainer : topbar.overviewOpen ? Theme.onSelectedContainer : Theme.surfaceText
+            spacing: FilesMetrics.topbarSpacing
 
-            visible: topbar.showTabOverview
-            backgroundColor: overviewDrop.containsDrag ? Theme.primaryContainer : topbar.overviewOpen ? Theme.selectedLayer : "transparent"
-            tooltipText: I18n.tr("Show all tabs", "tooltip on the button opening the tab overview")
-            onClicked: topbar.overviewToggled()
+            FlatButton {
+                id: overviewButton
 
-            Rectangle {
-                anchors.centerIn: parent
-                width: Theme.iconSizeMedium
-                height: Theme.iconSizeMedium
-                radius: Theme.cornerRadiusXS
-                color: "transparent"
-                border.width: Theme.outlineWidthFocused
-                border.color: overviewButton.contentColor
+                anchors.verticalCenter: parent.verticalCenter
+                readonly property color contentColor: overviewDrop.containsDrag ? Theme.onPrimaryContainer : topbar.overviewOpen ? Theme.onSelectedContainer : Theme.surfaceText
 
-                StyledText {
+                visible: topbar.showTabOverview
+                backgroundColor: overviewDrop.containsDrag ? Theme.primaryContainer : topbar.overviewOpen ? Theme.selectedLayer : "transparent"
+                tooltipText: I18n.tr("Show all tabs", "tooltip on the button opening the tab overview")
+                onClicked: topbar.overviewToggled()
+
+                Rectangle {
                     anchors.centerIn: parent
-                    text: String(Math.min(topbar.tabCount, FilesMetrics.tabCountCap))
-                    color: overviewButton.contentColor
-                    font.pixelSize: Theme.fontSizeSmall
-                    font.weight: Theme.fontWeightMedium
+                    width: Theme.iconSizeMedium
+                    height: Theme.iconSizeMedium
+                    radius: Theme.cornerRadiusXS
+                    color: "transparent"
+                    border.width: Theme.outlineWidthFocused
+                    border.color: overviewButton.contentColor
+
+                    StyledText {
+                        anchors.centerIn: parent
+                        text: String(Math.min(topbar.tabCount, FilesMetrics.tabCountCap))
+                        color: overviewButton.contentColor
+                        font.pixelSize: Theme.fontSizeSmall
+                        font.weight: Theme.fontWeightMedium
+                    }
+                }
+
+                DropArea {
+                    id: overviewDrop
+
+                    anchors.fill: parent
+                    enabled: !topbar.overviewOpen
+                    onEntered: overviewSpring.restart()
+                    onExited: overviewSpring.stop()
+                }
+
+                Timer {
+                    id: overviewSpring
+
+                    interval: FilesMetrics.tabHoverDelay
+                    onTriggered: topbar.overviewDropHovered()
                 }
             }
 
-            DropArea {
-                id: overviewDrop
+            FlatButton {
+                id: overflowButton
 
-                anchors.fill: parent
-                enabled: !topbar.overviewOpen
-                onEntered: overviewSpring.restart()
-                onExited: overviewSpring.stop()
+                anchors.verticalCenter: parent.verticalCenter
+                visible: topbar.showOverflow
+                iconName: "more_vert"
+                backgroundColor: topbar.restingColor
+                tooltipText: I18n.tr("More actions", "tooltip on the overflow menu button")
+                onClicked: menu.toggle(overflowButton, "more")
             }
-
-            Timer {
-                id: overviewSpring
-
-                interval: FilesMetrics.tabHoverDelay
-                onTriggered: topbar.overviewDropHovered()
-            }
-        }
-
-        FlatButton {
-            id: overflowButton
-
-            anchors.verticalCenter: parent.verticalCenter
-            visible: topbar.showOverflow
-            iconName: "more_vert"
-            backgroundColor: topbar.restingColor
-            tooltipText: I18n.tr("More actions", "tooltip on the overflow menu button")
-            onClicked: menu.toggle(overflowButton, "more")
         }
 
         FileMenu {
@@ -481,8 +505,8 @@ Item {
             readonly property bool viewRows: viewOnly || foldedView
             readonly property bool folderRows: viewRows && topbar.folderRemembered
 
-            x: anchor.x + anchor.width - width
-            y: anchor.y + anchor.height + Theme.spacingXS
+            x: anchor.parent.x + anchor.x + anchor.width - width
+            y: anchor.parent.y + anchor.y + anchor.height + Theme.spacingXS
 
             function toggle(button, which) {
                 if (visible && section === which) {
