@@ -14,6 +14,7 @@ Item {
     readonly property string githubUrl: "https://github.com/duxlabs-dev/dux-files"
     readonly property string docsUrl: "https://duxlabs.dev/docs"
     readonly property string kofiUrl: "https://ko-fi.com/duxlabs"
+    readonly property string redditUrl: "https://reddit.com/r/duxlabs"
     readonly property string licenseUrl: githubUrl + "/blob/master/LICENSE"
     readonly property string version: DuxFilesService.daemonVersion.match(/^v?(\d+\.\d+)/)?.[1] ?? ""
 
@@ -119,6 +120,25 @@ Item {
                 keywords: I18n.tr("source code repository issues", "settings search keywords, space separated, add synonyms in your language")
                 subtitle: root.host(root.githubUrl)
                 url: root.githubUrl
+            }
+        }
+
+        SettingsCard {
+            title: I18n.tr("Community", "about page card title, chat and community links")
+
+            SettingsLinkRow {
+                title: "r/duxlabs"
+                keywords: I18n.tr("reddit subreddit forum", "settings search keywords, space separated, add synonyms in your language")
+                subtitle: root.host(root.redditUrl)
+                url: root.redditUrl
+                leading: Image {
+                    width: Theme.iconSize
+                    height: Theme.iconSize
+                    source: Qt.resolvedUrl("../../assets/reddit.svg")
+                    sourceSize: Qt.size(Theme.iconSize, Theme.iconSize)
+                    smooth: true
+                    fillMode: Image.PreserveAspectFit
+                }
             }
         }
 
