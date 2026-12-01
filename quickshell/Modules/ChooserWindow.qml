@@ -914,7 +914,10 @@ FloatingWindow {
         }
 
         Toast {
-            anchors.fill: parent
+            x: content.x + listSegment.x
+            y: content.y + listSegment.y
+            width: listSegment.width
+            height: listSegment.height
             shown: surface.Window.active
         }
     }

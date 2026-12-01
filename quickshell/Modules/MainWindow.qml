@@ -939,7 +939,10 @@ FloatingWindow {
     }
 
     Toast {
-        anchors.fill: surface
+        x: surface.x + content.x + card.x
+        y: surface.y + content.y + card.y
+        width: card.width
+        height: card.height
         shown: window.lastActive
     }
 }
