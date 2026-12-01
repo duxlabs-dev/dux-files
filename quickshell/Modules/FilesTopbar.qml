@@ -88,7 +88,7 @@ Item {
     readonly property string useForAllLabel: I18n.tr("Use these settings for all folders", "view menu entry making this folder's sort and view the defaults")
     readonly property string resetFolderLabel: I18n.tr("Reset this folder", "view menu entry dropping this folder's own sort and view")
     readonly property var currentViewMode: viewModes.find(mode => mode.value === viewMode) ?? viewModes[0]
-    readonly property real minimumWidth: leftActions.width + rightActions.width + FilesMetrics.topbarSpacing * 2 + FilesMetrics.pathMinWidth
+    readonly property real minimumWidth: leftActions.width + (hostsPath ? rightActions.collapsedWidth : rightActions.fixedWidth) + FilesMetrics.topbarSpacing * 2 + FilesMetrics.pathMinWidth
     property bool resultsActive: false
     readonly property var resultSortKeys: [
         {
@@ -329,11 +329,12 @@ Item {
         id: rightActions
 
         readonly property real fixedWidth: rightLeading.width + rightTrailing.width + (rightLeading.width > 0 && rightTrailing.width > 0 ? FilesMetrics.topbarSpacing : 0)
+        readonly property real collapsedWidth: fixedWidth + searchButton.width + (fixedWidth > 0 ? FilesMetrics.topbarSpacing : 0)
 
         anchors.right: parent.right
         anchors.verticalCenter: parent.verticalCenter
         height: Math.max(rightLeading.height, searchButton.height, rightTrailing.height)
-        width: fixedWidth + (searchButton.visible ? searchButton.width + (fixedWidth > 0 ? FilesMetrics.topbarSpacing : 0) : 0)
+        width: searchButton.visible ? collapsedWidth : fixedWidth
 
         Row {
             id: rightLeading
