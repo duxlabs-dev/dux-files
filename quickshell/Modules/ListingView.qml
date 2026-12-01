@@ -185,7 +185,7 @@ Rectangle {
             const point = mapToItem(view.host, pointX, pointY);
             view.host.requestBackgroundMenu(point.x, point.y);
         }
-        onDragRequested: paths => view.host.dragRequested(paths)
+        onDragRequested: (paths, entry) => view.host.dragRequested(paths, entry)
         onRenameRequested: (target, name) => view.host.renameRequested(target, name)
         onSortRequested: key => view.sortBy(key)
         onZoomRequested: (mode, level) => view.host.setZoom(mode, level)

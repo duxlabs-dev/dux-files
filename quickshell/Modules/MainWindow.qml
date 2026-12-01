@@ -396,7 +396,7 @@ FloatingWindow {
         onItemMenuRequested: (index, pointX, pointY, modifiers) => window.menus.showItemMenu(pointX, pointY)
         onBackgroundMenuRequested: (pointX, pointY) => window.menus.showBackgroundMenu(pointX, pointY)
         onDropRequested: (paths, dest, action) => window.drag.applyDrop(paths, dest, action)
-        onDragRequested: paths => window.drag.beginDrag(paths, window.firstSelected())
+        onDragRequested: (paths, entry) => window.drag.beginDrag(paths, entry)
         onRenameRequested: (target, name) => FileOpsService.rename(target, name, window.opScope)
         onSortRequested: key => pane.toggleSort(key)
         onColumnsMenuRequested: (pointX, pointY) => window.menus.showColumnsMenu(pointX, pointY)
