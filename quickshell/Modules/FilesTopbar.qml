@@ -46,10 +46,12 @@ Item {
     property bool overviewOpen: false
     property int tabCount: 1
     property bool searchForced: false
+    property bool pathEditing: false
 
     readonly property alias pathSlot: pathSlot
     readonly property real centerWidth: width - leftActions.width - rightActions.width - FilesMetrics.topbarSpacing * 2
     readonly property real uncollapsedCenterWidth: width - leftActions.width - rightActions.fixedWidth - FilesMetrics.topbarSpacing * 2
+    readonly property real searchShareWidth: Math.max(FilesMetrics.searchMinWidth, Math.min(FilesMetrics.searchMaxWidth, centerWidth * FilesMetrics.searchShare))
     readonly property bool searchNarrow: hostsPath && uncollapsedCenterWidth < FilesMetrics.searchCollapseBelow
     readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchFocused || searchForced || search.text !== ""))
     readonly property bool searchCollapsed: searchNarrow && !searchTakesAll
@@ -697,10 +699,11 @@ Item {
         width: {
             if (topbar.searchTakesAll)
                 return topbar.centerWidth;
-            const shareWidth = Math.max(FilesMetrics.searchMinWidth, Math.min(FilesMetrics.searchMaxWidth, topbar.centerWidth * FilesMetrics.searchShare));
             if (topbar.searchFocused || topbar.searchForced)
-                return Math.min(topbar.centerWidth, Math.max(shareWidth, FileBrowserMetrics.suggestionMinWidth));
-            return shareWidth;
+                return Math.min(topbar.centerWidth, Math.max(topbar.searchShareWidth, FileBrowserMetrics.suggestionMinWidth));
+            if (topbar.pathEditing && topbar.hostsPath)
+                return Math.min(topbar.searchShareWidth, Math.max(0, topbar.centerWidth - FileBrowserMetrics.suggestionMinWidth - FilesMetrics.topbarSpacing));
+            return topbar.searchShareWidth;
         }
         fieldHeight: FilesMetrics.topbarControlSize
         leftIconSize: Theme.iconSizeMedium
