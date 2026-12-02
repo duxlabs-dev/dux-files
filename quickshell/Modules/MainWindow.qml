@@ -295,7 +295,7 @@ FloatingWindow {
             if (!pane || !pane.editingPath)
                 continue;
             const inPane = pane.mapFromItem(surface, position.x, position.y);
-            if (inPane.x >= 0 && inPane.x <= pane.width && inPane.y >= 0 && inPane.y <= FilesMetrics.paneBodyMargin + FileBrowserMetrics.pathPillHeight)
+            if (inPane.x >= FilesMetrics.paneBodyMarginH && inPane.x <= pane.width - FilesMetrics.paneBodyMarginH && inPane.y >= FilesMetrics.paneBodyMargin && inPane.y <= FilesMetrics.paneBodyMargin + FileBrowserMetrics.pathPillHeight)
                 return true;
         }
         return false;
