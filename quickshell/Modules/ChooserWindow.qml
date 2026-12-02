@@ -375,6 +375,13 @@ FloatingWindow {
         return true;
     }
 
+    function editorContains(position) {
+        const inTopbar = topbar.mapFromItem(surface, position.x, position.y);
+        if (topbar.searchFocused && topbar.searchContains(inTopbar.x, inTopbar.y))
+            return true;
+        return pane.editingPath && topbar.pathContains(inTopbar.x, inTopbar.y);
+    }
+
     function dismissEditors(position) {
         const inPane = pane.mapFromItem(surface, position.x, position.y);
         pane.dismissPathEditor(inPane.x, inPane.y);
@@ -814,12 +821,26 @@ FloatingWindow {
         }
 
         Item {
+            readonly property bool editorActive: pane.editingPath || topbar.searchFocused
+
             anchors.fill: parent
             z: 1
 
+            HoverHandler {
+                id: hoverTracker
+
+                enabled: parent.editorActive
+            }
+
+            HoverHandler {
+                enabled: parent.editorActive && !window.editorContains(hoverTracker.point.position)
+                blocking: true
+                cursorShape: Qt.ArrowCursor
+            }
+
             TapHandler {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-                enabled: pane.editingPath || topbar.searchFocused
+                enabled: parent.editorActive
                 onPressedChanged: {
                     if (pressed)
                         window.dismissEditors(point.position);

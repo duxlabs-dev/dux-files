@@ -285,6 +285,22 @@ FloatingWindow {
         return selectedEntries()[0] ?? null;
     }
 
+    function editorContains(position) {
+        const inTopbar = topbar.mapFromItem(surface, position.x, position.y);
+        if (topbar.searchFocused && topbar.searchContains(inTopbar.x, inTopbar.y))
+            return true;
+        if (!window.splitView)
+            return primaryPane.editingPath && topbar.pathContains(inTopbar.x, inTopbar.y);
+        for (const pane of [primaryPane, secondPane]) {
+            if (!pane || !pane.editingPath)
+                continue;
+            const inPane = pane.mapFromItem(surface, position.x, position.y);
+            if (inPane.x >= 0 && inPane.x <= pane.width && inPane.y >= 0 && inPane.y <= FilesMetrics.paneBodyMargin + FileBrowserMetrics.pathPillHeight)
+                return true;
+        }
+        return false;
+    }
+
     function dismissEditors(position) {
         for (const pane of [primaryPane, secondPane]) {
             if (!pane)
@@ -829,12 +845,26 @@ FloatingWindow {
         }
 
         Item {
+            readonly property bool editorActive: primaryPane.editingPath || (window.secondPane?.editingPath ?? false) || topbar.searchFocused
+
             anchors.fill: parent
             z: 1
 
+            HoverHandler {
+                id: hoverTracker
+
+                enabled: parent.editorActive
+            }
+
+            HoverHandler {
+                enabled: parent.editorActive && !window.editorContains(hoverTracker.point.position)
+                blocking: true
+                cursorShape: Qt.ArrowCursor
+            }
+
             TapHandler {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-                enabled: primaryPane.editingPath || (window.secondPane?.editingPath ?? false) || topbar.searchFocused
+                enabled: parent.editorActive
                 onPressedChanged: {
                     if (pressed)
                         window.dismissEditors(point.position);
