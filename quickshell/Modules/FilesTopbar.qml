@@ -235,6 +235,10 @@ Item {
         return search.contains(search.mapFromItem(topbar, x, y));
     }
 
+    function pathContains(x, y) {
+        return pathSlot.contains(pathSlot.mapFromItem(topbar, x, y));
+    }
+
     function clearSearch() {
         search.text = "";
         searchCleared();
