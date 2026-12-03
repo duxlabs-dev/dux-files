@@ -111,10 +111,18 @@ func NewManager(bus Publisher, stater Stater) *Manager {
 
 func (m *Manager) Forget(scope string) {
 	m.mu.Lock()
-	defer m.mu.Unlock()
 	delete(m.undo, scope)
 	delete(m.redo, scope)
 	delete(m.epoch, scope)
+	unfinished := make([]*job, 0, len(m.order))
+	for _, id := range m.order {
+		unfinished = append(unfinished, m.active[id])
+	}
+	m.mu.Unlock()
+
+	for _, j := range unfinished {
+		j.unscope(scope)
+	}
 }
 
 func (m *Manager) SetElevator(e Elevator) {

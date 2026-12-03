@@ -282,6 +282,18 @@ func (j *job) movedLocked() []Moved {
 	return moved
 }
 
+func (j *job) unscope(scope string) {
+	j.mu.Lock()
+	if scope == "" || j.terminal || j.spec.scope != scope {
+		j.mu.Unlock()
+		return
+	}
+	j.spec.scope = ""
+	view := j.viewLocked()
+	j.mu.Unlock()
+	j.mgr.publishJob(view)
+}
+
 func (j *job) setState(state State) {
 	j.mu.Lock()
 	if j.terminal {
