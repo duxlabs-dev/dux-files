@@ -14,11 +14,21 @@ Singleton {
 
     readonly property bool systemPrefersLight: available && systemColorScheme !== 1
 
+    // Qt names hicolor when no platform theme chose an icon theme; the desktop's own setting applies then.
+    property string qtIconTheme: ""
+    readonly property bool followsDesktopIconTheme: "iconTheme" in Quickshell && !Quickshell.env("QS_ICON_THEME") && (qtIconTheme === "" || qtIconTheme === "hicolor")
+
     function _apply(data) {
         if (!data)
             return;
         available = data.available === true;
         systemColorScheme = data.colorScheme || 0;
+    }
+
+    function _applyIconTheme(data) {
+        if (!followsDesktopIconTheme || !data?.theme)
+            return;
+        Quickshell.iconTheme = data.theme;
     }
 
     function refresh() {
@@ -27,9 +37,16 @@ Singleton {
                 return;
             root._apply(result);
         });
+        DuxFilesService.call("system.iconTheme.get", null, result => {
+            if (result.error)
+                return;
+            root._applyIconTheme(result);
+        });
     }
 
     Component.onCompleted: {
+        if ("iconTheme" in Quickshell)
+            qtIconTheme = Quickshell.iconTheme;
         if (DuxFilesService.connected)
             refresh();
     }
@@ -39,6 +56,10 @@ Singleton {
 
         function onColorSchemeUpdate(data) {
             root._apply(data);
+        }
+
+        function onIconThemeUpdate(data) {
+            root._applyIconTheme(data);
         }
 
         function onConnectedChanged() {

@@ -66,6 +66,16 @@ OverlayDialog {
             });
     }
 
+    function applyImage(source) {
+        apply(tab === 0 ? {
+            "emblem": source,
+            "icon": ""
+        } : {
+            "icon": source,
+            "emblem": ""
+        });
+    }
+
     function applyPicked() {
         apply({
             "color": Qt.hsva(hue, saturation, brightness, 1).toString()
@@ -246,7 +256,6 @@ OverlayDialog {
             }
 
             DIconButton {
-                visible: root.tab === 0
                 iconName: "folder_open"
                 tooltipText: I18n.tr("Use an image from this computer", "folder appearance button picking a local badge image")
                 onClicked: root.browseRequested()
@@ -328,13 +337,7 @@ OverlayDialog {
                 }
 
                 TapHandler {
-                    onTapped: root.apply(root.tab === 0 ? {
-                        "emblem": modelData,
-                        "icon": ""
-                    } : {
-                        "icon": modelData,
-                        "emblem": ""
-                    })
+                    onTapped: root.applyImage(modelData)
                 }
             }
         }

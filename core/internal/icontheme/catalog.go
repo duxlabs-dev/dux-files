@@ -24,6 +24,7 @@ const (
 	maxNames        = 1500
 	minFolderSize   = 48
 	maxInheritDepth = 8
+	maxNestDepth    = 3
 	badgeDirs       = "emblems,apps"
 	iconDirs        = "places"
 )
@@ -159,19 +160,25 @@ func exists(roots []string, theme string) bool {
 
 // walk adds the icon names under dir to badges or icons, whichever is non-nil.
 func walk(dir, families string, badges, icons map[string]bool) {
-	_ = filepath.WalkDir(dir, func(path string, entry fs.DirEntry, err error) error {
-		if err != nil {
-			return nil
-		}
-		if entry.IsDir() {
-			if path != dir && !isFamily(strings.Split(entry.Name(), "@")[0], families) {
-				return filepath.SkipDir
+	walkNested(dir, families, badges, icons, 0)
+}
+
+func walkNested(dir, families string, badges, icons map[string]bool, depth int) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return
+	}
+	for _, entry := range entries {
+		path := filepath.Join(dir, entry.Name())
+		if isDir(entry, path) {
+			if depth < maxNestDepth && isFamily(strings.Split(entry.Name(), "@")[0], families) {
+				walkNested(path, families, badges, icons, depth+1)
 			}
-			return nil
+			continue
 		}
 		icon, ok := iconName(entry.Name())
 		if !ok || strings.HasSuffix(icon, "-symbolic") {
-			return nil
+			continue
 		}
 		if badges != nil && len(badges) < maxNames {
 			badges[icon] = true
@@ -179,8 +186,19 @@ func walk(dir, families string, badges, icons map[string]bool) {
 		if icons != nil && strings.HasPrefix(icon, "folder") && isLarge(path) && len(icons) < maxNames {
 			icons[icon] = true
 		}
-		return nil
-	})
+	}
+}
+
+// Dark and light variants link their size folders into the base theme.
+func isDir(entry fs.DirEntry, path string) bool {
+	if entry.Type()&fs.ModeSymlink == 0 {
+		return entry.IsDir()
+	}
+	if _, linkedIcon := iconName(entry.Name()); linkedIcon {
+		return false
+	}
+	info, err := os.Stat(path)
+	return err == nil && info.IsDir()
 }
 
 // isLarge reports whether an icon file is scalable or at least minFolderSize,

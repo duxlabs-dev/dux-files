@@ -15,11 +15,17 @@ import (
 func HandleSystem(ctx context.Context, w *ConnWriter, req Request, deps Deps) {
 	switch req.Method {
 	case "system.colorScheme.get":
-		if deps.ColorScheme == nil {
+		if deps.Desktop == nil {
 			w.Respond(req.ID, map[string]any{"available": false, "colorScheme": uint32(0)})
 			return
 		}
-		w.Respond(req.ID, deps.ColorScheme.State())
+		w.Respond(req.ID, deps.Desktop.ColorScheme())
+	case "system.iconTheme.get":
+		if deps.Desktop == nil {
+			w.Respond(req.ID, map[string]any{"theme": ""})
+			return
+		}
+		w.Respond(req.ID, deps.Desktop.IconTheme())
 	case "system.capabilities":
 		w.Respond(req.ID, capabilities(ctx, deps))
 	case "system.elevation":

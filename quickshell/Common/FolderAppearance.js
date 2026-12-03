@@ -1,6 +1,6 @@
 .pragma library
 
-// A look is a tint plus a badge (name, path or web address) or a theme icon.
+// A look is a tint plus a badge (name, path or web address) or an icon (name or path).
 
 function normalize(values) {
     const result = {};
@@ -8,7 +8,7 @@ function normalize(values) {
         result.color = values.color.toLowerCase();
     if (values?.emblem && /^([A-Za-z0-9._-]+|\/[^\r\n]+|https?:\/\/[^\s]+)$/.test(values.emblem))
         result.emblem = values.emblem;
-    if (!result.emblem && values?.icon && /^[A-Za-z0-9._-]+$/.test(values.icon))
+    if (!result.emblem && values?.icon && /^([A-Za-z0-9._-]+|\/[^\r\n]+)$/.test(values.icon))
         result.icon = values.icon;
     return result;
 }

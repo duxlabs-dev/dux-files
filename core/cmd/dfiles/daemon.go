@@ -13,7 +13,7 @@ import (
 
 	"github.com/duxlabs-dev/dux-files/core/internal/bookmarks"
 	"github.com/duxlabs-dev/dux-files/core/internal/clipboard"
-	"github.com/duxlabs-dev/dux-files/core/internal/colorscheme"
+	"github.com/duxlabs-dev/dux-files/core/internal/desktopsettings"
 	"github.com/duxlabs-dev/dux-files/core/internal/devices"
 	"github.com/duxlabs-dev/dux-files/core/internal/elevate"
 	"github.com/duxlabs-dev/dux-files/core/internal/filechooser"
@@ -50,7 +50,7 @@ type daemonServices struct {
 	bookmarks *bookmarks.Store
 	fm1       *filemanager1.Service
 	chooser   *filechooser.Service
-	colors    *colorscheme.Watcher
+	desktop   *desktopsettings.Watcher
 }
 
 func (s *daemonServices) SocketPath() string {
@@ -90,8 +90,8 @@ func (s *daemonServices) Close() {
 	if s.bookmarks != nil {
 		s.bookmarks.Close()
 	}
-	if s.colors != nil {
-		s.colors.Close()
+	if s.desktop != nil {
+		s.desktop.Close()
 	}
 }
 
@@ -134,30 +134,30 @@ func bootDaemonServices(ctx context.Context, ownsWindow bool) (*daemonServices, 
 		bookmarkStore = nil
 	}
 
-	colorSchemeWatcher := colorscheme.New(bus.Publish)
-	if err := colorSchemeWatcher.Start(); err != nil {
-		log.Warnf("color-scheme portal watcher unavailable: %v", err)
+	settingsWatcher := desktopsettings.New(bus.Publish)
+	if err := settingsWatcher.Start(); err != nil {
+		log.Warnf("desktop settings portal watcher unavailable: %v", err)
 	}
 
 	deps := ipc.Deps{
-		Bus:         bus,
-		Pending:     pending,
-		Portal:      portalController,
-		Version:     Version,
-		ColorScheme: colorSchemeWatcher,
-		Files:       fileService,
-		FileOps:     opsManager,
-		Apps:        appService,
-		Devices:     deviceService,
-		Network:     networkService,
-		Clipboard:   clipboardService,
-		Search:      searchService,
-		Bookmarks:   bookmarkStore,
-		Recent:      recentStore,
-		Settings:    func() settings.UISettings { return settings.Load(config) },
-		Sandbox:     caps,
-		Wallpaper:   wallpaper.New(caps),
-		Quit:        requestQuit,
+		Bus:       bus,
+		Pending:   pending,
+		Portal:    portalController,
+		Version:   Version,
+		Desktop:   settingsWatcher,
+		Files:     fileService,
+		FileOps:   opsManager,
+		Apps:      appService,
+		Devices:   deviceService,
+		Network:   networkService,
+		Clipboard: clipboardService,
+		Search:    searchService,
+		Bookmarks: bookmarkStore,
+		Recent:    recentStore,
+		Settings:  func() settings.UISettings { return settings.Load(config) },
+		Sandbox:   caps,
+		Wallpaper: wallpaper.New(caps),
+		Quit:      requestQuit,
 	}
 
 	var fm1 *filemanager1.Service
@@ -168,7 +168,7 @@ func bootDaemonServices(ctx context.Context, ownsWindow bool) (*daemonServices, 
 		deps.FileManager = fm1
 	}
 
-	svc := &daemonServices{files: fileService, devices: deviceService, network: networkService, clipboard: clipboardService, search: searchService, bookmarks: bookmarkStore, fm1: fm1, chooser: chooser, colors: colorSchemeWatcher}
+	svc := &daemonServices{files: fileService, devices: deviceService, network: networkService, clipboard: clipboardService, search: searchService, bookmarks: bookmarkStore, fm1: fm1, chooser: chooser, desktop: settingsWatcher}
 	ipcSrv, ipcErrCh, err := startIPC(ctx, deps)
 	if err != nil {
 		svc.Close()

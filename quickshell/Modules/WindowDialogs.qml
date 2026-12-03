@@ -202,13 +202,10 @@ Item {
 
         FileBrowserModal {
             parentModal: dialogs.mainWindow
-            browserTitle: I18n.tr("Choose a badge image", "file picker title for a folder badge image")
+            browserTitle: appearanceLoader.item?.tab === 1 ? I18n.tr("Choose a folder icon", "file picker title for a folder icon image") : I18n.tr("Choose a badge image", "file picker title for a folder badge image")
             bucket: "badge"
             filters: ["*.svg", "*.png", "*.jpg", "*.jpeg", "*.webp"]
-            onAccepted: paths => dialogs.dialog(appearanceLoader).apply({
-                    "emblem": paths[0],
-                    "icon": ""
-                })
+            onAccepted: paths => dialogs.dialog(appearanceLoader).applyImage(paths[0])
         }
     }
 

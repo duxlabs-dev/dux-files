@@ -3,7 +3,7 @@ package ipc
 import (
 	"github.com/duxlabs-dev/dux-files/core/internal/bookmarks"
 	"github.com/duxlabs-dev/dux-files/core/internal/clipboard"
-	"github.com/duxlabs-dev/dux-files/core/internal/colorscheme"
+	"github.com/duxlabs-dev/dux-files/core/internal/desktopsettings"
 	"github.com/duxlabs-dev/dux-files/core/internal/devices"
 	"github.com/duxlabs-dev/dux-files/core/internal/filemanager1"
 	"github.com/duxlabs-dev/dux-files/core/internal/fileops"
@@ -22,7 +22,7 @@ type Deps struct {
 	Bus         *EventBus
 	Pending     *PendingOpen
 	Version     string
-	ColorScheme *colorscheme.Watcher
+	Desktop     *desktopsettings.Watcher
 	Files       *files.Service
 	FileOps     *fileops.Manager
 	Apps        *mimeapps.Service
