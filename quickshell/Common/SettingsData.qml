@@ -93,7 +93,7 @@ Singleton {
     property alias listTyping: adapter.listTyping
     property alias gtkBookmarksOffered: adapter.gtkBookmarksOffered
 
-    function hasDefault(key) {
+    function hasSetting(key) {
         return Defaults.has(key);
     }
 
@@ -101,12 +101,13 @@ Singleton {
         return Defaults.value(key, density);
     }
 
-    function isDefault(key) {
-        return root[key] === defaultFor(key);
+    function isDefault(keys) {
+        return keys.every(key => root[key] === defaultFor(key));
     }
 
-    function resetToDefault(key) {
-        root[key] = defaultFor(key);
+    function resetToDefault(keys) {
+        for (const key of keys)
+            root[key] = defaultFor(key);
     }
 
     function setDensity(next) {

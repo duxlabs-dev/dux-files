@@ -428,7 +428,7 @@ Item {
         if (!page)
             return;
         page.revealRow(row);
-        row.flash();
+        flashTimer.flash(row);
     }
 
     onSearchQueryChanged: rebuild.restart()
@@ -441,6 +441,28 @@ Item {
 
         interval: 0
         onTriggered: root.rebuildResults()
+    }
+
+    Timer {
+        id: flashTimer
+
+        property Item row: null
+
+        function flash(next) {
+            clear();
+            row = next;
+            row.highlighted = true;
+            restart();
+        }
+
+        function clear() {
+            if (row)
+                row.highlighted = false;
+            row = null;
+        }
+
+        interval: SettingsMetrics.flashHold
+        onTriggered: clear()
     }
 
     Timer {

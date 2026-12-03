@@ -121,14 +121,14 @@ ShellRoot {
 
         SettingsData.motionDuration = 4;
         SettingsData.setDensity("dense");
-        check("a density switch moves settings on the old default and keeps user-set ones", [SettingsData.fileNameSize, SettingsData.motionDuration, SettingsData.isDefault("fileNameSize"), SettingsData.isDefault("motionDuration")], [12, 4, true, false]);
+        check("a density switch moves settings on the old default and keeps user-set ones", [SettingsData.fileNameSize, SettingsData.motionDuration, SettingsData.isDefault(["fileNameSize"]), SettingsData.isDefault(["motionDuration"])], [12, 4, true, false]);
 
         SettingsData.fileNameSize = 18;
         SettingsData.setDensity("spacious");
         check("a user-set file name size survives a density switch", SettingsData.fileNameSize, 18);
 
-        SettingsData.resetToDefault("fileNameSize");
-        SettingsData.resetToDefault("motionDuration");
+        SettingsData.resetToDefault(["fileNameSize"]);
+        SettingsData.resetToDefault(["motionDuration"]);
         check("reset writes the current density's default", [SettingsData.fileNameSize, SettingsData.motionDuration], [15, 2]);
 
         DC.Style.settings = SettingsData;
