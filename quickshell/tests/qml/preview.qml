@@ -69,6 +69,15 @@ ShellRoot {
         }
     }
 
+    Component {
+        id: slidesComponent
+
+        PreviewSlides {
+            width: 1200
+            height: 700
+        }
+    }
+
     Component.onCompleted: {
         DC.Style.theme = Theme;
         DC.I18n.backend = I18n;
@@ -385,6 +394,25 @@ ShellRoot {
             tryCompare(tblBox, "needsHScroll", false);
             compare(tblFlick.contentWidth, tblFlick.width);
             doc.destroy();
+        }
+
+        function test_slides_single_image_fills_canvas() {
+            const deck = slidesComponent.createObject(host);
+            deck.slides = [{
+                "index": 0,
+                "title": "Slide 1",
+                "blocks": [{
+                    "type": "image",
+                    "src": "/nonexistent/slide1.png"
+                }],
+                "notes": ""
+            }];
+            deck.currentSlide = 0;
+            compare(deck.singleImageSlide, true);
+            const hero = fixture.findItem(deck, item => item && item.visible && item.fillMode === Image.PreserveAspectFit && item.width > 1000);
+            verify(hero !== null);
+            verify(hero.height > 500);
+            deck.destroy();
         }
 
         function cleanupTestCase() {

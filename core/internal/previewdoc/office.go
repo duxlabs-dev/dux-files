@@ -1106,7 +1106,7 @@ func parsePPTXSlide(data []byte, sz *safeZip, docPath, member string, rels map[s
 				blocks = append(blocks, *tbl)
 			}
 		case "blip":
-			if *imgCount < maxEmbeddedImgs {
+			if *imgCount < maxSlideImgs {
 				if rid := xmlAttr(se, "embed"); rid != "" {
 					if rel, ok := rels[rid]; ok && !strings.EqualFold(rel.TargetMode, "External") {
 						im := resolveZipRel(member, rel.Target)
@@ -1429,7 +1429,7 @@ func parseODPPage(dec *xml.Decoder, idx int, pageName string, sz *safeZip, docPa
 					blocks = append(blocks, Block{Type: "paragraph", Runs: []Run{{Text: txt}}})
 				}
 			case "image":
-				if !inNotes && *imgCount < maxEmbeddedImgs {
+				if !inNotes && *imgCount < maxSlideImgs {
 					if href := xmlAttr(v, "href"); href != "" && !strings.Contains(href, "://") {
 						if d, err := sz.ReadEntry(href, maxImageBytes); err == nil {
 							if out, err := extractEmbeddedImage(docPath, href, d); err == nil {
