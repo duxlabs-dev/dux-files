@@ -202,60 +202,96 @@ Item {
                             }
 
                             Rectangle {
+                                id: sTblBox
+
+                                readonly property var headerCells: blk.bType === "table" ? (blk.modelData.headers ?? []) : []
+                                readonly property var bodyRows: blk.bType === "table" ? (blk.modelData.rows ?? []).slice(0, 25) : []
+                                readonly property int colCount: {
+                                    let n = headerCells.length;
+                                    for (let i = 0; i < bodyRows.length; i++)
+                                        n = Math.max(n, (bodyRows[i] ?? []).length);
+                                    return Math.max(1, n);
+                                }
+                                readonly property real innerWidth: Math.max(1, width - Theme.spacingS * 2)
+                                readonly property real colGap: Theme.spacingS
+                                readonly property real minColWidth: 80
+                                readonly property real colWidth: Math.max(minColWidth, (innerWidth - colGap * Math.max(0, colCount - 1)) / colCount)
+                                readonly property real tableWidth: colCount * colWidth + colGap * Math.max(0, colCount - 1)
+                                readonly property bool needsHScroll: tableWidth > innerWidth + 1
+
                                 visible: blk.bType === "table"
                                 width: parent.width
-                                height: sTbl.implicitHeight + Theme.spacingS * 2
+                                height: sTbl.implicitHeight + Theme.spacingS * 2 + (needsHScroll ? Theme.spacingS + 6 : 0)
                                 radius: Theme.cornerRadiusS
                                 color: Theme.surfaceContainerHigh
+                                clip: true
 
-                                Column {
-                                    id: sTbl
+                                DFlickable {
+                                    id: sTblFlick
 
                                     anchors.left: parent.left
                                     anchors.right: parent.right
                                     anchors.top: parent.top
                                     anchors.margins: Theme.spacingS
-                                    spacing: Theme.spacingXS
+                                    height: sTbl.implicitHeight + (sTblBox.needsHScroll ? Theme.spacingS + 6 : 0)
+                                    horizontal: true
+                                    fadeEdges: false
+                                    showScrollBar: sTblBox.needsHScroll
+                                    wheelEnabled: sTblBox.needsHScroll
+                                    interactive: sTblBox.needsHScroll
+                                    clip: true
+                                    contentWidth: Math.max(width, sTblBox.tableWidth)
+                                    contentHeight: sTbl.implicitHeight
 
-                                    Row {
-                                        width: parent.width
-                                        spacing: Theme.spacingS
+                                    Column {
+                                        id: sTbl
 
-                                        Repeater {
-                                            model: blk.bType === "table" ? (blk.modelData.headers ?? []) : []
-
-                                            StyledText {
-                                                required property string modelData
-                                                width: Math.max(60, (sTbl.width - Theme.spacingS * Math.max(0, (blk.modelData.headers ?? []).length - 1)) / Math.max(1, (blk.modelData.headers ?? []).length))
-                                                text: modelData
-                                                color: Theme.surfaceText
-                                                font.pixelSize: Theme.fontSizeSmall
-                                                font.weight: Theme.shiftedFontWeight(Font.Bold)
-                                                wrapMode: Text.Wrap
-                                            }
-                                        }
-                                    }
-
-                                    Repeater {
-                                        model: blk.bType === "table" ? (blk.modelData.rows ?? []).slice(0, 25) : []
+                                        width: sTblFlick.contentWidth
+                                        spacing: Theme.spacingXS
 
                                         Row {
-                                            id: stRow
-
-                                            required property var modelData
-                                            width: parent.width
-                                            spacing: Theme.spacingS
+                                            visible: sTblBox.headerCells.length > 0
+                                            width: sTbl.width
+                                            spacing: sTblBox.colGap
 
                                             Repeater {
-                                                model: stRow.modelData ?? []
+                                                model: sTblBox.headerCells
 
                                                 StyledText {
                                                     required property string modelData
-                                                    width: Math.max(60, (sTbl.width - Theme.spacingS * Math.max(0, (stRow.modelData ?? []).length - 1)) / Math.max(1, (stRow.modelData ?? []).length))
+
+                                                    width: sTblBox.colWidth
                                                     text: modelData
-                                                    color: Theme.surfaceVariantText
+                                                    color: Theme.surfaceText
                                                     font.pixelSize: Theme.fontSizeSmall
+                                                    font.weight: Theme.shiftedFontWeight(Font.Bold)
                                                     wrapMode: Text.Wrap
+                                                }
+                                            }
+                                        }
+
+                                        Repeater {
+                                            model: sTblBox.bodyRows
+
+                                            Row {
+                                                id: stRow
+
+                                                required property var modelData
+                                                width: sTbl.width
+                                                spacing: sTblBox.colGap
+
+                                                Repeater {
+                                                    model: stRow.modelData ?? []
+
+                                                    StyledText {
+                                                        required property string modelData
+
+                                                        width: sTblBox.colWidth
+                                                        text: modelData
+                                                        color: Theme.surfaceVariantText
+                                                        font.pixelSize: Theme.fontSizeSmall
+                                                        wrapMode: Text.Wrap
+                                                    }
                                                 }
                                             }
                                         }
