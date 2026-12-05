@@ -4,14 +4,60 @@ const minZoom = 0.25;
 const maxZoom = 8;
 const zoomStep = 1.25;
 
-function kindFor(mime) {
-    if (!mime)
+const textApplications = /^application\/(json|xml|javascript|ecmascript|x-javascript|x-sh|x-shellscript|x-csh|x-perl|x-python|x-ruby|x-php|sql|toml|yaml|x-yaml|x-desktop|x-ini|x-subrip|x-trash|x-awk|x-tex|pgp-keys|pgp-signature|x-pem-file|x-x509-ca-cert|x-zerosize)$|^application\/.+\+(json|xml)$/;
+
+function extensionOf(name) {
+    if (!name)
         return "";
-    switch (mime) {
-    case "application/pdf":
+    const dot = name.lastIndexOf(".");
+    return dot >= 0 ? name.slice(dot).toLowerCase() : "";
+}
+
+function isAnimatedImage(mime, name) {
+    const ext = extensionOf(name);
+    return mime === "image/gif" || mime === "image/webp" || ext === ".gif" || ext === ".webp";
+}
+
+function kindFor(mime, name) {
+    const ext = extensionOf(name);
+    const m = (mime || "").toLowerCase();
+
+    if (m === "application/pdf" || ext === ".pdf")
         return "pdf";
-    }
-    return mime.startsWith("image/") ? "image" : "";
+    if (m.startsWith("image/"))
+        return "image";
+    if (m.startsWith("video/"))
+        return "video";
+    if (m.startsWith("audio/"))
+        return "audio";
+
+    if (m === "text/markdown" || m === "text/x-markdown" || [".md", ".markdown", ".mdown", ".mkd", ".mkdn", ".mdwn"].includes(ext))
+        return "document";
+    if (m === "text/html" || m === "application/xhtml+xml" || [".html", ".htm", ".xhtml"].includes(ext))
+        return "document";
+    if (m === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+        m === "application/vnd.oasis.opendocument.text" ||
+        m === "application/vnd.oasis.opendocument.text-template" ||
+        m === "application/rtf" || m === "text/rtf" ||
+        [".docx", ".odt", ".ott", ".rtf"].includes(ext))
+        return "document";
+
+    if (m === "text/csv" || m === "text/tab-separated-values" ||
+        m === "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
+        m === "application/vnd.ms-excel.sheet.macroenabled.12" ||
+        m === "application/vnd.oasis.opendocument.spreadsheet" ||
+        [".csv", ".tsv", ".xlsx", ".xlsm", ".ods"].includes(ext))
+        return "table";
+
+    if (m === "application/vnd.openxmlformats-officedocument.presentationml.presentation" ||
+        m === "application/vnd.oasis.opendocument.presentation" ||
+        [".pptx", ".odp"].includes(ext))
+        return "slides";
+
+    if (m.startsWith("text/") || textApplications.test(m))
+        return "text";
+
+    return "";
 }
 
 function clampZoom(zoom) {
@@ -33,4 +79,52 @@ function panLimit(extent, crossExtent, zoom, angle) {
 
 function clampPan(value, limit) {
     return Math.min(limit, Math.max(-limit, value));
+}
+
+function formatTime(ms) {
+    if (!ms || ms < 0)
+        return "0:00";
+    const total = Math.floor(ms / 1000);
+    const hours = Math.floor(total / 3600);
+    const mins = Math.floor((total % 3600) / 60);
+    const secs = total % 60;
+    const pad = n => (n < 10 ? "0" + n : String(n));
+    return hours > 0 ? `${hours}:${pad(mins)}:${pad(secs)}` : `${mins}:${pad(secs)}`;
+}
+
+function escapeHtml(text) {
+    return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function runsToRichText(runs, linkColor) {
+    if (!runs || runs.length === 0)
+        return "";
+    const parts = [];
+    for (const run of runs) {
+        let html = escapeHtml(run.text).replace(/\n/g, "<br/>");
+        if (run.code)
+            html = `<code>${html}</code>`;
+        if (run.bold)
+            html = `<b>${html}</b>`;
+        if (run.italic)
+            html = `<i>${html}</i>`;
+        if (run.underline)
+            html = `<u>${html}</u>`;
+        if (run.strike)
+            html = `<s>${html}</s>`;
+        if (run.href)
+            html = `<a href="${escapeHtml(run.href)}" style="color:${linkColor || "#66aaff"}">${html}</a>`;
+        parts.push(html);
+    }
+    return parts.join("");
+}
+
+function runsToPlainText(runs) {
+    if (!runs || runs.length === 0)
+        return "";
+    return runs.map(r => r.text || "").join("");
 }
