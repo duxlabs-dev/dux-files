@@ -210,6 +210,13 @@
     "comment": ""
   },
   {
+    "term": "%1 × %2",
+    "translation": "",
+    "context": "image width and height in pixels",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1 …",
     "translation": "",
     "context": "properties size row while the folder is still being measured",
@@ -574,6 +581,13 @@
     "comment": ""
   },
   {
+    "term": "Binary file",
+    "translation": "",
+    "context": "preview note when a file has no readable text",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Blue",
     "translation": "",
     "context": "color palette name",
@@ -738,6 +752,13 @@
     "term": "Close behavior",
     "translation": "",
     "context": "close behavior setting label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Close find",
+    "translation": "",
+    "context": "tooltip on button closing the preview search bar",
     "reference": "",
     "comment": ""
   },
@@ -1169,6 +1190,13 @@
     "comment": ""
   },
   {
+    "term": "Dimensions",
+    "translation": "",
+    "context": "preview row label for the width and height of an image",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Disconnect",
     "translation": "",
     "context": "network mount action",
@@ -1297,7 +1325,7 @@
   {
     "term": "Duration",
     "translation": "",
-    "context": "animation duration setting label",
+    "context": "animation duration setting label | preview row label for media length",
     "reference": "",
     "comment": ""
   },
@@ -1533,9 +1561,30 @@
     "comment": ""
   },
   {
+    "term": "Find in preview",
+    "translation": "",
+    "context": "tooltip on button opening the preview search bar",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Finished",
     "translation": "",
     "context": "file operation completed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "First page",
+    "translation": "",
+    "context": "tooltip on first page button in PDF preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "First slide",
+    "translation": "",
+    "context": "tooltip on button jumping to first slide",
     "reference": "",
     "comment": ""
   },
@@ -1960,6 +2009,20 @@
     "comment": ""
   },
   {
+    "term": "Last page",
+    "translation": "",
+    "context": "tooltip on last page button in PDF preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Last slide",
+    "translation": "",
+    "context": "tooltip on button jumping to last slide",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Last used",
     "translation": "",
     "context": "startup folder option restoring the previous tabs",
@@ -2005,6 +2068,13 @@
     "term": "Light",
     "translation": "",
     "context": "theme mode button group option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Lines %1–%2 of %3",
+    "translation": "",
+    "context": "status indicator for paged text preview",
     "reference": "",
     "comment": ""
   },
@@ -2082,6 +2152,13 @@
     "term": "MIT License",
     "translation": "",
     "context": "about page license footer link",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Media preview is not available. Install %1 support to view this file.",
+    "translation": "",
+    "context": "large preview warning when an optional module is missing, %1 is Qt Multimedia",
     "reference": "",
     "comment": ""
   },
@@ -2275,6 +2352,13 @@
     "comment": ""
   },
   {
+    "term": "Mute",
+    "translation": "",
+    "context": "tooltip on the preview media mute button",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Name",
     "translation": "",
     "context": "file browser sort criterion option | label for a file name input",
@@ -2394,6 +2478,55 @@
     "comment": ""
   },
   {
+    "term": "Next file",
+    "translation": "",
+    "context": "tooltip on button previewing the next file",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next lines",
+    "translation": "",
+    "context": "tooltip on button loading next lines of a large text file",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next match",
+    "translation": "",
+    "context": "tooltip on next search match button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next page",
+    "translation": "",
+    "context": "tooltip on next page button in PDF preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next rows",
+    "translation": "",
+    "context": "tooltip on button showing next rows in table preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next section",
+    "translation": "",
+    "context": "tooltip on button loading next section of a long document",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next slide",
+    "translation": "",
+    "context": "tooltip on button going to next slide",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Next tab",
     "translation": "",
     "context": "keyboard shortcut",
@@ -2404,6 +2537,13 @@
     "term": "No limit",
     "translation": "",
     "context": "thumbnail size cap slider label at zero",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "No matches",
+    "translation": "",
+    "context": "preview search status when nothing matched",
     "reference": "",
     "comment": ""
   },
@@ -2529,7 +2669,7 @@
   {
     "term": "Open",
     "translation": "",
-    "context": "context menu entry opening a file | file browser open button",
+    "context": "context menu entry opening a file | file browser open button | tooltip on button opening the previewed file in its default app",
     "reference": "",
     "comment": ""
   },
@@ -2723,9 +2863,30 @@
     "comment": ""
   },
   {
+    "term": "Page %1",
+    "translation": "",
+    "context": "page break label inside document preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Pages",
+    "translation": "",
+    "context": "preview row label for PDF page count",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Palette: %1",
     "translation": "",
     "context": "selected preset palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Part %1 of %2",
+    "translation": "",
+    "context": "page indicator for very long documents in preview",
     "reference": "",
     "comment": ""
   },
@@ -2786,6 +2947,13 @@
     "comment": ""
   },
   {
+    "term": "Pause",
+    "translation": "",
+    "context": "tooltip on the preview media play/pause button",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Permissions",
     "translation": "",
     "context": "file list column header",
@@ -2803,6 +2971,13 @@
     "term": "Places",
     "translation": "",
     "context": "sidebar section listing the user's places and saved folders",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Play",
+    "translation": "",
+    "context": "tooltip on the preview media play/pause button",
     "reference": "",
     "comment": ""
   },
@@ -2880,6 +3055,55 @@
     "term": "Preview the next or previous selected item",
     "translation": "",
     "context": "keyboard shortcut",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous file",
+    "translation": "",
+    "context": "tooltip on button previewing the previous file",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous lines",
+    "translation": "",
+    "context": "tooltip on button loading previous lines of a large text file",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous match",
+    "translation": "",
+    "context": "tooltip on previous search match button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous page",
+    "translation": "",
+    "context": "tooltip on previous page button in PDF preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous rows",
+    "translation": "",
+    "context": "tooltip on button showing previous rows in table preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous section",
+    "translation": "",
+    "context": "tooltip on button loading previous section of a long document",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous slide",
+    "translation": "",
+    "context": "tooltip on button going to previous slide",
     "reference": "",
     "comment": ""
   },
@@ -3241,6 +3465,20 @@
     "comment": ""
   },
   {
+    "term": "Rows",
+    "translation": "",
+    "context": "preview row label for table row count",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Rows %1–%2 of %3 · %4 columns",
+    "translation": "",
+    "context": "table preview status line",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Run",
     "translation": "",
     "context": "executable file dialog action running the file",
@@ -3472,6 +3710,13 @@
     "comment": ""
   },
   {
+    "term": "Sheets",
+    "translation": "",
+    "context": "preview row label for spreadsheet sheet count",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Short",
     "translation": "",
     "context": "animation duration option",
@@ -3531,6 +3776,20 @@
     "term": "Show network",
     "translation": "",
     "context": "network setting label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show rendered view",
+    "translation": "",
+    "context": "tooltip on button switching from source back to rendered preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show source",
+    "translation": "",
+    "context": "tooltip on button switching preview to raw source view",
     "reference": "",
     "comment": ""
   },
@@ -3612,6 +3871,20 @@
     "comment": ""
   },
   {
+    "term": "Slide %1 of %2",
+    "translation": "",
+    "context": "slide counter in presentation preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Slides",
+    "translation": "",
+    "context": "preview row label for presentation slide count",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Small files, slow to make. Keeps permissions and links.",
     "translation": "",
     "context": "compress dialog note under the tar.xz format",
@@ -3671,6 +3944,13 @@
     "term": "Spacious",
     "translation": "",
     "context": "interface density option with the most room between items",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Speaker notes",
+    "translation": "",
+    "context": "label above slide speaker notes in preview",
     "reference": "",
     "comment": ""
   },
@@ -3962,9 +4242,23 @@
     "comment": ""
   },
   {
+    "term": "Toggle outline",
+    "translation": "",
+    "context": "tooltip on button showing or hiding sections/outline",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Toggle sidebar",
     "translation": "",
     "context": "tooltip on the button showing or hiding the sidebar",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Toggle speaker notes",
+    "translation": "",
+    "context": "tooltip on button toggling speaker notes",
     "reference": "",
     "comment": ""
   },
@@ -4084,6 +4378,13 @@
     "term": "Unmount",
     "translation": "",
     "context": "device action",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Unmute",
+    "translation": "",
+    "context": "tooltip on the preview media mute button",
     "reference": "",
     "comment": ""
   },

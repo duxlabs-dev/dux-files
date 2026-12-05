@@ -20,14 +20,14 @@ import (
 )
 
 const (
-	maxDocBytes      = 2 << 20  // 2 MiB para Markdown/HTML/RTF
-	maxBlocks        = 5000     // tope de bloques por documento
-	maxTableCols     = 256      // tope de columnas por tabla
-	defaultTableRows = 500      // filas por ventana
-	maxTableRows     = 2000     // tope por ventana
-	maxZipFileBytes  = 64 << 20 // 64 MiB archivo comprimido
-	maxZipUncomp     = 64 << 20 // 64 MiB presupuesto descomprimido
-	maxZipEntry      = 16 << 20 // 16 MiB por miembro XML
+	maxDocBytes      = 2 << 20
+	maxBlocks        = 5000
+	maxTableCols     = 256
+	defaultTableRows = 500
+	maxTableRows     = 2000
+	maxZipFileBytes  = 64 << 20
+	maxZipUncomp     = 64 << 20
+	maxZipEntry      = 16 << 20
 	maxZipEntries    = 4096
 	maxEmbeddedImgs  = 32
 	maxImageBytes    = 8 << 20

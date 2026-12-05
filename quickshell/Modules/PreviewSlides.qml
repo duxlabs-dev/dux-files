@@ -269,7 +269,6 @@ Item {
         }
     }
 
-    // Speaker notes panel
     Rectangle {
         id: notesBox
 

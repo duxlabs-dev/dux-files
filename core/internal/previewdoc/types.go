@@ -1,28 +1,28 @@
 package previewdoc
 
-// Options controla la vista solicitada al inspeccionar un documento rico, tabla o presentación.
+// Options selects the requested sheet, slide, or table row window.
 type Options struct {
-	Sheet  int // índice de hoja base 0 (.xlsx / .ods)
-	Page   int // índice de diapositiva base 0 (.pptx / .odp)
-	Offset int // fila inicial para paginación de tablas
-	Limit  int // máximo de filas por página de tabla
+	Sheet  int
+	Page   int
+	Offset int
+	Limit  int
 }
 
-// Warning comunica truncados o elementos bloqueados por privacidad/seguridad.
+// Warning reports truncation or content blocked for safety or privacy.
 type Warning struct {
 	Code    string `json:"code"`
 	Message string `json:"message"`
 }
 
-// OutlineItem representa una sección, hoja o diapositiva navegable.
+// OutlineItem represents a navigable heading, sheet, or slide.
 type OutlineItem struct {
 	ID     string `json:"id"`
 	Title  string `json:"title"`
 	Level  int    `json:"level,omitempty"`
-	Target int    `json:"target"` // índice de bloque, hoja o diapositiva
+	Target int    `json:"target"`
 }
 
-// Run es un fragmento de texto inline con formato semántico.
+// Run is an inline styled text span.
 type Run struct {
 	Text      string `json:"text"`
 	Bold      bool   `json:"bold,omitempty"`
@@ -33,16 +33,16 @@ type Run struct {
 	Href      string `json:"href,omitempty"`
 }
 
-// ListItem representa una fila de lista con soporte de checkboxes GFM.
+// ListItem represents a list row with optional GFM task state.
 type ListItem struct {
 	Checked *bool `json:"checked,omitempty"`
 	Depth   int   `json:"depth,omitempty"`
 	Runs    []Run `json:"runs"`
 }
 
-// Block es una unidad renderizable dentro de un documento o diapositiva.
+// Block is a renderable document or slide unit.
 type Block struct {
-	Type     string     `json:"type"` // heading | paragraph | code | list | blockquote | table | image | page_break | thematic_break
+	Type     string     `json:"type"`
 	ID       string     `json:"id,omitempty"`
 	Level    int        `json:"level,omitempty"`
 	Runs     []Run      `json:"runs,omitempty"`
@@ -57,7 +57,7 @@ type Block struct {
 	Page     int        `json:"page,omitempty"`
 }
 
-// SheetInfo describe una hoja dentro de un libro (.xlsx, .ods) o tabla CSV.
+// SheetInfo describes a sheet in a workbook or delimited file.
 type SheetInfo struct {
 	Index   int    `json:"index"`
 	Name    string `json:"name"`
@@ -65,14 +65,14 @@ type SheetInfo struct {
 	Columns int    `json:"columns"`
 }
 
-// ColumnInfo describe una columna para cabeceras y ordenación.
+// ColumnInfo describes a table column header and numeric hint.
 type ColumnInfo struct {
 	Index   int    `json:"index"`
 	Name    string `json:"name"`
 	Numeric bool   `json:"numeric"`
 }
 
-// TableData representa una tabla paginada y opcionalmente multi-hoja.
+// TableData holds a paginated, optionally multi-sheet table preview.
 type TableData struct {
 	Sheets      []SheetInfo  `json:"sheets,omitempty"`
 	ActiveSheet int          `json:"activeSheet"`
@@ -84,7 +84,7 @@ type TableData struct {
 	HasMore     bool         `json:"hasMore"`
 }
 
-// Slide representa una diapositiva con sus bloques y notas del orador.
+// Slide holds the blocks and speaker notes for a single slide.
 type Slide struct {
 	Index  int     `json:"index"`
 	Title  string  `json:"title"`
@@ -92,16 +92,16 @@ type Slide struct {
 	Notes  string  `json:"notes,omitempty"`
 }
 
-// SlidesData representa una presentación navegable diapositiva por diapositiva.
+// SlidesData holds a slide-by-slide presentation preview.
 type SlidesData struct {
 	Count   int     `json:"count"`
 	Current int     `json:"current"`
 	Items   []Slide `json:"items"`
 }
 
-// Result es la respuesta IPC de files.previewRich.
+// Result is the IPC response payload for files.previewRich.
 type Result struct {
-	Kind         string        `json:"kind"` // document | table | slides
+	Kind         string        `json:"kind"`
 	Title        string        `json:"title,omitempty"`
 	Size         int64         `json:"size"`
 	Truncated    bool          `json:"truncated,omitempty"`

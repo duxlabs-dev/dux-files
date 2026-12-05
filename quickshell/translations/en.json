@@ -180,6 +180,12 @@
     "comment": "folder status: item count then hidden count | games sidebar row for the proton prefixes of a steam library, %1 is Proton, %2 is the library | properties size row: bytes then item count | transfer speed then time left"
   },
   {
+    "term": "%1 × %2",
+    "context": "%1 × %2",
+    "reference": "Modules/PreviewInline.qml:77",
+    "comment": "image width and height in pixels"
+  },
+  {
     "term": "%1 …",
     "context": "%1 …",
     "reference": "Modules/PropertiesDialog.qml:107",
@@ -492,6 +498,12 @@
     "comment": "file conflict dialog label for the incoming item"
   },
   {
+    "term": "Binary file",
+    "context": "Binary file",
+    "reference": "Modules/PreviewText.qml:174",
+    "comment": "preview note when a file has no readable text"
+  },
+  {
     "term": "Blue",
     "context": "Blue",
     "reference": "Common/Theme.qml:84",
@@ -634,6 +646,12 @@
     "context": "Close behavior",
     "reference": "Modules/Settings/SettingsContent.qml:638",
     "comment": "close behavior setting label"
+  },
+  {
+    "term": "Close find",
+    "context": "Close find",
+    "reference": "Modules/PreviewOverlay.qml:536, Modules/PreviewInline.qml:414",
+    "comment": "tooltip on button closing the preview search bar"
   },
   {
     "term": "Close other tabs",
@@ -1002,6 +1020,12 @@
     "comment": "devices settings section label"
   },
   {
+    "term": "Dimensions",
+    "context": "Dimensions",
+    "reference": "Modules/PreviewInline.qml:76",
+    "comment": "preview row label for the width and height of an image"
+  },
+  {
     "term": "Disconnect",
     "context": "Disconnect",
     "reference": "Common/FilesFormat.qml:56",
@@ -1113,7 +1137,7 @@
     "term": "Duration",
     "context": "Duration",
     "reference": "Modules/Settings/SettingsContent.qml:1261",
-    "comment": "animation duration setting label"
+    "comment": "animation duration setting label | preview row label for media length"
   },
   {
     "term": "Each launcher's own configuration folder.",
@@ -1314,10 +1338,28 @@
     "comment": "typing in the file list option"
   },
   {
+    "term": "Find in preview",
+    "context": "Find in preview",
+    "reference": "Modules/PreviewOverlay.qml:440, Modules/PreviewInline.qml:336",
+    "comment": "tooltip on button opening the preview search bar"
+  },
+  {
     "term": "Finished",
     "context": "Finished",
     "reference": "Modules/JobRow.qml:39",
     "comment": "file operation completed"
+  },
+  {
+    "term": "First page",
+    "context": "First page",
+    "reference": "Modules/PreviewOverlay.qml:740",
+    "comment": "tooltip on first page button in PDF preview"
+  },
+  {
+    "term": "First slide",
+    "context": "First slide",
+    "reference": "Modules/PreviewSlides.qml:333",
+    "comment": "tooltip on button jumping to first slide"
   },
   {
     "term": "Focus ring",
@@ -1680,6 +1722,18 @@
     "comment": "keyboard shortcut"
   },
   {
+    "term": "Last page",
+    "context": "Last page",
+    "reference": "Modules/PreviewOverlay.qml:773",
+    "comment": "tooltip on last page button in PDF preview"
+  },
+  {
+    "term": "Last slide",
+    "context": "Last slide",
+    "reference": "Modules/PreviewSlides.qml:375",
+    "comment": "tooltip on button jumping to last slide"
+  },
+  {
     "term": "Last used",
     "context": "Last used",
     "reference": "Modules/Settings/SettingsContent.qml:666",
@@ -1720,6 +1774,12 @@
     "context": "Light",
     "reference": "Modules/Settings/SettingsContent.qml:990",
     "comment": "theme mode button group option"
+  },
+  {
+    "term": "Lines %1–%2 of %3",
+    "context": "Lines %1–%2 of %3",
+    "reference": "Modules/PreviewText.qml:197",
+    "comment": "status indicator for paged text preview"
   },
   {
     "term": "Link",
@@ -1786,6 +1846,12 @@
     "context": "MIT License",
     "reference": "Modules/Settings/SettingsAboutPage.qml:233",
     "comment": "about page license footer link"
+  },
+  {
+    "term": "Media preview is not available. Install %1 support to view this file.",
+    "context": "Media preview is not available. Install %1 support to view this file.",
+    "reference": "Modules/PreviewOverlay.qml:69, Modules/PreviewInline.qml:118",
+    "comment": "large preview warning when an optional module is missing, %1 is Qt Multimedia"
   },
   {
     "term": "Maximize",
@@ -1950,6 +2016,12 @@
     "comment": "file operation in progress"
   },
   {
+    "term": "Mute",
+    "context": "Mute",
+    "reference": "Modules/PreviewMedia.qml:182",
+    "comment": "tooltip on the preview media mute button"
+  },
+  {
     "term": "Name",
     "context": "Name",
     "reference": "Modules/PropertiesDialog.qml:190, Modules/NameDialog.qml:34, Modules/CompressDialog.qml:73, Modules/Settings/SettingsContent.qml:201",
@@ -2052,6 +2124,48 @@
     "comment": "setting label for the folder a new window opens in"
   },
   {
+    "term": "Next file",
+    "context": "Next file",
+    "reference": "Modules/PreviewOverlay.qml:408",
+    "comment": "tooltip on button previewing the next file"
+  },
+  {
+    "term": "Next lines",
+    "context": "Next lines",
+    "reference": "Modules/PreviewText.qml:206",
+    "comment": "tooltip on button loading next lines of a large text file"
+  },
+  {
+    "term": "Next match",
+    "context": "Next match",
+    "reference": "Modules/PreviewOverlay.qml:530, Modules/PreviewInline.qml:407",
+    "comment": "tooltip on next search match button"
+  },
+  {
+    "term": "Next page",
+    "context": "Next page",
+    "reference": "Modules/PreviewOverlay.qml:765, Modules/PreviewInline.qml:288",
+    "comment": "tooltip on next page button in PDF preview"
+  },
+  {
+    "term": "Next rows",
+    "context": "Next rows",
+    "reference": "Modules/PreviewTable.qml:371",
+    "comment": "tooltip on button showing next rows in table preview"
+  },
+  {
+    "term": "Next section",
+    "context": "Next section",
+    "reference": "Modules/PreviewDocument.qml:659",
+    "comment": "tooltip on button loading next section of a long document"
+  },
+  {
+    "term": "Next slide",
+    "context": "Next slide",
+    "reference": "Modules/PreviewSlides.qml:367",
+    "comment": "tooltip on button going to next slide"
+  },
+  {
     "term": "Next tab",
     "context": "Next tab",
     "reference": "Common/Shortcuts.qml:194",
@@ -2062,6 +2176,12 @@
     "context": "No limit",
     "reference": "Modules/Settings/SettingsContent.qml:1388",
     "comment": "thumbnail size cap slider label at zero"
+  },
+  {
+    "term": "No matches",
+    "context": "No matches",
+    "reference": "Modules/PreviewOverlay.qml:515",
+    "comment": "preview search status when nothing matched"
   },
   {
     "term": "No recent files",
@@ -2169,7 +2289,7 @@
     "term": "Open",
     "context": "Open",
     "reference": "Common/FileActions.qml:21, Modules/OpenWithDialog.qml:160, Modules/WindowDialogs.qml:322, Modules/ChooserWindow.qml:59",
-    "comment": "context menu entry opening a file | file browser open button"
+    "comment": "context menu entry opening a file | file browser open button | tooltip on button opening the previewed file in its default app"
   },
   {
     "term": "Open %1 items?",
@@ -2334,10 +2454,28 @@
     "comment": "large preview warning when an optional module is missing, %1 is Qt PDF"
   },
   {
+    "term": "Page %1",
+    "context": "Page %1",
+    "reference": "Modules/PreviewDocument.qml:469",
+    "comment": "page break label inside document preview"
+  },
+  {
+    "term": "Pages",
+    "context": "Pages",
+    "reference": "Modules/PreviewInline.qml:82",
+    "comment": "preview row label for PDF page count"
+  },
+  {
     "term": "Palette: %1",
     "context": "Palette: %1",
     "reference": "Modules/Settings/SettingsContent.qml:1028",
     "comment": "selected preset palette name"
+  },
+  {
+    "term": "Part %1 of %2",
+    "context": "Part %1 of %2",
+    "reference": "Modules/PreviewDocument.qml:649",
+    "comment": "page indicator for very long documents in preview"
   },
   {
     "term": "Passphrase",
@@ -2388,6 +2526,12 @@
     "comment": "file operation in progress"
   },
   {
+    "term": "Pause",
+    "context": "Pause",
+    "reference": "Modules/PreviewMedia.qml:144",
+    "comment": "tooltip on the preview media play/pause button"
+  },
+  {
     "term": "Permissions",
     "context": "Permissions",
     "reference": "Modules/PropertiesDialog.qml:140",
@@ -2404,6 +2548,12 @@
     "context": "Places",
     "reference": "Modules/BookmarksSection.qml:63",
     "comment": "sidebar section listing the user's places and saved folders"
+  },
+  {
+    "term": "Play",
+    "context": "Play",
+    "reference": "Modules/PreviewMedia.qml:144",
+    "comment": "tooltip on the preview media play/pause button"
   },
   {
     "term": "Playful",
@@ -2470,6 +2620,48 @@
     "context": "Preview the next or previous selected item",
     "reference": "Common/Shortcuts.qml:345",
     "comment": "keyboard shortcut"
+  },
+  {
+    "term": "Previous file",
+    "context": "Previous file",
+    "reference": "Modules/PreviewOverlay.qml:401",
+    "comment": "tooltip on button previewing the previous file"
+  },
+  {
+    "term": "Previous lines",
+    "context": "Previous lines",
+    "reference": "Modules/PreviewText.qml:191",
+    "comment": "tooltip on button loading previous lines of a large text file"
+  },
+  {
+    "term": "Previous match",
+    "context": "Previous match",
+    "reference": "Modules/PreviewOverlay.qml:523, Modules/PreviewInline.qml:399",
+    "comment": "tooltip on previous search match button"
+  },
+  {
+    "term": "Previous page",
+    "context": "Previous page",
+    "reference": "Modules/PreviewOverlay.qml:748, Modules/PreviewInline.qml:270",
+    "comment": "tooltip on previous page button in PDF preview"
+  },
+  {
+    "term": "Previous rows",
+    "context": "Previous rows",
+    "reference": "Modules/PreviewTable.qml:350",
+    "comment": "tooltip on button showing previous rows in table preview"
+  },
+  {
+    "term": "Previous section",
+    "context": "Previous section",
+    "reference": "Modules/PreviewDocument.qml:643",
+    "comment": "tooltip on button loading previous section of a long document"
+  },
+  {
+    "term": "Previous slide",
+    "context": "Previous slide",
+    "reference": "Modules/PreviewSlides.qml:340",
+    "comment": "tooltip on button going to previous slide"
   },
   {
     "term": "Previous tab",
@@ -2778,6 +2970,18 @@
     "comment": "tooltip on the button turning the large preview right"
   },
   {
+    "term": "Rows",
+    "context": "Rows",
+    "reference": "Modules/PreviewInline.qml:100",
+    "comment": "preview row label for table row count"
+  },
+  {
+    "term": "Rows %1–%2 of %3 · %4 columns",
+    "context": "Rows %1–%2 of %3 · %4 columns",
+    "reference": "Modules/PreviewTable.qml:356",
+    "comment": "table preview status line"
+  },
+  {
     "term": "Run",
     "context": "Run",
     "reference": "Modules/ExecutableDialog.qml:39",
@@ -2976,6 +3180,12 @@
     "comment": "header above the shares of a browsed server, %1 is the server"
   },
   {
+    "term": "Sheets",
+    "context": "Sheets",
+    "reference": "Modules/PreviewInline.qml:106",
+    "comment": "preview row label for spreadsheet sheet count"
+  },
+  {
     "term": "Short",
     "context": "Short",
     "reference": "Modules/Settings/SettingsContent.qml:194",
@@ -3028,6 +3238,18 @@
     "context": "Show network",
     "reference": "Modules/Settings/SettingsContent.qml:1473",
     "comment": "network setting label"
+  },
+  {
+    "term": "Show rendered view",
+    "context": "Show rendered view",
+    "reference": "Modules/PreviewOverlay.qml:432, Modules/PreviewInline.qml:327",
+    "comment": "tooltip on button switching from source back to rendered preview"
+  },
+  {
+    "term": "Show source",
+    "context": "Show source",
+    "reference": "Modules/PreviewOverlay.qml:433, Modules/PreviewInline.qml:328",
+    "comment": "tooltip on button switching preview to raw source view"
   },
   {
     "term": "Show system partitions",
@@ -3096,6 +3318,18 @@
     "comment": "thumbnail size cap slider label"
   },
   {
+    "term": "Slide %1 of %2",
+    "context": "Slide %1 of %2",
+    "reference": "Modules/PreviewSlides.qml:349",
+    "comment": "slide counter in presentation preview"
+  },
+  {
+    "term": "Slides",
+    "context": "Slides",
+    "reference": "Modules/PreviewInline.qml:94",
+    "comment": "preview row label for presentation slide count"
+  },
+  {
     "term": "Small files, slow to make. Keeps permissions and links.",
     "context": "Small files, slow to make. Keeps permissions and links.",
     "reference": "Modules/CompressDialog.qml:31",
@@ -3148,6 +3382,12 @@
     "context": "Spacious",
     "reference": "Modules/Settings/SettingsContent.qml:115",
     "comment": "interface density option with the most room between items"
+  },
+  {
+    "term": "Speaker notes",
+    "context": "Speaker notes",
+    "reference": "Modules/PreviewSlides.qml:293",
+    "comment": "label above slide speaker notes in preview"
   },
   {
     "term": "Split view",
@@ -3396,10 +3636,22 @@
     "comment": "search filter chip for files changed today"
   },
   {
+    "term": "Toggle outline",
+    "context": "Toggle outline",
+    "reference": "Modules/PreviewOverlay.qml:424, Modules/PreviewInline.qml:318",
+    "comment": "tooltip on button showing or hiding sections/outline"
+  },
+  {
     "term": "Toggle sidebar",
     "context": "Toggle sidebar",
     "reference": "Common/Shortcuts.qml:245, Modules/MainWindow.qml:644, Modules/FilesTopbar.qml:285, Modules/WindowSidebarHost.qml:230",
     "comment": "tooltip on the button showing or hiding the sidebar"
+  },
+  {
+    "term": "Toggle speaker notes",
+    "context": "Toggle speaker notes",
+    "reference": "Modules/PreviewSlides.qml:360",
+    "comment": "tooltip on button toggling speaker notes"
   },
   {
     "term": "Trash",
@@ -3502,6 +3754,12 @@
     "context": "Unmount",
     "reference": "Common/FilesFormat.qml:56, Modules/DevicesSection.qml:145",
     "comment": "device action"
+  },
+  {
+    "term": "Unmute",
+    "context": "Unmute",
+    "reference": "Modules/PreviewMedia.qml:182",
+    "comment": "tooltip on the preview media mute button"
   },
   {
     "term": "Untitled document",

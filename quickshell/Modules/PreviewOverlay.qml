@@ -460,7 +460,6 @@ FocusScope {
             }
         }
 
-        // Find bar (PDF + Text/Code)
         Rectangle {
             id: findBar
 
