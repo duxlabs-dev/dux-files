@@ -137,7 +137,6 @@ Item {
 
     onPathChanged: load(0, 0)
 
-    // Multi-sheet selector bar (for .xlsx / .ods)
     Flickable {
         id: sheetTabs
 
@@ -210,7 +209,6 @@ Item {
         flickableDirection: Flickable.HorizontalFlick
         visible: !root.loading && root.errorText === ""
 
-        // Header row
         Rectangle {
             id: headerBg
 

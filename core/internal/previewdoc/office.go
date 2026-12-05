@@ -537,9 +537,10 @@ func parseDocxCell(dec *xml.Decoder) string {
 		switch v := tok.(type) {
 		case xml.StartElement:
 			depth++
-			if v.Name.Local == "t" {
+			switch v.Name.Local {
+			case "t":
 				inT = true
-			} else if v.Name.Local == "br" {
+			case "br":
 				cur.WriteByte('\n')
 			}
 		case xml.CharData:
@@ -547,9 +548,10 @@ func parseDocxCell(dec *xml.Decoder) string {
 				cur.Write(v)
 			}
 		case xml.EndElement:
-			if v.Name.Local == "t" {
+			switch v.Name.Local {
+			case "t":
 				inT = false
-			} else if v.Name.Local == "p" {
+			case "p":
 				if s := strings.TrimSpace(cur.String()); s != "" {
 					parts = append(parts, s)
 				}
@@ -1136,10 +1138,10 @@ func parsePPTXShape(dec *xml.Decoder) (bool, [][]Run) {
 			depth++
 			switch v.Name.Local {
 			case "ph":
-				t := strings.ToLower(xmlAttr(v, "type"))
-				if t == "title" || t == "ctrtitle" {
+				switch strings.ToLower(xmlAttr(v, "type")) {
+				case "title", "ctrtitle":
 					isTitle = true
-				} else if t == "sldnum" {
+				case "sldnum":
 					isSldN = true
 				}
 			case "p":
@@ -1198,7 +1200,8 @@ func parseDrawingRun(dec *xml.Decoder) Run {
 		switch v := tok.(type) {
 		case xml.StartElement:
 			depth++
-			if v.Name.Local == "rPr" {
+			switch v.Name.Local {
+			case "rPr":
 				if xmlAttr(v, "b") == "1" {
 					b = true
 				}
@@ -1211,7 +1214,7 @@ func parseDrawingRun(dec *xml.Decoder) Run {
 				if sv := xmlAttr(v, "strike"); sv != "" && sv != "noStrike" {
 					s = true
 				}
-			} else if v.Name.Local == "t" {
+			case "t":
 				inT = true
 			}
 		case xml.CharData:
@@ -1438,9 +1441,10 @@ func parseODPPage(dec *xml.Decoder, idx int, pageName string, sz *safeZip, docPa
 				}
 			}
 		case xml.EndElement:
-			if v.Name.Local == "notes" {
+			switch v.Name.Local {
+			case "notes":
 				inNotes = false
-			} else if v.Name.Local == "frame" {
+			case "frame":
 				isTitleFrm = false
 			}
 			depth--
@@ -1467,9 +1471,10 @@ func collectSimpleText(dec *xml.Decoder) string {
 		switch v := tok.(type) {
 		case xml.StartElement:
 			depth++
-			if v.Name.Local == "line-break" {
+			switch v.Name.Local {
+			case "line-break":
 				sb.WriteByte('\n')
-			} else if v.Name.Local == "tab" {
+			case "tab":
 				sb.WriteByte('\t')
 			}
 		case xml.CharData:

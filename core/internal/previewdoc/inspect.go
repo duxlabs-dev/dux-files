@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-// Inspect despacha un documento rico, tabla o presentación por extensión o MIME.
+// Inspect dispatches a document, table, or presentation preview by extension or MIME type.
 func Inspect(ctx context.Context, path, mime string, opts Options) (Result, error) {
 	ext := strings.ToLower(filepath.Ext(path))
 	mime = strings.ToLower(strings.TrimSpace(mime))

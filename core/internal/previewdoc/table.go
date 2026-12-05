@@ -440,9 +440,10 @@ func parseXLSXCell(dec *xml.Decoder, cellType string, shared []string) string {
 		switch v := tok.(type) {
 		case xml.StartElement:
 			depth++
-			if v.Name.Local == "v" {
+			switch v.Name.Local {
+			case "v":
 				inV = true
-			} else if v.Name.Local == "t" {
+			case "t":
 				inT = true
 			}
 		case xml.CharData:
@@ -452,9 +453,10 @@ func parseXLSXCell(dec *xml.Decoder, cellType string, shared []string) string {
 				inlBuf.Write(v)
 			}
 		case xml.EndElement:
-			if v.Name.Local == "v" {
+			switch v.Name.Local {
+			case "v":
 				inV = false
-			} else if v.Name.Local == "t" {
+			case "t":
 				inT = false
 			}
 			depth--

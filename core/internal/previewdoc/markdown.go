@@ -242,7 +242,7 @@ func (p *mdParser) parseInline(s string) ([]Run, []Block) {
 		}
 	}
 
-	// Procesar raw HTML <img ...> primero para privacidad garantizada.
+	// Rewrite raw HTML <img> tags so remote URLs go through the same local-only check.
 	s = mdRawImgRe.ReplaceAllStringFunc(s, func(tag string) string {
 		src := ""
 		alt := ""
