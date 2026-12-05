@@ -87,6 +87,33 @@ Singleton {
         }, callback);
     }
 
+    function previewPage(path, lineOffset, lineLimit, maxBytes, callback) {
+        DuxFilesService.call("files.preview", {
+            "path": path,
+            "lineOffset": lineOffset,
+            "lineLimit": lineLimit,
+            "maxBytes": maxBytes
+        }, callback);
+    }
+
+    function previewRich(path, options, callback) {
+        const opts = options || {};
+        const params = {
+            "path": path
+        };
+        if (opts.mime)
+            params.mime = opts.mime;
+        if (opts.sheet !== undefined)
+            params.sheet = opts.sheet;
+        if (opts.page !== undefined)
+            params.page = opts.page;
+        if (opts.offset !== undefined)
+            params.offset = opts.offset;
+        if (opts.limit !== undefined)
+            params.limit = opts.limit;
+        DuxFilesService.call("files.previewRich", params, callback);
+    }
+
     function imageSize(path, callback) {
         DuxFilesService.call("files.imageSize", {
             "path": path
