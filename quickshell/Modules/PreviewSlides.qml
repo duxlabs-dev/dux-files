@@ -25,6 +25,10 @@ Item {
     readonly property int slideCount: slides.length
     readonly property var activeSlide: (currentSlide >= 0 && currentSlide < slides.length) ? slides[currentSlide] : null
     readonly property bool hasNotes: (activeSlide?.notes ?? "") !== ""
+    readonly property bool singleImageSlide: {
+        const b = activeSlide?.blocks ?? [];
+        return b.length === 1 && b[0].type === "image" && (b[0].src ?? "") !== "";
+    }
 
     function load() {
         const req = ++requestId;
@@ -143,9 +147,22 @@ Item {
         border.color: Theme.outlineVariant
         visible: !root.loading && root.errorText === "" && root.activeSlide !== null
 
+        Image {
+            id: heroSlideImage
+
+            visible: root.singleImageSlide
+            anchors.fill: parent
+            anchors.margins: Theme.spacingM
+            source: visible ? FilePaths.toFileUrl(root.activeSlide.blocks[0].src) : ""
+            fillMode: Image.PreserveAspectFit
+            asynchronous: true
+            smooth: true
+        }
+
         DFlickable {
             id: slideScroll
 
+            visible: !root.singleImageSlide
             anchors.fill: parent
             anchors.margins: Theme.spacingL
             clip: true
@@ -155,7 +172,7 @@ Item {
             Column {
                 id: slideContent
 
-                width: Math.min(820, slideScroll.width)
+                width: Math.min(1120, slideScroll.width)
                 anchors.horizontalCenter: parent.horizontalCenter
                 spacing: Theme.spacingM
 
@@ -193,8 +210,11 @@ Item {
 
                             Image {
                                 visible: blk.bType === "image" && (blk.modelData.src ?? "") !== ""
-                                width: Math.min(parent.width, 640)
-                                height: status === Image.Ready ? Math.min(380, implicitHeight * (width / Math.max(1, implicitWidth))) : 0
+                                anchors.horizontalCenter: parent.horizontalCenter
+                                width: parent.width
+                                height: status === Image.Ready && sourceSize.width > 0
+                                    ? Math.min(Math.max(380, slideScroll.height * 0.85), sourceSize.height * (width / sourceSize.width))
+                                    : 0
                                 source: visible ? FilePaths.toFileUrl(blk.modelData.src) : ""
                                 fillMode: Image.PreserveAspectFit
                                 asynchronous: true

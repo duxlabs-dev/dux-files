@@ -30,6 +30,7 @@ const (
 	maxZipEntry      = 16 << 20
 	maxZipEntries    = 4096
 	maxEmbeddedImgs  = 32
+	maxSlideImgs     = 200
 	maxImageBytes    = 8 << 20
 )
 
