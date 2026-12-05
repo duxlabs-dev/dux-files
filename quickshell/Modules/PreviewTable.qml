@@ -131,6 +131,10 @@ Item {
             load(activeSheet, rowOffset + pageSize);
     }
 
+    function scrollPage(direction) {
+        rowList.contentY = Math.max(0, Math.min(Math.max(0, rowList.contentHeight - rowList.height), rowList.contentY + direction * rowList.height * 0.85));
+    }
+
     onPathChanged: load(0, 0)
 
     // Multi-sheet selector bar (for .xlsx / .ods)
@@ -357,6 +361,7 @@ Item {
             color: Theme.surfaceVariantText
             font.pixelSize: Theme.fontSizeSmall
             horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
         }
 
         DActionButton {

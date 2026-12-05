@@ -15,6 +15,7 @@ Item {
     property string title: ""
     property real volume: 0.8
     property bool muted: false
+    property bool autoPlay: true
 
     readonly property bool playing: player.playbackState === MediaPlayer.PlayingState
     readonly property int duration: player.duration
@@ -43,13 +44,19 @@ Item {
         player.stop();
     }
 
+    function pausePlayback() {
+        if (player.playbackState === MediaPlayer.PlayingState)
+            player.pause();
+    }
+
     onSourceChanged: {
         if (String(source) === "") {
             player.stop();
             return;
         }
         player.source = source;
-        player.play();
+        if (autoPlay)
+            player.play();
     }
 
     Component.onDestruction: player.stop()
@@ -92,15 +99,15 @@ Item {
 
             Rectangle {
                 anchors.horizontalCenter: parent.horizontalCenter
-                width: 96
-                height: 96
+                width: root.height < 220 ? 56 : 96
+                height: width
                 radius: Theme.cornerRadiusXL
                 color: Theme.surfaceContainerHigh
 
                 DIcon {
                     anchors.centerIn: parent
                     name: root.playing ? "graphic_eq" : "music_note"
-                    size: 48
+                    size: root.height < 220 ? 28 : 48
                     color: Theme.primary
                 }
             }
@@ -177,6 +184,7 @@ Item {
         }
 
         DSlider {
+            visible: root.width >= 380
             Layout.preferredWidth: 96
             minimum: 0
             maximum: 100

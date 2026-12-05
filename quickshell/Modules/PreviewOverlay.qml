@@ -91,6 +91,12 @@ FocusScope {
         }
     }
 
+    onOpenChanged: FileBrowserMetrics.previewOverlayOpen = open
+    Component.onDestruction: {
+        if (open)
+            FileBrowserMetrics.previewOverlayOpen = false;
+    }
+
     function present(target) {
         if (!supports(target))
             return;
