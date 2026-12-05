@@ -60,6 +60,15 @@ ShellRoot {
         }
     }
 
+    Component {
+        id: docComponent
+
+        PreviewDocument {
+            width: 280
+            height: 400
+        }
+    }
+
     Component.onCompleted: {
         DC.Style.theme = Theme;
         DC.I18n.backend = I18n;
@@ -350,6 +359,32 @@ ShellRoot {
             FileBrowserMetrics.previewExpandAction = null;
 
             fixture.pdfChecked = true;
+        }
+
+        function test_document_table_narrow_overflow() {
+            const doc = docComponent.createObject(host);
+            doc.blocks = [{
+                "type": "table",
+                "headers": ["Unit", "Activity", "Hours", "Start", "Due"],
+                "rows": [["1", "1.1 Intro", "1.3", "12/10/2026", "13/10/2026"]]
+            }];
+            let tblBox = null;
+            tryVerify(() => {
+                tblBox = fixture.findItem(doc, item => item && item.hasOwnProperty("needsHScroll"));
+                return tblBox !== null;
+            });
+            compare(tblBox.clip, true);
+            verify(tblBox.width <= doc.width);
+            compare(tblBox.needsHScroll, true);
+
+            const tblFlick = fixture.findItem(tblBox, item => item && item.hasOwnProperty("contentWidth") && item.horizontal === true);
+            verify(tblFlick !== null);
+            verify(tblFlick.contentWidth > tblFlick.width);
+
+            doc.width = 760;
+            tryCompare(tblBox, "needsHScroll", false);
+            compare(tblFlick.contentWidth, tblFlick.width);
+            doc.destroy();
         }
 
         function cleanupTestCase() {
