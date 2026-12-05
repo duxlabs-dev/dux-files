@@ -56,6 +56,8 @@ func Route(ctx context.Context, w *ConnWriter, req Request, deps Deps) {
 		HandleDndExtract(ctx, w, req)
 	case req.Method == "files.preview":
 		HandlePreview(ctx, w, req)
+	case req.Method == "files.previewRich":
+		HandlePreviewRich(ctx, w, req)
 	case req.Method == "files.imageSize":
 		HandleImageSize(ctx, w, req)
 	case req.Method == "files.iconCatalog":
