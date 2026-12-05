@@ -22,9 +22,38 @@ Item {
     property var warnings: []
     property bool sourceToggle: false
     property int requestId: 0
+    property int blockPage: 0
+    property int pendingLocalJump: -1
 
+    readonly property int blockPageSize: 300
+    readonly property int pageCount: Math.max(1, Math.ceil(blocks.length / blockPageSize))
+    readonly property var visibleBlocks: blocks.slice(blockPage * blockPageSize, (blockPage + 1) * blockPageSize)
     readonly property bool hasOutline: outline.length > 0
     readonly property int sectionCount: outline.length
+
+    function componentFor(bType) {
+        switch (bType) {
+        case "heading":
+        case "paragraph":
+            return textBlockComp;
+        case "blockquote":
+            return quoteBlockComp;
+        case "code":
+            return codeBlockComp;
+        case "list":
+            return listBlockComp;
+        case "table":
+            return tableBlockComp;
+        case "image":
+            return imageBlockComp;
+        case "page_break":
+            return pageBreakComp;
+        case "thematic_break":
+            return thematicBreakComp;
+        default:
+            return null;
+        }
+    }
 
     function load() {
         const req = ++requestId;
@@ -33,6 +62,10 @@ Item {
             outline = [];
             warnings = [];
             sourceToggle = false;
+            blockPage = 0;
+            pendingLocalJump = -1;
+            docFlick.stopMomentum();
+            docFlick.contentY = 0;
             return;
         }
         loading = true;
@@ -47,25 +80,81 @@ Item {
                 root.errorText = result.error;
                 root.blocks = [];
                 root.outline = [];
+                root.blockPage = 0;
                 return;
             }
+            root.blockPage = 0;
+            root.pendingLocalJump = -1;
             root.blocks = result.blocks ?? [];
             root.outline = result.outline ?? [];
             root.warnings = result.warnings ?? [];
             root.sourceToggle = result.sourceToggle === true;
-            blockList.positionViewAtBeginning();
+            docFlick.stopMomentum();
+            docFlick.contentY = 0;
         });
     }
 
+    function scrollToLocalIndex(localIdx) {
+        if (localIdx < 0 || localIdx >= blockRepeater.count)
+            return;
+        const item = blockRepeater.itemAt(localIdx);
+        if (!item)
+            return;
+        docFlick.stopMomentum();
+        const maxY = Math.max(0, docFlick.contentHeight - docFlick.height);
+        docFlick.contentY = Math.max(0, Math.min(maxY, item.y));
+    }
+
     function jumpToBlock(index) {
-        if (index >= 0 && index < blocks.length)
-            blockList.positionViewAtIndex(index, ListView.Beginning);
+        if (index < 0 || index >= blocks.length)
+            return;
+        const targetPage = Math.floor(index / blockPageSize);
+        const localIdx = index % blockPageSize;
+        if (targetPage !== blockPage) {
+            pendingLocalJump = localIdx;
+            blockPage = targetPage;
+            Qt.callLater(() => {
+                if (pendingLocalJump >= 0) {
+                    const idx = pendingLocalJump;
+                    pendingLocalJump = -1;
+                    scrollToLocalIndex(idx);
+                }
+            });
+            return;
+        }
+        scrollToLocalIndex(localIdx);
+    }
+
+    function goToPage(nextPage) {
+        const clamped = Math.max(0, Math.min(pageCount - 1, nextPage));
+        if (clamped === blockPage)
+            return;
+        pendingLocalJump = -1;
+        blockPage = clamped;
+        docFlick.stopMomentum();
+        docFlick.contentY = 0;
+    }
+
+    function currentTopBlockIndex() {
+        const base = blockPage * blockPageSize;
+        const threshold = docFlick.contentY + 8;
+        let top = base;
+        for (let i = 0; i < blockRepeater.count; i++) {
+            const item = blockRepeater.itemAt(i);
+            if (!item)
+                continue;
+            if (item.y <= threshold)
+                top = base + i;
+            else
+                break;
+        }
+        return top;
     }
 
     function stepSection(delta) {
         if (outline.length === 0)
             return;
-        const topIdx = blockList.indexAt(0, blockList.contentY + 8);
+        const topIdx = currentTopBlockIndex();
         let cur = 0;
         for (let i = 0; i < outline.length; i++) {
             if (outline[i].target <= topIdx)
@@ -76,10 +165,332 @@ Item {
     }
 
     function scrollPage(direction) {
-        blockList.contentY = Math.max(0, Math.min(Math.max(0, blockList.contentHeight - blockList.height), blockList.contentY + direction * blockList.height * 0.85));
+        docFlick.stopMomentum();
+        const maxY = Math.max(0, docFlick.contentHeight - docFlick.height);
+        docFlick.contentY = Math.max(0, Math.min(maxY, docFlick.contentY + direction * docFlick.height * 0.85));
     }
 
     onPathChanged: load()
+
+    Component {
+        id: textBlockComp
+
+        TextEdit {
+            id: textBlock
+
+            property var blockData: ({})
+            property real maxWidth: 600
+
+            readonly property string bType: blockData?.type ?? ""
+
+            width: maxWidth
+            readOnly: true
+            selectByMouse: true
+            textFormat: TextEdit.RichText
+            wrapMode: TextEdit.Wrap
+            text: PreviewView.runsToRichText(blockData?.runs, String(Theme.primary))
+            color: Theme.surfaceText
+            selectionColor: Theme.primary
+            selectedTextColor: Theme.primaryText
+            font.pixelSize: {
+                if (bType !== "heading")
+                    return Theme.fontSizeMedium;
+                const lvl = blockData?.level ?? 1;
+                if (lvl === 1)
+                    return Theme.fontSizeLarge + 6;
+                if (lvl === 2)
+                    return Theme.fontSizeLarge + 2;
+                return Theme.fontSizeLarge;
+            }
+            font.weight: bType === "heading" ? Theme.shiftedFontWeight(Font.Bold) : Theme.fontWeight
+            onLinkActivated: link => {
+                if (/^(https?|mailto):/i.test(link))
+                    DuxFilesService.openUri(link);
+            }
+        }
+    }
+
+    Component {
+        id: quoteBlockComp
+
+        Rectangle {
+            id: quoteBox
+
+            property var blockData: ({})
+            property real maxWidth: 600
+
+            width: maxWidth
+            implicitHeight: quoteEdit.contentHeight + Theme.spacingS * 2
+            height: implicitHeight
+            radius: Theme.cornerRadiusS
+            color: Theme.surfaceContainer
+
+            Rectangle {
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                anchors.left: parent.left
+                width: 3
+                radius: 2
+                color: Theme.primary
+            }
+
+            TextEdit {
+                id: quoteEdit
+
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.leftMargin: Theme.spacingM
+                anchors.rightMargin: Theme.spacingS
+                anchors.topMargin: Theme.spacingS
+                readOnly: true
+                selectByMouse: true
+                textFormat: TextEdit.RichText
+                wrapMode: TextEdit.Wrap
+                text: PreviewView.runsToRichText(quoteBox.blockData?.runs, String(Theme.primary))
+                color: Theme.surfaceVariantText
+                font.pixelSize: Theme.fontSizeMedium
+                font.italic: true
+            }
+        }
+    }
+
+    Component {
+        id: codeBlockComp
+
+        Rectangle {
+            id: codeBox
+
+            property var blockData: ({})
+            property real maxWidth: 600
+
+            width: maxWidth
+            implicitHeight: codeEdit.contentHeight + Theme.spacingM * 2
+            height: implicitHeight
+            radius: Theme.cornerRadiusM
+            color: Theme.surfaceContainer
+            border.width: Theme.outlineWidth
+            border.color: Theme.outlineVariant
+
+            TextEdit {
+                id: codeEdit
+
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.leftMargin: Theme.spacingM
+                anchors.rightMargin: Theme.spacingM
+                anchors.topMargin: Theme.spacingM
+                readOnly: true
+                selectByMouse: true
+                textFormat: TextEdit.PlainText
+                wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
+                text: codeBox.blockData?.text ?? ""
+                color: Theme.surfaceText
+                selectionColor: Theme.primary
+                selectedTextColor: Theme.primaryText
+                font.family: Theme.defaultMonoFontFamily
+                font.pixelSize: Theme.fontSizeSmall
+            }
+        }
+    }
+
+    Component {
+        id: listBlockComp
+
+        Column {
+            id: listCol
+
+            property var blockData: ({})
+            property real maxWidth: 600
+
+            width: maxWidth
+            spacing: Theme.spacingXS
+
+            Repeater {
+                model: listCol.blockData?.items ?? []
+
+                Row {
+                    id: listRow
+
+                    required property var modelData
+                    required property int index
+
+                    width: listCol.width
+                    leftPadding: Math.min(modelData.depth ?? 0, 6) * Theme.spacingM
+                    spacing: Theme.spacingS
+
+                    StyledText {
+                        text: {
+                            if (listRow.modelData.checked === true)
+                                return "☑";
+                            if (listRow.modelData.checked === false)
+                                return "☐";
+                            return listCol.blockData?.ordered ? `${listRow.index + 1}.` : "•";
+                        }
+                        color: listRow.modelData.checked === true ? Theme.primary : Theme.surfaceVariantText
+                        font.pixelSize: Theme.fontSizeMedium
+                    }
+
+                    TextEdit {
+                        width: Math.max(80, listRow.width - listRow.leftPadding - 28)
+                        readOnly: true
+                        selectByMouse: true
+                        textFormat: TextEdit.RichText
+                        wrapMode: TextEdit.Wrap
+                        text: PreviewView.runsToRichText(listRow.modelData.runs, String(Theme.primary))
+                        color: Theme.surfaceText
+                        font.pixelSize: Theme.fontSizeMedium
+                        onLinkActivated: link => {
+                            if (/^(https?|mailto):/i.test(link))
+                                DuxFilesService.openUri(link);
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: tableBlockComp
+
+        Rectangle {
+            id: tblBox
+
+            property var blockData: ({})
+            property real maxWidth: 600
+
+            width: maxWidth
+            implicitHeight: tblCol.implicitHeight + Theme.spacingS * 2
+            height: implicitHeight
+            radius: Theme.cornerRadiusS
+            color: Theme.surfaceContainer
+            border.width: Theme.outlineWidth
+            border.color: Theme.outlineVariant
+
+            Column {
+                id: tblCol
+
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: Theme.spacingS
+                spacing: Theme.spacingXS
+
+                Row {
+                    visible: (tblBox.blockData?.headers ?? []).length > 0
+                    width: tblCol.width
+                    spacing: Theme.spacingS
+
+                    Repeater {
+                        model: tblBox.blockData?.headers ?? []
+
+                        StyledText {
+                            required property string modelData
+                            readonly property int colCount: Math.max(1, (tblBox.blockData?.headers ?? []).length)
+
+                            width: Math.max(60, (tblCol.width - Theme.spacingS * Math.max(0, colCount - 1)) / colCount)
+                            text: modelData
+                            color: Theme.surfaceText
+                            font.pixelSize: Theme.fontSizeSmall
+                            font.weight: Theme.shiftedFontWeight(Font.Bold)
+                            wrapMode: Text.Wrap
+                        }
+                    }
+                }
+
+                Repeater {
+                    model: (tblBox.blockData?.rows ?? []).slice(0, 40)
+
+                    Row {
+                        id: tRow
+
+                        required property var modelData
+                        width: tblCol.width
+                        spacing: Theme.spacingS
+
+                        Repeater {
+                            model: tRow.modelData ?? []
+
+                            StyledText {
+                                required property string modelData
+                                readonly property int colCount: Math.max(1, (tRow.modelData ?? []).length)
+
+                                width: Math.max(60, (tblCol.width - Theme.spacingS * Math.max(0, colCount - 1)) / colCount)
+                                text: modelData
+                                color: Theme.surfaceVariantText
+                                font.pixelSize: Theme.fontSizeSmall
+                                wrapMode: Text.Wrap
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: imageBlockComp
+
+        Image {
+            id: imgBlock
+
+            property var blockData: ({})
+            property real maxWidth: 600
+
+            readonly property string imgSrc: blockData?.src ?? ""
+
+            width: Math.min(maxWidth, 640)
+            height: status === Image.Ready ? Math.min(420, sourceSize.height * (width / Math.max(1, sourceSize.width))) : 0
+            source: imgSrc !== "" ? FilePaths.toFileUrl(imgSrc) : ""
+            fillMode: Image.PreserveAspectFit
+            asynchronous: true
+            smooth: true
+        }
+    }
+
+    Component {
+        id: pageBreakComp
+
+        RowLayout {
+            property var blockData: ({})
+            property real maxWidth: 600
+
+            width: maxWidth
+            spacing: Theme.spacingS
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 1
+                color: Theme.outlineVariant
+            }
+
+            StyledText {
+                text: I18n.tr("Page %1", "page break label inside document preview").arg(blockData?.page ?? 2)
+                color: Theme.surfaceVariantText
+                font.pixelSize: Theme.fontSizeSmall
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                Layout.preferredHeight: 1
+                color: Theme.outlineVariant
+            }
+        }
+    }
+
+    Component {
+        id: thematicBreakComp
+
+        Rectangle {
+            property var blockData: ({})
+            property real maxWidth: 600
+
+            width: maxWidth
+            height: 1
+            color: Theme.outlineVariant
+        }
+    }
 
     Rectangle {
         id: outlinePanel
@@ -106,7 +517,7 @@ Item {
 
                 required property var modelData
 
-                width: ListView.view.width
+                width: ListView.view ? ListView.view.width : 0
                 height: Math.max(28, secText.implicitHeight + Theme.spacingXS * 2)
                 radius: Theme.cornerRadiusS
                 color: secMouse.containsMouse ? Theme.surfaceContainerHigh : "transparent"
@@ -169,290 +580,84 @@ Item {
             }
         }
 
-        DListView {
-            id: blockList
+        DFlickable {
+            id: docFlick
 
             anchors.top: warningBanner.visible ? warningBanner.bottom : parent.top
             anchors.topMargin: warningBanner.visible ? Theme.spacingS : 0
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.bottom: parent.bottom
+            anchors.bottom: pageBar.visible ? pageBar.top : parent.bottom
+            anchors.bottomMargin: pageBar.visible ? Theme.spacingXS : 0
             clip: true
-            spacing: Theme.spacingM
-            model: root.blocks
+            contentWidth: width
+            contentHeight: docColumn.implicitHeight + Theme.spacingL
             visible: !root.loading && root.errorText === ""
 
-            delegate: Item {
-                id: blockItem
+            Column {
+                id: docColumn
 
-                required property var modelData
-                required property int index
+                readonly property real maxWidth: Math.max(120, Math.min(880, docFlick.width - Theme.spacingL))
 
-                readonly property string bType: modelData.type ?? ""
-                readonly property real maxWidth: Math.min(880, ListView.view.width - Theme.spacingL)
+                anchors.horizontalCenter: parent.horizontalCenter
+                y: Theme.spacingXS
+                width: maxWidth
+                spacing: Theme.spacingM
 
-                width: ListView.view.width
-                height: blockColumn.implicitHeight
+                Repeater {
+                    id: blockRepeater
 
-                Column {
-                    id: blockColumn
+                    model: root.visibleBlocks
 
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    width: blockItem.maxWidth
-                    spacing: Theme.spacingXS
+                    Loader {
+                        id: blockLoader
 
-                    // Heading / Paragraph
-                    TextEdit {
-                        visible: blockItem.bType === "heading" || blockItem.bType === "paragraph"
-                        width: parent.width
-                        readOnly: true
-                        selectByMouse: true
-                        textFormat: TextEdit.RichText
-                        wrapMode: TextEdit.Wrap
-                        text: PreviewView.runsToRichText(blockItem.modelData.runs, String(Theme.primary))
-                        color: Theme.surfaceText
-                        selectionColor: Theme.primary
-                        selectedTextColor: Theme.primaryText
-                        font.pixelSize: {
-                            if (blockItem.bType !== "heading")
-                                return Theme.fontSizeMedium;
-                            const lvl = blockItem.modelData.level ?? 1;
-                            if (lvl === 1)
-                                return Theme.fontSizeLarge + 6;
-                            if (lvl === 2)
-                                return Theme.fontSizeLarge + 2;
-                            return Theme.fontSizeLarge;
+                        required property var modelData
+                        required property int index
+
+                        width: docColumn.width
+                        sourceComponent: root.componentFor(modelData?.type ?? "")
+                        onLoaded: {
+                            if (!item)
+                                return;
+                            item.blockData = Qt.binding(() => blockLoader.modelData);
+                            item.maxWidth = Qt.binding(() => docColumn.width);
                         }
-                        font.weight: blockItem.bType === "heading" ? Theme.shiftedFontWeight(Font.Bold) : Theme.fontWeight
-                        onLinkActivated: link => {
-                            if (/^(https?|mailto):/i.test(link))
-                                DuxFilesService.openUri(link);
-                        }
-                    }
-
-                    // Blockquote
-                    Rectangle {
-                        visible: blockItem.bType === "blockquote"
-                        width: parent.width
-                        height: quoteEdit.implicitHeight + Theme.spacingS * 2
-                        radius: Theme.cornerRadiusS
-                        color: Theme.surfaceContainer
-
-                        Rectangle {
-                            anchors.top: parent.top
-                            anchors.bottom: parent.bottom
-                            anchors.left: parent.left
-                            width: 3
-                            radius: 2
-                            color: Theme.primary
-                        }
-
-                        TextEdit {
-                            id: quoteEdit
-
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.verticalCenter: parent.verticalCenter
-                            anchors.leftMargin: Theme.spacingM
-                            anchors.rightMargin: Theme.spacingS
-                            readOnly: true
-                            selectByMouse: true
-                            textFormat: TextEdit.RichText
-                            wrapMode: TextEdit.Wrap
-                            text: PreviewView.runsToRichText(blockItem.modelData.runs, String(Theme.primary))
-                            color: Theme.surfaceVariantText
-                            font.pixelSize: Theme.fontSizeMedium
-                            font.italic: true
-                        }
-                    }
-
-                    // Code block
-                    Rectangle {
-                        visible: blockItem.bType === "code"
-                        width: parent.width
-                        height: codeEdit.implicitHeight + Theme.spacingM * 2
-                        radius: Theme.cornerRadiusM
-                        color: Theme.surfaceContainer
-                        border.width: Theme.outlineWidth
-                        border.color: Theme.outlineVariant
-
-                        TextEdit {
-                            id: codeEdit
-
-                            anchors.fill: parent
-                            anchors.margins: Theme.spacingM
-                            readOnly: true
-                            selectByMouse: true
-                            textFormat: TextEdit.PlainText
-                            wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
-                            text: blockItem.modelData.text ?? ""
-                            color: Theme.surfaceText
-                            selectionColor: Theme.primary
-                            selectedTextColor: Theme.primaryText
-                            font.family: Theme.defaultMonoFontFamily
-                            font.pixelSize: Theme.fontSizeSmall
-                        }
-                    }
-
-                    // List
-                    Column {
-                        visible: blockItem.bType === "list"
-                        width: parent.width
-                        spacing: Theme.spacingXS
-
-                        Repeater {
-                            model: blockItem.bType === "list" ? (blockItem.modelData.items ?? []) : []
-
-                            Row {
-                                id: listRow
-
-                                required property var modelData
-                                required property int index
-
-                                width: parent.width
-                                leftPadding: Math.min(modelData.depth ?? 0, 6) * Theme.spacingM
-                                spacing: Theme.spacingS
-
-                                StyledText {
-                                    text: {
-                                        if (listRow.modelData.checked === true)
-                                            return "☑";
-                                        if (listRow.modelData.checked === false)
-                                            return "☐";
-                                        return blockItem.modelData.ordered ? `${listRow.index + 1}.` : "•";
-                                    }
-                                    color: listRow.modelData.checked === true ? Theme.primary : Theme.surfaceVariantText
-                                    font.pixelSize: Theme.fontSizeMedium
-                                }
-
-                                TextEdit {
-                                    width: Math.max(80, parent.width - parent.leftPadding - 28)
-                                    readOnly: true
-                                    selectByMouse: true
-                                    textFormat: TextEdit.RichText
-                                    wrapMode: TextEdit.Wrap
-                                    text: PreviewView.runsToRichText(listRow.modelData.runs, String(Theme.primary))
-                                    color: Theme.surfaceText
-                                    font.pixelSize: Theme.fontSizeMedium
-                                    onLinkActivated: link => {
-                                        if (/^(https?|mailto):/i.test(link))
-                                            DuxFilesService.openUri(link);
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    // Embedded table
-                    Rectangle {
-                        visible: blockItem.bType === "table"
-                        width: parent.width
-                        height: tblCol.implicitHeight + Theme.spacingS * 2
-                        radius: Theme.cornerRadiusS
-                        color: Theme.surfaceContainer
-                        border.width: Theme.outlineWidth
-                        border.color: Theme.outlineVariant
-
-                        Column {
-                            id: tblCol
-
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.top: parent.top
-                            anchors.margins: Theme.spacingS
-                            spacing: Theme.spacingXS
-
-                            Row {
-                                visible: (blockItem.modelData.headers ?? []).length > 0
-                                width: parent.width
-                                spacing: Theme.spacingS
-
-                                Repeater {
-                                    model: blockItem.bType === "table" ? (blockItem.modelData.headers ?? []) : []
-
-                                    StyledText {
-                                        required property string modelData
-                                        width: Math.max(60, (tblCol.width - Theme.spacingS * Math.max(0, (blockItem.modelData.headers ?? []).length - 1)) / Math.max(1, (blockItem.modelData.headers ?? []).length))
-                                        text: modelData
-                                        color: Theme.surfaceText
-                                        font.pixelSize: Theme.fontSizeSmall
-                                        font.weight: Theme.shiftedFontWeight(Font.Bold)
-                                        wrapMode: Text.Wrap
-                                    }
-                                }
-                            }
-
-                            Repeater {
-                                model: blockItem.bType === "table" ? (blockItem.modelData.rows ?? []).slice(0, 40) : []
-
-                                Row {
-                                    id: tRow
-
-                                    required property var modelData
-                                    width: parent.width
-                                    spacing: Theme.spacingS
-
-                                    Repeater {
-                                        model: tRow.modelData ?? []
-
-                                        StyledText {
-                                            required property string modelData
-                                            width: Math.max(60, (tblCol.width - Theme.spacingS * Math.max(0, (tRow.modelData ?? []).length - 1)) / Math.max(1, (tRow.modelData ?? []).length))
-                                            text: modelData
-                                            color: Theme.surfaceVariantText
-                                            font.pixelSize: Theme.fontSizeSmall
-                                            wrapMode: Text.Wrap
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    // Embedded / local image
-                    Image {
-                        visible: blockItem.bType === "image" && (blockItem.modelData.src ?? "") !== ""
-                        width: Math.min(parent.width, 640)
-                        height: status === Image.Ready ? Math.min(420, implicitHeight * (width / Math.max(1, implicitWidth))) : 0
-                        source: visible ? FilePaths.toFileUrl(blockItem.modelData.src) : ""
-                        fillMode: Image.PreserveAspectFit
-                        asynchronous: true
-                        smooth: true
-                    }
-
-                    // Page break marker
-                    RowLayout {
-                        visible: blockItem.bType === "page_break"
-                        width: parent.width
-                        spacing: Theme.spacingS
-
-                        Rectangle {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 1
-                            color: Theme.outlineVariant
-                        }
-
-                        StyledText {
-                            text: I18n.tr("Page %1", "page break label inside document preview").arg(blockItem.modelData.page ?? 2)
-                            color: Theme.surfaceVariantText
-                            font.pixelSize: Theme.fontSizeSmall
-                        }
-
-                        Rectangle {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 1
-                            color: Theme.outlineVariant
-                        }
-                    }
-
-                    // Thematic break
-                    Rectangle {
-                        visible: blockItem.bType === "thematic_break"
-                        width: parent.width
-                        height: 1
-                        color: Theme.outlineVariant
                     }
                 }
+            }
+        }
+
+        RowLayout {
+            id: pageBar
+
+            visible: root.pageCount > 1
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            spacing: Theme.spacingS
+
+            DActionButton {
+                iconName: "chevron_left"
+                enabled: root.blockPage > 0
+                tooltipText: I18n.tr("Previous section", "tooltip on button loading previous section of a long document")
+                onClicked: root.goToPage(root.blockPage - 1)
+            }
+
+            StyledText {
+                Layout.fillWidth: true
+                text: I18n.tr("Part %1 of %2", "page indicator for very long documents in preview").arg(root.blockPage + 1).arg(root.pageCount)
+                color: Theme.surfaceVariantText
+                font.pixelSize: Theme.fontSizeSmall
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
+            }
+
+            DActionButton {
+                iconName: "chevron_right"
+                enabled: root.blockPage < root.pageCount - 1
+                tooltipText: I18n.tr("Next section", "tooltip on button loading next section of a long document")
+                onClicked: root.goToPage(root.blockPage + 1)
             }
         }
 
