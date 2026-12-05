@@ -88,7 +88,7 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        width: visible ? Math.min(250, root.width * 0.28) : 0
+        width: visible ? Math.min(250, Math.max(140, root.width * 0.35)) : 0
         color: Theme.surfaceContainer
         radius: Theme.cornerRadiusM
         border.width: Theme.outlineWidth

@@ -44,6 +44,10 @@ Item {
         goToPage(currentPage + delta);
     }
 
+    function scrollPage(direction) {
+        stepPage(direction);
+    }
+
     function firstPage() {
         goToPage(0);
     }
@@ -90,7 +94,7 @@ Item {
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        width: visible ? Math.min(260, root.width * 0.3) : 0
+        width: visible ? Math.min(260, Math.max(140, root.width * 0.35)) : 0
         color: Theme.surfaceContainer
         radius: Theme.cornerRadiusM
         border.width: Theme.outlineWidth

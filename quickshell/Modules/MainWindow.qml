@@ -9,6 +9,7 @@ import qs.Services
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
 import "../DCommon/Common/WindowFit.js" as WindowFit
+import "../Common/PreviewView.js" as PreviewView
 
 FloatingWindow {
     id: window
@@ -93,6 +94,7 @@ FloatingWindow {
     }
 
     Component.onCompleted: {
+        registerInlinePreview();
         keepOwnBrowsing();
         const initial = WindowService.takePendingLocations(windowId);
         if (primary) {
@@ -109,6 +111,25 @@ FloatingWindow {
         primaryPane.focusBody();
         if (initial.length > 0)
             openLocations(initial, true);
+    }
+
+    function registerInlinePreview() {
+        FileBrowserMetrics.richPreviewViewer = Qt.resolvedUrl("PreviewInline.qml");
+        FileBrowserMetrics.richPreviewSupports = entry => {
+            if (!entry || entry.isDir)
+                return false;
+            const kind = PreviewView.kindFor(entry.mime ?? "", entry.name ?? "");
+            if (kind === "")
+                return false;
+            if (kind === "image")
+                return PreviewView.isAnimatedImage(entry.mime ?? "", entry.name ?? "");
+            return true;
+        };
+        FileBrowserMetrics.previewExpandSupports = entry => Boolean(entry && !entry.isDir && PreviewView.kindFor(entry.mime ?? "", entry.name ?? "") !== "");
+        FileBrowserMetrics.previewExpandAction = (entry, hostWindow) => {
+            if (hostWindow?.preview)
+                hostWindow.preview.present(entry);
+        };
     }
 
     function claimToplevel() {
@@ -421,13 +442,14 @@ FloatingWindow {
             if (window.sidebarFocused)
                 pane.focusBody();
         }
-        onPreviewToggleRequested: {
-            if (window.previewExpandable)
-                window.actions.runAction("previewExpand");
-            else
-                window.actions.runAction("togglePreview");
+        onPreviewToggleRequested: window.actions.runAction("togglePreview")
+        onPreviewKeyRequested: (action, step) => {
+            if (action === "scroll" && window.activePane.body.columnsMode) {
+                window.activePane.body.view?.scrollPreview?.(step);
+                return;
+            }
+            previewDrawer.handleKey(action, step);
         }
-        onPreviewKeyRequested: (action, step) => previewDrawer.handleKey(action, step)
         onServerDialogRequested: window.dialogs.askServer()
         onConnectFailed: (uri, result) => window.dialogs.presentServer(uri, result)
         onRestoreRequested: window.actions.runAction("restore")

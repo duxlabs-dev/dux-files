@@ -62,6 +62,10 @@ Item {
         goToSlide(currentSlide + delta);
     }
 
+    function scrollPage(direction) {
+        stepSlide(direction);
+    }
+
     onPathChanged: load()
 
     Rectangle {
@@ -72,7 +76,7 @@ Item {
         anchors.bottom: navBar.top
         anchors.bottomMargin: Theme.spacingS
         anchors.left: parent.left
-        width: visible ? Math.min(240, root.width * 0.28) : 0
+        width: visible ? Math.min(240, Math.max(130, root.width * 0.35)) : 0
         color: Theme.surfaceContainer
         radius: Theme.cornerRadiusM
         border.width: Theme.outlineWidth
@@ -323,6 +327,7 @@ Item {
         spacing: Theme.spacingS
 
         DActionButton {
+            visible: root.width >= 320
             iconName: "first_page"
             enabled: root.currentSlide > 0
             tooltipText: I18n.tr("First slide", "tooltip on button jumping to first slide")
@@ -338,10 +343,15 @@ Item {
 
         StyledText {
             Layout.fillWidth: true
-            text: root.slideCount > 0 ? I18n.tr("Slide %1 of %2", "slide counter in presentation preview").arg(root.currentSlide + 1).arg(root.slideCount) : ""
+            text: root.slideCount > 0
+                ? (root.width < 320
+                    ? `${root.currentSlide + 1} / ${root.slideCount}`
+                    : I18n.tr("Slide %1 of %2", "slide counter in presentation preview").arg(root.currentSlide + 1).arg(root.slideCount))
+                : ""
             color: Theme.surfaceVariantText
             font.pixelSize: Theme.fontSizeSmall
             horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
         }
 
         DActionButton {
@@ -359,6 +369,7 @@ Item {
         }
 
         DActionButton {
+            visible: root.width >= 320
             iconName: "last_page"
             enabled: root.currentSlide < root.slideCount - 1
             tooltipText: I18n.tr("Last slide", "tooltip on button jumping to last slide")
