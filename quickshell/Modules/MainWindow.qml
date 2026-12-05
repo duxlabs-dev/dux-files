@@ -421,7 +421,12 @@ FloatingWindow {
             if (window.sidebarFocused)
                 pane.focusBody();
         }
-        onPreviewToggleRequested: window.actions.runAction("togglePreview")
+        onPreviewToggleRequested: {
+            if (window.previewExpandable)
+                window.actions.runAction("previewExpand");
+            else
+                window.actions.runAction("togglePreview");
+        }
         onPreviewKeyRequested: (action, step) => previewDrawer.handleKey(action, step)
         onServerDialogRequested: window.dialogs.askServer()
         onConnectFailed: (uri, result) => window.dialogs.presentServer(uri, result)
@@ -883,7 +888,21 @@ FloatingWindow {
             id: previewOverlay
 
             anchors.fill: parent
+            canStepEntries: true
             onClosed: window.activePane.focusBody()
+            onOpenRequested: target => {
+                previewOverlay.dismiss();
+                window.openFlow.openEntries([target]);
+            }
+            onStepEntryRequested: delta => {
+                const body = window.activePane?.body;
+                if (!body)
+                    return;
+                body.moveCursor(delta, Qt.NoModifier);
+                const next = window.previewTarget;
+                if (next && previewOverlay.supports(next))
+                    previewOverlay.present(next);
+            }
         }
     }
 

@@ -318,9 +318,9 @@ Singleton {
         },
         {
             "id": "togglePreview",
-            "keys": ["Space"],
+            "keys": ["Alt+P"],
             "group": "view",
-            "scope": "view",
+            "scope": "window",
             "label": I18n.tr("Preview", "view menu entry and shortcut showing or hiding the preview drawer")
         },
         {

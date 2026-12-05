@@ -59,9 +59,9 @@ ShellRoot {
         fixture.view = view;
 
         view.present({
-            "path": "/nonexistent/photo.png",
-            "name": "photo.png",
-            "mime": "text/plain"
+            "path": "/nonexistent/blob.bin",
+            "name": "blob.bin",
+            "mime": "application/octet-stream"
         });
         check("an unsupported format does not open it", view.open, false);
 
@@ -171,6 +171,50 @@ ShellRoot {
             verify(image !== null);
             tryCompare(image, "status", Image.Ready);
             compare(view.errorMessage, "");
+
+            // Verify all new preview viewers instantiate cleanly via Loader
+            view.present({
+                "path": "/nonexistent/code.go",
+                "name": "code.go",
+                "mime": "text/plain"
+            });
+            compare(view.kind, "text");
+            tryVerify(() => view.textView !== null);
+
+            view.present({
+                "path": "/nonexistent/readme.md",
+                "name": "readme.md",
+                "mime": "text/markdown"
+            });
+            compare(view.kind, "document");
+            tryVerify(() => view.docView !== null);
+
+            view.present({
+                "path": "/nonexistent/data.csv",
+                "name": "data.csv",
+                "mime": "text/csv"
+            });
+            compare(view.kind, "table");
+            tryVerify(() => view.tableView !== null);
+
+            view.present({
+                "path": "/nonexistent/deck.pptx",
+                "name": "deck.pptx",
+                "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            });
+            compare(view.kind, "slides");
+            tryVerify(() => view.slidesView !== null);
+
+            view.present({
+                "path": "/nonexistent/song.mp3",
+                "name": "song.mp3",
+                "mime": "audio/mpeg"
+            });
+            compare(view.kind, "audio");
+            if (MediaService.available)
+                tryVerify(() => view.mediaView !== null);
+
+            view.dismiss();
             fixture.pdfChecked = true;
         }
 
