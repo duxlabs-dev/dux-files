@@ -126,10 +126,7 @@ FloatingWindow {
             return true;
         };
         FileBrowserMetrics.previewExpandSupports = entry => Boolean(entry && !entry.isDir && PreviewView.kindFor(entry.mime ?? "", entry.name ?? "") !== "");
-        FileBrowserMetrics.previewExpandAction = (entry, hostWindow) => {
-            if (hostWindow?.preview)
-                hostWindow.preview.present(entry);
-        };
+        FileBrowserMetrics.previewExpandAction = (entry, backingWindow) => WindowService.previewExpandRequested(entry, backingWindow);
     }
 
     function claimToplevel() {
@@ -386,6 +383,18 @@ FloatingWindow {
     }
 
     Connections {
+        target: WindowService
+
+        function onPreviewExpandRequested(entry, backingWindow) {
+            if (backingWindow && surface.backingWindow !== backingWindow)
+                return;
+            if (!backingWindow && !window.lastActive)
+                return;
+            window.preview.present(entry);
+        }
+    }
+
+    Connections {
         target: NetworkService
 
         function onMountsAdded(paths) {
@@ -473,6 +482,7 @@ FloatingWindow {
         anchors.fill: parent
         readonly property bool isFloatingWindowSurface: true
         readonly property color surfaceColor: window.color
+        readonly property var backingWindow: Window.window
         readonly property bool windowActive: Window.active
         readonly property Item focusItem: Window.activeFocusItem
 
