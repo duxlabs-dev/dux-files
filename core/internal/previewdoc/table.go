@@ -1,0 +1,788 @@
+package previewdoc
+
+import (
+	"bufio"
+	"context"
+	stdcsv "encoding/csv"
+	"encoding/xml"
+	"errors"
+	"fmt"
+	"io"
+	"path/filepath"
+	"strconv"
+	"strings"
+)
+
+const (
+	maxScanRows      = 50000
+	maxSharedStrings = 200000
+)
+
+func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) {
+	f, info, err := openRegular(path)
+	if err != nil {
+		return Result{}, err
+	}
+	defer f.Close()
+
+	br := bufio.NewReaderSize(f, 32*1024)
+	delim := detectCSVDelim(path, br)
+	r := stdcsv.NewReader(br)
+	r.Comma = delim
+	r.FieldsPerRecord = -1
+	r.LazyQuotes = true
+
+	headerRow, err := r.Read()
+	if err != nil {
+		if errors.Is(err, io.EOF) {
+			return Result{
+				Kind:         "table",
+				Size:         info.Size(),
+				SourceToggle: true,
+				Table:        &TableData{Delimiter: string(delim), Columns: []ColumnInfo{}, Rows: [][]string{}},
+			}, nil
+		}
+		return Result{}, err
+	}
+	if len(headerRow) > 0 {
+		headerRow[0] = strings.TrimPrefix(headerRow[0], "\uFEFF")
+	}
+	colCapped := false
+	if len(headerRow) > maxTableCols {
+		headerRow = headerRow[:maxTableCols]
+		colCapped = true
+	}
+
+	cols := make([]ColumnInfo, len(headerRow))
+	numHits := make([]int, len(headerRow))
+	nonEmpty := make([]int, len(headerRow))
+	for i, h := range headerRow {
+		lbl := strings.TrimSpace(h)
+		if lbl == "" {
+			lbl = fmt.Sprintf("Column %d", i+1)
+		}
+		cols[i] = ColumnInfo{Index: i, Name: lbl}
+	}
+
+	rowOffset, rowLimit := normalizeTableWindow(opts)
+	var rows [][]string
+	var totalRows int
+	var hasMore, scanCapped bool
+
+	for {
+		if ctx.Err() != nil {
+			return Result{}, ctx.Err()
+		}
+		rec, err := r.Read()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			return Result{}, err
+		}
+		if len(rec) > len(cols) && len(cols) < maxTableCols {
+			target := len(rec)
+			if target > maxTableCols {
+				target = maxTableCols
+				colCapped = true
+			}
+			for i := len(cols); i < target; i++ {
+				cols = append(cols, ColumnInfo{Index: i, Name: fmt.Sprintf("Column %d", i+1)})
+				numHits = append(numHits, 0)
+				nonEmpty = append(nonEmpty, 0)
+			}
+		}
+		if len(rec) > maxTableCols {
+			rec = rec[:maxTableCols]
+			colCapped = true
+		}
+		if totalRows < 64 {
+			for i, v := range rec {
+				if strings.TrimSpace(v) == "" {
+					continue
+				}
+				nonEmpty[i]++
+				if isFiniteNumber(v) {
+					numHits[i]++
+				}
+			}
+		}
+		if totalRows >= rowOffset && len(rows) < rowLimit {
+			norm := make([]string, len(cols))
+			copy(norm, rec)
+			rows = append(rows, norm)
+		} else if totalRows >= rowOffset {
+			hasMore = true
+		}
+		totalRows++
+		if totalRows >= maxScanRows {
+			scanCapped = true
+			hasMore = true
+			break
+		}
+	}
+	finalizeTable(cols, rows, numHits, nonEmpty)
+	name := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
+	return Result{
+		Kind:         "table",
+		Size:         info.Size(),
+		Truncated:    hasMore || colCapped || scanCapped,
+		SourceToggle: true,
+		Outline:      []OutlineItem{{ID: "sheet-0", Title: name, Target: 0}},
+		Table: &TableData{
+			Sheets:      []SheetInfo{{Index: 0, Name: name, Rows: totalRows, Columns: len(cols)}},
+			ActiveSheet: 0,
+			Delimiter:   string(delim),
+			Columns:     cols,
+			Rows:        rows,
+			RowOffset:   rowOffset,
+			TotalRows:   totalRows,
+			HasMore:     hasMore,
+		},
+	}, nil
+}
+
+func detectCSVDelim(p string, br *bufio.Reader) rune {
+	if strings.EqualFold(filepath.Ext(p), ".tsv") {
+		return '\t'
+	}
+	peek, _ := br.Peek(4096)
+	line := string(peek)
+	if nl := strings.IndexByte(line, '\n'); nl >= 0 {
+		line = line[:nl]
+	}
+	counts := map[rune]int{',': 0, ';': 0, '\t': 0}
+	inQ := false
+	for _, r := range line {
+		if r == '"' {
+			inQ = !inQ
+			continue
+		}
+		if !inQ {
+			if _, ok := counts[r]; ok {
+				counts[r]++
+			}
+		}
+	}
+	best := ','
+	bestN := counts[',']
+	for _, c := range []rune{'\t', ';'} {
+		if counts[c] > bestN {
+			best = c
+			bestN = counts[c]
+		}
+	}
+	return best
+}
+
+func inspectXLSX(ctx context.Context, p string, opts Options) (Result, error) {
+	sz, err := openSafeZip(p, maxZipUncomp)
+	if err != nil {
+		return Result{}, err
+	}
+	defer sz.Close()
+
+	wbXML, err := sz.ReadXML("xl/workbook.xml")
+	if err != nil {
+		return Result{}, fmt.Errorf("missing xl/workbook.xml: %w", err)
+	}
+	rels := parseRels(sz, "xl/_rels/workbook.xml.rels")
+	dec, err := newSafeXMLDecoder(wbXML)
+	if err != nil {
+		return Result{}, err
+	}
+	type sheetDef struct{ name, target string }
+	var defs []sheetDef
+	for {
+		tok, err := dec.Token()
+		if err != nil {
+			break
+		}
+		se, ok := tok.(xml.StartElement)
+		if !ok || se.Name.Local != "sheet" {
+			continue
+		}
+		if rel, ok := rels[xmlRelID(se)]; ok && rel.Target != "" {
+			defs = append(defs, sheetDef{name: xmlAttr(se, "name"), target: resolveZipRel("xl/workbook.xml", rel.Target)})
+		}
+	}
+	if len(defs) == 0 {
+		return Result{}, errors.New("workbook has no sheets")
+	}
+
+	active := opts.Sheet
+	if active < 0 || active >= len(defs) {
+		active = 0
+	}
+	shared := parseXLSXSharedStrings(sz)
+	sheetXML, err := sz.ReadXML(defs[active].target)
+	if err != nil {
+		return Result{}, err
+	}
+
+	rowOffset, rowLimit := normalizeTableWindow(opts)
+	cols, rows, totalRows, hasMore, colCapped, scanCapped, err := parseXLSXSheet(ctx, sheetXML, shared, rowOffset, rowLimit)
+	if err != nil {
+		return Result{}, err
+	}
+
+	sheets := make([]SheetInfo, len(defs))
+	outline := make([]OutlineItem, len(defs))
+	for i, d := range defs {
+		si := SheetInfo{Index: i, Name: d.name}
+		if i == active {
+			si.Rows = totalRows
+			si.Columns = len(cols)
+		}
+		sheets[i] = si
+		outline[i] = OutlineItem{ID: fmt.Sprintf("sheet-%d", i), Title: d.name, Target: i}
+	}
+
+	return Result{
+		Kind:      "table",
+		Size:      sz.fileSize,
+		Truncated: hasMore || colCapped || scanCapped,
+		Outline:   outline,
+		Table: &TableData{
+			Sheets:      sheets,
+			ActiveSheet: active,
+			Columns:     cols,
+			Rows:        rows,
+			RowOffset:   rowOffset,
+			TotalRows:   totalRows,
+			HasMore:     hasMore,
+		},
+	}, nil
+}
+
+func parseXLSXSharedStrings(sz *safeZip) []string {
+	data, err := sz.ReadXML("xl/sharedStrings.xml")
+	if err != nil {
+		return nil
+	}
+	dec, err := newSafeXMLDecoder(data)
+	if err != nil {
+		return nil
+	}
+	var out []string
+	for {
+		tok, err := dec.Token()
+		if err != nil {
+			break
+		}
+		se, ok := tok.(xml.StartElement)
+		if !ok || se.Name.Local != "si" {
+			continue
+		}
+		if len(out) >= maxSharedStrings {
+			break
+		}
+		var sb strings.Builder
+		depth, inT := 1, false
+		for depth > 0 {
+			t, err := dec.Token()
+			if err != nil {
+				break
+			}
+			switch v := t.(type) {
+			case xml.StartElement:
+				depth++
+				if v.Name.Local == "t" {
+					inT = true
+				}
+			case xml.CharData:
+				if inT {
+					sb.Write(v)
+				}
+			case xml.EndElement:
+				if v.Name.Local == "t" {
+					inT = false
+				}
+				depth--
+			}
+		}
+		out = append(out, sb.String())
+	}
+	return out
+}
+
+func parseXLSXSheet(ctx context.Context, data []byte, shared []string, rowOffset, rowLimit int) (
+	cols []ColumnInfo, rows [][]string, totalRows int, hasMore, colCapped, scanCapped bool, err error,
+) {
+	dec, err := newSafeXMLDecoder(data)
+	if err != nil {
+		return nil, nil, 0, false, false, false, err
+	}
+	var headerSet bool
+	var numHits, nonEmpty []int
+	ensureCols := func(n int) {
+		if n > maxTableCols {
+			n = maxTableCols
+			colCapped = true
+		}
+		for len(cols) < n {
+			idx := len(cols)
+			cols = append(cols, ColumnInfo{Index: idx, Name: fmt.Sprintf("Column %d", idx+1)})
+			numHits = append(numHits, 0)
+			nonEmpty = append(nonEmpty, 0)
+		}
+	}
+	for {
+		if ctx.Err() != nil {
+			return nil, nil, 0, false, false, false, ctx.Err()
+		}
+		tok, err := dec.Token()
+		if err != nil {
+			if err == io.EOF {
+				break
+			}
+			return nil, nil, 0, false, false, false, err
+		}
+		se, ok := tok.(xml.StartElement)
+		if !ok || se.Name.Local != "row" {
+			continue
+		}
+		vals, nCols, rCap := parseXLSXRow(dec, shared)
+		if rCap {
+			colCapped = true
+		}
+		if nCols == 0 {
+			continue
+		}
+		ensureCols(nCols)
+		if !headerSet {
+			headerSet = true
+			for i := 0; i < len(vals) && i < len(cols); i++ {
+				if lbl := strings.TrimSpace(vals[i]); lbl != "" {
+					cols[i].Name = lbl
+				}
+			}
+			continue
+		}
+		if totalRows < 64 {
+			for i := 0; i < len(vals) && i < len(cols); i++ {
+				if strings.TrimSpace(vals[i]) == "" {
+					continue
+				}
+				nonEmpty[i]++
+				if isFiniteNumber(vals[i]) {
+					numHits[i]++
+				}
+			}
+		}
+		if totalRows >= rowOffset && len(rows) < rowLimit {
+			norm := make([]string, len(cols))
+			copy(norm, vals)
+			rows = append(rows, norm)
+		} else if totalRows >= rowOffset {
+			hasMore = true
+		}
+		totalRows++
+		if totalRows >= maxScanRows {
+			scanCapped = true
+			hasMore = true
+			break
+		}
+	}
+	finalizeTable(cols, rows, numHits, nonEmpty)
+	return cols, rows, totalRows, hasMore, colCapped, scanCapped, nil
+}
+
+func parseXLSXRow(dec *xml.Decoder, shared []string) ([]string, int, bool) {
+	var vals []string
+	var capped bool
+	nextCol, depth := 0, 1
+	for depth > 0 {
+		tok, err := dec.Token()
+		if err != nil {
+			break
+		}
+		switch v := tok.(type) {
+		case xml.StartElement:
+			depth++
+			if v.Name.Local == "c" {
+				colIdx := nextCol
+				if parsed, ok := colIndexFromRef(xmlAttr(v, "r")); ok {
+					colIdx = parsed
+				}
+				nextCol = colIdx + 1
+				val := parseXLSXCell(dec, xmlAttr(v, "t"), shared)
+				depth--
+				if colIdx >= maxTableCols {
+					capped = true
+					continue
+				}
+				if colIdx >= len(vals) {
+					g := make([]string, colIdx+1)
+					copy(g, vals)
+					vals = g
+				}
+				vals[colIdx] = val
+			}
+		case xml.EndElement:
+			depth--
+		}
+	}
+	for len(vals) > 0 && vals[len(vals)-1] == "" {
+		vals = vals[:len(vals)-1]
+	}
+	return vals, len(vals), capped
+}
+
+func parseXLSXCell(dec *xml.Decoder, cellType string, shared []string) string {
+	var valBuf, inlBuf strings.Builder
+	inV, inT, depth := false, false, 1
+	for depth > 0 {
+		tok, err := dec.Token()
+		if err != nil {
+			break
+		}
+		switch v := tok.(type) {
+		case xml.StartElement:
+			depth++
+			switch v.Name.Local {
+			case "v":
+				inV = true
+			case "t":
+				inT = true
+			}
+		case xml.CharData:
+			if inV {
+				valBuf.Write(v)
+			} else if inT {
+				inlBuf.Write(v)
+			}
+		case xml.EndElement:
+			switch v.Name.Local {
+			case "v":
+				inV = false
+			case "t":
+				inT = false
+			}
+			depth--
+		}
+	}
+	switch cellType {
+	case "inlineStr":
+		return inlBuf.String()
+	case "s":
+		if idx, err := strconv.Atoi(strings.TrimSpace(valBuf.String())); err == nil && idx >= 0 && idx < len(shared) {
+			return shared[idx]
+		}
+		return ""
+	case "b":
+		if strings.TrimSpace(valBuf.String()) == "1" {
+			return "TRUE"
+		}
+		return "FALSE"
+	default:
+		return valBuf.String()
+	}
+}
+
+func colIndexFromRef(ref string) (int, bool) {
+	col, seen := 0, false
+	for i := 0; i < len(ref); i++ {
+		c := ref[i]
+		if c >= 'A' && c <= 'Z' {
+			col = col*26 + int(c-'A'+1)
+			seen = true
+		} else if c >= 'a' && c <= 'z' {
+			col = col*26 + int(c-'a'+1)
+			seen = true
+		} else {
+			break
+		}
+	}
+	return col - 1, seen
+}
+
+func inspectODS(ctx context.Context, p string, opts Options) (Result, error) {
+	sz, err := openSafeZip(p, maxZipUncomp)
+	if err != nil {
+		return Result{}, err
+	}
+	defer sz.Close()
+	contentXML, err := sz.ReadXML("content.xml")
+	if err != nil {
+		return Result{}, fmt.Errorf("missing content.xml: %w", err)
+	}
+	names, err := listODSSheets(contentXML)
+	if err != nil || len(names) == 0 {
+		return Result{}, errors.New("ODS contains no sheets")
+	}
+	active := opts.Sheet
+	if active < 0 || active >= len(names) {
+		active = 0
+	}
+	rowOffset, rowLimit := normalizeTableWindow(opts)
+	cols, rows, totalRows, hasMore, colCapped, scanCapped, err := parseODSSheet(ctx, contentXML, active, rowOffset, rowLimit)
+	if err != nil {
+		return Result{}, err
+	}
+	sheets := make([]SheetInfo, len(names))
+	outline := make([]OutlineItem, len(names))
+	for i, name := range names {
+		si := SheetInfo{Index: i, Name: name}
+		if i == active {
+			si.Rows = totalRows
+			si.Columns = len(cols)
+		}
+		sheets[i] = si
+		outline[i] = OutlineItem{ID: fmt.Sprintf("sheet-%d", i), Title: name, Target: i}
+	}
+	return Result{
+		Kind:      "table",
+		Size:      sz.fileSize,
+		Truncated: hasMore || colCapped || scanCapped,
+		Outline:   outline,
+		Table: &TableData{
+			Sheets:      sheets,
+			ActiveSheet: active,
+			Columns:     cols,
+			Rows:        rows,
+			RowOffset:   rowOffset,
+			TotalRows:   totalRows,
+			HasMore:     hasMore,
+		},
+	}, nil
+}
+
+func listODSSheets(data []byte) ([]string, error) {
+	dec, err := newSafeXMLDecoder(data)
+	if err != nil {
+		return nil, err
+	}
+	var names []string
+	for {
+		tok, err := dec.Token()
+		if err != nil {
+			if err == io.EOF {
+				break
+			}
+			return nil, err
+		}
+		se, ok := tok.(xml.StartElement)
+		if !ok || se.Name.Local != "table" {
+			continue
+		}
+		name := xmlAttr(se, "name")
+		if name == "" {
+			name = fmt.Sprintf("Sheet %d", len(names)+1)
+		}
+		names = append(names, name)
+		_ = skipElement(dec)
+	}
+	return names, nil
+}
+
+func parseODSSheet(ctx context.Context, data []byte, targetIdx, rowOffset, rowLimit int) (
+	cols []ColumnInfo, rows [][]string, totalRows int, hasMore, colCapped, scanCapped bool, err error,
+) {
+	dec, err := newSafeXMLDecoder(data)
+	if err != nil {
+		return nil, nil, 0, false, false, false, err
+	}
+	sheetIdx := -1
+	for {
+		tok, err := dec.Token()
+		if err != nil {
+			return nil, nil, 0, false, false, false, nil
+		}
+		se, ok := tok.(xml.StartElement)
+		if !ok || se.Name.Local != "table" {
+			continue
+		}
+		sheetIdx++
+		if sheetIdx != targetIdx {
+			_ = skipElement(dec)
+			continue
+		}
+		break
+	}
+	var headerSet bool
+	var numHits, nonEmpty []int
+	ensureCols := func(n int) {
+		if n > maxTableCols {
+			n = maxTableCols
+			colCapped = true
+		}
+		for len(cols) < n {
+			idx := len(cols)
+			cols = append(cols, ColumnInfo{Index: idx, Name: fmt.Sprintf("Column %d", idx+1)})
+			numHits = append(numHits, 0)
+			nonEmpty = append(nonEmpty, 0)
+		}
+	}
+	depth := 1
+	for depth > 0 && !scanCapped {
+		if ctx.Err() != nil {
+			return nil, nil, 0, false, false, false, ctx.Err()
+		}
+		tok, err := dec.Token()
+		if err != nil {
+			break
+		}
+		switch v := tok.(type) {
+		case xml.StartElement:
+			depth++
+			if v.Name.Local == "table-row" {
+				rep, _ := strconv.Atoi(xmlAttr(v, "number-rows-repeated"))
+				if rep <= 0 {
+					rep = 1
+				}
+				vals, rCap := parseODSRow(dec)
+				depth--
+				if rCap {
+					colCapped = true
+				}
+				if len(vals) == 0 {
+					continue
+				}
+				if rep > 256 {
+					rep = 256
+				}
+				ensureCols(len(vals))
+				for r := 0; r < rep; r++ {
+					if !headerSet {
+						headerSet = true
+						for i := 0; i < len(vals) && i < len(cols); i++ {
+							if lbl := strings.TrimSpace(vals[i]); lbl != "" {
+								cols[i].Name = lbl
+							}
+						}
+						continue
+					}
+					if totalRows < 64 {
+						for i := 0; i < len(vals) && i < len(cols); i++ {
+							if strings.TrimSpace(vals[i]) == "" {
+								continue
+							}
+							nonEmpty[i]++
+							if isFiniteNumber(vals[i]) {
+								numHits[i]++
+							}
+						}
+					}
+					if totalRows >= rowOffset && len(rows) < rowLimit {
+						norm := make([]string, len(cols))
+						copy(norm, vals)
+						rows = append(rows, norm)
+					} else if totalRows >= rowOffset {
+						hasMore = true
+					}
+					totalRows++
+					if totalRows >= maxScanRows {
+						scanCapped = true
+						hasMore = true
+						break
+					}
+				}
+			}
+		case xml.EndElement:
+			depth--
+		}
+	}
+	finalizeTable(cols, rows, numHits, nonEmpty)
+	return cols, rows, totalRows, hasMore, colCapped, scanCapped, nil
+}
+
+func parseODSRow(dec *xml.Decoder) ([]string, bool) {
+	var vals []string
+	var capped bool
+	depth := 1
+	for depth > 0 {
+		tok, err := dec.Token()
+		if err != nil {
+			break
+		}
+		switch v := tok.(type) {
+		case xml.StartElement:
+			depth++
+			if v.Name.Local == "table-cell" || v.Name.Local == "covered-table-cell" {
+				rep, _ := strconv.Atoi(xmlAttr(v, "number-columns-repeated"))
+				if rep <= 0 {
+					rep = 1
+				}
+				txt := parseODSCell(dec)
+				depth--
+				if txt == "" && rep > maxTableCols {
+					continue
+				}
+				for i := 0; i < rep; i++ {
+					if len(vals) >= maxTableCols {
+						capped = true
+						break
+					}
+					vals = append(vals, txt)
+				}
+			}
+		case xml.EndElement:
+			depth--
+		}
+	}
+	for len(vals) > 0 && vals[len(vals)-1] == "" {
+		vals = vals[:len(vals)-1]
+	}
+	return vals, capped
+}
+
+func parseODSCell(dec *xml.Decoder) string {
+	var parts []string
+	var cur strings.Builder
+	depth := 1
+	for depth > 0 {
+		tok, err := dec.Token()
+		if err != nil {
+			break
+		}
+		switch v := tok.(type) {
+		case xml.StartElement:
+			depth++
+		case xml.CharData:
+			cur.Write(v)
+		case xml.EndElement:
+			if v.Name.Local == "p" {
+				if s := strings.TrimSpace(cur.String()); s != "" {
+					parts = append(parts, s)
+				}
+				cur.Reset()
+			}
+			depth--
+		}
+	}
+	if s := strings.TrimSpace(cur.String()); s != "" {
+		parts = append(parts, s)
+	}
+	return strings.Join(parts, "\n")
+}
+
+func normalizeTableWindow(opts Options) (int, int) {
+	off := opts.Offset
+	if off < 0 {
+		off = 0
+	}
+	lim := opts.Limit
+	if lim <= 0 {
+		lim = defaultTableRows
+	}
+	if lim > maxTableRows {
+		lim = maxTableRows
+	}
+	return off, lim
+}
+
+func finalizeTable(cols []ColumnInfo, rows [][]string, numHits, nonEmpty []int) {
+	for i := range cols {
+		if i < len(nonEmpty) && nonEmpty[i] > 0 && numHits[i] == nonEmpty[i] {
+			cols[i].Numeric = true
+		}
+	}
+	for i := range rows {
+		if len(rows[i]) < len(cols) {
+			p := make([]string, len(cols))
+			copy(p, rows[i])
+			rows[i] = p
+		}
+	}
+}

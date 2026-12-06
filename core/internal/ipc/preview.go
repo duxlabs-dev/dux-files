@@ -15,6 +15,7 @@ import (
 	"syscall"
 	"unicode/utf8"
 
+	"github.com/duxlabs-dev/dux-files/core/internal/previewdoc"
 	"github.com/duxlabs-dev/dux-files/core/internal/wire"
 
 	"github.com/duxlabs-dev/dux-go/ipc/params"
@@ -26,15 +27,21 @@ import (
 const (
 	previewDefaultBytes = 16 * 1024
 	previewMaxBytes     = 256 * 1024
+	previewDefaultLines = 500
+	previewMaxLines     = 2000
+	previewMaxScanLines = 200000
 	imageHeaderBytes    = 4 << 20
 )
 
 type previewResult struct {
-	Text      string `json:"text"`
-	Binary    bool   `json:"binary"`
-	Truncated bool   `json:"truncated"`
-	Size      int64  `json:"size"`
-	Lines     int    `json:"lines"`
+	Text       string `json:"text"`
+	Binary     bool   `json:"binary"`
+	Truncated  bool   `json:"truncated"`
+	Size       int64  `json:"size"`
+	Lines      int    `json:"lines"`
+	LineOffset int    `json:"lineOffset,omitempty"`
+	TotalLines int    `json:"totalLines,omitempty"`
+	HasMore    bool   `json:"hasMore,omitempty"`
 }
 
 type imageSizeResult struct {
@@ -43,10 +50,34 @@ type imageSizeResult struct {
 	Format string `json:"format"`
 }
 
-func HandlePreview(_ context.Context, w *ConnWriter, req Request) {
+func HandlePreview(ctx context.Context, w *ConnWriter, req Request) {
 	path := params.StringOpt(req.Params, "path", "")
 	if !filepath.IsAbs(path) {
 		wire.RespondError(w, req.ID, wire.Invalid("path is not an absolute path"))
+		return
+	}
+	lineOffset := params.IntOpt(req.Params, "lineOffset", -1)
+	lineLimit := params.IntOpt(req.Params, "lineLimit", 0)
+	if lineOffset >= 0 || lineLimit > 0 {
+		if lineOffset < 0 {
+			lineOffset = 0
+		}
+		if lineLimit <= 0 {
+			lineLimit = previewDefaultLines
+		}
+		if lineLimit > previewMaxLines {
+			lineLimit = previewMaxLines
+		}
+		limit := params.IntOpt(req.Params, "maxBytes", previewMaxBytes)
+		if limit <= 0 || limit > previewMaxBytes {
+			limit = previewMaxBytes
+		}
+		result, err := readPreviewPage(ctx, path, lineOffset, lineLimit, limit)
+		if err != nil {
+			w.RespondError(req.ID, err.Error())
+			return
+		}
+		w.Respond(req.ID, result)
 		return
 	}
 	limit := params.IntOpt(req.Params, "maxBytes", 0)
@@ -57,6 +88,27 @@ func HandlePreview(_ context.Context, w *ConnWriter, req Request) {
 		limit = previewMaxBytes
 	}
 	result, err := readPreview(path, limit)
+	if err != nil {
+		w.RespondError(req.ID, err.Error())
+		return
+	}
+	w.Respond(req.ID, result)
+}
+
+func HandlePreviewRich(ctx context.Context, w *ConnWriter, req Request) {
+	path := params.StringOpt(req.Params, "path", "")
+	if !filepath.IsAbs(path) {
+		wire.RespondError(w, req.ID, wire.Invalid("path is not an absolute path"))
+		return
+	}
+	mime := params.StringOpt(req.Params, "mime", "")
+	opts := previewdoc.Options{
+		Sheet:  params.IntOpt(req.Params, "sheet", 0),
+		Page:   params.IntOpt(req.Params, "page", 0),
+		Offset: params.IntOpt(req.Params, "offset", 0),
+		Limit:  params.IntOpt(req.Params, "limit", 0),
+	}
+	result, err := previewdoc.Inspect(ctx, path, mime, opts)
 	if err != nil {
 		w.RespondError(req.ID, err.Error())
 		return
@@ -157,4 +209,86 @@ func trimPartialRune(data []byte) []byte {
 		}
 	}
 	return data
+}
+
+func readPreviewPage(ctx context.Context, path string, lineOffset, lineLimit, maxBytes int) (previewResult, error) {
+	file, info, err := openRegular(path)
+	if err != nil {
+		return previewResult{}, err
+	}
+	defer file.Close()
+
+	sniff := make([]byte, 8*1024)
+	sn, err := io.ReadFull(file, sniff)
+	if err != nil && !errors.Is(err, io.EOF) && !errors.Is(err, io.ErrUnexpectedEOF) {
+		return previewResult{}, err
+	}
+	sniff = trimPartialRune(sniff[:sn])
+	if bytes.IndexByte(sniff, 0) >= 0 || !utf8.Valid(sniff) {
+		return previewResult{Size: info.Size(), Binary: true}, nil
+	}
+	if _, err := file.Seek(0, io.SeekStart); err != nil {
+		return previewResult{}, err
+	}
+
+	reader := bufio.NewReaderSize(file, 32*1024)
+	var (
+		totalLines int
+		lineCount  int
+		buf        bytes.Buffer
+		pageCapped bool
+		hasMore    bool
+	)
+	for {
+		if ctx.Err() != nil {
+			return previewResult{}, ctx.Err()
+		}
+		raw, readErr := reader.ReadBytes('\n')
+		if len(raw) == 0 && errors.Is(readErr, io.EOF) {
+			break
+		}
+		if readErr != nil && !errors.Is(readErr, io.EOF) {
+			return previewResult{}, readErr
+		}
+		idx := totalLines
+		totalLines++
+
+		if idx >= lineOffset && lineCount < lineLimit && !pageCapped {
+			if buf.Len()+len(raw) > maxBytes && lineCount > 0 {
+				pageCapped = true
+				hasMore = true
+			} else {
+				chunk := raw
+				if len(chunk) > maxBytes {
+					chunk = trimPartialRune(chunk[:maxBytes])
+					pageCapped = true
+					hasMore = true
+				}
+				buf.Write(chunk)
+				lineCount++
+			}
+		} else if idx >= lineOffset {
+			hasMore = true
+		}
+
+		if totalLines >= previewMaxScanLines {
+			if !errors.Is(readErr, io.EOF) {
+				hasMore = true
+			}
+			break
+		}
+		if errors.Is(readErr, io.EOF) {
+			break
+		}
+	}
+
+	return previewResult{
+		Text:       buf.String(),
+		Size:       info.Size(),
+		Lines:      lineCount,
+		LineOffset: lineOffset,
+		TotalLines: totalLines,
+		Truncated:  hasMore || pageCapped || lineOffset > 0,
+		HasMore:    hasMore,
+	}, nil
 }
