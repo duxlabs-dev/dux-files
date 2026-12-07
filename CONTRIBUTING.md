@@ -40,7 +40,7 @@ DFILES_ENABLE_HOTRELOAD=1 core/bin/dfiles run -c quickshell
 2. `libdux-qt-base.so.0` next to `dfiles`, or in `../lib/dfiles/` relative to it
 3. the system library dirs (`LD_LIBRARY_PATH`, `ld.so.conf`, `/usr/lib64`, `/usr/lib`, `/lib64`, `/lib`, `/usr/local/lib64`, `/usr/local/lib`)
 
-Without one, `dfiles run` refuses to start. `dfiles run --qs-child`, or `DFILES_QS_CHILD=1`, runs the UI on upstream `qs` from `PATH` instead. That path is unsupported: fork-only features degrade to warnings.
+Without one, `dfiles run` refuses to start.
 
 To build and install the library from the submodule:
 

@@ -92,6 +92,7 @@ FloatingWindow {
     readonly property bool textEditing: surface.focusItem instanceof TextInput || surface.focusItem instanceof TextEdit
     readonly property bool dialogOpen: overwriteDialog.visible || connectDialog.visible || unlockDialog.visible || conflictDialog.visible || errorDialog.visible || credentialDialog.visible || paneActions.trashDialogOpen
 
+    appId: "dev.duxlabs.files.chooser"
     title: (request?.title ?? "") !== "" ? request.title : defaultTitle
     implicitWidth: WindowFit.width(window, FileBrowserMetrics.pickerWidth)
     implicitHeight: WindowFit.height(window, FileBrowserMetrics.pickerHeight)
@@ -108,11 +109,7 @@ FloatingWindow {
         blurWidth: window.width
         blurHeight: window.height
     }
-    Component.onCompleted: {
-        if ("appId" in window)
-            window.appId = "dev.duxlabs.files.chooser";
-        start();
-    }
+    Component.onCompleted: start()
     Component.onDestruction: FileOpsService.forget(opScope)
 
     function start() {

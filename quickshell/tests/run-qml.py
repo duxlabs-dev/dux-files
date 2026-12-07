@@ -18,6 +18,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -36,13 +37,11 @@ host_display_vars = ("WAYLAND_DISPLAY", "DISPLAY", "DBUS_SESSION_BUS_ADDRESS")
 
 
 def quickshell():
-    override = os.environ.get("QS")
-    candidates = [override] if override else ["qs", "quickshell"]
-    for candidate in candidates:
-        executable = shutil.which(candidate)
-        if executable:
-            return executable
-    raise SystemExit("quickshell is required; set QS to its path")
+    command = shlex.split(os.environ.get("QS", "dfiles qs"))
+    executable = shutil.which(command[0])
+    if not executable:
+        raise SystemExit("dfiles is required to run dux-qt-base; set QS to a command that runs it")
+    return [executable, *command[1:]]
 
 
 def start(command, cwd, env=None):
@@ -109,7 +108,7 @@ def run_fixture(fixture, qs):
         root = Path(tmp)
         harness = scratch_root(root, fixture)
         env = isolated_env(root)
-        process, error = start([qs, "-p", str(harness)], root, env)
+        process, error = start([*qs, "-p", str(harness)], root, env)
         if process is None:
             return fixture.stem, False, time.monotonic() - started, error
         output, timed_out = communicate(process, fixture_timeout)
