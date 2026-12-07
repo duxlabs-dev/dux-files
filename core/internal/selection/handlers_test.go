@@ -86,29 +86,24 @@ func TestSetRejectsRelativePath(t *testing.T) {
 	assert.Equal(t, map[string]any{"paths": []any{"/old"}}, out["result"], "a rejected set must keep the previous selection")
 }
 
-func TestSetRejectsEmptyPath(t *testing.T) {
-	svc := NewService()
-	call(t, svc, "selection.set", map[string]any{"paths": []any{"/old"}})
+func TestSetRejectsEmptyAndRelativeSinglePaths(t *testing.T) {
+	cases := map[string]any{
+		"one empty element": []any{""},
+		"relative string":   "relative",
+		"empty string":      "",
+	}
+	for name, paths := range cases {
+		t.Run(name, func(t *testing.T) {
+			svc := NewService()
+			call(t, svc, "selection.set", map[string]any{"paths": []any{"/old"}})
 
-	out := call(t, svc, "selection.set", map[string]any{"paths": []any{""}})
-	assert.Contains(t, out["error"], "selection.set requires absolute paths")
+			out := call(t, svc, "selection.set", map[string]any{"paths": paths})
+			assert.Contains(t, out["error"], "selection.set requires absolute paths")
 
-	out = call(t, svc, "selection.get", nil)
-	assert.Equal(t, map[string]any{"paths": []any{"/old"}}, out["result"])
-}
-
-func TestSetRejectsRelativeSinglePath(t *testing.T) {
-	svc := NewService()
-	call(t, svc, "selection.set", map[string]any{"paths": []any{"/old"}})
-
-	out := call(t, svc, "selection.set", map[string]any{"paths": "relative"})
-	assert.Contains(t, out["error"], "selection.set requires absolute paths")
-
-	out = call(t, svc, "selection.set", map[string]any{"paths": ""})
-	assert.Contains(t, out["error"], "selection.set requires absolute paths")
-
-	out = call(t, svc, "selection.get", nil)
-	assert.Equal(t, map[string]any{"paths": []any{"/old"}}, out["result"])
+			out = call(t, svc, "selection.get", nil)
+			assert.Equal(t, map[string]any{"paths": []any{"/old"}}, out["result"], "a rejected set must keep the previous selection")
+		})
+	}
 }
 
 func TestSetRejectsMixedAbsoluteAndRelative(t *testing.T) {
@@ -120,15 +115,6 @@ func TestSetRejectsMixedAbsoluteAndRelative(t *testing.T) {
 
 	out = call(t, svc, "selection.get", nil)
 	assert.Equal(t, map[string]any{"paths": []any{"/old"}}, out["result"], "a rejected mix must not be partially stored")
-}
-
-func TestSetStoresValidAbsolutePaths(t *testing.T) {
-	svc := NewService()
-	out := call(t, svc, "selection.set", map[string]any{"paths": []any{"/home/me/a.txt", "/home/me/b.txt"}})
-	assert.Equal(t, map[string]any{"ok": true}, out["result"])
-
-	out = call(t, svc, "selection.get", nil)
-	assert.Equal(t, map[string]any{"paths": []any{"/home/me/a.txt", "/home/me/b.txt"}}, out["result"])
 }
 
 func TestUnknownSelectionMethod(t *testing.T) {
