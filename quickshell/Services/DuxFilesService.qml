@@ -231,6 +231,12 @@ Singleton {
         });
     }
 
+    function reportSelection(paths) {
+        call("selection.set", {
+            "paths": paths || []
+        });
+    }
+
     function unwrap(response) {
         if (!response.error)
             return response.result || {};

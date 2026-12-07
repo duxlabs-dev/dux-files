@@ -26,6 +26,7 @@ FloatingWindow {
     property bool showHidden: SessionData.lastUsed("showHidden", SettingsData.showHidden)
     property bool previewOpen: SessionData.lastUsed("previewOpen", true)
     property bool overviewOpen: false
+    property var pushedSelection: null
 
     readonly property string opScope: "window" + windowId
     readonly property var cutSet: {
@@ -62,7 +63,11 @@ FloatingWindow {
     }
     readonly property bool previewExpandable: preview.supports(previewTarget)
 
-    Component.onDestruction: FileOpsService.forget(opScope)
+    Component.onDestruction: {
+        FileOpsService.forget(opScope);
+        if (WindowService.count === 0)
+            DuxFilesService.reportSelection([]);
+    }
 
     title: tabManager.folderTitle(currentPath)
     implicitWidth: WindowFit.width(window, SessionData.windowWidth)
@@ -92,6 +97,13 @@ FloatingWindow {
             SessionData.windowHeight = height;
     }
 
+    onLastActiveChanged: {
+        if (lastActive)
+            pushSelection(true);
+    }
+
+    onActivePaneChanged: pushSelection()
+
     Component.onCompleted: {
         keepOwnBrowsing();
         const initial = WindowService.takePendingLocations(windowId);
@@ -109,6 +121,7 @@ FloatingWindow {
         primaryPane.focusBody();
         if (initial.length > 0)
             openLocations(initial, true);
+        pushSelection(true);
     }
 
     function claimToplevel() {
@@ -285,6 +298,40 @@ FloatingWindow {
         return selectedEntries()[0] ?? null;
     }
 
+    function absoluteSelection() {
+        const paths = [];
+        const pane = window.activePane;
+        if (!pane || !pane.selection)
+            return paths;
+        for (const path of pane.selection.paths) {
+            if (typeof path === "string" && path.startsWith("/"))
+                paths.push(path);
+        }
+        return paths;
+    }
+
+    function sameSelection(a, b) {
+        if (b === null || a.length !== b.length)
+            return false;
+        for (let i = 0; i < a.length; i++) {
+            if (a[i] !== b[i])
+                return false;
+        }
+        return true;
+    }
+
+    // Push only the active window's active-pane selection to the daemon's
+    // single cache; force skips the content check (window focus or reconnect).
+    function pushSelection(force) {
+        if (!window.lastActive)
+            return;
+        const paths = absoluteSelection();
+        if (!force && sameSelection(paths, window.pushedSelection))
+            return;
+        window.pushedSelection = paths;
+        DuxFilesService.reportSelection(paths);
+    }
+
     function editorContains(position) {
         const inTopbar = topbar.mapFromItem(surface, position.x, position.y);
         if (topbar.searchFocused && topbar.searchContains(inTopbar.x, inTopbar.y))
@@ -373,6 +420,34 @@ FloatingWindow {
 
         function onMountsRemoved(paths) {
             tabManager.closeMounts(paths);
+        }
+    }
+
+    Connections {
+        target: window.activePane?.selection
+
+        function onPathsChanged() {
+            window.pushSelection();
+        }
+    }
+
+    Connections {
+        target: window.activePane
+
+        function onSelectionChanged() {
+            window.pushSelection();
+        }
+    }
+
+    Connections {
+        target: DuxFilesService
+
+        function onConnectedChanged() {
+            if (!DuxFilesService.connected) {
+                window.pushedSelection = null;
+                return;
+            }
+            window.pushSelection(true);
         }
     }
 
