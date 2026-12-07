@@ -63,11 +63,7 @@ FloatingWindow {
     }
     readonly property bool previewExpandable: preview.supports(previewTarget)
 
-    Component.onDestruction: {
-        FileOpsService.forget(opScope);
-        if (WindowService.count === 0)
-            DuxFilesService.reportSelection([]);
-    }
+    Component.onDestruction: FileOpsService.forget(opScope)
 
     title: tabManager.folderTitle(currentPath)
     implicitWidth: WindowFit.width(window, SessionData.windowWidth)
