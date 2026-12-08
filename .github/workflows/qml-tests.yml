@@ -58,6 +58,8 @@ jobs:
           tar -C / --zstd -xf /tmp/dux-qt-base.tar.zst
 
       - name: Build dfiles for the fixtures
+        env:
+          GOFLAGS: "-buildvcs=false"
         run: |
           make -C core sync-shell
           make -C core build
