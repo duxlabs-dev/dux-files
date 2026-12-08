@@ -64,7 +64,7 @@ jobs:
           make -C core sync-shell
           make -C core build
           install -Dm755 core/bin/dfiles /usr/local/bin/dfiles
-          dfiles --version
+          dfiles version
 
       - name: Run QML pre-commit hook
         uses: j178/prek-action@v2
