@@ -60,8 +60,13 @@ Rectangle {
         id: selectionModel
     }
 
+    HoverHandler {
+        id: rootPaneHover
+    }
+
     MouseArea {
         anchors.fill: parent
+        enabled: rootPaneHover.hovered
         onPressed: mouse => {
             const point = mapToItem(viewBody, mouse.x, mouse.y);
             viewBody.beginBand(point.x, point.y, mouse.modifiers);
@@ -250,6 +255,7 @@ Rectangle {
     TapHandler {
         enabled: view.navigable
         acceptedButtons: Qt.BackButton | Qt.ForwardButton
+        acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
         onTapped: (point, button) => {
             view.host.focusRequested();
             if (button === Qt.BackButton) {
