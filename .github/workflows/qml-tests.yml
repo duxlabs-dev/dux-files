@@ -36,7 +36,7 @@ jobs:
       - name: Install test dependencies
         run: |
           pacman-key --init
-          pacman -Syu --noconfirm --needed git make nodejs python quickshell qt6-declarative qt6-webengine
+          pacman -Syu --noconfirm --needed git make nodejs python quickshell qt6-declarative qt6-webengine go zstd
 
       - name: Record runtime versions
         run: pacman -Q quickshell qt6-declarative qt6-webengine nodejs
@@ -46,6 +46,23 @@ jobs:
         with:
           submodules: recursive
           persist-credentials: false
+
+      # quickshell/tests/run-qml.py runs the fixtures through `dfiles qs`
+      # (the dux-qt-base runtime), not the upstream quickshell binary.
+      # The tarball asset pins the Qt minor it was built against; keep it in
+      # sync with the dux-qt-base submodule and Arch's Qt.
+      - name: Install dux-qt-base runtime
+        run: |
+          curl -fsSL -o /tmp/dux-qt-base.tar.zst \
+            https://github.com/duxlabs-dev/dux-qt-base/releases/download/v0.4.75/dux-qt-base-0.4.75-qt6.12.1-x86_64.tar.zst
+          tar -C / --zstd -xf /tmp/dux-qt-base.tar.zst
+
+      - name: Build dfiles for the fixtures
+        run: |
+          make -C core sync-shell
+          make -C core build
+          install -Dm755 core/bin/dfiles /usr/local/bin/dfiles
+          dfiles --version
 
       - name: Run QML pre-commit hook
         uses: j178/prek-action@v2
