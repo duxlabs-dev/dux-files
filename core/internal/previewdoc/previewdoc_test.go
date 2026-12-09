@@ -128,3 +128,82 @@ func TestPPTXSlidesAndDOCXSecurity(t *testing.T) {
 	require.Error(t, err)
 	assert.True(t, strings.Contains(err.Error(), "DTD"))
 }
+
+func TestXLSXOverflowingColumnRefDoesNotPanic(t *testing.T) {
+	xlsxPath := writeZip(t, "wide.xlsx", map[string][]byte{
+		"xl/workbook.xml":            []byte(`<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>`),
+		"xl/_rels/workbook.xml.rels": []byte(`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>`),
+		"xl/worksheets/sheet1.xml":   []byte(`<?xml version="1.0"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData><row r="1"><c r="A1" t="inlineStr"><is><t>ok</t></is></c><c r="ZZZZZZZZZZZZZZZZZZZZ1" t="inlineStr"><is><t>far</t></is></c></row></sheetData></worksheet>`),
+	})
+	res, err := Inspect(context.Background(), xlsxPath, "", Options{})
+	require.NoError(t, err)
+	require.Len(t, res.Table.Columns, 1)
+	assert.Equal(t, "ok", res.Table.Columns[0].Name)
+}
+
+func TestColIndexFromRefClampsHugeRefs(t *testing.T) {
+	idx, ok := colIndexFromRef("ZZZZZZZZZZZZZZZZZZZZ1")
+	assert.True(t, ok)
+	assert.GreaterOrEqual(t, idx, maxTableCols)
+	idx, ok = colIndexFromRef("C7")
+	assert.True(t, ok)
+	assert.Equal(t, 2, idx)
+}
+
+func TestHTMLKeepsTextOutsideBlockTags(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "loose.html")
+	raw := `<html><body>Intro <b>bold</b><br>second line<div>in div <a href="https://example.com">link</a></div><span>in span</span><p>para</p>tail</body></html>`
+	require.NoError(t, os.WriteFile(p, []byte(raw), 0o644))
+
+	res, err := Inspect(context.Background(), p, "text/html", Options{})
+	require.NoError(t, err)
+	var texts []string
+	for _, b := range res.Blocks {
+		texts = append(texts, strings.TrimSpace(runsPlainText(b.Runs)))
+	}
+	assert.Equal(t, []string{"Intro bold\nsecond line", "in div link", "in span", "para", "tail"}, texts)
+}
+
+func TestDOCXLastRenderedPageBreakIsIgnored(t *testing.T) {
+	const w = `xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"`
+	doc := `<?xml version="1.0"?><w:document ` + w + `><w:body>` +
+		`<w:p><w:r><w:t>one</w:t></w:r></w:p>` +
+		`<w:p><w:r><w:br w:type="page"/></w:r><w:r><w:lastRenderedPageBreak/><w:t>two</w:t></w:r></w:p>` +
+		`</w:body></w:document>`
+	p := writeZip(t, "pages.docx", map[string][]byte{"word/document.xml": []byte(doc)})
+	res, err := Inspect(context.Background(), p, "", Options{})
+	require.NoError(t, err)
+	breaks := 0
+	for _, b := range res.Blocks {
+		if b.Type == "page_break" {
+			breaks++
+		}
+	}
+	assert.Equal(t, 1, breaks)
+}
+
+func TestExtractEmbeddedImageUsesPrivateContentKeyedDir(t *testing.T) {
+	runtime := t.TempDir()
+	t.Setenv("XDG_RUNTIME_DIR", runtime)
+
+	a, err := extractEmbeddedImage("/docs/a.docx", "media/img.png", []byte("one"))
+	require.NoError(t, err)
+	b, err := extractEmbeddedImage("/docs/b.docx", "media/img.png", []byte("one"))
+	require.NoError(t, err)
+	c, err := extractEmbeddedImage("/docs/a.docx", "media/img.png", []byte("two"))
+	require.NoError(t, err)
+	assert.Equal(t, a, b)
+	assert.NotEqual(t, a, c)
+	assert.True(t, strings.HasPrefix(a, runtime))
+}
+
+func TestExtractEmbeddedImageRejectsSharedCacheDir(t *testing.T) {
+	runtime := t.TempDir()
+	t.Setenv("XDG_RUNTIME_DIR", runtime)
+	dir := filepath.Join(runtime, "dfiles-preview-assets")
+	require.NoError(t, os.Mkdir(dir, 0o755))
+	require.NoError(t, os.Chmod(dir, 0o755))
+
+	_, err := extractEmbeddedImage("/docs/a.docx", "media/img.png", []byte("one"))
+	assert.Error(t, err)
+}

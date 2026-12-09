@@ -427,8 +427,6 @@ func (p *docxParser) parseRun(dec *xml.Decoder, href string) (Run, bool, *Block)
 				} else {
 					sb.WriteByte('\n')
 				}
-			case "lastRenderedPageBreak":
-				pb = true
 			case "blip":
 				if rid := xmlAttr(v, "embed"); rid != "" && img == nil {
 					img = p.extractImgRel(rid)

@@ -157,8 +157,52 @@ func (w *htmlWalker) walk(n *xhtml.Node, depth int) {
 			return
 		}
 	}
-	for c := n.FirstChild; c != nil; c = c.NextSibling {
-		w.walk(c, depth+1)
+	if n.Type != xhtml.ElementNode {
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			w.walk(c, depth+1)
+		}
+		return
+	}
+	w.walkMixed(n, depth)
+}
+
+var htmlInlineTags = map[string]bool{
+	"a": true, "span": true, "b": true, "strong": true, "i": true, "em": true,
+	"u": true, "ins": true, "del": true, "s": true, "code": true, "kbd": true,
+	"samp": true, "br": true, "small": true, "sub": true, "sup": true,
+	"mark": true, "abbr": true, "cite": true, "q": true, "label": true,
+	"font": true, "big": true, "tt": true, "var": true, "time": true, "img": true,
+}
+
+func isInlineNode(c *xhtml.Node) bool {
+	switch c.Type {
+	case xhtml.TextNode:
+		return true
+	case xhtml.ElementNode:
+		return htmlInlineTags[strings.ToLower(c.Data)]
+	}
+	return false
+}
+
+func (w *htmlWalker) walkMixed(n *xhtml.Node, depth int) {
+	c := n.FirstChild
+	for c != nil {
+		if !isInlineNode(c) {
+			w.walk(c, depth+1)
+			c = c.NextSibling
+			continue
+		}
+		var imgs []Block
+		var runs []Run
+		for ; c != nil && isInlineNode(c); c = c.NextSibling {
+			runs = append(runs, w.collectNode(c, htmlInline{}, depth+1, &imgs)...)
+		}
+		if strings.TrimSpace(runsPlainText(runs)) != "" {
+			w.addBlock(Block{Type: "paragraph", Runs: runs})
+		}
+		for _, img := range imgs {
+			w.addBlock(img)
+		}
 	}
 }
 
@@ -173,52 +217,58 @@ func (w *htmlWalker) collectInline(n *xhtml.Node, st htmlInline, depth int, imgs
 		return runs
 	}
 	for c := n.FirstChild; c != nil; c = c.NextSibling {
-		switch c.Type {
-		case xhtml.TextNode:
-			if v := collapseWS(c.Data); v != "" {
-				runs = append(runs, Run{Text: v, Bold: st.bold, Italic: st.italic, Underline: st.underline, Strike: st.strike, Code: st.code, Href: st.href})
-			}
-		case xhtml.ElementNode:
-			tag := strings.ToLower(c.Data)
-			if htmlOmittedTags[tag] {
-				w.omittedActive++
-				continue
-			}
-			next := st
-			switch tag {
-			case "strong", "b":
-				next.bold = true
-			case "em", "i":
-				next.italic = true
-			case "u", "ins":
-				next.underline = true
-			case "del", "s":
-				next.strike = true
-			case "code", "kbd", "samp":
-				next.code = true
-			case "a":
-				next.href = sanitizeHref(htmlAttr(c, "href"))
-			case "br":
-				runs = append(runs, Run{Text: "\n"})
-				continue
-			case "img":
-				src := htmlAttr(c, "src")
-				alt := strings.TrimSpace(htmlAttr(c, "alt"))
-				resolved, dec := resolveLocalAsset(w.docDir, src)
-				if dec == assetAllowed && imgs != nil {
-					*imgs = append(*imgs, Block{Type: "image", Src: resolved, Alt: alt})
-				} else {
-					if dec == assetBlockedRemote {
-						w.remoteImages++
-					}
-					if alt != "" {
-						runs = append(runs, Run{Text: "[" + alt + "]", Italic: true})
-					}
-				}
-				continue
-			}
-			runs = append(runs, w.collectInline(c, next, depth+1, imgs)...)
+		runs = append(runs, w.collectNode(c, st, depth, imgs)...)
+	}
+	return runs
+}
+
+func (w *htmlWalker) collectNode(c *xhtml.Node, st htmlInline, depth int, imgs *[]Block) []Run {
+	var runs []Run
+	switch c.Type {
+	case xhtml.TextNode:
+		if v := collapseWS(c.Data); v != "" {
+			runs = append(runs, Run{Text: v, Bold: st.bold, Italic: st.italic, Underline: st.underline, Strike: st.strike, Code: st.code, Href: st.href})
 		}
+	case xhtml.ElementNode:
+		tag := strings.ToLower(c.Data)
+		if htmlOmittedTags[tag] {
+			w.omittedActive++
+			return runs
+		}
+		next := st
+		switch tag {
+		case "strong", "b":
+			next.bold = true
+		case "em", "i":
+			next.italic = true
+		case "u", "ins":
+			next.underline = true
+		case "del", "s":
+			next.strike = true
+		case "code", "kbd", "samp":
+			next.code = true
+		case "a":
+			next.href = sanitizeHref(htmlAttr(c, "href"))
+		case "br":
+			runs = append(runs, Run{Text: "\n"})
+			return runs
+		case "img":
+			src := htmlAttr(c, "src")
+			alt := strings.TrimSpace(htmlAttr(c, "alt"))
+			resolved, dec := resolveLocalAsset(w.docDir, src)
+			if dec == assetAllowed && imgs != nil {
+				*imgs = append(*imgs, Block{Type: "image", Src: resolved, Alt: alt})
+			} else {
+				if dec == assetBlockedRemote {
+					w.remoteImages++
+				}
+				if alt != "" {
+					runs = append(runs, Run{Text: "[" + alt + "]", Italic: true})
+				}
+			}
+			return runs
+		}
+		runs = append(runs, w.collectInline(c, next, depth+1, imgs)...)
 	}
 	return runs
 }
