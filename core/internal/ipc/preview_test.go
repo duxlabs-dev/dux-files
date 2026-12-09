@@ -1,6 +1,7 @@
 package ipc
 
 import (
+	"context"
 	"image"
 	"image/gif"
 	"image/jpeg"
@@ -137,4 +138,30 @@ func TestPreviewPagedAndRichIPC(t *testing.T) {
 	rich := richOut["result"].(map[string]any)
 	assert.Equal(t, "document", rich["kind"])
 	assert.Equal(t, true, rich["sourceToggle"])
+}
+
+func TestPreviewPageHugeSingleLineIsBounded(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "min.js")
+	require.NoError(t, os.WriteFile(path, []byte(strings.Repeat("x", previewMaxScanBytes+4096)), 0o644))
+
+	res, err := readPreviewPage(context.Background(), path, 0, 10, 1024)
+	require.NoError(t, err)
+	assert.Len(t, res.Text, 1024)
+	assert.Equal(t, 1, res.Lines)
+	assert.True(t, res.HasMore)
+}
+
+func TestPreviewPageNoMoreAfterScanLineCap(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "long.log")
+	require.NoError(t, os.WriteFile(path, []byte(strings.Repeat("\n", previewMaxScanLines+50)), 0o644))
+
+	res, err := readPreviewPage(context.Background(), path, previewMaxScanLines, 10, 1024)
+	require.NoError(t, err)
+	assert.Equal(t, 0, res.Lines)
+	assert.False(t, res.HasMore)
+
+	res, err = readPreviewPage(context.Background(), path, previewMaxScanLines-5, 10, 1024)
+	require.NoError(t, err)
+	assert.Equal(t, 5, res.Lines)
+	assert.False(t, res.HasMore)
 }

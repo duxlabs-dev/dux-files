@@ -15,8 +15,20 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"syscall"
+	"time"
 	"unicode"
+)
+
+const (
+	assetMaxAge     = 24 * time.Hour
+	assetPruneEvery = 10 * time.Minute
+)
+
+var (
+	assetPruneMu   sync.Mutex
+	assetLastPrune time.Time
 )
 
 const (
@@ -290,18 +302,86 @@ func extractEmbeddedImage(docPath, innerName string, data []byte) (string, error
 	default:
 		return "", fmt.Errorf("unsupported image extension %q", ext)
 	}
-	dir := filepath.Join(os.TempDir(), "dfiles-preview-assets", shortHash(docPath))
-	if err := os.MkdirAll(dir, 0o700); err != nil {
+	dir, err := assetCacheDir()
+	if err != nil {
 		return "", err
 	}
-	outPath := filepath.Join(dir, shortHash(innerName+":"+strconv.Itoa(len(data)))+ext)
-	if info, err := os.Stat(outPath); err == nil && info.Size() == int64(len(data)) {
+	sum := sha256.Sum256(data)
+	outPath := filepath.Join(dir, hex.EncodeToString(sum[:16])+ext)
+	if info, err := os.Lstat(outPath); err == nil && info.Mode().IsRegular() && info.Size() == int64(len(data)) {
+		now := time.Now()
+		_ = os.Chtimes(outPath, now, now)
 		return outPath, nil
 	}
-	if err := os.WriteFile(outPath, data, 0o600); err != nil {
+	tmp, err := os.CreateTemp(dir, ".tmp-*")
+	if err != nil {
 		return "", err
 	}
+	_, werr := tmp.Write(data)
+	cerr := tmp.Close()
+	if err := errors.Join(werr, cerr); err != nil {
+		_ = os.Remove(tmp.Name())
+		return "", err
+	}
+	if err := os.Rename(tmp.Name(), outPath); err != nil {
+		_ = os.Remove(tmp.Name())
+		return "", err
+	}
+	pruneAssetCache(dir)
 	return outPath, nil
+}
+
+func assetCacheDir() (string, error) {
+	base := os.Getenv("XDG_RUNTIME_DIR")
+	if base == "" {
+		cache, err := os.UserCacheDir()
+		if err != nil {
+			return "", err
+		}
+		base = filepath.Join(cache, "dfiles")
+		if err := os.MkdirAll(base, 0o700); err != nil {
+			return "", err
+		}
+	}
+	dir := filepath.Join(base, "dfiles-preview-assets")
+	if err := os.Mkdir(dir, 0o700); err != nil && !errors.Is(err, os.ErrExist) {
+		return "", err
+	}
+	info, err := os.Lstat(dir)
+	if err != nil {
+		return "", err
+	}
+	st, ok := info.Sys().(*syscall.Stat_t)
+	switch {
+	case !info.IsDir():
+		return "", errors.New("asset cache is not a directory")
+	case !ok || int(st.Uid) != os.Getuid():
+		return "", errors.New("asset cache is owned by another user")
+	case info.Mode().Perm()&0o077 != 0:
+		return "", errors.New("asset cache is accessible by others")
+	}
+	return dir, nil
+}
+
+func pruneAssetCache(dir string) {
+	assetPruneMu.Lock()
+	defer assetPruneMu.Unlock()
+	if time.Since(assetLastPrune) < assetPruneEvery {
+		return
+	}
+	assetLastPrune = time.Now()
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return
+	}
+	cutoff := time.Now().Add(-assetMaxAge)
+	for _, e := range entries {
+		info, err := e.Info()
+		if err != nil || info.ModTime().After(cutoff) {
+			continue
+		}
+		_ = os.Remove(filepath.Join(dir, e.Name()))
+	}
 }
 
 func normalizeZipPath(p string) string {
@@ -324,11 +404,6 @@ func resolveZipRel(baseMember, target string) string {
 		return normalizeZipPath(target)
 	}
 	return normalizeZipPath(path.Join(dir, target))
-}
-
-func shortHash(s string) string {
-	sum := sha256.Sum256([]byte(s))
-	return hex.EncodeToString(sum[:8])
 }
 
 func runsPlainText(runs []Run) string {

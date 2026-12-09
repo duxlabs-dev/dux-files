@@ -408,6 +408,9 @@ func parseXLSXRow(dec *xml.Decoder, shared []string) ([]string, int, bool) {
 				nextCol = colIdx + 1
 				val := parseXLSXCell(dec, xmlAttr(v, "t"), shared)
 				depth--
+				if colIdx < 0 {
+					continue
+				}
 				if colIdx >= maxTableCols {
 					capped = true
 					continue
@@ -492,6 +495,9 @@ func colIndexFromRef(ref string) (int, bool) {
 			seen = true
 		} else {
 			break
+		}
+		if col > maxTableCols {
+			col = maxTableCols + 1
 		}
 	}
 	return col - 1, seen

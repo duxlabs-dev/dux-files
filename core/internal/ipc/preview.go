@@ -30,6 +30,7 @@ const (
 	previewDefaultLines = 500
 	previewMaxLines     = 2000
 	previewMaxScanLines = 200000
+	previewMaxScanBytes = 16 * 1024 * 1024
 	imageHeaderBytes    = 4 << 20
 )
 
@@ -211,6 +212,29 @@ func trimPartialRune(data []byte) []byte {
 	return data
 }
 
+func readPreviewLine(reader *bufio.Reader, keep bool, keepMax int) ([]byte, int, error) {
+	var line []byte
+	total := 0
+	for {
+		frag, err := reader.ReadSlice('\n')
+		total += len(frag)
+		if keep && len(line) < keepMax {
+			room := keepMax - len(line)
+			if len(frag) < room {
+				room = len(frag)
+			}
+			line = append(line, frag[:room]...)
+		}
+		if errors.Is(err, bufio.ErrBufferFull) {
+			if total >= previewMaxScanBytes {
+				return line, total, nil
+			}
+			continue
+		}
+		return line, total, err
+	}
+}
+
 func readPreviewPage(ctx context.Context, path string, lineOffset, lineLimit, maxBytes int) (previewResult, error) {
 	file, info, err := openRegular(path)
 	if err != nil {
@@ -235,6 +259,7 @@ func readPreviewPage(ctx context.Context, path string, lineOffset, lineLimit, ma
 	var (
 		totalLines int
 		lineCount  int
+		scanned    int
 		buf        bytes.Buffer
 		pageCapped bool
 		hasMore    bool
@@ -243,41 +268,35 @@ func readPreviewPage(ctx context.Context, path string, lineOffset, lineLimit, ma
 		if ctx.Err() != nil {
 			return previewResult{}, ctx.Err()
 		}
-		raw, readErr := reader.ReadBytes('\n')
-		if len(raw) == 0 && errors.Is(readErr, io.EOF) {
+		idx := totalLines
+		inPage := idx >= lineOffset && lineCount < lineLimit && !pageCapped
+		line, n, readErr := readPreviewLine(reader, inPage, maxBytes+1)
+		if n == 0 && errors.Is(readErr, io.EOF) {
 			break
 		}
 		if readErr != nil && !errors.Is(readErr, io.EOF) {
 			return previewResult{}, readErr
 		}
-		idx := totalLines
+		scanned += n
 		totalLines++
 
-		if idx >= lineOffset && lineCount < lineLimit && !pageCapped {
-			if buf.Len()+len(raw) > maxBytes && lineCount > 0 {
+		switch {
+		case inPage && buf.Len()+len(line) > maxBytes && lineCount > 0:
+			pageCapped = true
+			hasMore = true
+		case inPage:
+			if len(line) > maxBytes {
+				line = trimPartialRune(line[:maxBytes])
 				pageCapped = true
 				hasMore = true
-			} else {
-				chunk := raw
-				if len(chunk) > maxBytes {
-					chunk = trimPartialRune(chunk[:maxBytes])
-					pageCapped = true
-					hasMore = true
-				}
-				buf.Write(chunk)
-				lineCount++
 			}
-		} else if idx >= lineOffset {
+			buf.Write(line)
+			lineCount++
+		case idx >= lineOffset:
 			hasMore = true
 		}
 
-		if totalLines >= previewMaxScanLines {
-			if !errors.Is(readErr, io.EOF) {
-				hasMore = true
-			}
-			break
-		}
-		if errors.Is(readErr, io.EOF) {
+		if totalLines >= previewMaxScanLines || scanned >= previewMaxScanBytes || errors.Is(readErr, io.EOF) {
 			break
 		}
 	}
