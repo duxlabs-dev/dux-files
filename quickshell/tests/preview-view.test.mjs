@@ -5,7 +5,7 @@ import { source } from "./qml-script.mjs";
 
 const ctx = vm.createContext({});
 vm.runInContext(source("../Common/PreviewView.js").replace(/^\.pragma.*$/gm, ""), ctx);
-const view = vm.runInContext("({kindFor, isAnimatedImage, clampZoom, steppedZoom, normalizeAngle, panLimit, clampPan, formatTime, runsToRichText})", ctx);
+const view = vm.runInContext("({kindFor, isAnimatedImage, clampZoom, steppedZoom, canZoom, normalizeAngle, panLimit, clampPan, formatTime, runsToRichText})", ctx);
 
 test("kindFor classifies media, documents, tables, slides, code and unsupported binaries", () => {
     assert.equal(view.kindFor("application/pdf"), "pdf");
@@ -64,4 +64,11 @@ test("a quarter turn swaps the axis that can pan", () => {
     assert.equal(view.panLimit(1000, 500, 2, 90), 0);
     assert.equal(view.panLimit(1000, 500, 1, 90), 0);
     assert.equal(view.panLimit(1000, 500, 1, 180), 0);
+});
+
+test("canZoom is false at the zoom limits", () => {
+    assert.equal(view.canZoom(8, 1), false);
+    assert.equal(view.canZoom(8, -1), true);
+    assert.equal(view.canZoom(0.25, -1), false);
+    assert.equal(view.canZoom(1, 1), true);
 });

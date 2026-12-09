@@ -35,12 +35,12 @@ FocusScope {
     readonly property real devicePixelRatio: Window.window?.devicePixelRatio ?? Screen.devicePixelRatio
     readonly property int rasterBucket: Math.min(4, Math.max(1, Math.ceil(zoom)))
 
-    readonly property alias pageView: pages.item
-    readonly property var mediaView: mediaLoader.item
-    readonly property var textView: textLoader.item
-    readonly property var docView: docLoader.item
-    readonly property var tableView: tableLoader.item
-    readonly property var slidesView: slidesLoader.item
+    readonly property var pageView: content.pageView
+    readonly property var mediaView: content.mediaView
+    readonly property var textView: content.textView
+    readonly property var docView: content.docView
+    readonly property var tableView: content.tableView
+    readonly property var slidesView: content.slidesView
 
     readonly property bool hasOutline: {
         if (effectiveKind === "pdf")
@@ -69,8 +69,8 @@ FocusScope {
             return I18n.tr("Media preview is not available. Install %1 support to view this file.", "large preview warning when an optional module is missing, %1 is Qt Multimedia").arg("Qt Multimedia");
         if ((effectiveKind === "image" && !animatedImage && picture.status === Image.Error)
                 || (effectiveKind === "image" && animatedImage && animatedPicture.status === AnimatedImage.Error)
-                || (effectiveKind === "pdf" && (pages.status === Loader.Error || pageView?.failed))
-                || ((effectiveKind === "video" || effectiveKind === "audio") && (mediaLoader.status === Loader.Error || mediaView?.failed)))
+                || (effectiveKind === "pdf" && content.pdfFailed)
+                || ((effectiveKind === "video" || effectiveKind === "audio") && content.mediaFailed))
             return I18n.tr("This file could not be opened", "large preview placeholder");
         return "";
     }
@@ -168,8 +168,7 @@ FocusScope {
         if (!canSearch)
             return;
         findOpen = true;
-        findField.forceActiveFocus();
-        findField.selectAll();
+        findBar.focusField();
     }
 
     function closeFind() {
@@ -460,7 +459,7 @@ FocusScope {
             }
         }
 
-        Rectangle {
+        PreviewFindBar {
             id: findBar
 
             visible: overlay.findOpen && overlay.canSearch
@@ -470,72 +469,13 @@ FocusScope {
             anchors.right: parent.right
             anchors.leftMargin: Theme.spacingM
             anchors.rightMargin: Theme.spacingM
-            height: visible ? Theme.buttonHeightS + Theme.spacingXS : 0
-            radius: Theme.cornerRadiusS
-            color: Theme.surfaceContainer
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.leftMargin: Theme.spacingS
-                anchors.rightMargin: Theme.spacingXS
-                spacing: Theme.spacingXS
-
-                DIcon {
-                    name: "search"
-                    size: Theme.iconSizeSmall
-                    color: Theme.surfaceVariantText
-                }
-
-                TextInput {
-                    id: findField
-
-                    Layout.fillWidth: true
-                    text: overlay.findQuery
-                    color: Theme.surfaceText
-                    selectionColor: Theme.primary
-                    selectedTextColor: Theme.primaryText
-                    font.pixelSize: Theme.fontSizeSmall
-                    verticalAlignment: TextInput.AlignVCenter
-                    onTextChanged: overlay.findQuery = text
-                    Keys.onReturnPressed: event => {
-                        overlay.stepSearch((event.modifiers & Qt.ShiftModifier) ? -1 : 1);
-                        event.accepted = true;
-                    }
-                    Keys.onEscapePressed: event => {
-                        overlay.closeFind();
-                        event.accepted = true;
-                    }
-                }
-
-                StyledText {
-                    visible: overlay.findQuery !== ""
-                    text: overlay.activeMatchCount > 0
-                        ? `${Math.max(0, overlay.activeMatchIndex) + 1}/${overlay.activeMatchCount}`
-                        : I18n.tr("No matches", "preview search status when nothing matched")
-                    color: Theme.surfaceVariantText
-                    font.pixelSize: Theme.fontSizeSmall
-                }
-
-                DActionButton {
-                    iconName: "keyboard_arrow_up"
-                    enabled: overlay.activeMatchCount > 0
-                    tooltipText: I18n.tr("Previous match", "tooltip on previous search match button")
-                    onClicked: overlay.stepSearch(-1)
-                }
-
-                DActionButton {
-                    iconName: "keyboard_arrow_down"
-                    enabled: overlay.activeMatchCount > 0
-                    tooltipText: I18n.tr("Next match", "tooltip on next search match button")
-                    onClicked: overlay.stepSearch(1)
-                }
-
-                DActionButton {
-                    iconName: "close"
-                    tooltipText: I18n.tr("Close find", "tooltip on button closing the preview search bar")
-                    onClicked: overlay.closeFind()
-                }
-            }
+            height: visible ? implicitHeight : 0
+            query: overlay.findQuery
+            matchCount: overlay.activeMatchCount
+            matchIndex: overlay.activeMatchIndex
+            onQueryEdited: text => overlay.findQuery = text
+            onStepRequested: delta => overlay.stepSearch(delta)
+            onCloseRequested: overlay.closeFind()
         }
 
         Item {
@@ -591,87 +531,22 @@ FocusScope {
                 }
             }
 
-            Loader {
-                id: pages
+            PreviewContent {
+                id: content
 
                 anchors.fill: parent
-                active: overlay.effectiveKind === "pdf" && PdfService.available
-                source: active ? "PreviewPdf.qml" : ""
-                onLoaded: {
-                    item.source = Qt.binding(() => FilePaths.toFileUrl(overlay.path));
-                    item.zoom = Qt.binding(() => overlay.zoom);
-                    item.angle = Qt.binding(() => overlay.angle);
-                    item.outlineOpen = Qt.binding(() => overlay.outlineOpen);
-                    item.searchQuery = Qt.binding(() => overlay.findQuery);
-                }
-            }
-
-            Loader {
-                id: mediaLoader
-
-                anchors.fill: parent
-                active: (overlay.effectiveKind === "video" || overlay.effectiveKind === "audio") && MediaService.available
-                source: active ? "PreviewMedia.qml" : ""
-                onLoaded: {
-                    item.source = Qt.binding(() => FilePaths.toFileUrl(overlay.path));
-                    item.isAudio = Qt.binding(() => overlay.effectiveKind === "audio");
-                    item.title = Qt.binding(() => overlay.name);
-                    item.volume = Qt.binding(() => overlay.mediaVolume);
-                    item.muted = Qt.binding(() => overlay.mediaMuted);
-                    item.volumeEdited.connect(v => overlay.mediaVolume = v);
-                    item.mutedEdited.connect(m => overlay.mediaMuted = m);
-                }
-            }
-
-            Loader {
-                id: textLoader
-
-                anchors.fill: parent
-                active: overlay.effectiveKind === "text" && overlay.path !== ""
-                source: active ? "PreviewText.qml" : ""
-                onLoaded: {
-                    item.path = Qt.binding(() => overlay.path);
-                    item.fileName = Qt.binding(() => overlay.name);
-                    item.searchQuery = Qt.binding(() => overlay.findQuery);
-                }
-            }
-
-            Loader {
-                id: docLoader
-
-                anchors.fill: parent
-                active: overlay.effectiveKind === "document" && overlay.path !== ""
-                source: active ? "PreviewDocument.qml" : ""
-                onLoaded: {
-                    item.path = Qt.binding(() => overlay.path);
-                    item.mime = Qt.binding(() => overlay.mime);
-                    item.outlineOpen = Qt.binding(() => overlay.outlineOpen);
-                }
-            }
-
-            Loader {
-                id: tableLoader
-
-                anchors.fill: parent
-                active: overlay.effectiveKind === "table" && overlay.path !== ""
-                source: active ? "PreviewTable.qml" : ""
-                onLoaded: {
-                    item.path = Qt.binding(() => overlay.path);
-                    item.mime = Qt.binding(() => overlay.mime);
-                }
-            }
-
-            Loader {
-                id: slidesLoader
-
-                anchors.fill: parent
-                active: overlay.effectiveKind === "slides" && overlay.path !== ""
-                source: active ? "PreviewSlides.qml" : ""
-                onLoaded: {
-                    item.path = Qt.binding(() => overlay.path);
-                    item.mime = Qt.binding(() => overlay.mime);
-                    item.outlineOpen = Qt.binding(() => overlay.outlineOpen);
-                }
+                path: overlay.path
+                mime: overlay.mime
+                name: overlay.name
+                kind: overlay.effectiveKind
+                zoom: overlay.zoom
+                angle: overlay.angle
+                outlineOpen: overlay.outlineOpen
+                findQuery: overlay.findQuery
+                mediaVolume: overlay.mediaVolume
+                mediaMuted: overlay.mediaMuted
+                onMediaVolumeEdited: volume => overlay.mediaVolume = volume
+                onMediaMutedEdited: muted => overlay.mediaMuted = muted
             }
 
             MouseArea {
@@ -775,7 +650,7 @@ FocusScope {
 
             DActionButton {
                 iconName: "zoom_out"
-                enabled: overlay.zoom > 0.25
+                enabled: PreviewView.canZoom(overlay.zoom, -1)
                 tooltipText: I18n.tr("Zoom out", "tooltip on the button zooming the large preview out")
                 onClicked: overlay.zoomBy(-1)
             }
@@ -790,7 +665,7 @@ FocusScope {
 
             DActionButton {
                 iconName: "zoom_in"
-                enabled: overlay.zoom < 8
+                enabled: PreviewView.canZoom(overlay.zoom, 1)
                 tooltipText: I18n.tr("Zoom in", "tooltip on the button zooming the large preview in")
                 onClicked: overlay.zoomBy(1)
             }

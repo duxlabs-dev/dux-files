@@ -158,7 +158,6 @@ Item {
             Layout.fillWidth: true
             minimum: 0
             maximum: Math.max(1, root.duration)
-            value: isDragging ? value : root.position
             showValue: false
             enabled: root.duration > 0
             onSliderDragFinished: finalValue => {
@@ -167,6 +166,11 @@ Item {
             onSliderValueChanged: newValue => {
                 if (!isDragging && Math.abs(newValue - root.position) > 500)
                     player.position = newValue;
+            }
+
+            Binding on value {
+                when: !seekSlider.isDragging
+                value: root.position
             }
         }
 

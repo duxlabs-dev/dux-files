@@ -68,6 +68,10 @@ function steppedZoom(zoom, direction) {
     return clampZoom(direction > 0 ? zoom * zoomStep : zoom / zoomStep);
 }
 
+function canZoom(zoom, direction) {
+    return steppedZoom(zoom, direction) !== zoom;
+}
+
 function normalizeAngle(angle) {
     return ((angle % 360) + 360) % 360;
 }

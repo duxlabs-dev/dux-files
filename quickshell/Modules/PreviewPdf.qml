@@ -20,7 +20,8 @@ Item {
     readonly property bool failed: document.status === PdfDocument.Error
     readonly property int pageCount: document.pageCount
     readonly property int currentPage: view.currentPage
-    readonly property bool hasOutline: bookmarks.rowCount() > 0
+    property int bookmarkCount: 0
+    readonly property bool hasOutline: bookmarkCount > 0
     readonly property int matchCount: view.searchModel ? view.searchModel.count : 0
     readonly property int currentMatch: view.searchModel ? view.searchModel.currentResult : -1
 
@@ -85,6 +86,22 @@ Item {
         id: bookmarks
 
         document: document
+    }
+
+    Connections {
+        function onModelReset() {
+            root.bookmarkCount = bookmarks.rowCount();
+        }
+
+        function onRowsInserted() {
+            root.bookmarkCount = bookmarks.rowCount();
+        }
+
+        function onRowsRemoved() {
+            root.bookmarkCount = bookmarks.rowCount();
+        }
+
+        target: bookmarks
     }
 
     Rectangle {

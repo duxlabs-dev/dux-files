@@ -6,7 +6,6 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
-import "../Common/PreviewView.js" as PreviewView
 
 Item {
     id: root
@@ -70,7 +69,15 @@ Item {
         stepSlide(direction);
     }
 
-    onPathChanged: load()
+    onPathChanged: reloadTimer.restart()
+    onMimeChanged: reloadTimer.restart()
+
+    Timer {
+        id: reloadTimer
+
+        interval: 0
+        onTriggered: root.load()
+    }
 
     Rectangle {
         id: slideOutline
@@ -195,15 +202,10 @@ Item {
                             width: parent.width
                             spacing: Theme.spacingXS
 
-                            TextEdit {
+                            PreviewRichText {
                                 visible: blk.bType === "heading" || blk.bType === "paragraph"
                                 width: parent.width
-                                readOnly: true
-                                selectByMouse: true
-                                textFormat: TextEdit.RichText
-                                wrapMode: TextEdit.Wrap
-                                text: PreviewView.runsToRichText(blk.modelData.runs, String(Theme.primary))
-                                color: Theme.surfaceText
+                                runs: blk.modelData.runs
                                 font.pixelSize: blk.bType === "heading" ? Theme.fontSizeLarge + 6 : Theme.fontSizeMedium + 1
                                 font.weight: blk.bType === "heading" ? Theme.shiftedFontWeight(Font.Bold) : Theme.fontWeight
                             }
@@ -221,102 +223,13 @@ Item {
                                 smooth: true
                             }
 
-                            Rectangle {
-                                id: sTblBox
-
-                                readonly property var headerCells: blk.bType === "table" ? (blk.modelData.headers ?? []) : []
-                                readonly property var bodyRows: blk.bType === "table" ? (blk.modelData.rows ?? []).slice(0, 25) : []
-                                readonly property int colCount: {
-                                    let n = headerCells.length;
-                                    for (let i = 0; i < bodyRows.length; i++)
-                                        n = Math.max(n, (bodyRows[i] ?? []).length);
-                                    return Math.max(1, n);
-                                }
-                                readonly property real innerWidth: Math.max(1, width - Theme.spacingS * 2)
-                                readonly property real colGap: Theme.spacingS
-                                readonly property real minColWidth: 80
-                                readonly property real colWidth: Math.max(minColWidth, (innerWidth - colGap * Math.max(0, colCount - 1)) / colCount)
-                                readonly property real tableWidth: colCount * colWidth + colGap * Math.max(0, colCount - 1)
-                                readonly property bool needsHScroll: tableWidth > innerWidth + 1
-
+                            PreviewTableBlock {
                                 visible: blk.bType === "table"
                                 width: parent.width
-                                height: sTbl.implicitHeight + Theme.spacingS * 2 + (needsHScroll ? Theme.spacingS + 6 : 0)
-                                radius: Theme.cornerRadiusS
-                                color: Theme.surfaceContainerHigh
-                                clip: true
-
-                                DFlickable {
-                                    id: sTblFlick
-
-                                    anchors.left: parent.left
-                                    anchors.right: parent.right
-                                    anchors.top: parent.top
-                                    anchors.margins: Theme.spacingS
-                                    height: sTbl.implicitHeight + (sTblBox.needsHScroll ? Theme.spacingS + 6 : 0)
-                                    horizontal: true
-                                    fadeEdges: false
-                                    showScrollBar: sTblBox.needsHScroll
-                                    wheelEnabled: sTblBox.needsHScroll
-                                    interactive: sTblBox.needsHScroll
-                                    clip: true
-                                    contentWidth: Math.max(width, sTblBox.tableWidth)
-                                    contentHeight: sTbl.implicitHeight
-
-                                    Column {
-                                        id: sTbl
-
-                                        width: sTblFlick.contentWidth
-                                        spacing: Theme.spacingXS
-
-                                        Row {
-                                            visible: sTblBox.headerCells.length > 0
-                                            width: sTbl.width
-                                            spacing: sTblBox.colGap
-
-                                            Repeater {
-                                                model: sTblBox.headerCells
-
-                                                StyledText {
-                                                    required property string modelData
-
-                                                    width: sTblBox.colWidth
-                                                    text: modelData
-                                                    color: Theme.surfaceText
-                                                    font.pixelSize: Theme.fontSizeSmall
-                                                    font.weight: Theme.shiftedFontWeight(Font.Bold)
-                                                    wrapMode: Text.Wrap
-                                                }
-                                            }
-                                        }
-
-                                        Repeater {
-                                            model: sTblBox.bodyRows
-
-                                            Row {
-                                                id: stRow
-
-                                                required property var modelData
-                                                width: sTbl.width
-                                                spacing: sTblBox.colGap
-
-                                                Repeater {
-                                                    model: stRow.modelData ?? []
-
-                                                    StyledText {
-                                                        required property string modelData
-
-                                                        width: sTblBox.colWidth
-                                                        text: modelData
-                                                        color: Theme.surfaceVariantText
-                                                        font.pixelSize: Theme.fontSizeSmall
-                                                        wrapMode: Text.Wrap
-                                                    }
-                                                }
-                                            }
-                                        }
-                                    }
-                                }
+                                maxWidth: parent.width
+                                maxRows: 25
+                                bordered: false
+                                blockData: blk.bType === "table" ? blk.modelData : ({})
                             }
                         }
                     }

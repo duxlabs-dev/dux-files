@@ -32,12 +32,12 @@ Item {
     readonly property string effectiveKind: (sourceMode && (kind === "document" || kind === "table")) ? "text" : kind
     readonly property bool overlayActive: FileBrowserMetrics.previewOverlayOpen
 
-    readonly property var pageView: pdfLoader.item
-    readonly property var mediaView: mediaLoader.item
-    readonly property var textView: textLoader.item
-    readonly property var docView: docLoader.item
-    readonly property var tableView: tableLoader.item
-    readonly property var slidesView: slidesLoader.item
+    readonly property var pageView: content.pageView
+    readonly property var mediaView: content.mediaView
+    readonly property var textView: content.textView
+    readonly property var docView: content.docView
+    readonly property var tableView: content.tableView
+    readonly property var slidesView: content.slidesView
 
     readonly property bool hasOutline: {
         if (effectiveKind === "pdf")
@@ -117,8 +117,8 @@ Item {
         if ((effectiveKind === "video" || effectiveKind === "audio") && MediaService.unavailable)
             return I18n.tr("Media preview is not available. Install %1 support to view this file.", "large preview warning when an optional module is missing, %1 is Qt Multimedia").arg("Qt Multimedia");
         if ((effectiveKind === "image" && animatedPicture.status === AnimatedImage.Error)
-                || (effectiveKind === "pdf" && (pdfLoader.status === Loader.Error || pageView?.failed))
-                || ((effectiveKind === "video" || effectiveKind === "audio") && (mediaLoader.status === Loader.Error || mediaView?.failed)))
+                || (effectiveKind === "pdf" && content.pdfFailed)
+                || ((effectiveKind === "video" || effectiveKind === "audio") && content.mediaFailed))
             return I18n.tr("This file could not be opened", "large preview placeholder");
         return "";
     }
@@ -188,8 +188,7 @@ Item {
         if (!canSearch)
             return;
         findOpen = true;
-        findField.forceActiveFocus();
-        findField.selectAll();
+        findBar.focusField();
     }
 
     function closeFind() {
@@ -293,7 +292,7 @@ Item {
             visible: viewer.effectiveKind === "pdf" && viewer.width >= 300
             iconName: "zoom_out"
             iconSize: Theme.iconSizeSmall
-            enabled: viewer.zoom > 0.5
+            enabled: PreviewView.canZoom(viewer.zoom, -1)
             tooltipText: I18n.tr("Zoom out", "tooltip on the button zooming the large preview out")
             onClicked: viewer.zoom = PreviewView.steppedZoom(viewer.zoom, -1)
         }
@@ -302,7 +301,7 @@ Item {
             visible: viewer.effectiveKind === "pdf" && viewer.width >= 300
             iconName: "zoom_in"
             iconSize: Theme.iconSizeSmall
-            enabled: viewer.zoom < 4
+            enabled: PreviewView.canZoom(viewer.zoom, 1)
             tooltipText: I18n.tr("Zoom in", "tooltip on the button zooming the large preview in")
             onClicked: viewer.zoom = PreviewView.steppedZoom(viewer.zoom, 1)
         }
@@ -338,83 +337,22 @@ Item {
         }
     }
 
-    Rectangle {
+    PreviewFindBar {
         id: findBar
 
         visible: viewer.findOpen && viewer.canSearch
+        compact: true
         anchors.top: toolbar.visible ? toolbar.bottom : parent.top
         anchors.topMargin: toolbar.visible ? Theme.spacingXS : 0
         anchors.left: parent.left
         anchors.right: parent.right
-        height: visible ? Theme.buttonHeightXS + Theme.spacingXXS : 0
-        radius: Theme.cornerRadiusS
-        color: Theme.surfaceContainer
-
-        RowLayout {
-            anchors.fill: parent
-            anchors.leftMargin: Theme.spacingS
-            anchors.rightMargin: Theme.spacingXXS
-            spacing: Theme.spacingXXS
-
-            DIcon {
-                name: "search"
-                size: Theme.iconSizeSmall
-                color: Theme.surfaceVariantText
-            }
-
-            TextInput {
-                id: findField
-
-                Layout.fillWidth: true
-                text: viewer.findQuery
-                color: Theme.surfaceText
-                selectionColor: Theme.primary
-                selectedTextColor: Theme.primaryText
-                font.pixelSize: Theme.fontSizeSmall
-                verticalAlignment: TextInput.AlignVCenter
-                onTextChanged: viewer.findQuery = text
-                Keys.onReturnPressed: event => {
-                    viewer.stepSearch((event.modifiers & Qt.ShiftModifier) ? -1 : 1);
-                    event.accepted = true;
-                }
-                Keys.onEscapePressed: event => {
-                    viewer.closeFind();
-                    event.accepted = true;
-                }
-            }
-
-            StyledText {
-                visible: viewer.findQuery !== ""
-                text: viewer.activeMatchCount > 0
-                    ? `${Math.max(0, viewer.activeMatchIndex) + 1}/${viewer.activeMatchCount}`
-                    : "0"
-                color: Theme.surfaceVariantText
-                font.pixelSize: Theme.fontSizeSmall
-            }
-
-            DActionButton {
-                iconName: "keyboard_arrow_up"
-                iconSize: Theme.iconSizeSmall
-                enabled: viewer.activeMatchCount > 0
-                tooltipText: I18n.tr("Previous match", "tooltip on previous search match button")
-                onClicked: viewer.stepSearch(-1)
-            }
-
-            DActionButton {
-                iconName: "keyboard_arrow_down"
-                iconSize: Theme.iconSizeSmall
-                enabled: viewer.activeMatchCount > 0
-                tooltipText: I18n.tr("Next match", "tooltip on next search match button")
-                onClicked: viewer.stepSearch(1)
-            }
-
-            DActionButton {
-                iconName: "close"
-                iconSize: Theme.iconSizeSmall
-                tooltipText: I18n.tr("Close find", "tooltip on button closing the preview search bar")
-                onClicked: viewer.closeFind()
-            }
-        }
+        height: visible ? implicitHeight : 0
+        query: viewer.findQuery
+        matchCount: viewer.activeMatchCount
+        matchIndex: viewer.activeMatchIndex
+        onQueryEdited: text => viewer.findQuery = text
+        onStepRequested: delta => viewer.stepSearch(delta)
+        onCloseRequested: viewer.closeFind()
     }
 
     Item {
@@ -440,87 +378,22 @@ Item {
             smooth: true
         }
 
-        Loader {
-            id: pdfLoader
+        PreviewContent {
+            id: content
 
             anchors.fill: parent
-            active: viewer.effectiveKind === "pdf" && viewer.path !== "" && PdfService.available
-            source: active ? "PreviewPdf.qml" : ""
-            onLoaded: {
-                item.source = Qt.binding(() => FilePaths.toFileUrl(viewer.path));
-                item.zoom = Qt.binding(() => viewer.zoom);
-                item.outlineOpen = Qt.binding(() => viewer.outlineOpen);
-                item.searchQuery = Qt.binding(() => viewer.findQuery);
-            }
-        }
-
-        Loader {
-            id: mediaLoader
-
-            anchors.fill: parent
-            active: (viewer.effectiveKind === "video" || viewer.effectiveKind === "audio") && viewer.path !== "" && MediaService.available
-            source: active ? "PreviewMedia.qml" : ""
-            onLoaded: {
-                item.autoPlay = Qt.binding(() => !viewer.overlayActive);
-                item.source = Qt.binding(() => FilePaths.toFileUrl(viewer.path));
-                item.isAudio = Qt.binding(() => viewer.effectiveKind === "audio");
-                item.title = Qt.binding(() => viewer.name);
-                item.volume = Qt.binding(() => viewer.mediaVolume);
-                item.muted = Qt.binding(() => viewer.mediaMuted);
-                item.volumeEdited.connect(v => viewer.mediaVolume = v);
-                item.mutedEdited.connect(m => viewer.mediaMuted = m);
-            }
-        }
-
-        Loader {
-            id: textLoader
-
-            anchors.fill: parent
-            active: viewer.effectiveKind === "text" && viewer.path !== ""
-            source: active ? "PreviewText.qml" : ""
-            onLoaded: {
-                item.path = Qt.binding(() => viewer.path);
-                item.fileName = Qt.binding(() => viewer.name);
-                item.searchQuery = Qt.binding(() => viewer.findQuery);
-            }
-        }
-
-        Loader {
-            id: docLoader
-
-            anchors.fill: parent
-            active: viewer.effectiveKind === "document" && viewer.path !== ""
-            source: active ? "PreviewDocument.qml" : ""
-            onLoaded: {
-                item.path = Qt.binding(() => viewer.path);
-                item.mime = Qt.binding(() => viewer.mime);
-                item.outlineOpen = Qt.binding(() => viewer.outlineOpen);
-            }
-        }
-
-        Loader {
-            id: tableLoader
-
-            anchors.fill: parent
-            active: viewer.effectiveKind === "table" && viewer.path !== ""
-            source: active ? "PreviewTable.qml" : ""
-            onLoaded: {
-                item.path = Qt.binding(() => viewer.path);
-                item.mime = Qt.binding(() => viewer.mime);
-            }
-        }
-
-        Loader {
-            id: slidesLoader
-
-            anchors.fill: parent
-            active: viewer.effectiveKind === "slides" && viewer.path !== ""
-            source: active ? "PreviewSlides.qml" : ""
-            onLoaded: {
-                item.path = Qt.binding(() => viewer.path);
-                item.mime = Qt.binding(() => viewer.mime);
-                item.outlineOpen = Qt.binding(() => viewer.outlineOpen);
-            }
+            path: viewer.path
+            mime: viewer.mime
+            name: viewer.name
+            kind: viewer.effectiveKind
+            zoom: viewer.zoom
+            outlineOpen: viewer.outlineOpen
+            findQuery: viewer.findQuery
+            mediaVolume: viewer.mediaVolume
+            mediaMuted: viewer.mediaMuted
+            autoPlay: !viewer.overlayActive
+            onMediaVolumeEdited: volume => viewer.mediaVolume = volume
+            onMediaMutedEdited: muted => viewer.mediaMuted = muted
         }
 
         StyledText {
