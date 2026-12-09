@@ -63,6 +63,15 @@ test("remote images fall back to their alt text", () => {
     assert.equal(view.localMarkdown("[![CI](https://x.test/b.svg)](https://ci.test)"), "[CI](https://ci.test)");
     assert.equal(view.localMarkdown("![pixel][p]\n\n[p]: https://x.test/p.png"), "pixel\n\n[p]: https://x.test/p.png");
     assert.equal(view.localMarkdown('![local](pic.png "title")'), '![local](pic.png "title")');
+    assert.equal(view.localMarkdown('<img\n  src="https://x.test/a.png"\n  alt="wrapped">'), "\nwrapped\n");
+    assert.equal(view.localMarkdown("![quoted](https://x.test/c.png 'title') and ![next line](\n  https://x.test/d.png)"), "quoted and next line");
+    assert.equal(view.localMarkdown("![angle](<https://x.test/e e.png>)"), "angle");
+});
+
+test("only a matching fence hides html from the rewrite", () => {
+    assert.equal(view.localMarkdown('```\n~~~\n```\n<img src="https://x.test/a.png" alt="after">'), '```\n~~~\n```\n\nafter\n');
+    assert.equal(view.localMarkdown('    ```\n<img src="https://x.test/a.png" alt="indented">'), "    ```\n\nindented\n");
+    assert.equal(view.localMarkdown('```js`\n<img src="https://x.test/a.png" alt="inline">'), "```js`\n\ninline\n");
 });
 
 test("html cannot pull in remote backgrounds or stylesheets", () => {

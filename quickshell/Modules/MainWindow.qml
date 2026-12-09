@@ -851,6 +851,7 @@ FloatingWindow {
             required property var modelData
 
             enabled: window.shortcutsEnabled && window.allowsShortcut(modelData.id)
+            autoRepeat: modelData.id !== "previewExpand"
             sequences: modelData.keys
             onActivated: window.actions.runAction(modelData.id)
         }

@@ -73,36 +73,52 @@ function attribute(tag, name) {
 }
 
 function isRemote(src) {
-    return /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(src) && !/^(file|data):/i.test(src);
+    const url = src.trim();
+    return /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url) && !/^(file|data):/i.test(url);
 }
 
 function imageMarkdown(alt, src) {
     return src === "" || isRemote(src) ? alt : `![${alt}](<${src}>)`;
 }
 
-function rewriteImages(line) {
-    const rewritten = line.replace(/<img\b[^>]*>/gi, tag => imageMarkdown(attribute(tag, "alt"), attribute(tag, "src"))).replace(/!\[([^\]]*)\]\(\s*<?([^\s)>]+)>?(?:\s+"[^"]*")?\s*\)/g, (whole, alt, src) => isRemote(src) ? alt : whole).replace(/!\[([^\]]*)\](\[[^\]]*\])?(?!\()/g, "$1");
-    return /^\s*<img\b[^>]*>\s*$/i.test(line) ? `\n${rewritten.trim()}\n` : rewritten;
+function htmlImage(tag) {
+    return imageMarkdown(attribute(tag, "alt"), attribute(tag, "src"));
 }
 
-function stripBackgrounds(line) {
-    return line.replace(/<[a-z][^>]*>/gi, tag => tag.replace(/\sbackground\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "").replace(/url\([^)]*\)/gi, "none"));
+function rewriteImages(text) {
+    return text.replace(/^[ \t]*(<img\b[^>]*>)[ \t]*$/gim, (whole, tag) => `\n${htmlImage(tag)}\n`).replace(/<img\b[^>]*>/gi, htmlImage).replace(/!\[([^\]]*)\]\(\s*<?\s*([^\s)>]*)[^)]*\)/g, (whole, alt, src) => isRemote(src) ? alt : whole).replace(/!\[([^\]]*)\](\[[^\]]*\])?(?!\()/g, "$1");
+}
+
+function stripBackgrounds(text) {
+    return text.replace(/<[a-z][^>]*>/gi, tag => tag.replace(/\sbackground\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "").replace(/url\([^)]*\)/gi, "none"));
+}
+
+function localProse(text) {
+    const unstyled = text.replace(/<style\b[\s\S]*?(<\/style>|$)/gi, block => block.replace(/[^\n]/g, ""));
+    return rewriteImages(stripBackgrounds(unstyled.replace(/^[ \t]*<\/?(div|p|center|span|picture|source|br|link)\b[^>]*>[ \t]*$/gim, "")));
+}
+
+function fenceOpening(line) {
+    return line.match(/^ {0,3}(`{3,}(?=[^`]*$)|~{3,})/)?.[1] ?? "";
+}
+
+function fenceClosing(fence) {
+    return new RegExp(`^ {0,3}${fence[0]}{${fence.length},}[ \\t]*$`);
 }
 
 function localMarkdown(text) {
-    let fenced = false;
-    let styled = false;
-    return text.split("\n").map(line => {
-        if (/^\s*(```|~~~)/.test(line)) {
-            fenced = !fenced;
-            return line;
-        }
-        if (fenced)
-            return line;
-        if (styled || /<style\b/i.test(line)) {
-            styled = !/<\/style>/i.test(line);
-            return "";
-        }
-        return /^\s*<\/?(div|p|center|span|picture|source|br|link)\b[^>]*>\s*$/i.test(line) ? "" : rewriteImages(stripBackgrounds(line));
-    }).join("\n");
+    const chunks = [];
+    let closing = null;
+    for (const line of text.split("\n")) {
+        const fence = closing ? "" : fenceOpening(line);
+        const code = closing !== null || fence !== "";
+        if (chunks[chunks.length - 1]?.code !== code)
+            chunks.push({ code, lines: [] });
+        chunks[chunks.length - 1].lines.push(line);
+        if (fence !== "")
+            closing = fenceClosing(fence);
+        else if (closing?.test(line))
+            closing = null;
+    }
+    return chunks.map(chunk => chunk.code ? chunk.lines.join("\n") : localProse(chunk.lines.join("\n"))).join("\n");
 }

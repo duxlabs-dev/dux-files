@@ -564,6 +564,7 @@ FocusScope {
         Shortcut {
             sequences: ["Escape", "Space", "F4"]
             enabled: overlay.open && !pageField.inputFocused
+            autoRepeat: false
             onActivated: overlay.dismiss()
         }
     }
