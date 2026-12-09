@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 import qs.Common
 import qs.Services
@@ -29,6 +30,10 @@ Item {
 
     readonly property int pageSize: 500
     readonly property real colWidth: 160
+    readonly property real indexWidth: 56
+    readonly property real headerHeight: 34
+    readonly property real rowHeight: 30
+    readonly property real tableWidth: Math.max(width, columns.length * colWidth + indexWidth)
 
     function load(sheetIdx, offset) {
         const req = ++requestId;
@@ -70,6 +75,7 @@ Item {
             root.sortDesc = false;
             root.displayRows = root.rawRows;
             rowList.positionViewAtBeginning();
+            rowList.contentX = 0;
         });
     }
 
@@ -135,9 +141,17 @@ Item {
         rowList.contentY = Math.max(0, Math.min(Math.max(0, rowList.contentHeight - rowList.height), rowList.contentY + direction * rowList.height * 0.85));
     }
 
-    onPathChanged: load(0, 0)
+    onPathChanged: reloadTimer.restart()
+    onMimeChanged: reloadTimer.restart()
 
-    Flickable {
+    Timer {
+        id: reloadTimer
+
+        interval: 0
+        onTriggered: root.load(0, 0)
+    }
+
+    DFlickable {
         id: sheetTabs
 
         visible: root.sheets.length > 1
@@ -147,6 +161,9 @@ Item {
         height: visible ? 36 : 0
         contentWidth: sheetRow.implicitWidth
         contentHeight: height
+        horizontal: true
+        showScrollBar: false
+        fadeEdges: false
         clip: true
 
         Row {
@@ -194,8 +211,8 @@ Item {
         }
     }
 
-    Flickable {
-        id: hScroll
+    DListView {
+        id: rowList
 
         anchors.top: sheetTabs.visible ? sheetTabs.bottom : parent.top
         anchors.topMargin: sheetTabs.visible ? Theme.spacingS : 0
@@ -204,16 +221,23 @@ Item {
         anchors.bottom: footerBar.visible ? footerBar.top : parent.bottom
         anchors.bottomMargin: footerBar.visible ? Theme.spacingS : 0
         clip: true
-        contentWidth: Math.max(width, root.columns.length * root.colWidth + 56)
-        contentHeight: height
-        flickableDirection: Flickable.HorizontalFlick
         visible: !root.loading && root.errorText === ""
+        model: root.displayRows
+        contentWidth: root.tableWidth
+        sidewaysTarget: rowList
+        flickableDirection: root.tableWidth > width ? Flickable.HorizontalAndVerticalFlick : Flickable.VerticalFlick
+        headerPositioning: ListView.OverlayHeader
 
-        Rectangle {
+        ScrollBar.horizontal: DHorizontalScrollbar {
+            targetFlickable: rowList
+        }
+
+        header: Rectangle {
             id: headerBg
 
-            width: hScroll.contentWidth
-            height: 34
+            z: 2
+            width: root.tableWidth
+            height: root.headerHeight
             color: Theme.surfaceContainerHigh
             radius: Theme.cornerRadiusS
 
@@ -221,8 +245,8 @@ Item {
                 anchors.fill: parent
 
                 StyledText {
-                    width: 56
-                    height: parent.height
+                    width: root.indexWidth
+                    height: root.headerHeight
                     text: "#"
                     color: Theme.surfaceVariantText
                     font.pixelSize: Theme.fontSizeSmall
@@ -240,7 +264,7 @@ Item {
                         required property int index
 
                         width: root.colWidth
-                        height: parent.height
+                        height: root.headerHeight
                         color: hdrMouse.containsMouse ? Theme.surfaceContainer : "transparent"
 
                         StyledText {
@@ -273,59 +297,47 @@ Item {
             }
         }
 
-        DListView {
-            id: rowList
+        delegate: Rectangle {
+            id: dataRow
 
-            anchors.top: headerBg.bottom
-            anchors.topMargin: 2
-            anchors.left: parent.left
-            width: hScroll.contentWidth
-            anchors.bottom: parent.bottom
-            clip: true
-            model: root.displayRows
+            required property var modelData
+            required property int index
 
-            delegate: Rectangle {
-                id: dataRow
+            width: root.tableWidth
+            height: root.rowHeight
+            color: index % 2 === 1 ? Theme.surfaceContainer : "transparent"
 
-                required property var modelData
-                required property int index
+            Row {
+                anchors.fill: parent
 
-                width: hScroll.contentWidth
-                height: 30
-                color: index % 2 === 1 ? Theme.surfaceContainer : "transparent"
+                StyledText {
+                    width: root.indexWidth
+                    height: root.rowHeight
+                    text: String(root.rowOffset + dataRow.index + 1)
+                    color: Theme.surfaceVariantText
+                    font.pixelSize: Theme.fontSizeSmall
+                    font.family: Theme.defaultMonoFontFamily
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                }
 
-                Row {
-                    anchors.fill: parent
+                Repeater {
+                    model: dataRow.modelData ?? []
 
                     StyledText {
-                        width: 56
-                        height: parent.height
-                        text: String(root.rowOffset + dataRow.index + 1)
-                        color: Theme.surfaceVariantText
+                        required property string modelData
+                        required property int index
+
+                        width: root.colWidth
+                        height: root.rowHeight
+                        leftPadding: Theme.spacingS
+                        rightPadding: Theme.spacingS
+                        text: modelData
+                        color: Theme.surfaceText
                         font.pixelSize: Theme.fontSizeSmall
-                        font.family: Theme.defaultMonoFontFamily
-                        horizontalAlignment: Text.AlignHCenter
+                        horizontalAlignment: (root.columns[index]?.numeric === true) ? Text.AlignRight : Text.AlignLeft
                         verticalAlignment: Text.AlignVCenter
-                    }
-
-                    Repeater {
-                        model: dataRow.modelData ?? []
-
-                        StyledText {
-                            required property string modelData
-                            required property int index
-
-                            width: root.colWidth
-                            height: parent.height
-                            leftPadding: Theme.spacingS
-                            rightPadding: Theme.spacingS
-                            text: modelData
-                            color: Theme.surfaceText
-                            font.pixelSize: Theme.fontSizeSmall
-                            horizontalAlignment: (root.columns[index]?.numeric === true) ? Text.AlignRight : Text.AlignLeft
-                            verticalAlignment: Text.AlignVCenter
-                            elide: Text.ElideRight
-                        }
+                        elide: Text.ElideRight
                     }
                 }
             }

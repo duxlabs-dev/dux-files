@@ -930,10 +930,19 @@ FloatingWindow {
                 const body = window.activePane?.body;
                 if (!body)
                     return;
-                body.moveCursor(delta, Qt.NoModifier);
-                const next = window.previewTarget;
-                if (next && previewOverlay.supports(next))
-                    previewOverlay.present(next);
+                let previous = window.previewTarget;
+                for (let i = 0; i < 1000; i++) {
+                    body.moveCursor(delta, Qt.NoModifier);
+                    const next = window.previewTarget;
+                    if (next && previewOverlay.supports(next)) {
+                        previewOverlay.present(next);
+                        return;
+                    }
+                    if (next?.path === previous?.path)
+                        break;
+                    previous = next;
+                }
+                previewOverlay.dismiss();
             }
         }
     }
