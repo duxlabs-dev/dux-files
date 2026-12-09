@@ -22,7 +22,7 @@ DFlickable {
     property bool truncated: false
     property real fileSize: 0
 
-    readonly property int maxBytes: 256 * 1024
+    readonly property int maxBytes: FileBrowserMetrics.previewBytes
     readonly property string note: truncated ? I18n.tr("First %1 of %2", "preview column note when only the start of the file is shown").arg(FileFormat.size(maxBytes)).arg(FileFormat.size(fileSize)) : ""
 
     function load() {
