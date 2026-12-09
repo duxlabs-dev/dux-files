@@ -42,6 +42,13 @@
     "comment": ""
   },
   {
+    "term": "%1 from %2",
+    "translation": "",
+    "context": "extract dialog summary, %1 is a count of items and %2 the archive file name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1 h %2 min left",
     "translation": "",
     "context": "time left for a file operation, in hours and minutes",
@@ -199,6 +206,13 @@
     "term": "%1 · %2",
     "translation": "",
     "context": "folder status: item count then hidden count | games sidebar row for the proton prefixes of a steam library, %1 is Proton, %2 is the library | properties size row: bytes then item count | transfer speed then time left",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 × %2",
+    "translation": "",
+    "context": "image width and height in pixels",
     "reference": "",
     "comment": ""
   },
@@ -567,6 +581,13 @@
     "comment": ""
   },
   {
+    "term": "Binary file",
+    "translation": "",
+    "context": "preview note when a file has no readable text",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Blue",
     "translation": "",
     "context": "color palette name",
@@ -584,6 +605,27 @@
     "term": "Bookmark this folder",
     "translation": "",
     "context": "tooltip on the bookmark button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Browse it",
+    "translation": "",
+    "context": "archive open setting option showing the archive contents like a folder",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Browsing %1 without extracting it",
+    "translation": "",
+    "context": "banner above the listing while browsing inside an archive, %1 is the archive file name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Browsing shows the contents like a folder without unpacking.",
+    "translation": "",
+    "context": "setting description for opening archives",
     "reference": "",
     "comment": ""
   },
@@ -637,6 +679,20 @@
     "comment": ""
   },
   {
+    "term": "Choose a folder",
+    "translation": "",
+    "context": "tooltip on the button opening a folder picker",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Choose a folder icon",
+    "translation": "",
+    "context": "file picker title for a folder icon image",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Choose folder…",
     "translation": "",
     "context": "setting option opening a folder picker",
@@ -646,7 +702,7 @@
   {
     "term": "Clear",
     "translation": "",
-    "context": "folder appearance action clearing the badge",
+    "context": "file operations list: remove a finished operation | folder appearance action clearing the badge",
     "reference": "",
     "comment": ""
   },
@@ -689,6 +745,13 @@
     "term": "Close behavior",
     "translation": "",
     "context": "close behavior setting label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Close find",
+    "translation": "",
+    "context": "tooltip on button closing the preview search bar",
     "reference": "",
     "comment": ""
   },
@@ -738,6 +801,13 @@
     "term": "Comfortable",
     "translation": "",
     "context": "interface density option with the default spacing",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Community",
+    "translation": "",
+    "context": "about page card title, chat and community links",
     "reference": "",
     "comment": ""
   },
@@ -987,13 +1057,6 @@
     "comment": ""
   },
   {
-    "term": "Decrease",
-    "translation": "",
-    "context": "slider row step down button",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Default",
     "translation": "",
     "context": "font family dropdown option for the bundled font",
@@ -1088,6 +1151,13 @@
     "term": "Devices in the sidebar",
     "translation": "",
     "context": "devices settings section label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Dimensions",
+    "translation": "",
+    "context": "preview row label for the width and height of an image",
     "reference": "",
     "comment": ""
   },
@@ -1220,7 +1290,7 @@
   {
     "term": "Duration",
     "translation": "",
-    "context": "animation duration setting label",
+    "context": "animation duration setting label | preview row label for media length",
     "reference": "",
     "comment": ""
   },
@@ -1309,9 +1379,30 @@
     "comment": ""
   },
   {
-    "term": "Extract archives on open",
+    "term": "Extract",
     "translation": "",
-    "context": "setting label for opening archives",
+    "context": "extract dialog header",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Extract all",
+    "translation": "",
+    "context": "button unpacking the whole archive being browsed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Extract all…",
+    "translation": "",
+    "context": "action unpacking the whole archive being browsed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Extract beside it",
+    "translation": "",
+    "context": "archive open setting option unpacking the archive next to itself",
     "reference": "",
     "comment": ""
   },
@@ -1323,16 +1414,23 @@
     "comment": ""
   },
   {
-    "term": "Extract to",
+    "term": "Extract into a new folder",
     "translation": "",
-    "context": "folder picker title for unpacking archives",
+    "context": "extract dialog option unpacking into a folder named after the archive",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "Extract to…",
+    "term": "Extract selected",
     "translation": "",
-    "context": "context menu entry unpacking the selected archives into a chosen folder",
+    "context": "button unpacking the selected entries of the archive being browsed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Extract to",
+    "translation": "",
+    "context": "folder picker title for unpacking archives",
     "reference": "",
     "comment": ""
   },
@@ -1354,6 +1452,13 @@
     "term": "Extracting",
     "translation": "",
     "context": "file operation in progress",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Extract…",
+    "translation": "",
+    "context": "context menu entry unpacking the selection with a choice of folder and options",
     "reference": "",
     "comment": ""
   },
@@ -1407,9 +1512,30 @@
     "comment": ""
   },
   {
+    "term": "Find in preview",
+    "translation": "",
+    "context": "tooltip on button opening the preview search bar",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Finished",
     "translation": "",
     "context": "file operation completed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "First page",
+    "translation": "",
+    "context": "tooltip on first page button in PDF preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "First slide",
+    "translation": "",
+    "context": "tooltip on button jumping to first slide",
     "reference": "",
     "comment": ""
   },
@@ -1715,13 +1841,6 @@
     "comment": ""
   },
   {
-    "term": "Increase",
-    "translation": "",
-    "context": "slider row step up button",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Index is still building, results may be incomplete",
     "translation": "",
     "context": "search results header note while danksearch is indexing",
@@ -1834,6 +1953,20 @@
     "comment": ""
   },
   {
+    "term": "Last page",
+    "translation": "",
+    "context": "tooltip on last page button in PDF preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Last slide",
+    "translation": "",
+    "context": "tooltip on button jumping to last slide",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Last used",
     "translation": "",
     "context": "startup folder option restoring the previous tabs",
@@ -1879,6 +2012,13 @@
     "term": "Light",
     "translation": "",
     "context": "theme mode button group option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Lines %1–%2 of %3",
+    "translation": "",
+    "context": "status indicator for paged text preview",
     "reference": "",
     "comment": ""
   },
@@ -1960,6 +2100,13 @@
     "comment": ""
   },
   {
+    "term": "Media preview is not available. Install %1 support to view this file.",
+    "translation": "",
+    "context": "large preview warning when an optional module is missing, %1 is Qt Multimedia",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Medium",
     "translation": "",
     "context": "animation duration option",
@@ -1977,6 +2124,13 @@
     "term": "Merge",
     "translation": "",
     "context": "file conflict dialog button to merge folders",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.",
+    "translation": "",
+    "context": "file conflict dialog explanation when both items are folders",
     "reference": "",
     "comment": ""
   },
@@ -2135,6 +2289,13 @@
     "comment": ""
   },
   {
+    "term": "Mute",
+    "translation": "",
+    "context": "tooltip on the preview media mute button",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Name",
     "translation": "",
     "context": "file browser sort criterion option | label for a file name input",
@@ -2149,6 +2310,13 @@
     "comment": ""
   },
   {
+    "term": "Named after the archive. Turn off to put the contents straight into the chosen folder.",
+    "translation": "",
+    "context": "extract dialog option explanation",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Names or paths, comma separated. Build and cache folders are skipped anyway.",
     "translation": "",
     "context": "search exclusions setting description",
@@ -2159,6 +2327,13 @@
     "term": "Network",
     "translation": "",
     "context": "sidebar section listing network locations | sidebar section listing remote locations",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Network entries in %1 that are not mounted.",
+    "translation": "",
+    "context": "network setting description, %1 is a file path",
     "reference": "",
     "comment": ""
   },
@@ -2240,6 +2415,55 @@
     "comment": ""
   },
   {
+    "term": "Next file",
+    "translation": "",
+    "context": "tooltip on button previewing the next file",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next lines",
+    "translation": "",
+    "context": "tooltip on button loading next lines of a large text file",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next match",
+    "translation": "",
+    "context": "tooltip on next search match button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next page",
+    "translation": "",
+    "context": "tooltip on next page button in PDF preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next rows",
+    "translation": "",
+    "context": "tooltip on button showing next rows in table preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next section",
+    "translation": "",
+    "context": "tooltip on button loading next section of a long document",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Next slide",
+    "translation": "",
+    "context": "tooltip on button going to next slide",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Next tab",
     "translation": "",
     "context": "keyboard shortcut",
@@ -2250,6 +2474,13 @@
     "term": "No limit",
     "translation": "",
     "context": "thumbnail size cap slider label at zero",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "No matches",
+    "translation": "",
+    "context": "preview search status when nothing matched",
     "reference": "",
     "comment": ""
   },
@@ -2375,7 +2606,7 @@
   {
     "term": "Open",
     "translation": "",
-    "context": "context menu entry opening a file | file browser open button",
+    "context": "context menu entry opening a file | file browser open button | tooltip on button opening the previewed file in its default app",
     "reference": "",
     "comment": ""
   },
@@ -2425,6 +2656,13 @@
     "term": "Open in editor",
     "translation": "",
     "context": "executable file dialog action opening the file as text",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Open in its application",
+    "translation": "",
+    "context": "archive open setting option handing the archive to the default application",
     "reference": "",
     "comment": ""
   },
@@ -2513,6 +2751,20 @@
     "comment": ""
   },
   {
+    "term": "Opening an archive",
+    "translation": "",
+    "context": "setting label for what happens when an archive is opened",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Opens on any system. Can be protected with a password.",
+    "translation": "",
+    "context": "compress dialog note under the zip format",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Orange",
     "translation": "",
     "context": "color palette name",
@@ -2555,9 +2807,30 @@
     "comment": ""
   },
   {
+    "term": "Page %1",
+    "translation": "",
+    "context": "page break label inside document preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Pages",
+    "translation": "",
+    "context": "preview row label for PDF page count",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Palette: %1",
     "translation": "",
     "context": "selected preset palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Part %1 of %2",
+    "translation": "",
+    "context": "page indicator for very long documents in preview",
     "reference": "",
     "comment": ""
   },
@@ -2618,6 +2891,13 @@
     "comment": ""
   },
   {
+    "term": "Pause",
+    "translation": "",
+    "context": "tooltip on the preview media play/pause button",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Permissions",
     "translation": "",
     "context": "file list column header",
@@ -2635,6 +2915,13 @@
     "term": "Places",
     "translation": "",
     "context": "sidebar section listing the user's places and saved folders",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Play",
+    "translation": "",
+    "context": "tooltip on the preview media play/pause button",
     "reference": "",
     "comment": ""
   },
@@ -2716,6 +3003,55 @@
     "comment": ""
   },
   {
+    "term": "Previous file",
+    "translation": "",
+    "context": "tooltip on button previewing the previous file",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous lines",
+    "translation": "",
+    "context": "tooltip on button loading previous lines of a large text file",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous match",
+    "translation": "",
+    "context": "tooltip on previous search match button",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous page",
+    "translation": "",
+    "context": "tooltip on previous page button in PDF preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous rows",
+    "translation": "",
+    "context": "tooltip on button showing previous rows in table preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous section",
+    "translation": "",
+    "context": "tooltip on button loading previous section of a long document",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Previous slide",
+    "translation": "",
+    "context": "tooltip on button going to previous slide",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Previous tab",
     "translation": "",
     "context": "keyboard shortcut",
@@ -2747,6 +3083,13 @@
     "term": "Purple",
     "translation": "",
     "context": "color palette name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Quick to make and to open. Keeps permissions and links.",
+    "translation": "",
+    "context": "compress dialog note under the tar.zst format",
     "reference": "",
     "comment": ""
   },
@@ -2954,13 +3297,6 @@
     "comment": ""
   },
   {
-    "term": "Reset to default",
-    "translation": "",
-    "context": "settings row button restoring the density default",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Resize icons",
     "translation": "",
     "context": "keyboard shortcut",
@@ -3076,6 +3412,20 @@
     "term": "Rotate right",
     "translation": "",
     "context": "tooltip on the button turning the large preview right",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Rows",
+    "translation": "",
+    "context": "preview row label for table row count",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Rows %1–%2 of %3 · %4 columns",
+    "translation": "",
+    "context": "table preview status line",
     "reference": "",
     "comment": ""
   },
@@ -3276,6 +3626,13 @@
     "comment": ""
   },
   {
+    "term": "Set as wallpaper",
+    "translation": "",
+    "context": "context menu entry setting the selected image as desktop wallpaper",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Settings",
     "translation": "",
     "context": "settings window header title",
@@ -3314,6 +3671,13 @@
     "term": "Shares on %1",
     "translation": "",
     "context": "header above the shares of a browsed server, %1 is the server",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Sheets",
+    "translation": "",
+    "context": "preview row label for spreadsheet sheet count",
     "reference": "",
     "comment": ""
   },
@@ -3381,6 +3745,20 @@
     "comment": ""
   },
   {
+    "term": "Show rendered view",
+    "translation": "",
+    "context": "tooltip on button switching from source back to rendered preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show source",
+    "translation": "",
+    "context": "tooltip on button switching preview to raw source view",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Show system partitions",
     "translation": "",
     "context": "devices setting label",
@@ -3391,6 +3769,13 @@
     "term": "Show thumbnails",
     "translation": "",
     "context": "thumbnails toggle label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Show unmounted network mounts",
+    "translation": "",
+    "context": "network setting label",
     "reference": "",
     "comment": ""
   },
@@ -3451,6 +3836,27 @@
     "comment": ""
   },
   {
+    "term": "Slide %1 of %2",
+    "translation": "",
+    "context": "slide counter in presentation preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Slides",
+    "translation": "",
+    "context": "preview row label for presentation slide count",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Small files, slow to make. Keeps permissions and links.",
+    "translation": "",
+    "context": "compress dialog note under the tar.xz format",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Smaller icons",
     "translation": "",
     "context": "keyboard shortcut",
@@ -3503,6 +3909,13 @@
     "term": "Spacious",
     "translation": "",
     "context": "interface density option with the most room between items",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Speaker notes",
+    "translation": "",
+    "context": "label above slide speaker notes in preview",
     "reference": "",
     "comment": ""
   },
@@ -3633,6 +4046,13 @@
     "comment": ""
   },
   {
+    "term": "The location stopped responding",
+    "translation": "",
+    "context": "file operation error when a network location stops answering",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "The portal list is managed by the system.",
     "translation": "",
     "context": "portal chooser setting description when XDG_DESKTOP_PORTAL_DIR is set",
@@ -3657,6 +4077,13 @@
     "term": "The system application chooser opens instead",
     "translation": "",
     "context": "explanation when open with is handed to the desktop portal",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "The usual choice on Linux. Keeps permissions and links.",
+    "translation": "",
+    "context": "compress dialog note under the tar.gz format",
     "reference": "",
     "comment": ""
   },
@@ -3787,9 +4214,23 @@
     "comment": ""
   },
   {
+    "term": "Toggle outline",
+    "translation": "",
+    "context": "tooltip on button showing or hiding sections/outline",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Toggle sidebar",
     "translation": "",
     "context": "tooltip on the button showing or hiding the sidebar",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Toggle speaker notes",
+    "translation": "",
+    "context": "tooltip on button toggling speaker notes",
     "reference": "",
     "comment": ""
   },
@@ -3892,6 +4333,13 @@
     "comment": ""
   },
   {
+    "term": "Unlocking",
+    "translation": "",
+    "context": "file operation in progress",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Unmount",
     "translation": "",
     "context": "device action",
@@ -3899,9 +4347,9 @@
     "comment": ""
   },
   {
-    "term": "Unpacks into a folder beside it.",
+    "term": "Unmute",
     "translation": "",
-    "context": "setting description for opening archives",
+    "context": "tooltip on the preview media mute button",
     "reference": "",
     "comment": ""
   },
@@ -4354,6 +4802,13 @@
     "comment": ""
   },
   {
+    "term": "fstab cifs nfs sshfs automount sidebar hide",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "games library steamapps common",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
@@ -4515,6 +4970,13 @@
     "comment": ""
   },
   {
+    "term": "reddit subreddit forum",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "remote sftp smb previews",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
@@ -4641,7 +5103,7 @@
     "comment": ""
   },
   {
-    "term": "zip tar unpack compressed",
+    "term": "zip tar unpack compressed extract browse",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
     "reference": "",

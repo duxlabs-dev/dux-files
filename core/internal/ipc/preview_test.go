@@ -1,6 +1,7 @@
 package ipc
 
 import (
+	"context"
 	"image"
 	"image/gif"
 	"image/jpeg"
@@ -113,4 +114,54 @@ func TestPreviewRefusesFifosWithoutBlocking(t *testing.T) {
 
 	out = routeAndRead(t, Request{ID: 31, Method: "files.imageSize", Params: map[string]any{"path": path}}, Deps{})
 	assert.Contains(t, out["error"], "regular file")
+}
+
+func TestPreviewPagedAndRichIPC(t *testing.T) {
+	dir := t.TempDir()
+	var sb strings.Builder
+	for i := 0; i < 600; i++ {
+		sb.WriteString("line content\n")
+	}
+	txtPath := filepath.Join(dir, "big.txt")
+	require.NoError(t, os.WriteFile(txtPath, []byte(sb.String()), 0o644))
+
+	out := routeAndRead(t, Request{ID: 40, Method: "files.preview", Params: map[string]any{"path": txtPath, "lineOffset": 500, "lineLimit": 50}}, Deps{})
+	res := out["result"].(map[string]any)
+	assert.EqualValues(t, 50, res["lines"])
+	assert.EqualValues(t, 500, res["lineOffset"])
+	assert.EqualValues(t, 600, res["totalLines"])
+	assert.Equal(t, true, res["hasMore"])
+
+	mdPath := filepath.Join(dir, "note.md")
+	require.NoError(t, os.WriteFile(mdPath, []byte("# Intro\n\nHello **world**\n"), 0o644))
+	richOut := routeAndRead(t, Request{ID: 41, Method: "files.previewRich", Params: map[string]any{"path": mdPath, "mime": "text/markdown"}}, Deps{})
+	rich := richOut["result"].(map[string]any)
+	assert.Equal(t, "document", rich["kind"])
+	assert.Equal(t, true, rich["sourceToggle"])
+}
+
+func TestPreviewPageHugeSingleLineIsBounded(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "min.js")
+	require.NoError(t, os.WriteFile(path, []byte(strings.Repeat("x", previewMaxScanBytes+4096)), 0o644))
+
+	res, err := readPreviewPage(context.Background(), path, 0, 10, 1024)
+	require.NoError(t, err)
+	assert.Len(t, res.Text, 1024)
+	assert.Equal(t, 1, res.Lines)
+	assert.True(t, res.HasMore)
+}
+
+func TestPreviewPageNoMoreAfterScanLineCap(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "long.log")
+	require.NoError(t, os.WriteFile(path, []byte(strings.Repeat("\n", previewMaxScanLines+50)), 0o644))
+
+	res, err := readPreviewPage(context.Background(), path, previewMaxScanLines, 10, 1024)
+	require.NoError(t, err)
+	assert.Equal(t, 0, res.Lines)
+	assert.False(t, res.HasMore)
+
+	res, err = readPreviewPage(context.Background(), path, previewMaxScanLines-5, 10, 1024)
+	require.NoError(t, err)
+	assert.Equal(t, 5, res.Lines)
+	assert.False(t, res.HasMore)
 }
