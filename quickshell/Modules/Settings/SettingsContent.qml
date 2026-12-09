@@ -18,6 +18,11 @@ Item {
     property var matchCounts: []
 
     readonly property bool searching: searchQuery.trim() !== ""
+    readonly property Item scroller: {
+        if (searching)
+            return resultsPage;
+        return pages.count > currentIndex ? pages.itemAt(currentIndex).item : null;
+    }
     readonly property date sampleTime: new Date()
     readonly property var pageComponents: [generalPage, appearancePage, behaviourPage, devicesPage, aboutPage]
     readonly property var pageLabels: [I18n.tr("General", "settings sidebar tab label"), I18n.tr("Appearance", "settings sidebar tab label"), I18n.tr("Behaviour", "settings sidebar tab label"), I18n.tr("Devices", "sidebar section listing drives and volumes"), I18n.tr("About", "settings sidebar tab label")]
@@ -522,6 +527,23 @@ Item {
         onDoubleClicked: root.windowDragControls.tryToggleMaximize()
     }
 
+    // The page scrolls away behind its header
+    Loader {
+        anchors.left: pagesHost.left
+        anchors.right: pagesHost.right
+        height: pageHeader.height
+        active: root.scroller?.isSettingsPage ?? false
+        sourceComponent: DEdgeFade {
+            target: root.scroller
+
+            Binding {
+                target: root.scroller
+                property: "fadeEdges"
+                value: false
+            }
+        }
+    }
+
     Item {
         id: pageHeader
 
@@ -579,8 +601,11 @@ Item {
         anchors.fill: pagesHost
         visible: root.searching
         color: "transparent"
+        clip: true
 
         SettingsPage {
+            id: resultsPage
+
             StyledText {
                 visible: root.results.length === 0
                 width: parent.width

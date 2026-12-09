@@ -5,6 +5,7 @@ on:
     paths:
       - "quickshell/**"
       - "dux-qml-common"
+      - "dux-qt-base"
       - "Makefile"
       - "core/Makefile"
       - "flake.nix"
@@ -16,6 +17,7 @@ on:
     paths:
       - "quickshell/**"
       - "dux-qml-common"
+      - "dux-qt-base"
       - "Makefile"
       - "core/Makefile"
       - "flake.nix"
@@ -31,15 +33,26 @@ jobs:
   test-qml:
     runs-on: ubuntu-latest
     container: archlinux:base
-    timeout-minutes: 10
+    timeout-minutes: 30
+    # GIT_CONFIG_COUNT promises git this many key/value pairs; without the
+    # pair every git call in the container dies before it can start.
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: safe.directory
+      GIT_CONFIG_VALUE_0: "*"
     steps:
       - name: Install test dependencies
         run: |
           pacman-key --init
-          pacman -Syu --noconfirm --needed git make nodejs python quickshell qt6-declarative qt6-webengine
+          pacman -Syu --noconfirm --needed \
+            git make nodejs python go gcc cmake ninja pkgconf \
+            qt6-base qt6-declarative qt6-wayland qt6-shadertools qt6-webengine \
+            spirv-tools cli11 cpptrace vulkan-headers \
+            wayland wayland-protocols libdrm libglvnd mesa libxcb libxkbcommon \
+            libpipewire pam polkit glib2
 
       - name: Record runtime versions
-        run: pacman -Q quickshell qt6-declarative qt6-webengine nodejs
+        run: pacman -Q qt6-base qt6-declarative qt6-webengine nodejs go
 
       - name: Checkout
         uses: actions/checkout@v6
@@ -47,13 +60,28 @@ jobs:
           submodules: recursive
           persist-credentials: false
 
+      - name: Key the dux-qt-base build
+        id: qtbase-key
+        run: echo "key=$(git rev-parse HEAD:dux-qt-base)-qt$(pacman -Q qt6-base | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache dux-qt-base
+        id: qtbase
+        uses: actions/cache@v6
+        with:
+          path: core/internal/qtbaseembed/lib
+          key: dux-qt-base-${{ steps.qtbase-key.outputs.key }}
+
+      - name: Build dux-qt-base
+        if: steps.qtbase.outputs.cache-hit != 'true'
+        run: make -C core qtbase
+
+      - name: Install dfiles
+        run: |
+          install -Dm755 core/internal/qtbaseembed/lib/libdux-qt-base.so.0 /usr/lib/libdux-qt-base.so.0
+          make -C core dev
+          install -Dm755 core/bin/dfiles /usr/local/bin/dfiles
+
       - name: Run QML pre-commit hook
         uses: j178/prek-action@v2
         with:
           extra-args: qml-tests --all-files
-        # GIT_CONFIG_COUNT promises git this many key/value pairs; without the
-        # pair every git call in the container dies before prek can start.
-        env:
-          GIT_CONFIG_COUNT: "1"
-          GIT_CONFIG_KEY_0: safe.directory
-          GIT_CONFIG_VALUE_0: "*"
