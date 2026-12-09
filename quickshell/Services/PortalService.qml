@@ -16,7 +16,7 @@ Singleton {
 
     // Qt names hicolor when no platform theme chose an icon theme; the desktop's own setting applies then.
     property string qtIconTheme: ""
-    readonly property bool followsDesktopIconTheme: "iconTheme" in Quickshell && !Quickshell.env("QS_ICON_THEME") && (qtIconTheme === "" || qtIconTheme === "hicolor")
+    readonly property bool followsDesktopIconTheme: !Quickshell.env("QS_ICON_THEME") && (qtIconTheme === "" || qtIconTheme === "hicolor")
 
     function _apply(data) {
         if (!data)
@@ -45,8 +45,7 @@ Singleton {
     }
 
     Component.onCompleted: {
-        if ("iconTheme" in Quickshell)
-            qtIconTheme = Quickshell.iconTheme;
+        qtIconTheme = Quickshell.iconTheme;
         if (DuxFilesService.connected)
             refresh();
     }

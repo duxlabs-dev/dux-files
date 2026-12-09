@@ -64,10 +64,8 @@ Singleton {
         const revision = Paths.iconThemeRevision;
         if (_catalog.badges && _catalogRevision === revision)
             return;
-        // Upstream quickshell has no iconTheme; the core then reads the desktop's settings files.
-        const theme = "iconTheme" in Quickshell ? Quickshell.iconTheme : "";
         DuxFilesService.call("files.iconCatalog", {
-            "theme": theme
+            "theme": Quickshell.iconTheme
         }, result => {
             if (result.error)
                 return;
