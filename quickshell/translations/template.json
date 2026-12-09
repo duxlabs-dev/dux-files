@@ -42,6 +42,13 @@
     "comment": ""
   },
   {
+    "term": "%1 from %2",
+    "translation": "",
+    "context": "extract dialog summary, %1 is a count of items and %2 the archive file name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1 h %2 min left",
     "translation": "",
     "context": "time left for a file operation, in hours and minutes",
@@ -588,6 +595,27 @@
     "comment": ""
   },
   {
+    "term": "Browse it",
+    "translation": "",
+    "context": "archive open setting option showing the archive contents like a folder",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Browsing %1 without extracting it",
+    "translation": "",
+    "context": "banner above the listing while browsing inside an archive, %1 is the archive file name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Browsing shows the contents like a folder without unpacking.",
+    "translation": "",
+    "context": "setting description for opening archives",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Cancel",
     "translation": "",
     "context": "dialog button to cancel",
@@ -637,6 +665,20 @@
     "comment": ""
   },
   {
+    "term": "Choose a folder",
+    "translation": "",
+    "context": "tooltip on the button opening a folder picker",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Choose a folder icon",
+    "translation": "",
+    "context": "file picker title for a folder icon image",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Choose folder…",
     "translation": "",
     "context": "setting option opening a folder picker",
@@ -646,7 +688,7 @@
   {
     "term": "Clear",
     "translation": "",
-    "context": "folder appearance action clearing the badge",
+    "context": "file operations list: remove a finished operation | folder appearance action clearing the badge",
     "reference": "",
     "comment": ""
   },
@@ -742,6 +784,13 @@
     "comment": ""
   },
   {
+    "term": "Community",
+    "translation": "",
+    "context": "about page card title, chat and community links",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Compact",
     "translation": "",
     "context": "interface density option fitting the most items on screen",
@@ -829,6 +878,13 @@
     "term": "Contents",
     "translation": "",
     "context": "search chip matching the text inside indexed files",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Context menu",
+    "translation": "",
+    "context": "settings sidebar tab label",
     "reference": "",
     "comment": ""
   },
@@ -983,13 +1039,6 @@
     "term": "Date format",
     "translation": "",
     "context": "setting label for how file timestamps are shown",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Decrease",
-    "translation": "",
-    "context": "slider row step down button",
     "reference": "",
     "comment": ""
   },
@@ -1246,6 +1295,13 @@
     "comment": ""
   },
   {
+    "term": "Empty area menu",
+    "translation": "",
+    "context": "context menu settings section label for the folder background right-click menu",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Empty file",
     "translation": "",
     "context": "new document menu entry creating a blank file",
@@ -1309,9 +1365,30 @@
     "comment": ""
   },
   {
-    "term": "Extract archives on open",
+    "term": "Extract",
     "translation": "",
-    "context": "setting label for opening archives",
+    "context": "extract dialog header",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Extract all",
+    "translation": "",
+    "context": "button unpacking the whole archive being browsed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Extract all…",
+    "translation": "",
+    "context": "action unpacking the whole archive being browsed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Extract beside it",
+    "translation": "",
+    "context": "archive open setting option unpacking the archive next to itself",
     "reference": "",
     "comment": ""
   },
@@ -1323,16 +1400,23 @@
     "comment": ""
   },
   {
-    "term": "Extract to",
+    "term": "Extract into a new folder",
     "translation": "",
-    "context": "folder picker title for unpacking archives",
+    "context": "extract dialog option unpacking into a folder named after the archive",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "Extract to…",
+    "term": "Extract selected",
     "translation": "",
-    "context": "context menu entry unpacking the selected archives into a chosen folder",
+    "context": "button unpacking the selected entries of the archive being browsed",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Extract to",
+    "translation": "",
+    "context": "folder picker title for unpacking archives",
     "reference": "",
     "comment": ""
   },
@@ -1358,9 +1442,23 @@
     "comment": ""
   },
   {
+    "term": "Extract…",
+    "translation": "",
+    "context": "context menu entry unpacking the selection with a choice of folder and options",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Family",
     "translation": "",
     "context": "font family dropdown label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "File and folder menu",
+    "translation": "",
+    "context": "context menu settings section label for the item right-click menu",
     "reference": "",
     "comment": ""
   },
@@ -1645,6 +1743,13 @@
     "comment": ""
   },
   {
+    "term": "Hide items from right-click menus",
+    "translation": "",
+    "context": "settings sidebar tab hint",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Home",
     "translation": "",
     "context": "file browser quick access location | sidebar entry for the user's home folder",
@@ -1711,13 +1816,6 @@
     "term": "Include ignored",
     "translation": "",
     "context": "search chip walking gitignored entries and heavy folders too",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Increase",
-    "translation": "",
-    "context": "slider row step up button",
     "reference": "",
     "comment": ""
   },
@@ -1981,6 +2079,13 @@
     "comment": ""
   },
   {
+    "term": "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.",
+    "translation": "",
+    "context": "file conflict dialog explanation when both items are folders",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Modified",
     "translation": "",
     "context": "file browser sort criterion option | file list column header",
@@ -2149,6 +2254,13 @@
     "comment": ""
   },
   {
+    "term": "Named after the archive. Turn off to put the contents straight into the chosen folder.",
+    "translation": "",
+    "context": "extract dialog option explanation",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Names or paths, comma separated. Build and cache folders are skipped anyway.",
     "translation": "",
     "context": "search exclusions setting description",
@@ -2159,6 +2271,13 @@
     "term": "Network",
     "translation": "",
     "context": "sidebar section listing network locations | sidebar section listing remote locations",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Network entries in %1 that are not mounted.",
+    "translation": "",
+    "context": "network setting description, %1 is a file path",
     "reference": "",
     "comment": ""
   },
@@ -2429,6 +2548,13 @@
     "comment": ""
   },
   {
+    "term": "Open in its application",
+    "translation": "",
+    "context": "archive open setting option handing the archive to the default application",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Open in new tab",
     "translation": "",
     "context": "context menu entry opening a folder in a new tab",
@@ -2509,6 +2635,20 @@
     "term": "Open with",
     "translation": "",
     "context": "open with dialog header",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Opening an archive",
+    "translation": "",
+    "context": "setting label for what happens when an archive is opened",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Opens on any system. Can be protected with a password.",
+    "translation": "",
+    "context": "compress dialog note under the zip format",
     "reference": "",
     "comment": ""
   },
@@ -2751,6 +2891,13 @@
     "comment": ""
   },
   {
+    "term": "Quick to make and to open. Keeps permissions and links.",
+    "translation": "",
+    "context": "compress dialog note under the tar.zst format",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Quit",
     "translation": "",
     "context": "close behavior button group option to quit the app",
@@ -2950,13 +3097,6 @@
     "term": "Reset this folder",
     "translation": "",
     "context": "view menu entry dropping this folder's own sort and view",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Reset to default",
-    "translation": "",
-    "context": "settings row button restoring the density default",
     "reference": "",
     "comment": ""
   },
@@ -3276,6 +3416,13 @@
     "comment": ""
   },
   {
+    "term": "Set as wallpaper",
+    "translation": "",
+    "context": "context menu entry setting the selected image as desktop wallpaper",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Settings",
     "translation": "",
     "context": "settings window header title",
@@ -3395,6 +3542,13 @@
     "comment": ""
   },
   {
+    "term": "Show unmounted network mounts",
+    "translation": "",
+    "context": "network setting label",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Showing the first %1 results",
     "translation": "",
     "context": "search results header when the cap was hit",
@@ -3447,6 +3601,13 @@
     "term": "Skip images larger than",
     "translation": "",
     "context": "thumbnail size cap slider label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Small files, slow to make. Keeps permissions and links.",
+    "translation": "",
+    "context": "compress dialog note under the tar.xz format",
     "reference": "",
     "comment": ""
   },
@@ -3633,6 +3794,13 @@
     "comment": ""
   },
   {
+    "term": "The location stopped responding",
+    "translation": "",
+    "context": "file operation error when a network location stops answering",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "The portal list is managed by the system.",
     "translation": "",
     "context": "portal chooser setting description when XDG_DESKTOP_PORTAL_DIR is set",
@@ -3657,6 +3825,13 @@
     "term": "The system application chooser opens instead",
     "translation": "",
     "context": "explanation when open with is handed to the desktop portal",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "The usual choice on Linux. Keeps permissions and links.",
+    "translation": "",
+    "context": "compress dialog note under the tar.gz format",
     "reference": "",
     "comment": ""
   },
@@ -3892,16 +4067,16 @@
     "comment": ""
   },
   {
-    "term": "Unmount",
+    "term": "Unlocking",
     "translation": "",
-    "context": "device action",
+    "context": "file operation in progress",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "Unpacks into a folder beside it.",
+    "term": "Unmount",
     "translation": "",
-    "context": "setting description for opening archives",
+    "context": "device action",
     "reference": "",
     "comment": ""
   },
@@ -4151,6 +4326,13 @@
     "comment": ""
   },
   {
+    "term": "context menu hide show right click",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "corners rounding shape square",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
@@ -4354,6 +4536,13 @@
     "comment": ""
   },
   {
+    "term": "fstab cifs nfs sshfs automount sidebar hide",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "games library steamapps common",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
@@ -4515,6 +4704,13 @@
     "comment": ""
   },
   {
+    "term": "reddit subreddit forum",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "remote sftp smb previews",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
@@ -4641,7 +4837,7 @@
     "comment": ""
   },
   {
-    "term": "zip tar unpack compressed",
+    "term": "zip tar unpack compressed extract browse",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
     "reference": "",
