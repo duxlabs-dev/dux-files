@@ -30,6 +30,7 @@ Singleton {
     signal chooserCloseRequested(string id)
     signal colorSchemeUpdate(var data)
     signal iconThemeUpdate(var data)
+    signal selectionReported(var paths)
 
     Component.onCompleted: {
         subscribeTopic("ui", _onUiEvent);
@@ -232,8 +233,10 @@ Singleton {
     }
 
     function reportSelection(paths) {
+        const selected = paths || [];
+        selectionReported(selected);
         call("selection.set", {
-            "paths": paths || []
+            "paths": selected
         });
     }
 
