@@ -17,6 +17,9 @@
   "%1 follows the handler on your %2.": {
     "%1 follows the handler on your %2.": ""
   },
+  "%1 from %2": {
+    "%1 from %2": ""
+  },
   "%1 h %2 min left": {
     "%1 h %2 min left": "剩餘 %1 小時 %2 分鐘"
   },
@@ -251,6 +254,15 @@
   "Bookmark this folder": {
     "Bookmark this folder": "將此資料夾加入書籤"
   },
+  "Browse it": {
+    "Browse it": ""
+  },
+  "Browsing %1 without extracting it": {
+    "Browsing %1 without extracting it": ""
+  },
+  "Browsing shows the contents like a folder without unpacking.": {
+    "Browsing shows the contents like a folder without unpacking.": ""
+  },
   "Cancel": {
     "Cancel": "取消"
   },
@@ -271,6 +283,12 @@
   },
   "Choose a badge image": {
     "Choose a badge image": ""
+  },
+  "Choose a folder": {
+    "Choose a folder": ""
+  },
+  "Choose a folder icon": {
+    "Choose a folder icon": ""
   },
   "Choose folder…": {
     "Choose folder…": ""
@@ -316,6 +334,9 @@
   },
   "Comfortable": {
     "Comfortable": ""
+  },
+  "Community": {
+    "Community": ""
   },
   "Compact": {
     "Compact": ""
@@ -421,9 +442,6 @@
   },
   "Date format": {
     "Date format": ""
-  },
-  "Decrease": {
-    "Decrease": "減少"
   },
   "Default": {
     "Default": ""
@@ -560,17 +578,29 @@
   "Execute": {
     "Execute": "執行"
   },
-  "Extract archives on open": {
-    "Extract archives on open": "開啟時解壓縮"
+  "Extract": {
+    "Extract": ""
+  },
+  "Extract all": {
+    "Extract all": ""
+  },
+  "Extract all…": {
+    "Extract all…": ""
+  },
+  "Extract beside it": {
+    "Extract beside it": ""
   },
   "Extract here": {
     "Extract here": "解壓縮到此處"
   },
+  "Extract into a new folder": {
+    "Extract into a new folder": ""
+  },
+  "Extract selected": {
+    "Extract selected": ""
+  },
   "Extract to": {
     "Extract to": "解壓縮到"
-  },
-  "Extract to…": {
-    "Extract to…": "解壓縮到…"
   },
   "Extracted": {
     "Extracted": "已解壓縮"
@@ -580,6 +610,9 @@
   },
   "Extracting": {
     "Extracting": "正在解壓縮"
+  },
+  "Extract…": {
+    "Extract…": ""
   },
   "Family": {
     "Family": ""
@@ -734,9 +767,6 @@
   "Include ignored": {
     "Include ignored": "包含已忽略項目"
   },
-  "Increase": {
-    "Increase": "增加"
-  },
   "Index is still building, results may be incomplete": {
     "Index is still building, results may be incomplete": "索引仍在建立，結果可能不完整"
   },
@@ -848,6 +878,9 @@
   "Merge": {
     "Merge": "合併"
   },
+  "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": ""
+  },
   "Modified": {
     "Modified": "修改時間"
   },
@@ -920,11 +953,17 @@
   "Name the host terminal to launch.": {
     "Name the host terminal to launch.": "指定要啟動的主機終端機。"
   },
+  "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": ""
+  },
   "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
     "Names or paths, comma separated. Build and cache folders are skipped anyway.": "名稱或路徑，以逗號分隔。建置與快取資料夾本來就會略過。"
   },
   "Network": {
     "Network": "網路"
+  },
+  "Network entries in %1 that are not mounted.": {
+    "Network entries in %1 that are not mounted.": ""
   },
   "Network in the sidebar": {
     "Network in the sidebar": ""
@@ -1040,6 +1079,9 @@
   "Open in editor": {
     "Open in editor": "以編輯器開啟"
   },
+  "Open in its application": {
+    "Open in its application": ""
+  },
   "Open in new tab": {
     "Open in new tab": "在新分頁中開啟"
   },
@@ -1075,6 +1117,12 @@
   },
   "Open with": {
     "Open with": "開啟方式"
+  },
+  "Opening an archive": {
+    "Opening an archive": ""
+  },
+  "Opens on any system. Can be protected with a password.": {
+    "Opens on any system. Can be protected with a password.": ""
   },
   "Orange": {
     "Orange": "橘色"
@@ -1178,6 +1226,9 @@
   "Purple": {
     "Purple": "紫色"
   },
+  "Quick to make and to open. Keeps permissions and links.": {
+    "Quick to make and to open. Keeps permissions and links.": ""
+  },
   "Quit": {
     "Quit": "結束"
   },
@@ -1264,9 +1315,6 @@
   },
   "Reset this folder": {
     "Reset this folder": "重設此資料夾"
-  },
-  "Reset to default": {
-    "Reset to default": ""
   },
   "Resize icons": {
     "Resize icons": "調整圖示大小"
@@ -1403,6 +1451,9 @@
   "Selection": {
     "Selection": "選取"
   },
+  "Set as wallpaper": {
+    "Set as wallpaper": ""
+  },
   "Settings": {
     "Settings": "設定"
   },
@@ -1454,6 +1505,9 @@
   "Show thumbnails": {
     "Show thumbnails": "顯示縮圖"
   },
+  "Show unmounted network mounts": {
+    "Show unmounted network mounts": ""
+  },
   "Showing the first %1 results": {
     "Showing the first %1 results": "僅顯示前 %1 個結果"
   },
@@ -1477,6 +1531,9 @@
   },
   "Skip images larger than": {
     "Skip images larger than": "略過大於此大小的圖片"
+  },
+  "Small files, slow to make. Keeps permissions and links.": {
+    "Small files, slow to make. Keeps permissions and links.": ""
   },
   "Smaller icons": {
     "Smaller icons": "縮小圖示"
@@ -1556,6 +1613,9 @@
   "The files themselves stay where they are.": {
     "The files themselves stay where they are.": "檔案本身仍保留在原處。"
   },
+  "The location stopped responding": {
+    "The location stopped responding": ""
+  },
   "The portal list is managed by the system.": {
     "The portal list is managed by the system.": "入口清單由系統管理。"
   },
@@ -1567,6 +1627,9 @@
   },
   "The system application chooser opens instead": {
     "The system application chooser opens instead": "將改為開啟系統應用程式選擇器"
+  },
+  "The usual choice on Linux. Keeps permissions and links.": {
+    "The usual choice on Linux. Keeps permissions and links.": ""
   },
   "Theme": {
     "Theme": "主題"
@@ -1667,11 +1730,11 @@
   "Unlock": {
     "Unlock": "解鎖"
   },
+  "Unlocking": {
+    "Unlocking": ""
+  },
   "Unmount": {
     "Unmount": "卸載"
-  },
-  "Unpacks into a folder beside it.": {
-    "Unpacks into a folder beside it.": "解壓縮到旁邊的資料夾中。"
   },
   "Untitled document": {
     "Untitled document": "未命名文件"
@@ -1865,6 +1928,9 @@
   "frosted glass compositor": {
     "frosted glass compositor": ""
   },
+  "fstab cifs nfs sshfs automount sidebar hide": {
+    "fstab cifs nfs sshfs automount sidebar hide": ""
+  },
   "games library steamapps common": {
     "games library steamapps common": ""
   },
@@ -1934,6 +2000,9 @@
   "quit exit hide daemon keep running": {
     "quit exit hide daemon keep running": "結束 隱藏 常駐程式 保持執行"
   },
+  "reddit subreddit forum": {
+    "reddit subreddit forum": ""
+  },
   "remote sftp smb previews": {
     "remote sftp smb previews": "遠端 sftp smb 預覽"
   },
@@ -1988,8 +2057,8 @@
   "xdg-open handlr mimeo opener default application launch": {
     "xdg-open handlr mimeo opener default application launch": ""
   },
-  "zip tar unpack compressed": {
-    "zip tar unpack compressed": "zip tar 解壓縮 壓縮"
+  "zip tar unpack compressed extract browse": {
+    "zip tar unpack compressed extract browse": ""
   },
   "zoom rows": {
     "zoom rows": "縮放 列"

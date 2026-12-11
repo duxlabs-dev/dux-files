@@ -17,6 +17,9 @@
   "%1 follows the handler on your %2.": {
     "%1 follows the handler on your %2.": ""
   },
+  "%1 from %2": {
+    "%1 from %2": ""
+  },
   "%1 h %2 min left": {
     "%1 h %2 min left": "剩余 %1 小时 %2 分"
   },
@@ -251,6 +254,15 @@
   "Bookmark this folder": {
     "Bookmark this folder": "将此文件夹加入书签"
   },
+  "Browse it": {
+    "Browse it": ""
+  },
+  "Browsing %1 without extracting it": {
+    "Browsing %1 without extracting it": ""
+  },
+  "Browsing shows the contents like a folder without unpacking.": {
+    "Browsing shows the contents like a folder without unpacking.": ""
+  },
   "Cancel": {
     "Cancel": "取消"
   },
@@ -271,6 +283,12 @@
   },
   "Choose a badge image": {
     "Choose a badge image": ""
+  },
+  "Choose a folder": {
+    "Choose a folder": ""
+  },
+  "Choose a folder icon": {
+    "Choose a folder icon": ""
   },
   "Choose folder…": {
     "Choose folder…": ""
@@ -316,6 +334,9 @@
   },
   "Comfortable": {
     "Comfortable": ""
+  },
+  "Community": {
+    "Community": ""
   },
   "Compact": {
     "Compact": ""
@@ -421,9 +442,6 @@
   },
   "Date format": {
     "Date format": ""
-  },
-  "Decrease": {
-    "Decrease": "减少"
   },
   "Default": {
     "Default": ""
@@ -560,17 +578,29 @@
   "Execute": {
     "Execute": "执行"
   },
-  "Extract archives on open": {
-    "Extract archives on open": "打开时解压归档"
+  "Extract": {
+    "Extract": ""
+  },
+  "Extract all": {
+    "Extract all": ""
+  },
+  "Extract all…": {
+    "Extract all…": ""
+  },
+  "Extract beside it": {
+    "Extract beside it": ""
   },
   "Extract here": {
     "Extract here": "解压到此处"
   },
+  "Extract into a new folder": {
+    "Extract into a new folder": ""
+  },
+  "Extract selected": {
+    "Extract selected": ""
+  },
   "Extract to": {
     "Extract to": "解压到"
-  },
-  "Extract to…": {
-    "Extract to…": "解压到…"
   },
   "Extracted": {
     "Extracted": "已解压"
@@ -580,6 +610,9 @@
   },
   "Extracting": {
     "Extracting": "正在解压"
+  },
+  "Extract…": {
+    "Extract…": ""
   },
   "Family": {
     "Family": ""
@@ -734,9 +767,6 @@
   "Include ignored": {
     "Include ignored": "包含已忽略项"
   },
-  "Increase": {
-    "Increase": "增加"
-  },
   "Index is still building, results may be incomplete": {
     "Index is still building, results may be incomplete": "索引仍在建立，结果可能不完整"
   },
@@ -848,6 +878,9 @@
   "Merge": {
     "Merge": "合并"
   },
+  "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": ""
+  },
   "Modified": {
     "Modified": "修改时间"
   },
@@ -920,11 +953,17 @@
   "Name the host terminal to launch.": {
     "Name the host terminal to launch.": "指定要启动的主机终端。"
   },
+  "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": ""
+  },
   "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
     "Names or paths, comma separated. Build and cache folders are skipped anyway.": "名称或路径，以逗号分隔。构建和缓存文件夹本来就会跳过。"
   },
   "Network": {
     "Network": "网络"
+  },
+  "Network entries in %1 that are not mounted.": {
+    "Network entries in %1 that are not mounted.": ""
   },
   "Network in the sidebar": {
     "Network in the sidebar": ""
@@ -1040,6 +1079,9 @@
   "Open in editor": {
     "Open in editor": "在编辑器中打开"
   },
+  "Open in its application": {
+    "Open in its application": ""
+  },
   "Open in new tab": {
     "Open in new tab": "在新标签页中打开"
   },
@@ -1075,6 +1117,12 @@
   },
   "Open with": {
     "Open with": "打开方式"
+  },
+  "Opening an archive": {
+    "Opening an archive": ""
+  },
+  "Opens on any system. Can be protected with a password.": {
+    "Opens on any system. Can be protected with a password.": ""
   },
   "Orange": {
     "Orange": "橙色"
@@ -1178,6 +1226,9 @@
   "Purple": {
     "Purple": "紫色"
   },
+  "Quick to make and to open. Keeps permissions and links.": {
+    "Quick to make and to open. Keeps permissions and links.": ""
+  },
   "Quit": {
     "Quit": "退出"
   },
@@ -1264,9 +1315,6 @@
   },
   "Reset this folder": {
     "Reset this folder": "重置此文件夹"
-  },
-  "Reset to default": {
-    "Reset to default": ""
   },
   "Resize icons": {
     "Resize icons": "调整图标大小"
@@ -1403,6 +1451,9 @@
   "Selection": {
     "Selection": "选择"
   },
+  "Set as wallpaper": {
+    "Set as wallpaper": ""
+  },
   "Settings": {
     "Settings": "设置"
   },
@@ -1454,6 +1505,9 @@
   "Show thumbnails": {
     "Show thumbnails": "显示缩略图"
   },
+  "Show unmounted network mounts": {
+    "Show unmounted network mounts": ""
+  },
   "Showing the first %1 results": {
     "Showing the first %1 results": "仅显示前 %1 个结果"
   },
@@ -1477,6 +1531,9 @@
   },
   "Skip images larger than": {
     "Skip images larger than": "跳过大于此大小的图片"
+  },
+  "Small files, slow to make. Keeps permissions and links.": {
+    "Small files, slow to make. Keeps permissions and links.": ""
   },
   "Smaller icons": {
     "Smaller icons": "缩小图标"
@@ -1556,6 +1613,9 @@
   "The files themselves stay where they are.": {
     "The files themselves stay where they are.": "文件本身仍保留在原处。"
   },
+  "The location stopped responding": {
+    "The location stopped responding": ""
+  },
   "The portal list is managed by the system.": {
     "The portal list is managed by the system.": "门户列表由系统管理。"
   },
@@ -1567,6 +1627,9 @@
   },
   "The system application chooser opens instead": {
     "The system application chooser opens instead": "将改为打开系统应用选择器"
+  },
+  "The usual choice on Linux. Keeps permissions and links.": {
+    "The usual choice on Linux. Keeps permissions and links.": ""
   },
   "Theme": {
     "Theme": "主题"
@@ -1667,11 +1730,11 @@
   "Unlock": {
     "Unlock": "解锁"
   },
+  "Unlocking": {
+    "Unlocking": ""
+  },
   "Unmount": {
     "Unmount": "卸载"
-  },
-  "Unpacks into a folder beside it.": {
-    "Unpacks into a folder beside it.": "解压到旁边的文件夹中。"
   },
   "Untitled document": {
     "Untitled document": "无标题文档"
@@ -1865,6 +1928,9 @@
   "frosted glass compositor": {
     "frosted glass compositor": ""
   },
+  "fstab cifs nfs sshfs automount sidebar hide": {
+    "fstab cifs nfs sshfs automount sidebar hide": ""
+  },
   "games library steamapps common": {
     "games library steamapps common": ""
   },
@@ -1934,6 +2000,9 @@
   "quit exit hide daemon keep running": {
     "quit exit hide daemon keep running": "退出 隐藏 守护进程 保持运行"
   },
+  "reddit subreddit forum": {
+    "reddit subreddit forum": ""
+  },
   "remote sftp smb previews": {
     "remote sftp smb previews": "远程 sftp smb 预览"
   },
@@ -1988,8 +2057,8 @@
   "xdg-open handlr mimeo opener default application launch": {
     "xdg-open handlr mimeo opener default application launch": ""
   },
-  "zip tar unpack compressed": {
-    "zip tar unpack compressed": "zip tar 解压 压缩"
+  "zip tar unpack compressed extract browse": {
+    "zip tar unpack compressed extract browse": ""
   },
   "zoom rows": {
     "zoom rows": "缩放 行"
