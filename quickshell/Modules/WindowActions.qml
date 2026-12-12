@@ -152,6 +152,9 @@ QtObject {
         case "forward":
             activePane.forward();
             return;
+        case "up":
+            activePane.up();
+            return;
         case "editPath":
             activePane.editPath();
             return;

@@ -13,6 +13,7 @@ Item {
     property bool splitView: false
     property bool backEnabled: false
     property bool forwardEnabled: false
+    property bool upEnabled: false
     property bool compact: false
     property bool showJobs: false
     property string viewMode: "list"
@@ -184,6 +185,7 @@ Item {
     signal hiddenToggled
     signal backRequested
     signal forwardRequested
+    signal upRequested
     signal splitToggled
     signal viewModeSelected(string mode)
     signal zoomRequested(int step)
@@ -308,6 +310,15 @@ Item {
             onClicked: topbar.forwardRequested()
         }
 
+        FlatButton {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: topbar.flatNavigation
+            enabled: topbar.upEnabled
+            iconName: "arrow_upward"
+            tooltipText: I18n.tr("Parent folder", "tooltip on the button going up to the parent folder")
+            onClicked: topbar.upRequested()
+        }
+
         NavButtonPair {
             anchors.verticalCenter: parent.verticalCenter
             visible: !topbar.flatNavigation
@@ -315,6 +326,16 @@ Item {
             forwardEnabled: topbar.forwardEnabled
             onBackRequested: topbar.backRequested()
             onForwardRequested: topbar.forwardRequested()
+        }
+
+        FlatButton {
+            anchors.verticalCenter: parent.verticalCenter
+            visible: !topbar.flatNavigation
+            enabled: topbar.upEnabled
+            iconName: "arrow_upward"
+            backgroundColor: Theme.chipSurface
+            tooltipText: I18n.tr("Parent folder", "tooltip on the button going up to the parent folder")
+            onClicked: topbar.upRequested()
         }
 
         FlatButton {
