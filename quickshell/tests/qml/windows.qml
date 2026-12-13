@@ -11,6 +11,7 @@ ShellRoot {
     property int failures: 0
     property var routed: []
     property var added: []
+    property var reported: []
 
     function check(label, actual, expected) {
         const ok = JSON.stringify(actual) === JSON.stringify(expected);
@@ -29,6 +30,13 @@ ShellRoot {
         }
         function onWindowAdded(windowId) {
             fixture.added = fixture.added.concat([windowId]);
+        }
+    }
+
+    Connections {
+        target: DuxFilesService
+        function onSelectionReported(paths) {
+            fixture.reported = fixture.reported.concat([paths]);
         }
     }
 
@@ -66,17 +74,20 @@ ShellRoot {
 
         WindowService.close(1);
         check("closing the primary promotes the next window", [WindowService.count, WindowService.primaryId, WindowService.lastActiveId, WindowService.target()], [1, 2, 2, 2]);
+        check("a close with a surviving window reports no clear", reported, []);
         WindowService.close(1);
         check("closing an unknown window changes nothing", WindowService.count, 1);
 
         WindowService.close(2);
         check("closing the last window leaves nothing to target", [WindowService.count, WindowService.target(), WindowService.primaryId], [0, 0, 0]);
+        check("closing the last window reports an empty selection", reported, [[]]);
         check("a window opened after that is primary again", [WindowService.open([], true), WindowService.primaryId], [3, 3]);
         check("newWindow without locations creates another window", [WindowService.open([], true), WindowService.count], [4, 2]);
 
         WindowService.create([docs]);
         WindowService.closeAll();
         check("closeAll drops every window and its pending locations", [WindowService.count, WindowService.lastActiveId, WindowService.takePendingLocations(5)], [0, 0, []]);
+        check("closeAll reports an empty selection", reported, [[], []]);
 
         if (failures === 0)
             log.info("FIXTURE PASS");

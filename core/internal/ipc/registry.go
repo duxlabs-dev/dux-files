@@ -134,6 +134,9 @@ var Methods = []MethodSpec{
 	{Name: "clipboard.paths", Group: "clipboard", Desc: "Read the file selection on the system clipboard"},
 	{Name: "clipboard.clear", Group: "clipboard", Desc: "Release the system clipboard"},
 
+	{Name: "selection.set", Group: "selection", Desc: "Replace the active window's selected paths, reported by the UI", Params: []ParamSpec{opt("paths", "absolute paths currently selected; absent or null clears the selection")}},
+	{Name: "selection.get", Group: "selection", Desc: "Read the selected paths the UI last reported (empty when nothing is selected)"},
+
 	{Name: "system.capabilities", Group: "system", Desc: "What the environment permits: sandbox state, host access, bus policies, portal versions, the per-feature table with reason codes, and the thumbnailers and search tools found"},
 	{Name: "system.colorScheme.get", Group: "system", Desc: "Current portal color scheme (0 no-preference, 1 dark, 2 light)"},
 	{Name: "system.iconTheme.get", Group: "system", Desc: "Icon theme the desktop is set to use, from the settings portal or the desktop's settings files"},

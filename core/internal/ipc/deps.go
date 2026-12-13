@@ -13,6 +13,7 @@ import (
 	"github.com/duxlabs-dev/dux-files/core/internal/recent"
 	"github.com/duxlabs-dev/dux-files/core/internal/sandbox"
 	"github.com/duxlabs-dev/dux-files/core/internal/search"
+	"github.com/duxlabs-dev/dux-files/core/internal/selection"
 	"github.com/duxlabs-dev/dux-files/core/internal/settings"
 	"github.com/duxlabs-dev/dux-files/core/internal/wallpaper"
 	"github.com/duxlabs-dev/dux-go/files"
@@ -30,6 +31,7 @@ type Deps struct {
 	Network     *netmount.Service
 	Clipboard   *clipboard.Service
 	Search      *search.Service
+	Selection   *selection.Service
 	Bookmarks   *bookmarks.Store
 	Recent      *recent.Store
 	Settings    func() settings.UISettings

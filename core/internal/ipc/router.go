@@ -14,6 +14,7 @@ import (
 	"github.com/duxlabs-dev/dux-files/core/internal/mimeapps"
 	"github.com/duxlabs-dev/dux-files/core/internal/netmount"
 	"github.com/duxlabs-dev/dux-files/core/internal/search"
+	"github.com/duxlabs-dev/dux-files/core/internal/selection"
 	"github.com/duxlabs-dev/dux-go/ipc/params"
 )
 
@@ -85,6 +86,7 @@ var services = []service{
 	{"device service", devices.Handles, func(d Deps) bool { return d.Devices != nil }, func(_ context.Context, w *ConnWriter, req Request, d Deps) { d.Devices.Handle(w, req) }},
 	{"network service", netmount.Handles, func(d Deps) bool { return d.Network != nil }, func(_ context.Context, w *ConnWriter, req Request, d Deps) { d.Network.Handle(w, req) }},
 	{"clipboard", clipboard.Handles, func(d Deps) bool { return d.Clipboard != nil }, func(_ context.Context, w *ConnWriter, req Request, d Deps) { d.Clipboard.Handle(w, req) }},
+	{"selection", selection.Handles, func(d Deps) bool { return d.Selection != nil }, func(_ context.Context, w *ConnWriter, req Request, d Deps) { d.Selection.Handle(w, req) }},
 	{"application service", mimeapps.Handles, func(d Deps) bool { return d.Apps != nil }, func(ctx context.Context, w *ConnWriter, req Request, d Deps) {
 		d.Apps.Handle(ctx, w, withTerminalDefault(req, d))
 	}},
