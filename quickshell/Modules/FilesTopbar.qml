@@ -315,7 +315,7 @@ Item {
             visible: topbar.flatNavigation
             enabled: topbar.upEnabled
             iconName: "arrow_upward"
-            tooltipText: I18n.tr("Parent folder", "tooltip on the button going up to the parent folder")
+            tooltipText: I18n.tr("Go to the parent folder", "tooltip on the button going up to the parent folder")
             onClicked: topbar.upRequested()
         }
 
@@ -333,8 +333,8 @@ Item {
             visible: !topbar.flatNavigation
             enabled: topbar.upEnabled
             iconName: "arrow_upward"
-            backgroundColor: Theme.chipSurface
-            tooltipText: I18n.tr("Parent folder", "tooltip on the button going up to the parent folder")
+            backgroundColor: Theme.chipLayer
+            tooltipText: I18n.tr("Go to the parent folder", "tooltip on the button going up to the parent folder")
             onClicked: topbar.upRequested()
         }
 
