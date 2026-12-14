@@ -12,6 +12,7 @@ Item {
 
     property string path: ""
     property string mime: ""
+    property int revision: 0
     property bool outlineOpen: false
     property bool notesOpen: true
 
@@ -50,7 +51,7 @@ Item {
                 return;
             }
             root.slides = result.slides.items ?? [];
-            root.currentSlide = 0;
+            root.currentSlide = Math.max(0, Math.min(root.currentSlide, root.slides.length - 1));
         });
     }
 
@@ -69,8 +70,12 @@ Item {
         stepSlide(direction);
     }
 
-    onPathChanged: reloadTimer.restart()
+    onPathChanged: {
+        currentSlide = 0;
+        reloadTimer.restart();
+    }
     onMimeChanged: reloadTimer.restart()
+    onRevisionChanged: load()
 
     Timer {
         id: reloadTimer

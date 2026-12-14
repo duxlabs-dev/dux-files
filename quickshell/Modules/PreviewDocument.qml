@@ -12,6 +12,7 @@ Item {
 
     property string path: ""
     property string mime: ""
+    property int revision: 0
     property bool outlineOpen: false
 
     property bool loading: false
@@ -171,6 +172,7 @@ Item {
 
     onPathChanged: reloadTimer.restart()
     onMimeChanged: reloadTimer.restart()
+    onRevisionChanged: load()
 
     Timer {
         id: reloadTimer

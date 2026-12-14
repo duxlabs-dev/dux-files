@@ -162,6 +162,15 @@ ShellRoot {
                 verify(view.pageView !== null);
                 tryCompare(view.pageView, "ready", true);
                 compare(view.errorMessage, "");
+
+                view.present({
+                    "path": FilePaths.fromUrl(Qt.resolvedUrl("outline.pdf")),
+                    "name": "outline.pdf",
+                    "mime": "application/pdf"
+                });
+                tryCompare(view.pageView, "ready", true);
+                tryVerify(() => view.pageView.hasOutline);
+                compare(view.pageView.outlineItems.map(item => [item.title, item.level, item.page]), [["Chapter 1", 0, 0], ["Section 1.1", 1, 1], ["Section 1.2", 1, 2], ["Deep 1.2.1", 2, 2], ["Chapter 2", 0, 3]]);
                 view.zoom = 2;
                 compare(view.pageView.zoom, 2);
                 view.angle = 90;
@@ -208,6 +217,12 @@ ShellRoot {
             });
             compare(view.kind, "text");
             tryVerify(() => view.textView !== null);
+            view.openFind();
+            const findBar = fixture.findItem(view, item => typeof item.focusField === "function");
+            verify(findBar !== null);
+            compare(findBar.visible, true);
+            verify(findBar.height > 0);
+            view.closeFind();
 
             view.present({
                 "path": "/nonexistent/readme.md",

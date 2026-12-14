@@ -23,7 +23,7 @@ Rectangle {
         field.selectAll();
     }
 
-    height: (compact ? Theme.buttonHeightXS : Theme.buttonHeightS) + gap
+    implicitHeight: (compact ? Theme.buttonHeightXS : Theme.buttonHeightS) + gap
     radius: Theme.cornerRadiusS
     color: Theme.surfaceContainer
 
@@ -50,6 +50,19 @@ Rectangle {
             font.pixelSize: Theme.fontSizeSmall
             verticalAlignment: TextInput.AlignVCenter
             onTextChanged: root.queryEdited(text)
+            Keys.priority: Keys.AfterItem
+            Keys.onPressed: event => {
+                if (event.modifiers & Qt.AltModifier)
+                    return;
+                switch (event.key) {
+                case Qt.Key_Left:
+                case Qt.Key_Right:
+                case Qt.Key_Home:
+                case Qt.Key_End:
+                    event.accepted = true;
+                    break;
+                }
+            }
             Keys.onReturnPressed: event => {
                 root.stepRequested((event.modifiers & Qt.ShiftModifier) ? -1 : 1);
                 event.accepted = true;

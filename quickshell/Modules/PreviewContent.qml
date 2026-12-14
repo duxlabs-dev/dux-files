@@ -10,6 +10,7 @@ Item {
     property string mime: ""
     property string name: ""
     property string kind: ""
+    property int revision: 0
     property real zoom: 1
     property real angle: 0
     property bool outlineOpen: false
@@ -71,6 +72,7 @@ Item {
         source: active ? "PreviewText.qml" : ""
         onLoaded: {
             item.path = Qt.binding(() => root.path);
+            item.revision = Qt.binding(() => root.revision);
             item.fileName = Qt.binding(() => root.name);
             item.searchQuery = Qt.binding(() => root.findQuery);
         }
@@ -85,6 +87,7 @@ Item {
         onLoaded: {
             item.mime = Qt.binding(() => root.mime);
             item.path = Qt.binding(() => root.path);
+            item.revision = Qt.binding(() => root.revision);
             item.outlineOpen = Qt.binding(() => root.outlineOpen);
         }
     }
@@ -98,6 +101,7 @@ Item {
         onLoaded: {
             item.mime = Qt.binding(() => root.mime);
             item.path = Qt.binding(() => root.path);
+            item.revision = Qt.binding(() => root.revision);
         }
     }
 
@@ -110,6 +114,7 @@ Item {
         onLoaded: {
             item.mime = Qt.binding(() => root.mime);
             item.path = Qt.binding(() => root.path);
+            item.revision = Qt.binding(() => root.revision);
             item.outlineOpen = Qt.binding(() => root.outlineOpen);
         }
     }

@@ -23,6 +23,7 @@ Item {
     property bool mediaMuted: false
     property int pixelWidth: 0
     property int pixelHeight: 0
+    property int contentRevision: 0
 
     readonly property string path: activeEntry?.path ?? ""
     readonly property string name: activeEntry?.name ?? ""
@@ -162,6 +163,8 @@ Item {
             pixelHeight = 0;
         }
         activeEntry = next;
+        if (samePath)
+            contentRevision++;
         if (nextKind === "pdf")
             PdfService.ensureProbed();
         else if (nextKind === "video" || nextKind === "audio")
@@ -386,6 +389,7 @@ Item {
             mime: viewer.mime
             name: viewer.name
             kind: viewer.effectiveKind
+            revision: viewer.contentRevision
             zoom: viewer.zoom
             outlineOpen: viewer.outlineOpen
             findQuery: viewer.findQuery

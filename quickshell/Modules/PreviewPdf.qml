@@ -20,10 +20,29 @@ Item {
     readonly property bool failed: document.status === PdfDocument.Error
     readonly property int pageCount: document.pageCount
     readonly property int currentPage: view.currentPage
-    property int bookmarkCount: 0
-    readonly property bool hasOutline: bookmarkCount > 0
+    property var outlineItems: []
+    readonly property bool hasOutline: outlineItems.length > 0
     readonly property int matchCount: view.searchModel ? view.searchModel.count : 0
     readonly property int currentMatch: view.searchModel ? view.searchModel.currentResult : -1
+
+    function rebuildOutline() {
+        const items = [];
+        const collect = (parent, depth) => {
+            const count = parent ? bookmarks.rowCount(parent) : bookmarks.rowCount();
+            for (let row = 0; row < count && items.length < 2000; row++) {
+                const idx = parent ? bookmarks.index(row, 0, parent) : bookmarks.index(row, 0);
+                items.push({
+                    "title": String(bookmarks.data(idx, Qt.UserRole) ?? ""),
+                    "page": Number(bookmarks.data(idx, Qt.UserRole + 2) ?? 0),
+                    "level": depth
+                });
+                if (depth < 16)
+                    collect(idx, depth + 1);
+            }
+        };
+        collect(null, 0);
+        outlineItems = items;
+    }
 
     function applyView() {
         if (document.status !== PdfDocument.Ready || viewHost.width < 2 || viewHost.height < 2)
@@ -90,15 +109,15 @@ Item {
 
     Connections {
         function onModelReset() {
-            root.bookmarkCount = bookmarks.rowCount();
+            root.rebuildOutline();
         }
 
         function onRowsInserted() {
-            root.bookmarkCount = bookmarks.rowCount();
+            root.rebuildOutline();
         }
 
         function onRowsRemoved() {
-            root.bookmarkCount = bookmarks.rowCount();
+            root.rebuildOutline();
         }
 
         target: bookmarks
@@ -121,15 +140,16 @@ Item {
             anchors.fill: parent
             anchors.margins: Theme.spacingXS
             clip: true
-            model: bookmarks
+            model: root.outlineItems
             spacing: 2
 
             delegate: Rectangle {
                 id: bmRow
 
-                required property string title
-                required property int page
-                required property int level
+                required property var modelData
+                readonly property string title: modelData.title
+                readonly property int page: modelData.page
+                readonly property int level: modelData.level
 
                 width: ListView.view.width
                 height: Math.max(28, bmText.implicitHeight + Theme.spacingXS * 2)
