@@ -310,15 +310,6 @@ Item {
             onClicked: topbar.forwardRequested()
         }
 
-        FlatButton {
-            anchors.verticalCenter: parent.verticalCenter
-            visible: topbar.flatNavigation
-            enabled: topbar.upEnabled
-            iconName: "arrow_upward"
-            tooltipText: I18n.tr("Go to the parent folder", "tooltip on the button going up to the parent folder")
-            onClicked: topbar.upRequested()
-        }
-
         NavButtonPair {
             anchors.verticalCenter: parent.verticalCenter
             visible: !topbar.flatNavigation
@@ -330,10 +321,9 @@ Item {
 
         FlatButton {
             anchors.verticalCenter: parent.verticalCenter
-            visible: !topbar.flatNavigation
             enabled: topbar.upEnabled
             iconName: "arrow_upward"
-            backgroundColor: Theme.chipLayer
+            backgroundColor: topbar.flatNavigation ? "transparent" : Theme.chipLayer
             tooltipText: I18n.tr("Go to the parent folder", "tooltip on the button going up to the parent folder")
             onClicked: topbar.upRequested()
         }
