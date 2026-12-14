@@ -12,6 +12,7 @@ Item {
 
     property string path: ""
     property string mime: ""
+    property int revision: 0
 
     property bool loading: false
     property string errorText: ""
@@ -143,6 +144,7 @@ Item {
 
     onPathChanged: reloadTimer.restart()
     onMimeChanged: reloadTimer.restart()
+    onRevisionChanged: load(activeSheet, rowOffset)
 
     Timer {
         id: reloadTimer

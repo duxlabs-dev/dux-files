@@ -10,6 +10,7 @@ Item {
     id: root
 
     property string path: ""
+    property int revision: 0
     property string fileName: ""
     property string searchQuery: ""
 
@@ -117,6 +118,7 @@ Item {
     }
 
     onPathChanged: loadPage(0)
+    onRevisionChanged: loadPage(lineOffset)
     onSearchQueryChanged: recomputeMatches()
 
     Loader {

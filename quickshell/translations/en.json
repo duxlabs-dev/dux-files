@@ -2,13 +2,13 @@
   {
     "term": "%1 already exist in this folder. Do you want to overwrite them?",
     "context": "%1 already exist in this folder. Do you want to overwrite them?",
-    "reference": "Modules/ChooserWindow.qml:872",
+    "reference": "Modules/ChooserWindow.qml:874",
     "comment": "file chooser overwrite dialog message, %1 lists the file names"
   },
   {
     "term": "%1 already exists in this folder.",
     "context": "%1 already exists in this folder.",
-    "reference": "Modules/ConflictDialog.qml:19, Modules/ChooserWindow.qml:872",
+    "reference": "Modules/ConflictDialog.qml:19, Modules/ChooserWindow.qml:874",
     "comment": "file conflict dialog explanation"
   },
   {
@@ -182,7 +182,7 @@
   {
     "term": "%1 × %2",
     "context": "%1 × %2",
-    "reference": "Modules/PreviewInline.qml:77",
+    "reference": "Modules/PreviewInline.qml:78",
     "comment": "image width and height in pixels"
   },
   {
@@ -500,7 +500,7 @@
   {
     "term": "Binary file",
     "context": "Binary file",
-    "reference": "Modules/PreviewText.qml:174",
+    "reference": "Modules/PreviewText.qml:176",
     "comment": "preview note when a file has no readable text"
   },
   {
@@ -542,7 +542,7 @@
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "Modules/DragController.qml:156, Modules/JobRow.qml:83, Modules/OverlayDialog.qml:11, Modules/ChooserWindow.qml:787",
+    "reference": "Modules/DragController.qml:156, Modules/JobRow.qml:83, Modules/OverlayDialog.qml:11, Modules/ChooserWindow.qml:789",
     "comment": "dialog button to cancel"
   },
   {
@@ -632,7 +632,7 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modules/FolderAppearanceDialog.qml:353, Modules/PropertiesDialog.qml:262, Modules/SearchResults.qml:74, Modules/ShortcutsOverlay.qml:109, Modules/PreviewOverlay.qml:457",
+    "reference": "Modules/FolderAppearanceDialog.qml:353, Modules/PropertiesDialog.qml:262, Modules/SearchResults.qml:74, Modules/ShortcutsOverlay.qml:109, Modules/PreviewOverlay.qml:458",
     "comment": "dialog button closing the dialog | dialog button dismissing a dialog | dialog button to close | tooltip on the button closing the large preview"
   },
   {
@@ -644,7 +644,7 @@
   {
     "term": "Close find",
     "context": "Close find",
-    "reference": "Modules/PreviewFindBar.qml:91",
+    "reference": "Modules/PreviewFindBar.qml:104",
     "comment": "tooltip on button closing the preview search bar"
   },
   {
@@ -992,7 +992,7 @@
   {
     "term": "Dimensions",
     "context": "Dimensions",
-    "reference": "Modules/PreviewInline.qml:76",
+    "reference": "Modules/PreviewInline.qml:77",
     "comment": "preview row label for the width and height of an image"
   },
   {
@@ -1106,7 +1106,7 @@
   {
     "term": "Duration",
     "context": "Duration",
-    "reference": "Modules/PreviewInline.qml:88, Modules/Settings/SettingsContent.qml:1340",
+    "reference": "Modules/PreviewInline.qml:89, Modules/Settings/SettingsContent.qml:1340",
     "comment": "animation duration setting label | preview row label for media length"
   },
   {
@@ -1148,7 +1148,7 @@
   {
     "term": "Enter filename...",
     "context": "Enter filename...",
-    "reference": "Modules/ChooserWindow.qml:751",
+    "reference": "Modules/ChooserWindow.qml:753",
     "comment": "file browser save filename input placeholder"
   },
   {
@@ -1298,7 +1298,7 @@
   {
     "term": "Find in preview",
     "context": "Find in preview",
-    "reference": "Modules/PreviewInline.qml:335, Modules/PreviewOverlay.qml:439",
+    "reference": "Modules/PreviewInline.qml:338, Modules/PreviewOverlay.qml:440",
     "comment": "tooltip on button opening the preview search bar"
   },
   {
@@ -1310,13 +1310,13 @@
   {
     "term": "First page",
     "context": "First page",
-    "reference": "Modules/PreviewOverlay.qml:614",
+    "reference": "Modules/PreviewOverlay.qml:615",
     "comment": "tooltip on first page button in PDF preview"
   },
   {
     "term": "First slide",
     "context": "First slide",
-    "reference": "Modules/PreviewSlides.qml:301",
+    "reference": "Modules/PreviewSlides.qml:306",
     "comment": "tooltip on button jumping to first slide"
   },
   {
@@ -1676,13 +1676,13 @@
   {
     "term": "Last page",
     "context": "Last page",
-    "reference": "Modules/PreviewOverlay.qml:647",
+    "reference": "Modules/PreviewOverlay.qml:648",
     "comment": "tooltip on last page button in PDF preview"
   },
   {
     "term": "Last slide",
     "context": "Last slide",
-    "reference": "Modules/PreviewSlides.qml:343",
+    "reference": "Modules/PreviewSlides.qml:348",
     "comment": "tooltip on button jumping to last slide"
   },
   {
@@ -1730,7 +1730,7 @@
   {
     "term": "Lines %1–%2 of %3",
     "context": "Lines %1–%2 of %3",
-    "reference": "Modules/PreviewText.qml:197",
+    "reference": "Modules/PreviewText.qml:199",
     "comment": "status indicator for paged text preview"
   },
   {
@@ -1802,7 +1802,7 @@
   {
     "term": "Media preview is not available. Install %1 support to view this file.",
     "context": "Media preview is not available. Install %1 support to view this file.",
-    "reference": "Modules/PreviewInline.qml:118, Modules/PreviewOverlay.qml:69",
+    "reference": "Modules/PreviewInline.qml:119, Modules/PreviewOverlay.qml:70",
     "comment": "large preview warning when an optional module is missing, %1 is Qt Multimedia"
   },
   {
@@ -2072,43 +2072,43 @@
   {
     "term": "Next file",
     "context": "Next file",
-    "reference": "Modules/PreviewOverlay.qml:407",
+    "reference": "Modules/PreviewOverlay.qml:408",
     "comment": "tooltip on button previewing the next file"
   },
   {
     "term": "Next lines",
     "context": "Next lines",
-    "reference": "Modules/PreviewText.qml:206",
+    "reference": "Modules/PreviewText.qml:208",
     "comment": "tooltip on button loading next lines of a large text file"
   },
   {
     "term": "Next match",
     "context": "Next match",
-    "reference": "Modules/PreviewFindBar.qml:84",
+    "reference": "Modules/PreviewFindBar.qml:97",
     "comment": "tooltip on next search match button"
   },
   {
     "term": "Next page",
     "context": "Next page",
-    "reference": "Modules/PreviewInline.qml:287, Modules/PreviewOverlay.qml:639",
+    "reference": "Modules/PreviewInline.qml:290, Modules/PreviewOverlay.qml:640",
     "comment": "tooltip on next page button in PDF preview"
   },
   {
     "term": "Next rows",
     "context": "Next rows",
-    "reference": "Modules/PreviewTable.qml:381",
+    "reference": "Modules/PreviewTable.qml:383",
     "comment": "tooltip on button showing next rows in table preview"
   },
   {
     "term": "Next section",
     "context": "Next section",
-    "reference": "Modules/PreviewDocument.qml:570",
+    "reference": "Modules/PreviewDocument.qml:572",
     "comment": "tooltip on button loading next section of a long document"
   },
   {
     "term": "Next slide",
     "context": "Next slide",
-    "reference": "Modules/PreviewSlides.qml:335",
+    "reference": "Modules/PreviewSlides.qml:340",
     "comment": "tooltip on button going to next slide"
   },
   {
@@ -2126,7 +2126,7 @@
   {
     "term": "No matches",
     "context": "No matches",
-    "reference": "Modules/PreviewFindBar.qml:67",
+    "reference": "Modules/PreviewFindBar.qml:80",
     "comment": "preview search status when nothing matched"
   },
   {
@@ -2234,7 +2234,7 @@
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Common/FileActions.qml:21, Modules/OpenWithDialog.qml:160, Modules/WindowDialogs.qml:299, Modules/PreviewOverlay.qml:446, Modules/ChooserWindow.qml:59",
+    "reference": "Common/FileActions.qml:21, Modules/OpenWithDialog.qml:160, Modules/WindowDialogs.qml:299, Modules/PreviewOverlay.qml:447, Modules/ChooserWindow.qml:59",
     "comment": "context menu entry opening a file | file browser open button | tooltip on button opening the previewed file in its default app"
   },
   {
@@ -2402,19 +2402,19 @@
   {
     "term": "PDF preview is not available. Install %1 support to view this file.",
     "context": "PDF preview is not available. Install %1 support to view this file.",
-    "reference": "Modules/PreviewInline.qml:116, Modules/PreviewOverlay.qml:67",
+    "reference": "Modules/PreviewInline.qml:117, Modules/PreviewOverlay.qml:68",
     "comment": "large preview warning when an optional module is missing, %1 is Qt PDF"
   },
   {
     "term": "Page %1",
     "context": "Page %1",
-    "reference": "Modules/PreviewDocument.qml:380",
+    "reference": "Modules/PreviewDocument.qml:382",
     "comment": "page break label inside document preview"
   },
   {
     "term": "Pages",
     "context": "Pages",
-    "reference": "Modules/PreviewInline.qml:82",
+    "reference": "Modules/PreviewInline.qml:83",
     "comment": "preview row label for PDF page count"
   },
   {
@@ -2426,7 +2426,7 @@
   {
     "term": "Part %1 of %2",
     "context": "Part %1 of %2",
-    "reference": "Modules/PreviewDocument.qml:560",
+    "reference": "Modules/PreviewDocument.qml:562",
     "comment": "page indicator for very long documents in preview"
   },
   {
@@ -2576,43 +2576,43 @@
   {
     "term": "Previous file",
     "context": "Previous file",
-    "reference": "Modules/PreviewOverlay.qml:400",
+    "reference": "Modules/PreviewOverlay.qml:401",
     "comment": "tooltip on button previewing the previous file"
   },
   {
     "term": "Previous lines",
     "context": "Previous lines",
-    "reference": "Modules/PreviewText.qml:191",
+    "reference": "Modules/PreviewText.qml:193",
     "comment": "tooltip on button loading previous lines of a large text file"
   },
   {
     "term": "Previous match",
     "context": "Previous match",
-    "reference": "Modules/PreviewFindBar.qml:76",
+    "reference": "Modules/PreviewFindBar.qml:89",
     "comment": "tooltip on previous search match button"
   },
   {
     "term": "Previous page",
     "context": "Previous page",
-    "reference": "Modules/PreviewInline.qml:269, Modules/PreviewOverlay.qml:622",
+    "reference": "Modules/PreviewInline.qml:272, Modules/PreviewOverlay.qml:623",
     "comment": "tooltip on previous page button in PDF preview"
   },
   {
     "term": "Previous rows",
     "context": "Previous rows",
-    "reference": "Modules/PreviewTable.qml:360",
+    "reference": "Modules/PreviewTable.qml:362",
     "comment": "tooltip on button showing previous rows in table preview"
   },
   {
     "term": "Previous section",
     "context": "Previous section",
-    "reference": "Modules/PreviewDocument.qml:554",
+    "reference": "Modules/PreviewDocument.qml:556",
     "comment": "tooltip on button loading previous section of a long document"
   },
   {
     "term": "Previous slide",
     "context": "Previous slide",
-    "reference": "Modules/PreviewSlides.qml:308",
+    "reference": "Modules/PreviewSlides.qml:313",
     "comment": "tooltip on button going to previous slide"
   },
   {
@@ -2810,13 +2810,13 @@
   {
     "term": "Replace",
     "context": "Replace",
-    "reference": "Modules/ConflictDialog.qml:68, Modules/ChooserWindow.qml:873",
+    "reference": "Modules/ConflictDialog.qml:68, Modules/ChooserWindow.qml:875",
     "comment": "file conflict dialog button to overwrite the existing item"
   },
   {
     "term": "Reset the view",
     "context": "Reset the view",
-    "reference": "Modules/PreviewOverlay.qml:675",
+    "reference": "Modules/PreviewOverlay.qml:676",
     "comment": "tooltip on the button restoring zoom and rotation"
   },
   {
@@ -2918,25 +2918,25 @@
   {
     "term": "Rotate left",
     "context": "Rotate left",
-    "reference": "Modules/PreviewOverlay.qml:681",
+    "reference": "Modules/PreviewOverlay.qml:682",
     "comment": "tooltip on the button turning the large preview left"
   },
   {
     "term": "Rotate right",
     "context": "Rotate right",
-    "reference": "Modules/PreviewOverlay.qml:687",
+    "reference": "Modules/PreviewOverlay.qml:688",
     "comment": "tooltip on the button turning the large preview right"
   },
   {
     "term": "Rows",
     "context": "Rows",
-    "reference": "Modules/PreviewInline.qml:100",
+    "reference": "Modules/PreviewInline.qml:101",
     "comment": "preview row label for table row count"
   },
   {
     "term": "Rows %1–%2 of %3 · %4 columns",
     "context": "Rows %1–%2 of %3 · %4 columns",
-    "reference": "Modules/PreviewTable.qml:366",
+    "reference": "Modules/PreviewTable.qml:368",
     "comment": "table preview status line"
   },
   {
@@ -3002,7 +3002,7 @@
   {
     "term": "Saving %1 into the chosen folder",
     "context": "Saving %1 into the chosen folder",
-    "reference": "Modules/ChooserWindow.qml:717",
+    "reference": "Modules/ChooserWindow.qml:719",
     "comment": "file chooser footer listing the names an app wants to save"
   },
   {
@@ -3152,7 +3152,7 @@
   {
     "term": "Sheets",
     "context": "Sheets",
-    "reference": "Modules/PreviewInline.qml:106",
+    "reference": "Modules/PreviewInline.qml:107",
     "comment": "preview row label for spreadsheet sheet count"
   },
   {
@@ -3212,13 +3212,13 @@
   {
     "term": "Show rendered view",
     "context": "Show rendered view",
-    "reference": "Modules/PreviewInline.qml:326, Modules/PreviewOverlay.qml:431",
+    "reference": "Modules/PreviewInline.qml:329, Modules/PreviewOverlay.qml:432",
     "comment": "tooltip on button switching from source back to rendered preview"
   },
   {
     "term": "Show source",
     "context": "Show source",
-    "reference": "Modules/PreviewInline.qml:327, Modules/PreviewOverlay.qml:432",
+    "reference": "Modules/PreviewInline.qml:330, Modules/PreviewOverlay.qml:433",
     "comment": "tooltip on button switching preview to raw source view"
   },
   {
@@ -3290,13 +3290,13 @@
   {
     "term": "Slide %1 of %2",
     "context": "Slide %1 of %2",
-    "reference": "Modules/PreviewSlides.qml:317",
+    "reference": "Modules/PreviewSlides.qml:322",
     "comment": "slide counter in presentation preview"
   },
   {
     "term": "Slides",
     "context": "Slides",
-    "reference": "Modules/PreviewInline.qml:94",
+    "reference": "Modules/PreviewInline.qml:95",
     "comment": "preview row label for presentation slide count"
   },
   {
@@ -3356,7 +3356,7 @@
   {
     "term": "Speaker notes",
     "context": "Speaker notes",
-    "reference": "Modules/PreviewSlides.qml:261",
+    "reference": "Modules/PreviewSlides.qml:266",
     "comment": "label above slide speaker notes in preview"
   },
   {
@@ -3524,7 +3524,7 @@
   {
     "term": "This file could not be opened",
     "context": "This file could not be opened",
-    "reference": "Modules/PreviewInline.qml:122, Modules/PreviewOverlay.qml:74, Modules/PreviewSlides.qml:48, Modules/PreviewTable.qml:59",
+    "reference": "Modules/PreviewInline.qml:123, Modules/PreviewOverlay.qml:75, Modules/PreviewSlides.qml:49, Modules/PreviewTable.qml:60",
     "comment": "large preview placeholder"
   },
   {
@@ -3554,7 +3554,7 @@
   {
     "term": "This item already exists",
     "context": "This item already exists",
-    "reference": "Modules/ConflictDialog.qml:15, Modules/ChooserWindow.qml:871",
+    "reference": "Modules/ConflictDialog.qml:15, Modules/ChooserWindow.qml:873",
     "comment": "file conflict dialog header"
   },
   {
@@ -3614,7 +3614,7 @@
   {
     "term": "Toggle outline",
     "context": "Toggle outline",
-    "reference": "Modules/PreviewInline.qml:317, Modules/PreviewOverlay.qml:423",
+    "reference": "Modules/PreviewInline.qml:320, Modules/PreviewOverlay.qml:424",
     "comment": "tooltip on button showing or hiding sections/outline"
   },
   {
@@ -3626,7 +3626,7 @@
   {
     "term": "Toggle speaker notes",
     "context": "Toggle speaker notes",
-    "reference": "Modules/PreviewSlides.qml:328",
+    "reference": "Modules/PreviewSlides.qml:333",
     "comment": "tooltip on button toggling speaker notes"
   },
   {
@@ -3884,13 +3884,13 @@
   {
     "term": "Zoom in",
     "context": "Zoom in",
-    "reference": "Modules/PreviewInline.qml:305, Modules/PreviewOverlay.qml:669, Modules/FilesTopbar.qml:550",
+    "reference": "Modules/PreviewInline.qml:308, Modules/PreviewOverlay.qml:670, Modules/FilesTopbar.qml:550",
     "comment": "menu entry making the file view bigger | tooltip on the button zooming the large preview in"
   },
   {
     "term": "Zoom out",
     "context": "Zoom out",
-    "reference": "Modules/PreviewInline.qml:296, Modules/PreviewOverlay.qml:654, Modules/FilesTopbar.qml:557",
+    "reference": "Modules/PreviewInline.qml:299, Modules/PreviewOverlay.qml:655, Modules/FilesTopbar.qml:557",
     "comment": "menu entry making the file view smaller | tooltip on the button zooming the large preview out"
   },
   {

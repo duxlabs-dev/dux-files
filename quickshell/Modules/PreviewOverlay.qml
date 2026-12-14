@@ -24,6 +24,7 @@ FocusScope {
     property real mediaVolume: 0.8
     property bool mediaMuted: false
     property bool canStepEntries: false
+    property bool canOpen: true
 
     readonly property string path: entry?.path ?? ""
     readonly property string name: entry?.name ?? ""
@@ -199,7 +200,7 @@ FocusScope {
             event.accepted = true;
             return;
         }
-        if (ctrl && event.key === Qt.Key_O && entry) {
+        if (ctrl && event.key === Qt.Key_O && entry && canOpen) {
             openRequested(entry);
             event.accepted = true;
             return;
@@ -441,7 +442,7 @@ FocusScope {
             }
 
             DActionButton {
-                visible: overlay.entry !== null
+                visible: overlay.entry !== null && overlay.canOpen
                 iconName: "open_in_new"
                 tooltipText: I18n.tr("Open", "tooltip on button opening the previewed file in its default app")
                 onClicked: {
