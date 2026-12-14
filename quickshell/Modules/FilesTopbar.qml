@@ -13,6 +13,7 @@ Item {
     property bool splitView: false
     property bool backEnabled: false
     property bool forwardEnabled: false
+    property bool upEnabled: false
     property bool compact: false
     property bool showJobs: false
     property string viewMode: "list"
@@ -184,6 +185,7 @@ Item {
     signal hiddenToggled
     signal backRequested
     signal forwardRequested
+    signal upRequested
     signal splitToggled
     signal viewModeSelected(string mode)
     signal zoomRequested(int step)
@@ -315,6 +317,15 @@ Item {
             forwardEnabled: topbar.forwardEnabled
             onBackRequested: topbar.backRequested()
             onForwardRequested: topbar.forwardRequested()
+        }
+
+        FlatButton {
+            anchors.verticalCenter: parent.verticalCenter
+            enabled: topbar.upEnabled
+            iconName: "arrow_upward"
+            backgroundColor: topbar.flatNavigation ? "transparent" : Theme.chipLayer
+            tooltipText: I18n.tr("Go to the parent folder", "tooltip on the button going up to the parent folder")
+            onClicked: topbar.upRequested()
         }
 
         FlatButton {
