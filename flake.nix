@@ -98,7 +98,7 @@
             pname = "dux-files";
             src = ./.;
             modRoot = "core";
-            vendorHash = "sha256-PhU1IuXZAPyMHCoXLikysGYGWYY6sEpcxnfzoPeXE94=";
+            vendorHash = "sha256-9D7G50VkBgQb4DQ+P/Lit2EgZELfgbWNPRvDORJE4a0=";
 
             subPackages = [ "cmd/dfiles" ];
 
