@@ -26,6 +26,9 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 	defer f.Close()
 
 	br := bufio.NewReaderSize(f, 32*1024)
+	if bom, _ := br.Peek(3); string(bom) == "\uFEFF" {
+		_, _ = br.Discard(3)
+	}
 	delim := detectCSVDelim(path, br)
 	r := stdcsv.NewReader(br)
 	r.Comma = delim
@@ -43,9 +46,6 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 			}, nil
 		}
 		return Result{}, err
-	}
-	if len(headerRow) > 0 {
-		headerRow[0] = strings.TrimPrefix(headerRow[0], "\uFEFF")
 	}
 	colCapped := false
 	if len(headerRow) > maxTableCols {
@@ -117,7 +117,6 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 		totalRows++
 		if totalRows >= maxScanRows {
 			scanCapped = true
-			hasMore = true
 			break
 		}
 	}
@@ -215,13 +214,14 @@ func inspectXLSX(ctx context.Context, p string, opts Options) (Result, error) {
 		active = 0
 	}
 	shared := parseXLSXSharedStrings(sz)
-	sheetXML, err := sz.ReadXML(defs[active].target)
+	sheetDec, sheetFile, err := sz.StreamXML(defs[active].target)
 	if err != nil {
 		return Result{}, err
 	}
+	defer sheetFile.Close()
 
 	rowOffset, rowLimit := normalizeTableWindow(opts)
-	cols, rows, totalRows, hasMore, colCapped, scanCapped, err := parseXLSXSheet(ctx, sheetXML, shared, rowOffset, rowLimit)
+	cols, rows, totalRows, hasMore, colCapped, scanCapped, err := parseXLSXSheet(ctx, sheetDec, shared, rowOffset, rowLimit)
 	if err != nil {
 		return Result{}, err
 	}
@@ -256,14 +256,11 @@ func inspectXLSX(ctx context.Context, p string, opts Options) (Result, error) {
 }
 
 func parseXLSXSharedStrings(sz *safeZip) []string {
-	data, err := sz.ReadXML("xl/sharedStrings.xml")
+	dec, file, err := sz.StreamXML("xl/sharedStrings.xml")
 	if err != nil {
 		return nil
 	}
-	dec, err := newSafeXMLDecoder(data)
-	if err != nil {
-		return nil
-	}
+	defer file.Close()
 	var out []string
 	for {
 		tok, err := dec.Token()
@@ -306,13 +303,9 @@ func parseXLSXSharedStrings(sz *safeZip) []string {
 	return out
 }
 
-func parseXLSXSheet(ctx context.Context, data []byte, shared []string, rowOffset, rowLimit int) (
+func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, shared []string, rowOffset, rowLimit int) (
 	cols []ColumnInfo, rows [][]string, totalRows int, hasMore, colCapped, scanCapped bool, err error,
 ) {
-	dec, err := newSafeXMLDecoder(data)
-	if err != nil {
-		return nil, nil, 0, false, false, false, err
-	}
 	var headerSet bool
 	var numHits, nonEmpty []int
 	ensureCols := func(n int) {
@@ -332,10 +325,14 @@ func parseXLSXSheet(ctx context.Context, data []byte, shared []string, rowOffset
 			return nil, nil, 0, false, false, false, ctx.Err()
 		}
 		tok, err := dec.Token()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if errors.Is(err, errZipBudget) {
+			scanCapped = true
+			break
+		}
 		if err != nil {
-			if err == io.EOF {
-				break
-			}
 			return nil, nil, 0, false, false, false, err
 		}
 		se, ok := tok.(xml.StartElement)
@@ -380,7 +377,6 @@ func parseXLSXSheet(ctx context.Context, data []byte, shared []string, rowOffset
 		totalRows++
 		if totalRows >= maxScanRows {
 			scanCapped = true
-			hasMore = true
 			break
 		}
 	}
@@ -509,22 +505,18 @@ func inspectODS(ctx context.Context, p string, opts Options) (Result, error) {
 		return Result{}, err
 	}
 	defer sz.Close()
-	contentXML, err := sz.ReadXML("content.xml")
-	if err != nil {
-		return Result{}, fmt.Errorf("missing content.xml: %w", err)
-	}
-	names, err := listODSSheets(contentXML)
-	if err != nil || len(names) == 0 {
-		return Result{}, errors.New("ODS contains no sheets")
-	}
-	active := opts.Sheet
-	if active < 0 || active >= len(names) {
-		active = 0
-	}
+	active := max(opts.Sheet, 0)
 	rowOffset, rowLimit := normalizeTableWindow(opts)
-	cols, rows, totalRows, hasMore, colCapped, scanCapped, err := parseODSSheet(ctx, contentXML, active, rowOffset, rowLimit)
+	names, cols, rows, totalRows, hasMore, colCapped, scanCapped, err := streamODS(ctx, sz, active, rowOffset, rowLimit)
+	if err == nil && active >= len(names) && len(names) > 0 {
+		active = 0
+		names, cols, rows, totalRows, hasMore, colCapped, scanCapped, err = streamODS(ctx, sz, active, rowOffset, rowLimit)
+	}
 	if err != nil {
 		return Result{}, err
+	}
+	if len(names) == 0 {
+		return Result{}, errors.New("ODS contains no sheets")
 	}
 	sheets := make([]SheetInfo, len(names))
 	outline := make([]OutlineItem, len(names))
@@ -554,19 +546,21 @@ func inspectODS(ctx context.Context, p string, opts Options) (Result, error) {
 	}, nil
 }
 
-func listODSSheets(data []byte) ([]string, error) {
-	dec, err := newSafeXMLDecoder(data)
+func streamODS(ctx context.Context, sz *safeZip, targetIdx, rowOffset, rowLimit int) (
+	names []string, cols []ColumnInfo, rows [][]string, totalRows int, hasMore, colCapped, scanCapped bool, err error,
+) {
+	dec, file, err := sz.StreamXML("content.xml")
 	if err != nil {
-		return nil, err
+		return nil, nil, nil, 0, false, false, false, fmt.Errorf("missing content.xml: %w", err)
 	}
-	var names []string
+	defer file.Close()
 	for {
-		tok, err := dec.Token()
-		if err != nil {
-			if err == io.EOF {
-				break
-			}
-			return nil, err
+		if ctx.Err() != nil {
+			return nil, nil, nil, 0, false, false, false, ctx.Err()
+		}
+		tok, tokErr := dec.Token()
+		if tokErr != nil {
+			break
 		}
 		se, ok := tok.(xml.StartElement)
 		if !ok || se.Name.Local != "table" {
@@ -577,35 +571,23 @@ func listODSSheets(data []byte) ([]string, error) {
 			name = fmt.Sprintf("Sheet %d", len(names)+1)
 		}
 		names = append(names, name)
-		_ = skipElement(dec)
+		if len(names)-1 != targetIdx {
+			if skipElement(dec) != nil {
+				break
+			}
+			continue
+		}
+		cols, rows, totalRows, hasMore, colCapped, scanCapped, err = parseODSTable(ctx, dec, rowOffset, rowLimit)
+		if err != nil {
+			return nil, nil, nil, 0, false, false, false, err
+		}
 	}
-	return names, nil
+	return names, cols, rows, totalRows, hasMore, colCapped, scanCapped, nil
 }
 
-func parseODSSheet(ctx context.Context, data []byte, targetIdx, rowOffset, rowLimit int) (
+func parseODSTable(ctx context.Context, dec *xml.Decoder, rowOffset, rowLimit int) (
 	cols []ColumnInfo, rows [][]string, totalRows int, hasMore, colCapped, scanCapped bool, err error,
 ) {
-	dec, err := newSafeXMLDecoder(data)
-	if err != nil {
-		return nil, nil, 0, false, false, false, err
-	}
-	sheetIdx := -1
-	for {
-		tok, err := dec.Token()
-		if err != nil {
-			return nil, nil, 0, false, false, false, nil
-		}
-		se, ok := tok.(xml.StartElement)
-		if !ok || se.Name.Local != "table" {
-			continue
-		}
-		sheetIdx++
-		if sheetIdx != targetIdx {
-			_ = skipElement(dec)
-			continue
-		}
-		break
-	}
 	var headerSet bool
 	var numHits, nonEmpty []int
 	ensureCols := func(n int) {
@@ -680,11 +662,22 @@ func parseODSSheet(ctx context.Context, data []byte, targetIdx, rowOffset, rowLi
 					totalRows++
 					if totalRows >= maxScanRows {
 						scanCapped = true
-						hasMore = true
 						break
 					}
 				}
 			}
+		case xml.EndElement:
+			depth--
+		}
+	}
+	for depth > 0 {
+		tok, err := dec.Token()
+		if err != nil {
+			break
+		}
+		switch tok.(type) {
+		case xml.StartElement:
+			depth++
 		case xml.EndElement:
 			depth--
 		}

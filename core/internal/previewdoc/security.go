@@ -40,6 +40,7 @@ const (
 	maxZipFileBytes  = 64 << 20
 	maxZipUncomp     = 64 << 20
 	maxZipEntry      = 16 << 20
+	maxZipImageBytes = 64 << 20
 	maxZipEntries    = 4096
 	maxEmbeddedImgs  = 32
 	maxSlideImgs     = 200
@@ -182,11 +183,14 @@ func uniqueSlug(seen map[string]int, text string) string {
 	return base + "-" + strconv.Itoa(count+1)
 }
 
+var errZipBudget = errors.New("zip decompression budget exhausted")
+
 type safeZip struct {
 	file            *os.File
 	entries         map[string]*zip.File
 	fileSize        int64
 	budgetRemaining int64
+	imageRemaining  int64
 }
 
 func openSafeZip(p string, budget int64) (*safeZip, error) {
@@ -221,6 +225,7 @@ func openSafeZip(p string, budget int64) (*safeZip, error) {
 		entries:         idx,
 		fileSize:        info.Size(),
 		budgetRemaining: budget,
+		imageRemaining:  maxZipImageBytes,
 	}, nil
 }
 
@@ -234,6 +239,14 @@ func (z *safeZip) Close() error {
 }
 
 func (z *safeZip) ReadEntry(name string, limit int64) ([]byte, error) {
+	return z.readEntry(name, limit, &z.budgetRemaining)
+}
+
+func (z *safeZip) ReadImage(name string) ([]byte, error) {
+	return z.readEntry(name, maxImageBytes, &z.imageRemaining)
+}
+
+func (z *safeZip) readEntry(name string, limit int64, budget *int64) ([]byte, error) {
 	zf, ok := z.entries[normalizeZipPath(name)]
 	if !ok {
 		return nil, os.ErrNotExist
@@ -241,11 +254,11 @@ func (z *safeZip) ReadEntry(name string, limit int64) ([]byte, error) {
 	if limit <= 0 || limit > maxZipEntry {
 		limit = maxZipEntry
 	}
-	if limit > z.budgetRemaining {
-		limit = z.budgetRemaining
+	if limit > *budget {
+		limit = *budget
 	}
 	if limit <= 0 {
-		return nil, errors.New("zip decompression budget exhausted")
+		return nil, errZipBudget
 	}
 	rc, err := zf.Open()
 	if err != nil {
@@ -259,8 +272,62 @@ func (z *safeZip) ReadEntry(name string, limit int64) ([]byte, error) {
 	if int64(len(data)) > limit {
 		return nil, fmt.Errorf("zip entry %q exceeds decompression limit", name)
 	}
-	z.budgetRemaining -= int64(len(data))
+	*budget -= int64(len(data))
 	return data, nil
+}
+
+func (z *safeZip) StreamXML(name string) (*xml.Decoder, io.Closer, error) {
+	zf, ok := z.entries[normalizeZipPath(name)]
+	if !ok {
+		return nil, nil, os.ErrNotExist
+	}
+	rc, err := zf.Open()
+	if err != nil {
+		return nil, nil, err
+	}
+	dec := xml.NewDecoder(&dtdGuardReader{r: &budgetReader{r: rc, remaining: &z.budgetRemaining}})
+	dec.Strict = false
+	dec.Entity = map[string]string{}
+	return dec, rc, nil
+}
+
+type budgetReader struct {
+	r         io.Reader
+	remaining *int64
+}
+
+func (b *budgetReader) Read(p []byte) (int, error) {
+	if *b.remaining <= 0 {
+		return 0, errZipBudget
+	}
+	if int64(len(p)) > *b.remaining {
+		p = p[:*b.remaining]
+	}
+	n, err := b.r.Read(p)
+	*b.remaining -= int64(n)
+	return n, err
+}
+
+type dtdGuardReader struct {
+	r    io.Reader
+	tail []byte
+}
+
+func (g *dtdGuardReader) Read(p []byte) (int, error) {
+	n, err := g.r.Read(p)
+	if n == 0 {
+		return n, err
+	}
+	window := append(g.tail, p[:n]...)
+	if rejectXMLDTD(window) != nil {
+		return 0, errors.New("XML DTD/ENTITY declarations are rejected")
+	}
+	keep := len("<!DOCTYPE") - 1
+	if len(window) < keep {
+		keep = len(window)
+	}
+	g.tail = append(g.tail[:0], window[len(window)-keep:]...)
+	return n, err
 }
 
 func (z *safeZip) ReadXML(name string) ([]byte, error) {

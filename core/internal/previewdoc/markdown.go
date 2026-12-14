@@ -5,15 +5,24 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"github.com/yuin/goldmark"
+	"github.com/yuin/goldmark/ast"
+	"github.com/yuin/goldmark/extension"
+	east "github.com/yuin/goldmark/extension/ast"
+	"github.com/yuin/goldmark/text"
+	"github.com/yuin/goldmark/util"
 )
+
+const maxMarkdownDepth = 64
 
 var (
 	mdRawImgRe  = regexp.MustCompile(`(?i)<img\b[^>]*>`)
 	mdSrcAttrRe = regexp.MustCompile(`(?i)\bsrc\s*=\s*["']([^"']+)["']`)
 	mdAltAttrRe = regexp.MustCompile(`(?i)\balt\s*=\s*["']([^"']*)["']`)
-	mdOrdListRe = regexp.MustCompile(`^\s*\d+[.)]\s+(.*)$`)
-	mdBulListRe = regexp.MustCompile(`^(\s*)[-*+]\s+(.*)$`)
-	mdTableSep  = regexp.MustCompile(`^\s*\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$`)
+	mdBrRe      = regexp.MustCompile(`(?i)^<br\s*/?>$`)
+
+	mdEngine = goldmark.New(goldmark.WithExtensions(extension.Table, extension.Strikethrough, extension.TaskList, extension.Linkify))
 )
 
 func inspectMarkdown(path string) (Result, error) {
@@ -21,14 +30,12 @@ func inspectMarkdown(path string) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	src := strings.ReplaceAll(string(raw), "\r\n", "\n")
-	lines := strings.Split(src, "\n")
-
 	p := &mdParser{
+		src:    raw,
 		docDir: filepath.Dir(path),
 		slugs:  make(map[string]int),
 	}
-	p.parse(lines)
+	p.walkBlocks(mdEngine.Parser().Parse(text.NewReader(raw)), 0)
 
 	var warnings []Warning
 	if truncated {
@@ -62,6 +69,7 @@ func inspectMarkdown(path string) (Result, error) {
 }
 
 type mdParser struct {
+	src         []byte
 	docDir      string
 	slugs       map[string]int
 	blocks      []Block
@@ -69,6 +77,11 @@ type mdParser struct {
 	remoteImgs  int
 	escapedImgs int
 	capped      bool
+}
+
+type mdStyle struct {
+	bold, italic, strike bool
+	href                 string
 }
 
 func (p *mdParser) addBlock(b Block) bool {
@@ -80,270 +93,275 @@ func (p *mdParser) addBlock(b Block) bool {
 	return true
 }
 
-func (p *mdParser) parse(lines []string) {
-	n := len(lines)
-	for i := 0; i < n && !p.capped; {
-		line := lines[i]
-		trimmed := strings.TrimSpace(line)
-		if trimmed == "" {
-			i++
-			continue
-		}
+func (p *mdParser) addBlocks(bs []Block) {
+	for _, b := range bs {
+		p.addBlock(b)
+	}
+}
 
-		// Fenced code block (``` or ~~~)
-		if strings.HasPrefix(trimmed, "```") || strings.HasPrefix(trimmed, "~~~") {
-			fence := trimmed[:3]
-			lang := strings.ToLower(strings.TrimSpace(strings.TrimPrefix(trimmed, fence)))
-			var body []string
-			i++
-			for i < n && !strings.HasPrefix(strings.TrimSpace(lines[i]), fence) {
-				body = append(body, lines[i])
-				i++
-			}
-			if i < n {
-				i++
-			}
-			p.addBlock(Block{Type: "code", Language: lang, Text: strings.Join(body, "\n")})
-			continue
-		}
+func (p *mdParser) walkBlocks(parent ast.Node, depth int) {
+	if depth > maxMarkdownDepth {
+		return
+	}
+	for n := parent.FirstChild(); n != nil && !p.capped; n = n.NextSibling() {
+		p.walkBlock(n, depth)
+	}
+}
 
-		// Thematic break (---, ***, ___)
-		if isThematicBreak(trimmed) {
-			p.addBlock(Block{Type: "thematic_break"})
-			i++
-			continue
-		}
-
-		// ATX heading (# .. ######)
-		if lvl, text, ok := parseATXHeading(trimmed); ok {
-			runs, imgs := p.parseInline(text)
-			title := strings.TrimSpace(runsPlainText(runs))
+func (p *mdParser) walkBlock(n ast.Node, depth int) {
+	switch v := n.(type) {
+	case *ast.Heading:
+		runs, imgs := p.inlineRuns(v, depth)
+		title := strings.TrimSpace(runsPlainText(runs))
+		if title != "" {
 			id := uniqueSlug(p.slugs, title)
 			idx := len(p.blocks)
-			if p.addBlock(Block{Type: "heading", ID: id, Level: lvl, Runs: runs}) {
-				p.outline = append(p.outline, OutlineItem{ID: id, Title: title, Level: lvl, Target: idx})
+			if p.addBlock(Block{Type: "heading", ID: id, Level: v.Level, Runs: runs}) {
+				p.outline = append(p.outline, OutlineItem{ID: id, Title: title, Level: v.Level, Target: idx})
 			}
-			for _, img := range imgs {
-				p.addBlock(img)
-			}
-			i++
-			continue
 		}
-
-		// GFM Table (header row + separator row)
-		if strings.Contains(line, "|") && i+1 < n && mdTableSep.MatchString(lines[i+1]) {
-			headers := splitTableRow(line)
-			i += 2
-			var rows [][]string
-			for i < n && strings.Contains(lines[i], "|") && strings.TrimSpace(lines[i]) != "" {
-				rows = append(rows, splitTableRow(lines[i]))
-				i++
-			}
-			p.addBlock(Block{Type: "table", Headers: headers, Rows: rows})
-			continue
+		p.addBlocks(imgs)
+	case *ast.Paragraph, *ast.TextBlock:
+		runs, imgs := p.inlineRuns(v, depth)
+		if strings.TrimSpace(runsPlainText(runs)) != "" {
+			p.addBlock(Block{Type: "paragraph", Runs: runs})
 		}
-
-		// Blockquote (> ...)
-		if strings.HasPrefix(trimmed, ">") {
-			var qLines []string
-			for i < n && strings.HasPrefix(strings.TrimSpace(lines[i]), ">") {
-				q := strings.TrimSpace(lines[i])
-				q = strings.TrimPrefix(q, ">")
-				qLines = append(qLines, strings.TrimSpace(q))
-				i++
-			}
-			runs, _ := p.parseInline(strings.Join(qLines, "\n"))
+		p.addBlocks(imgs)
+	case *ast.FencedCodeBlock:
+		p.addBlock(Block{Type: "code", Language: strings.ToLower(string(v.Language(p.src))), Text: p.linesText(v)})
+	case *ast.CodeBlock:
+		p.addBlock(Block{Type: "code", Text: p.linesText(v)})
+	case *ast.ThematicBreak:
+		p.addBlock(Block{Type: "thematic_break"})
+	case *ast.Blockquote:
+		runs, imgs := p.quoteRuns(v, depth)
+		if strings.TrimSpace(runsPlainText(runs)) != "" {
 			p.addBlock(Block{Type: "blockquote", Runs: runs})
+		}
+		p.addBlocks(imgs)
+	case *ast.List:
+		var imgs []Block
+		items := p.listItems(v, 0, depth, &imgs)
+		if len(items) > 0 {
+			p.addBlock(Block{Type: "list", Ordered: v.IsOrdered(), Items: items})
+		}
+		p.addBlocks(imgs)
+	case *east.Table:
+		p.addTable(v, depth)
+	case *ast.HTMLBlock:
+		var runs []Run
+		var imgs []Block
+		p.rawHTMLImages(p.linesText(v), &runs, &imgs)
+		if len(runs) > 0 {
+			p.addBlock(Block{Type: "paragraph", Runs: runs})
+		}
+		p.addBlocks(imgs)
+	default:
+		p.walkBlocks(n, depth+1)
+	}
+}
+
+func (p *mdParser) linesText(n ast.Node) string {
+	var sb strings.Builder
+	lines := n.Lines()
+	for i := 0; i < lines.Len(); i++ {
+		seg := lines.At(i)
+		sb.Write(seg.Value(p.src))
+	}
+	return strings.TrimRight(sb.String(), "\n")
+}
+
+func (p *mdParser) quoteRuns(q *ast.Blockquote, depth int) ([]Run, []Block) {
+	var runs []Run
+	var imgs []Block
+	var walk func(ast.Node, int)
+	walk = func(parent ast.Node, d int) {
+		if d > maxMarkdownDepth {
+			return
+		}
+		for c := parent.FirstChild(); c != nil; c = c.NextSibling() {
+			switch c.(type) {
+			case *ast.Paragraph, *ast.TextBlock, *ast.Heading:
+				r, im := p.inlineRuns(c, d)
+				if len(runs) > 0 && len(r) > 0 {
+					runs = append(runs, Run{Text: "\n"})
+				}
+				runs = append(runs, r...)
+				imgs = append(imgs, im...)
+			case *ast.FencedCodeBlock, *ast.CodeBlock:
+				if len(runs) > 0 {
+					runs = append(runs, Run{Text: "\n"})
+				}
+				runs = append(runs, Run{Text: p.linesText(c), Code: true})
+			default:
+				walk(c, d+1)
+			}
+		}
+	}
+	walk(q, depth+1)
+	return runs, imgs
+}
+
+func (p *mdParser) listItems(list *ast.List, level, depth int, imgs *[]Block) []ListItem {
+	if depth > maxMarkdownDepth {
+		return nil
+	}
+	level = min(level, 8)
+	var items []ListItem
+	for li := list.FirstChild(); li != nil; li = li.NextSibling() {
+		var runs []Run
+		var checked *bool
+		var nested []ListItem
+		for c := li.FirstChild(); c != nil; c = c.NextSibling() {
+			switch v := c.(type) {
+			case *ast.List:
+				nested = append(nested, p.listItems(v, level+1, depth+1, imgs)...)
+			case *ast.Paragraph, *ast.TextBlock, *ast.Heading:
+				if box, ok := c.FirstChild().(*east.TaskCheckBox); ok && checked == nil {
+					val := box.IsChecked
+					checked = &val
+				}
+				r, im := p.inlineRuns(c, depth+1)
+				if len(runs) > 0 && len(r) > 0 {
+					runs = append(runs, Run{Text: "\n"})
+				}
+				runs = append(runs, r...)
+				*imgs = append(*imgs, im...)
+			case *ast.FencedCodeBlock, *ast.CodeBlock:
+				runs = append(runs, Run{Text: p.linesText(c), Code: true})
+			}
+		}
+		if strings.TrimSpace(runsPlainText(runs)) != "" || checked != nil {
+			items = append(items, ListItem{Checked: checked, Depth: level, Runs: runs})
+		}
+		items = append(items, nested...)
+	}
+	return items
+}
+
+func (p *mdParser) addTable(t *east.Table, depth int) {
+	var headers []string
+	var rows [][]string
+	for r := t.FirstChild(); r != nil; r = r.NextSibling() {
+		var cells []string
+		for c := r.FirstChild(); c != nil && len(cells) < maxTableCols; c = c.NextSibling() {
+			runs, _ := p.inlineRuns(c, depth+1)
+			cells = append(cells, strings.TrimSpace(runsPlainText(runs)))
+		}
+		if _, ok := r.(*east.TableHeader); ok {
+			headers = cells
 			continue
 		}
+		rows = append(rows, cells)
+	}
+	p.addBlock(Block{Type: "table", Headers: headers, Rows: rows})
+}
 
-		// Lists (unordered / tasklist / ordered)
-		if mdBulListRe.MatchString(line) || mdOrdListRe.MatchString(line) {
-			ordered := mdOrdListRe.MatchString(line) && !mdBulListRe.MatchString(line)
-			var items []ListItem
-			for i < n {
-				cur := lines[i]
-				if m := mdBulListRe.FindStringSubmatch(cur); len(m) == 3 {
-					depth := len(m[1]) / 2
-					if depth > 8 {
-						depth = 8
-					}
-					itemText := m[2]
-					var checked *bool
-					if strings.HasPrefix(itemText, "[x] ") || strings.HasPrefix(itemText, "[X] ") {
-						v := true
-						checked = &v
-						itemText = itemText[4:]
-					} else if strings.HasPrefix(itemText, "[ ] ") {
-						v := false
-						checked = &v
-						itemText = itemText[4:]
-					}
-					runs, _ := p.parseInline(itemText)
-					items = append(items, ListItem{Checked: checked, Depth: depth, Runs: runs})
-					i++
-					continue
-				}
-				if m := mdOrdListRe.FindStringSubmatch(cur); len(m) == 2 {
-					runs, _ := p.parseInline(m[1])
-					items = append(items, ListItem{Runs: runs})
-					i++
-					continue
-				}
-				break
-			}
-			if len(items) > 0 {
-				p.addBlock(Block{Type: "list", Ordered: ordered, Items: items})
-			}
-			continue
-		}
+func (p *mdParser) inlineRuns(n ast.Node, depth int) ([]Run, []Block) {
+	var runs []Run
+	var imgs []Block
+	p.collectInline(n, mdStyle{}, depth, &runs, &imgs)
+	return runs, imgs
+}
 
-		// Paragraph (until blank line or block start)
-		var para []string
-		for i < n {
-			cur := lines[i]
-			ct := strings.TrimSpace(cur)
-			if ct == "" || strings.HasPrefix(ct, "```") || strings.HasPrefix(ct, "~~~") ||
-				strings.HasPrefix(ct, ">") || isThematicBreak(ct) ||
-				mdBulListRe.MatchString(cur) || mdOrdListRe.MatchString(cur) {
-				break
+func (p *mdParser) collectInline(parent ast.Node, st mdStyle, depth int, runs *[]Run, imgs *[]Block) {
+	if depth > maxMarkdownDepth {
+		return
+	}
+	for n := parent.FirstChild(); n != nil; n = n.NextSibling() {
+		switch v := n.(type) {
+		case *ast.Text:
+			p.appendText(runs, st, mdUnescape(v.Value(p.src)))
+			switch {
+			case v.HardLineBreak():
+				*runs = append(*runs, Run{Text: "\n"})
+			case v.SoftLineBreak():
+				p.appendText(runs, st, " ")
 			}
-			if _, _, ok := parseATXHeading(ct); ok {
-				break
+		case *ast.String:
+			p.appendText(runs, st, string(v.Value))
+		case *ast.CodeSpan:
+			var sb strings.Builder
+			for c := v.FirstChild(); c != nil; c = c.NextSibling() {
+				if t, ok := c.(*ast.Text); ok {
+					sb.Write(t.Value(p.src))
+				}
 			}
-			if strings.Contains(cur, "|") && i+1 < n && mdTableSep.MatchString(lines[i+1]) {
-				break
+			*runs = append(*runs, Run{Text: sb.String(), Code: true, Bold: st.bold, Italic: st.italic, Strike: st.strike, Href: st.href})
+		case *ast.Emphasis:
+			next := st
+			switch {
+			case v.Level >= 2:
+				next.bold = true
+			default:
+				next.italic = true
 			}
-			para = append(para, ct)
-			i++
-		}
-		if len(para) > 0 {
-			runs, imgs := p.parseInline(strings.Join(para, " "))
-			if strings.TrimSpace(runsPlainText(runs)) != "" {
-				p.addBlock(Block{Type: "paragraph", Runs: runs})
+			p.collectInline(v, next, depth+1, runs, imgs)
+		case *east.Strikethrough:
+			next := st
+			next.strike = true
+			p.collectInline(v, next, depth+1, runs, imgs)
+		case *ast.Link:
+			next := st
+			next.href = sanitizeHref(string(v.Destination))
+			p.collectInline(v, next, depth+1, runs, imgs)
+		case *ast.AutoLink:
+			*runs = append(*runs, Run{Text: string(v.Label(p.src)), Href: sanitizeHref(string(v.URL(p.src)))})
+		case *ast.Image:
+			var alt []Run
+			p.collectInline(v, mdStyle{}, depth+1, &alt, imgs)
+			p.handleImage(string(v.Destination), runsPlainText(alt), st, runs, imgs)
+		case *ast.RawHTML:
+			var sb strings.Builder
+			for i := 0; i < v.Segments.Len(); i++ {
+				seg := v.Segments.At(i)
+				sb.Write(seg.Value(p.src))
 			}
-			for _, img := range imgs {
-				p.addBlock(img)
+			raw := strings.TrimSpace(sb.String())
+			if mdBrRe.MatchString(raw) {
+				*runs = append(*runs, Run{Text: "\n"})
+				continue
 			}
+			p.rawHTMLImages(raw, runs, imgs)
+		case *east.TaskCheckBox:
+		default:
+			p.collectInline(n, st, depth+1, runs, imgs)
 		}
 	}
 }
 
-func (p *mdParser) parseInline(s string) ([]Run, []Block) {
-	var (
-		runs []Run
-		imgs []Block
-		buf  strings.Builder
-	)
-	flush := func() {
-		if buf.Len() > 0 {
-			runs = append(runs, Run{Text: buf.String()})
-			buf.Reset()
+func (p *mdParser) appendText(runs *[]Run, st mdStyle, s string) {
+	if s == "" {
+		return
+	}
+	if last := len(*runs) - 1; last >= 0 {
+		r := &(*runs)[last]
+		if !r.Code && r.Bold == st.bold && r.Italic == st.italic && r.Strike == st.strike && r.Href == st.href && r.Text != "\n" {
+			r.Text += s
+			return
 		}
 	}
+	*runs = append(*runs, Run{Text: s, Bold: st.bold, Italic: st.italic, Strike: st.strike, Href: st.href})
+}
 
-	// Rewrite raw HTML <img> tags so remote URLs go through the same local-only check.
-	s = mdRawImgRe.ReplaceAllStringFunc(s, func(tag string) string {
-		src := ""
-		alt := ""
+func mdUnescape(b []byte) string {
+	return string(util.ResolveEntityNames(util.ResolveNumericReferences(util.UnescapePunctuations(b))))
+}
+
+func (p *mdParser) rawHTMLImages(raw string, runs *[]Run, imgs *[]Block) {
+	for _, tag := range mdRawImgRe.FindAllString(raw, -1) {
+		src, alt := "", ""
 		if m := mdSrcAttrRe.FindStringSubmatch(tag); len(m) > 1 {
 			src = m[1]
 		}
 		if m := mdAltAttrRe.FindStringSubmatch(tag); len(m) > 1 {
 			alt = m[1]
 		}
-		return "![" + alt + "](" + src + ")"
-	})
-
-	n := len(s)
-	for i := 0; i < n; {
-		// Escaped char
-		if s[i] == '\\' && i+1 < n {
-			buf.WriteByte(s[i+1])
-			i += 2
-			continue
-		}
-		// Inline code `...`
-		if s[i] == '`' {
-			if end := strings.IndexByte(s[i+1:], '`'); end >= 0 {
-				flush()
-				runs = append(runs, Run{Text: s[i+1 : i+1+end], Code: true})
-				i += end + 2
-				continue
-			}
-		}
-		// Image ![alt](dest)
-		if s[i] == '!' && i+1 < n && s[i+1] == '[' {
-			if closeBr := strings.IndexByte(s[i+2:], ']'); closeBr >= 0 {
-				after := i + 2 + closeBr + 1
-				if after < n && s[after] == '(' {
-					if closePar := strings.IndexByte(s[after+1:], ')'); closePar >= 0 {
-						alt := s[i+2 : i+2+closeBr]
-						dest := strings.TrimSpace(s[after+1 : after+1+closePar])
-						if sp := strings.IndexByte(dest, ' '); sp >= 0 {
-							dest = dest[:sp]
-						}
-						flush()
-						p.handleImage(dest, alt, &runs, &imgs)
-						i = after + 1 + closePar + 1
-						continue
-					}
-				}
-			}
-		}
-		// Link [text](dest)
-		if s[i] == '[' {
-			if closeBr := strings.IndexByte(s[i+1:], ']'); closeBr >= 0 {
-				after := i + 1 + closeBr + 1
-				if after < n && s[after] == '(' {
-					if closePar := strings.IndexByte(s[after+1:], ')'); closePar >= 0 {
-						label := s[i+1 : i+1+closeBr]
-						dest := strings.TrimSpace(s[after+1 : after+1+closePar])
-						flush()
-						runs = append(runs, Run{Text: label, Href: sanitizeHref(dest)})
-						i = after + 1 + closePar + 1
-						continue
-					}
-				}
-			}
-		}
-		// Bold **...** or __...__
-		if i+1 < n && ((s[i] == '*' && s[i+1] == '*') || (s[i] == '_' && s[i+1] == '_')) {
-			delim := s[i : i+2]
-			if end := strings.Index(s[i+2:], delim); end > 0 {
-				flush()
-				runs = append(runs, Run{Text: s[i+2 : i+2+end], Bold: true})
-				i += end + 4
-				continue
-			}
-		}
-		// Strikethrough ~~...~~
-		if i+1 < n && s[i] == '~' && s[i+1] == '~' {
-			if end := strings.Index(s[i+2:], "~~"); end > 0 {
-				flush()
-				runs = append(runs, Run{Text: s[i+2 : i+2+end], Strike: true})
-				i += end + 4
-				continue
-			}
-		}
-		// Italic *...* or _..._
-		if s[i] == '*' || s[i] == '_' {
-			delim := s[i]
-			if end := strings.IndexByte(s[i+1:], delim); end > 0 {
-				flush()
-				runs = append(runs, Run{Text: s[i+1 : i+1+end], Italic: true})
-				i += end + 2
-				continue
-			}
-		}
-		buf.WriteByte(s[i])
-		i++
+		p.handleImage(src, alt, mdStyle{}, runs, imgs)
 	}
-	flush()
-	return runs, imgs
 }
 
-func (p *mdParser) handleImage(dest, alt string, runs *[]Run, imgs *[]Block) {
+func (p *mdParser) handleImage(dest, alt string, st mdStyle, runs *[]Run, imgs *[]Block) {
 	resolved, dec := resolveLocalAsset(p.docDir, dest)
 	switch dec {
 	case assetAllowed:
@@ -358,51 +376,5 @@ func (p *mdParser) handleImage(dest, alt string, runs *[]Run, imgs *[]Block) {
 	if label == "" {
 		label = "image omitted"
 	}
-	*runs = append(*runs, Run{Text: "[" + label + "]", Italic: true})
-}
-
-func parseATXHeading(trimmed string) (int, string, bool) {
-	lvl := 0
-	for lvl < len(trimmed) && lvl < 6 && trimmed[lvl] == '#' {
-		lvl++
-	}
-	if lvl == 0 || lvl >= len(trimmed) || trimmed[lvl] != ' ' {
-		return 0, "", false
-	}
-	text := strings.TrimSpace(strings.TrimRight(trimmed[lvl+1:], "# "))
-	return lvl, text, text != ""
-}
-
-func isThematicBreak(s string) bool {
-	if len(s) < 3 {
-		return false
-	}
-	ch := s[0]
-	if ch != '-' && ch != '*' && ch != '_' {
-		return false
-	}
-	count := 0
-	for i := 0; i < len(s); i++ {
-		if s[i] == ch {
-			count++
-		} else if s[i] != ' ' && s[i] != '\t' {
-			return false
-		}
-	}
-	return count >= 3
-}
-
-func splitTableRow(line string) []string {
-	s := strings.TrimSpace(line)
-	s = strings.TrimPrefix(s, "|")
-	s = strings.TrimSuffix(s, "|")
-	parts := strings.Split(s, "|")
-	out := make([]string, 0, len(parts))
-	for _, part := range parts {
-		if len(out) >= maxTableCols {
-			break
-		}
-		out = append(out, strings.TrimSpace(part))
-	}
-	return out
+	*runs = append(*runs, Run{Text: "[" + label + "]", Italic: true, Href: st.href})
 }

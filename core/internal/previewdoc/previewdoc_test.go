@@ -207,3 +207,143 @@ func TestExtractEmbeddedImageRejectsSharedCacheDir(t *testing.T) {
 	_, err := extractEmbeddedImage("/docs/a.docx", "media/img.png", []byte("one"))
 	assert.Error(t, err)
 }
+
+func TestMarkdownInlineEdgeCases(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "readme.md")
+	md := "Call my_snake_case_func and **bold** *it* \\*lit\\* &amp; `a_b`.\n\n" +
+		"[![build](https://img.shields.io/b.svg)](https://ci.example.org)\n"
+	require.NoError(t, os.WriteFile(p, []byte(md), 0o644))
+
+	res, err := Inspect(context.Background(), p, "text/markdown", Options{})
+	require.NoError(t, err)
+	require.Len(t, res.Blocks, 2)
+	assert.Equal(t, "Call my_snake_case_func and bold it *lit* & a_b.", runsPlainText(res.Blocks[0].Runs))
+	var bold, italic, code bool
+	for _, r := range res.Blocks[0].Runs {
+		bold = bold || (r.Bold && r.Text == "bold")
+		italic = italic || (r.Italic && r.Text == "it")
+		code = code || (r.Code && r.Text == "a_b")
+		assert.False(t, r.Italic && strings.Contains(r.Text, "snake"))
+	}
+	assert.True(t, bold)
+	assert.True(t, italic)
+	assert.True(t, code)
+	require.Len(t, res.Blocks[1].Runs, 1)
+	assert.Equal(t, "[build]", res.Blocks[1].Runs[0].Text)
+	assert.Equal(t, "https://ci.example.org", res.Blocks[1].Runs[0].Href)
+}
+
+func TestHTMLKeepsSpaceBetweenInlineElements(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "ws.html")
+	raw := "<p>\n  <b>Hello</b> <i>world</i>\n</p><ul><li><b>Item</b> one</li></ul>"
+	require.NoError(t, os.WriteFile(p, []byte(raw), 0o644))
+
+	res, err := Inspect(context.Background(), p, "text/html", Options{})
+	require.NoError(t, err)
+	require.Len(t, res.Blocks, 2)
+	assert.Equal(t, "Hello world", runsPlainText(res.Blocks[0].Runs))
+	require.Len(t, res.Blocks[1].Items, 1)
+	assert.Equal(t, "Item one", runsPlainText(res.Blocks[1].Items[0].Runs))
+	assert.True(t, res.Blocks[1].Items[0].Runs[0].Bold)
+}
+
+func TestCSVQuotedHeaderWithBOM(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "bom.csv")
+	require.NoError(t, os.WriteFile(p, []byte("\uFEFF\"Name\",\"Age\"\n\"Ana\",\"30\"\n"), 0o644))
+
+	res, err := Inspect(context.Background(), p, "text/csv", Options{})
+	require.NoError(t, err)
+	assert.Equal(t, "Name", res.Table.Columns[0].Name)
+	assert.Equal(t, [][]string{{"Ana", "30"}}, res.Table.Rows)
+}
+
+func TestTableHasMoreEndsAtScanCap(t *testing.T) {
+	var sb strings.Builder
+	sb.WriteString("n\n")
+	for i := 0; i < maxScanRows+10; i++ {
+		sb.WriteString("1\n")
+	}
+	p := filepath.Join(t.TempDir(), "big.csv")
+	require.NoError(t, os.WriteFile(p, []byte(sb.String()), 0o644))
+
+	res, err := Inspect(context.Background(), p, "text/csv", Options{Offset: maxScanRows - 5, Limit: 100})
+	require.NoError(t, err)
+	assert.Len(t, res.Table.Rows, 5)
+	assert.False(t, res.Table.HasMore)
+	assert.True(t, res.Truncated)
+
+	res, err = Inspect(context.Background(), p, "text/csv", Options{Offset: 0, Limit: 100})
+	require.NoError(t, err)
+	assert.True(t, res.Table.HasMore)
+}
+
+func TestXLSXSheetAndSharedStringsOverEntryLimit(t *testing.T) {
+	pad := "<!--" + strings.Repeat("x", maxZipEntry+1024) + "-->"
+	xlsxPath := writeZip(t, "big.xlsx", map[string][]byte{
+		"xl/workbook.xml":            []byte(`<?xml version="1.0"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="S1" sheetId="1" r:id="rId1"/></sheets></workbook>`),
+		"xl/_rels/workbook.xml.rels": []byte(`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>`),
+		"xl/sharedStrings.xml":       []byte(`<?xml version="1.0"?><sst>` + pad + `<si><t>Head</t></si><si><t>Value</t></si></sst>`),
+		"xl/worksheets/sheet1.xml":   []byte(`<?xml version="1.0"?><worksheet>` + pad + `<sheetData><row r="1"><c r="A1" t="s"><v>0</v></c></row><row r="2"><c r="A2" t="s"><v>1</v></c></row></sheetData></worksheet>`),
+	})
+	res, err := Inspect(context.Background(), xlsxPath, "", Options{})
+	require.NoError(t, err)
+	assert.Equal(t, "Head", res.Table.Columns[0].Name)
+	assert.Equal(t, [][]string{{"Value"}}, res.Table.Rows)
+}
+
+func TestStreamXMLRejectsDTD(t *testing.T) {
+	p := writeZip(t, "dtd.zip", map[string][]byte{
+		"a.xml": []byte(`<?xml version="1.0"?><!DOCTYPE a [<!ENTITY x "y">]><a>&x;</a>`),
+	})
+	sz, err := openSafeZip(p, 0)
+	require.NoError(t, err)
+	defer sz.Close()
+	dec, file, err := sz.StreamXML("a.xml")
+	require.NoError(t, err)
+	defer file.Close()
+	for {
+		_, err = dec.Token()
+		if err != nil {
+			break
+		}
+	}
+	require.Error(t, err)
+	assert.Contains(t, err.Error(), "DTD")
+}
+
+func TestODSListsEverySheetAndFallsBackToFirst(t *testing.T) {
+	content := `<?xml version="1.0"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"><office:body><office:spreadsheet>` +
+		`<table:table table:name="First"><table:table-row><table:table-cell><text:p>H</text:p></table:table-cell></table:table-row><table:table-row><table:table-cell><text:p>a</text:p></table:table-cell></table:table-row></table:table>` +
+		`<table:table table:name="Second"><table:table-row><table:table-cell><text:p>H2</text:p></table:table-cell></table:table-row><table:table-row><table:table-cell><text:p>b</text:p></table:table-cell></table:table-row></table:table>` +
+		`</office:spreadsheet></office:body></office:document-content>`
+	p := writeZip(t, "book.ods", map[string][]byte{"content.xml": []byte(content)})
+
+	res, err := Inspect(context.Background(), p, "", Options{Sheet: 0})
+	require.NoError(t, err)
+	require.Len(t, res.Table.Sheets, 2)
+	assert.Equal(t, "Second", res.Table.Sheets[1].Name)
+	assert.Equal(t, [][]string{{"a"}}, res.Table.Rows)
+
+	res, err = Inspect(context.Background(), p, "", Options{Sheet: 1})
+	require.NoError(t, err)
+	assert.Equal(t, [][]string{{"b"}}, res.Table.Rows)
+
+	res, err = Inspect(context.Background(), p, "", Options{Sheet: 7})
+	require.NoError(t, err)
+	assert.Equal(t, 0, res.Table.ActiveSheet)
+	assert.Equal(t, [][]string{{"a"}}, res.Table.Rows)
+}
+
+func TestImagesDoNotUseTheXMLBudget(t *testing.T) {
+	p := writeZip(t, "deck.zip", map[string][]byte{
+		"media/a.png": bytes.Repeat([]byte{1}, 4096),
+		"slide.xml":   []byte(`<a/>`),
+	})
+	sz, err := openSafeZip(p, 1024)
+	require.NoError(t, err)
+	defer sz.Close()
+	_, err = sz.ReadImage("media/a.png")
+	require.NoError(t, err)
+	_, err = sz.ReadXML("slide.xml")
+	require.NoError(t, err)
+}
