@@ -84,7 +84,7 @@ Item {
         onTriggered: root.load()
     }
 
-    Rectangle {
+    PreviewOutline {
         id: slideOutline
 
         visible: root.outlineOpen && root.slideCount > 0
@@ -92,56 +92,13 @@ Item {
         anchors.bottom: navBar.top
         anchors.bottomMargin: Theme.spacingS
         anchors.left: parent.left
-        width: visible ? Math.min(240, Math.max(130, root.width * 0.35)) : 0
-        color: Theme.surfaceContainer
-        radius: Theme.cornerRadiusM
-        border.width: Theme.outlineWidth
-        border.color: Theme.outlineVariant
-
-        DListView {
-            anchors.fill: parent
-            anchors.margins: Theme.spacingXS
-            clip: true
-            model: root.slides
-            spacing: 2
-
-            delegate: Rectangle {
-                id: sRow
-
-                required property var modelData
-                required property int index
-
-                readonly property bool selected: index === root.currentSlide
-
-                width: ListView.view.width
-                height: Math.max(30, sTitle.implicitHeight + Theme.spacingXS * 2)
-                radius: Theme.cornerRadiusS
-                color: selected ? Theme.primaryContainer : (sMouse.containsMouse ? Theme.surfaceContainerHigh : "transparent")
-
-                StyledText {
-                    id: sTitle
-
-                    anchors.fill: parent
-                    anchors.leftMargin: Theme.spacingS
-                    anchors.rightMargin: Theme.spacingS
-                    verticalAlignment: Text.AlignVCenter
-                    text: `${sRow.index + 1}. ${sRow.modelData.title ?? ""}`
-                    color: sRow.selected ? Theme.onPrimaryContainer : Theme.surfaceText
-                    font.pixelSize: Theme.fontSizeSmall
-                    font.weight: sRow.selected ? Theme.fontWeightMedium : Theme.fontWeight
-                    elide: Text.ElideRight
-                }
-
-                MouseArea {
-                    id: sMouse
-
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.goToSlide(sRow.index)
-                }
-            }
-        }
+        minimumWidth: 130
+        maximumWidth: 240
+        items: root.slides.map((slide, i) => ({
+                    "title": `${i + 1}. ${slide.title ?? ""}`
+                }))
+        isCurrent: (item, index) => index === root.currentSlide
+        onActivated: index => root.goToSlide(index)
     }
 
     Rectangle {
