@@ -17,6 +17,9 @@
   "%1 follows the handler on your %2.": {
     "%1 follows the handler on your %2.": "%1 слідує за обробником на вашому %2"
   },
+  "%1 from %2": {
+    "%1 from %2": ""
+  },
   "%1 h %2 min left": {
     "%1 h %2 min left": "Залишилося %1 год %2 хв"
   },
@@ -251,6 +254,15 @@
   "Bookmark this folder": {
     "Bookmark this folder": "Додати цю теку до закладок"
   },
+  "Browse it": {
+    "Browse it": ""
+  },
+  "Browsing %1 without extracting it": {
+    "Browsing %1 without extracting it": ""
+  },
+  "Browsing shows the contents like a folder without unpacking.": {
+    "Browsing shows the contents like a folder without unpacking.": ""
+  },
   "Cancel": {
     "Cancel": "Скасувати"
   },
@@ -271,6 +283,12 @@
   },
   "Choose a badge image": {
     "Choose a badge image": "Виберіть зображення значка"
+  },
+  "Choose a folder": {
+    "Choose a folder": ""
+  },
+  "Choose a folder icon": {
+    "Choose a folder icon": ""
   },
   "Choose folder…": {
     "Choose folder…": "Вибрати теку..."
@@ -316,6 +334,9 @@
   },
   "Comfortable": {
     "Comfortable": "Комфортний"
+  },
+  "Community": {
+    "Community": ""
   },
   "Compact": {
     "Compact": "Компактний"
@@ -421,9 +442,6 @@
   },
   "Date format": {
     "Date format": "Формат дати"
-  },
-  "Decrease": {
-    "Decrease": "Зменшити"
   },
   "Default": {
     "Default": "Типове"
@@ -560,17 +578,29 @@
   "Execute": {
     "Execute": "Виконати"
   },
-  "Extract archives on open": {
-    "Extract archives on open": "Розпаковувати архіви при відкритті"
+  "Extract": {
+    "Extract": ""
+  },
+  "Extract all": {
+    "Extract all": ""
+  },
+  "Extract all…": {
+    "Extract all…": ""
+  },
+  "Extract beside it": {
+    "Extract beside it": ""
   },
   "Extract here": {
     "Extract here": "Розпакувати тут"
   },
+  "Extract into a new folder": {
+    "Extract into a new folder": ""
+  },
+  "Extract selected": {
+    "Extract selected": ""
+  },
   "Extract to": {
     "Extract to": "Розпакувати в"
-  },
-  "Extract to…": {
-    "Extract to…": "Розпакувати в…"
   },
   "Extracted": {
     "Extracted": "Розпаковано"
@@ -580,6 +610,9 @@
   },
   "Extracting": {
     "Extracting": "Розпакування"
+  },
+  "Extract…": {
+    "Extract…": ""
   },
   "Family": {
     "Family": "Сімейство"
@@ -734,9 +767,6 @@
   "Include ignored": {
     "Include ignored": "Включати ігноровані"
   },
-  "Increase": {
-    "Increase": "Збільшити"
-  },
   "Index is still building, results may be incomplete": {
     "Index is still building, results may be incomplete": "Індекс все ще створюється, результати можуть бути неповними"
   },
@@ -831,22 +861,25 @@
     "Lock": "Заблокувати"
   },
   "Long": {
-    "Long": ""
+    "Long": "Довгий"
   },
   "Longer": {
-    "Longer": ""
+    "Longer": "Довший"
   },
   "MIT License": {
     "MIT License": "Ліцензія MIT"
   },
   "Medium": {
-    "Medium": ""
+    "Medium": "Середній"
   },
   "Menu": {
     "Menu": "Меню"
   },
   "Merge": {
     "Merge": "Об'єднати"
+  },
+  "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": ""
   },
   "Modified": {
     "Modified": "Змінено"
@@ -920,11 +953,17 @@
   "Name the host terminal to launch.": {
     "Name the host terminal to launch.": "Назвіть хостовий термінал для запуску"
   },
+  "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": ""
+  },
   "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
     "Names or paths, comma separated. Build and cache folders are skipped anyway.": "Назви або шляхи через кому. Теки збірки та кешу все одно пропускаються"
   },
   "Network": {
     "Network": "Мережа"
+  },
+  "Network entries in %1 that are not mounted.": {
+    "Network entries in %1 that are not mounted.": ""
   },
   "Network in the sidebar": {
     "Network in the sidebar": "«Мережа» на бічній панелі"
@@ -1040,6 +1079,9 @@
   "Open in editor": {
     "Open in editor": "Відкрити в редакторі"
   },
+  "Open in its application": {
+    "Open in its application": ""
+  },
   "Open in new tab": {
     "Open in new tab": "Відкрити в новій вкладці"
   },
@@ -1075,6 +1117,12 @@
   },
   "Open with": {
     "Open with": "Відкрити за допомогою"
+  },
+  "Opening an archive": {
+    "Opening an archive": ""
+  },
+  "Opens on any system. Can be protected with a password.": {
+    "Opens on any system. Can be protected with a password.": ""
   },
   "Orange": {
     "Orange": "Помаранчевий"
@@ -1178,6 +1226,9 @@
   "Purple": {
     "Purple": "Фіолетовий"
   },
+  "Quick to make and to open. Keeps permissions and links.": {
+    "Quick to make and to open. Keeps permissions and links.": ""
+  },
   "Quit": {
     "Quit": "Вийти"
   },
@@ -1212,7 +1263,7 @@
     "Reduce motion": "Зменшити рух"
   },
   "Regex": {
-    "Regex": ""
+    "Regex": "Регулярний вираз"
   },
   "Register as the session file manager": {
     "Register as the session file manager": "Зареєструвати як сесійний менеджер файлів"
@@ -1264,9 +1315,6 @@
   },
   "Reset this folder": {
     "Reset this folder": "Скинути налаштування цієї теки"
-  },
-  "Reset to default": {
-    "Reset to default": "Скинути до типового"
   },
   "Resize icons": {
     "Resize icons": "Змінити розмір іконок"
@@ -1403,6 +1451,9 @@
   "Selection": {
     "Selection": "Виділення"
   },
+  "Set as wallpaper": {
+    "Set as wallpaper": ""
+  },
   "Settings": {
     "Settings": "Налаштування"
   },
@@ -1422,10 +1473,10 @@
     "Shares on %1": "Ресурси на %1"
   },
   "Short": {
-    "Short": ""
+    "Short": "Короткий"
   },
   "Shorter": {
-    "Shorter": ""
+    "Shorter": "Коротший"
   },
   "Show": {
     "Show": "Показати"
@@ -1454,6 +1505,9 @@
   "Show thumbnails": {
     "Show thumbnails": "Показувати мініатюри"
   },
+  "Show unmounted network mounts": {
+    "Show unmounted network mounts": ""
+  },
   "Showing the first %1 results": {
     "Showing the first %1 results": "Відображення перших %1 результатів"
   },
@@ -1477,6 +1531,9 @@
   },
   "Skip images larger than": {
     "Skip images larger than": "Пропускати зображення більше ніж"
+  },
+  "Small files, slow to make. Keeps permissions and links.": {
+    "Small files, slow to make. Keeps permissions and links.": ""
   },
   "Smaller icons": {
     "Smaller icons": "Менші іконки"
@@ -1556,6 +1613,9 @@
   "The files themselves stay where they are.": {
     "The files themselves stay where they are.": "Самі файли залишаються на своїх місцях"
   },
+  "The location stopped responding": {
+    "The location stopped responding": ""
+  },
   "The portal list is managed by the system.": {
     "The portal list is managed by the system.": "Список порталів керується системою"
   },
@@ -1567,6 +1627,9 @@
   },
   "The system application chooser opens instead": {
     "The system application chooser opens instead": "Натомість відкривається системний вибір програми"
+  },
+  "The usual choice on Linux. Keeps permissions and links.": {
+    "The usual choice on Linux. Keeps permissions and links.": ""
   },
   "Theme": {
     "Theme": "Тема"
@@ -1590,7 +1653,7 @@
     "This instance cannot reach the session bus.": "Цей екземпляр не може отримати доступ до сесійної шини"
   },
   "This is not a valid regular expression": {
-    "This is not a valid regular expression": ""
+    "This is not a valid regular expression": "Некоректний регулярний вираз"
   },
   "This item already exists": {
     "This item already exists": "Цей елемент уже існує"
@@ -1667,11 +1730,11 @@
   "Unlock": {
     "Unlock": "Розблокувати"
   },
+  "Unlocking": {
+    "Unlocking": ""
+  },
   "Unmount": {
     "Unmount": "Відмонтувати"
-  },
-  "Unpacks into a folder beside it.": {
-    "Unpacks into a folder beside it.": "Розпаковується в теку поруч"
   },
   "Untitled document": {
     "Untitled document": "Неназваний документ"
@@ -1865,6 +1928,9 @@
   "frosted glass compositor": {
     "frosted glass compositor": "матове скло композитор"
   },
+  "fstab cifs nfs sshfs automount sidebar hide": {
+    "fstab cifs nfs sshfs automount sidebar hide": ""
+  },
   "games library steamapps common": {
     "games library steamapps common": "бібліотека ігор steamapps common"
   },
@@ -1934,6 +2000,9 @@
   "quit exit hide daemon keep running": {
     "quit exit hide daemon keep running": "вийти закрити приховати демон продовжувати роботу"
   },
+  "reddit subreddit forum": {
+    "reddit subreddit forum": ""
+  },
   "remote sftp smb previews": {
     "remote sftp smb previews": "віддалений sftp smb попередній перегляд"
   },
@@ -1988,8 +2057,8 @@
   "xdg-open handlr mimeo opener default application launch": {
     "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo opener типова програма запуск"
   },
-  "zip tar unpack compressed": {
-    "zip tar unpack compressed": "zip tar розпакування стиснення"
+  "zip tar unpack compressed extract browse": {
+    "zip tar unpack compressed extract browse": ""
   },
   "zoom rows": {
     "zoom rows": "масштаб рядків"

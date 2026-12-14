@@ -25,6 +25,7 @@ import (
 	"github.com/duxlabs-dev/dux-files/core/internal/portal"
 	"github.com/duxlabs-dev/dux-files/core/internal/sandbox"
 	"github.com/duxlabs-dev/dux-files/core/internal/search"
+	"github.com/duxlabs-dev/dux-files/core/internal/selection"
 	"github.com/duxlabs-dev/dux-files/core/internal/settings"
 	"github.com/duxlabs-dev/dux-files/core/internal/wallpaper"
 	"github.com/duxlabs-dev/dux-go/files"
@@ -127,6 +128,7 @@ func bootDaemonServices(ctx context.Context, ownsWindow bool) (*daemonServices, 
 
 	clipboardService := clipboard.NewService()
 	opsManager.SetImageSource(clipboardService)
+	selectionService := selection.NewService()
 	searchService := newSearch(bus, fileService, deviceService, config, caps)
 	bookmarkStore := bookmarks.New(bus, config, filepath.Join(filepath.Dir(config), "gtk-3.0", "bookmarks"))
 	if err := bookmarkStore.Start(); err != nil {
@@ -152,6 +154,7 @@ func bootDaemonServices(ctx context.Context, ownsWindow bool) (*daemonServices, 
 		Network:   networkService,
 		Clipboard: clipboardService,
 		Search:    searchService,
+		Selection: selectionService,
 		Bookmarks: bookmarkStore,
 		Recent:    recentStore,
 		Settings:  func() settings.UISettings { return settings.Load(config) },

@@ -81,6 +81,9 @@ Singleton {
         log.debug(`window ${windowId} closed, ${windows.count} open`);
         if (lastActiveId === windowId)
             lastActiveId = windows.count > 0 ? windows.get(windows.count - 1).windowId : 0;
+        // No window is active any more: drop the selection the daemon cached.
+        if (windows.count === 0)
+            DuxFilesService.reportSelection([]);
     }
 
     function closeAll() {
@@ -89,5 +92,7 @@ Singleton {
         primaryId = 0;
         lastActiveId = 0;
         pendingLocations = ({});
+        // No window is active any more: drop the selection the daemon cached.
+        DuxFilesService.reportSelection([]);
     }
 }

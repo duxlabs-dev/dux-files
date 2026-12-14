@@ -17,6 +17,9 @@
   "%1 follows the handler on your %2.": {
     "%1 follows the handler on your %2.": ""
   },
+  "%1 from %2": {
+    "%1 from %2": ""
+  },
   "%1 h %2 min left": {
     "%1 h %2 min left": "%1 ó %2 p van hátra"
   },
@@ -251,6 +254,15 @@
   "Bookmark this folder": {
     "Bookmark this folder": "Mappa felvétele a könyvjelzők közé"
   },
+  "Browse it": {
+    "Browse it": ""
+  },
+  "Browsing %1 without extracting it": {
+    "Browsing %1 without extracting it": ""
+  },
+  "Browsing shows the contents like a folder without unpacking.": {
+    "Browsing shows the contents like a folder without unpacking.": ""
+  },
   "Cancel": {
     "Cancel": "Mégse"
   },
@@ -271,6 +283,12 @@
   },
   "Choose a badge image": {
     "Choose a badge image": "Válassz jelvényképet"
+  },
+  "Choose a folder": {
+    "Choose a folder": ""
+  },
+  "Choose a folder icon": {
+    "Choose a folder icon": ""
   },
   "Choose folder…": {
     "Choose folder…": "Mappa kiválasztása…"
@@ -316,6 +334,9 @@
   },
   "Comfortable": {
     "Comfortable": "Kényelmes"
+  },
+  "Community": {
+    "Community": ""
   },
   "Compact": {
     "Compact": "Kompakt"
@@ -421,9 +442,6 @@
   },
   "Date format": {
     "Date format": "Dátumformátum"
-  },
-  "Decrease": {
-    "Decrease": "Csökkentés"
   },
   "Default": {
     "Default": "Alapértelmezett"
@@ -560,17 +578,29 @@
   "Execute": {
     "Execute": "Végrehajtás"
   },
-  "Extract archives on open": {
-    "Extract archives on open": "Archívumok kibontása megnyitáskor"
+  "Extract": {
+    "Extract": ""
+  },
+  "Extract all": {
+    "Extract all": ""
+  },
+  "Extract all…": {
+    "Extract all…": ""
+  },
+  "Extract beside it": {
+    "Extract beside it": ""
   },
   "Extract here": {
     "Extract here": "Kibontás ide"
   },
+  "Extract into a new folder": {
+    "Extract into a new folder": ""
+  },
+  "Extract selected": {
+    "Extract selected": ""
+  },
   "Extract to": {
     "Extract to": "Kibontás ide…"
-  },
-  "Extract to…": {
-    "Extract to…": "Kibontás…"
   },
   "Extracted": {
     "Extracted": "Kibontva"
@@ -580,6 +610,9 @@
   },
   "Extracting": {
     "Extracting": "Kibontás"
+  },
+  "Extract…": {
+    "Extract…": ""
   },
   "Family": {
     "Family": "Család"
@@ -734,9 +767,6 @@
   "Include ignored": {
     "Include ignored": "Mellőzöttek belefoglalása"
   },
-  "Increase": {
-    "Increase": "Növelés"
-  },
   "Index is still building, results may be incomplete": {
     "Index is still building, results may be incomplete": "Az indexelés még folyamatban van, az eredmények hiányosak lehetnek"
   },
@@ -848,6 +878,9 @@
   "Merge": {
     "Merge": "Egyesítés"
   },
+  "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": ""
+  },
   "Modified": {
     "Modified": "Módosítva"
   },
@@ -920,11 +953,17 @@
   "Name the host terminal to launch.": {
     "Name the host terminal to launch.": "Add meg az indítandó gazdaterminál nevét."
   },
+  "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": ""
+  },
   "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
     "Names or paths, comma separated. Build and cache folders are skipped anyway.": "Nevek vagy elérési utak vesszővel elválasztva. Az összeállítási és gyorsítótármappák mindenképp kimaradnak."
   },
   "Network": {
     "Network": "Hálózat"
+  },
+  "Network entries in %1 that are not mounted.": {
+    "Network entries in %1 that are not mounted.": ""
   },
   "Network in the sidebar": {
     "Network in the sidebar": "Hálózat az oldalsávban"
@@ -1040,6 +1079,9 @@
   "Open in editor": {
     "Open in editor": "Megnyitás szerkesztőben"
   },
+  "Open in its application": {
+    "Open in its application": ""
+  },
   "Open in new tab": {
     "Open in new tab": "Megnyitás új lapon"
   },
@@ -1075,6 +1117,12 @@
   },
   "Open with": {
     "Open with": "Megnyitás ezzel"
+  },
+  "Opening an archive": {
+    "Opening an archive": ""
+  },
+  "Opens on any system. Can be protected with a password.": {
+    "Opens on any system. Can be protected with a password.": ""
   },
   "Orange": {
     "Orange": "Narancssárga"
@@ -1178,6 +1226,9 @@
   "Purple": {
     "Purple": "Lila"
   },
+  "Quick to make and to open. Keeps permissions and links.": {
+    "Quick to make and to open. Keeps permissions and links.": ""
+  },
   "Quit": {
     "Quit": "Kilépés"
   },
@@ -1264,9 +1315,6 @@
   },
   "Reset this folder": {
     "Reset this folder": "Mappa visszaállítása"
-  },
-  "Reset to default": {
-    "Reset to default": ""
   },
   "Resize icons": {
     "Resize icons": "Ikonok átméretezése"
@@ -1403,6 +1451,9 @@
   "Selection": {
     "Selection": "Kijelölés"
   },
+  "Set as wallpaper": {
+    "Set as wallpaper": ""
+  },
   "Settings": {
     "Settings": "Beállítások"
   },
@@ -1454,6 +1505,9 @@
   "Show thumbnails": {
     "Show thumbnails": "Előnézetek megjelenítése"
   },
+  "Show unmounted network mounts": {
+    "Show unmounted network mounts": ""
+  },
   "Showing the first %1 results": {
     "Showing the first %1 results": "Az első %1 találat megjelenítése"
   },
@@ -1477,6 +1531,9 @@
   },
   "Skip images larger than": {
     "Skip images larger than": "A megadott méretnél nagyobb képek kihagyása:"
+  },
+  "Small files, slow to make. Keeps permissions and links.": {
+    "Small files, slow to make. Keeps permissions and links.": ""
   },
   "Smaller icons": {
     "Smaller icons": "Kisebb ikonok"
@@ -1556,6 +1613,9 @@
   "The files themselves stay where they are.": {
     "The files themselves stay where they are.": "Maguk a fájlok a helyükön maradnak."
   },
+  "The location stopped responding": {
+    "The location stopped responding": ""
+  },
   "The portal list is managed by the system.": {
     "The portal list is managed by the system.": "A portállistát a rendszer kezeli."
   },
@@ -1567,6 +1627,9 @@
   },
   "The system application chooser opens instead": {
     "The system application chooser opens instead": "Ehelyett a rendszer alkalmazásválasztója nyílik meg"
+  },
+  "The usual choice on Linux. Keeps permissions and links.": {
+    "The usual choice on Linux. Keeps permissions and links.": ""
   },
   "Theme": {
     "Theme": "Téma"
@@ -1667,11 +1730,11 @@
   "Unlock": {
     "Unlock": "Feloldás"
   },
+  "Unlocking": {
+    "Unlocking": ""
+  },
   "Unmount": {
     "Unmount": "Leválasztás"
-  },
-  "Unpacks into a folder beside it.": {
-    "Unpacks into a folder beside it.": "Kicsomagolás egy mellette lévő mappába."
   },
   "Untitled document": {
     "Untitled document": "Névtelen dokumentum"
@@ -1865,6 +1928,9 @@
   "frosted glass compositor": {
     "frosted glass compositor": "matt üveg kompozitor"
   },
+  "fstab cifs nfs sshfs automount sidebar hide": {
+    "fstab cifs nfs sshfs automount sidebar hide": ""
+  },
   "games library steamapps common": {
     "games library steamapps common": "játékok könyvtár steamapps common"
   },
@@ -1934,6 +2000,9 @@
   "quit exit hide daemon keep running": {
     "quit exit hide daemon keep running": "kilépés bezárás elrejtés démon futtatás folytatása"
   },
+  "reddit subreddit forum": {
+    "reddit subreddit forum": ""
+  },
   "remote sftp smb previews": {
     "remote sftp smb previews": "távoli sftp smb előnézetek"
   },
@@ -1988,8 +2057,8 @@
   "xdg-open handlr mimeo opener default application launch": {
     "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo opener alapértelmezett alkalmazás indítás"
   },
-  "zip tar unpack compressed": {
-    "zip tar unpack compressed": "zip tar kibontás tömörített"
+  "zip tar unpack compressed extract browse": {
+    "zip tar unpack compressed extract browse": ""
   },
   "zoom rows": {
     "zoom rows": "sorok nagyítása"

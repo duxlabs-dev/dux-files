@@ -1,0 +1,2069 @@
+{
+  "%1 already exist in this folder. Do you want to overwrite them?": {
+    "%1 already exist in this folder. Do you want to overwrite them?": "%1 sudah ada di folder ini. Apakah mau ditimpa?"
+  },
+  "%1 already exists in this folder.": {
+    "%1 already exists in this folder.": "%1 sudah ada di folder ini."
+  },
+  "%1 bookmarks imported": {
+    "%1 bookmarks imported": "%1 bookmark diimpor"
+  },
+  "%1 can be run as a program. Open it in an editor instead to read it first.": {
+    "%1 can be run as a program. Open it in an editor instead to read it first.": "%1 bisa dijalankan sebagai program. Bukalah di dalam editor dulu untuk membaca isinya."
+  },
+  "%1 folders could not be read": {
+    "%1 folders could not be read": "%1 folder tidak bisa dibaca"
+  },
+  "%1 follows the handler on your %2.": {
+    "%1 follows the handler on your %2.": "%1 mengikuti handler pada %2 Anda."
+  },
+  "%1 from %2": {
+    "%1 from %2": ""
+  },
+  "%1 h %2 min left": {
+    "%1 h %2 min left": "%1 j %2 mnt lagi"
+  },
+  "%1 has not been marked as trusted. Running it allows it to start any program.": {
+    "%1 has not been marked as trusted. Running it allows it to start any program.": "%1 belum ditandai sebagai file yang terpercaya. Menjalankan file ini akan membolehkan memulai program apa pun."
+  },
+  "%1 hidden": {
+    "%1 hidden": "%1 tersembunyi"
+  },
+  "%1 holds it; Files takes over when it quits.": {
+    "%1 holds it; Files takes over when it quits.": "%1 menahannya; File akan mengambil alih saat %1 ditutup."
+  },
+  "%1 is encrypted. Enter its passphrase to unlock it.": {
+    "%1 is encrypted. Enter its passphrase to unlock it.": "%1 ter-enkripsi. Masukkan frasa sandi untuk membukanya."
+  },
+  "%1 is password protected.": {
+    "%1 is password protected.": "%1 dilindungi kata sandi."
+  },
+  "%1 items copied": {
+    "%1 items copied": "%1 item disalin"
+  },
+  "%1 items cut": {
+    "%1 items cut": "%1 item dipotong"
+  },
+  "%1 keys": {
+    "%1 keys": "Tombol %1"
+  },
+  "%1 levels deep": {
+    "%1 levels deep": "%1 level ke dalam"
+  },
+  "%1 matching “%2”": {
+    "%1 matching “%2”": "%1 cocok dengan “%2”"
+  },
+  "%1 min left": {
+    "%1 min left": "%1 mnt lagi"
+  },
+  "%1 not detected, using %2.": {
+    "%1 not detected, using %2.": "%1 tidak terdeteksi, memakai %2."
+  },
+  "%1 not detected, using the %2 preset.": {
+    "%1 not detected, using the %2 preset.": "%1 tidak terdeteksi, memakai preset %2."
+  },
+  "%1 px": {
+    "%1 px": "%1 px"
+  },
+  "%1 running operations will be stopped part way through.": {
+    "%1 running operations will be stopped part way through.": "%1 operasi yang berjalan akan dihentikan di tengah-tengah."
+  },
+  "%1 s left": {
+    "%1 s left": "%1 dtk lagi"
+  },
+  "%1 selected": {
+    "%1 selected": "%1 dipilih"
+  },
+  "%1 used · %2 free · %3 total": {
+    "%1 used · %2 free · %3 total": "terpakai %1 · kosong %2 · total %3"
+  },
+  "%1 will be deleted permanently. This cannot be undone.": {
+    "%1 will be deleted permanently. This cannot be undone.": "%1 akan dihapus permanen. Penghapusan ini tidak bisa diurungkan."
+  },
+  "%1 will be moved to the trash.": {
+    "%1 will be moved to the trash.": "%1 akan dipindah ke tempat sampah."
+  },
+  "%1 with seconds": {
+    "%1 with seconds": "%1 dengan detik"
+  },
+  "%1 · %2": {
+    "%1 · %2": "%1 · %2"
+  },
+  "%1 …": {
+    "%1 …": "%1 …"
+  },
+  "%1, %2 matches": {
+    "%1, %2 matches": "%1, %2 cocok"
+  },
+  "%1/s": {
+    "%1/s": "%1/dtk"
+  },
+  "1 MB to 100 MB": {
+    "1 MB to 100 MB": "1 MB sampai 100 MB"
+  },
+  "1 item copied": {
+    "1 item copied": "1 item disalin"
+  },
+  "1 item cut": {
+    "1 item cut": "1 item dipotong"
+  },
+  "50 is the %1 default.": {
+    "50 is the %1 default.": "50 adalah bawaan %1."
+  },
+  "? or F1 in the main window.": {
+    "? or F1 in the main window.": "? atau F1 di window utama."
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Tentang"
+  },
+  "Accessed": {
+    "Accessed": "Diakses"
+  },
+  "Add or remove one item": {
+    "Add or remove one item": "Tambah atau hapus satu item"
+  },
+  "Add or remove the item under the cursor": {
+    "Add or remove the item under the cursor": "Tambah atau hapus item yang berada di bawah kursor"
+  },
+  "Add to bookmarks": {
+    "Add to bookmarks": "Tambah ke bookmark"
+  },
+  "Address": {
+    "Address": "Alamat"
+  },
+  "Administrator access is not available": {
+    "Administrator access is not available": "Akses administrator tidak tersedia"
+  },
+  "Administrator access is not available because %1 is not installed": {
+    "Administrator access is not available because %1 is not installed": "Akses administrator tidak tersedia karena %1 tidak terinstal"
+  },
+  "Administrator access is not available because the %1 policy is not installed": {
+    "Administrator access is not available because the %1 policy is not installed": "Akses administrator tidak tersedia karena policy %1 tidak diinstal"
+  },
+  "Administrator access is not available inside the sandbox": {
+    "Administrator access is not available inside the sandbox": "Akses administrator tidak tersedia di dalam sandbox"
+  },
+  "Already here": {
+    "Already here": "Sudah ada di sini"
+  },
+  "Always": {
+    "Always": "Selalu"
+  },
+  "Always use the dark theme.": {
+    "Always use the dark theme.": "Selalu pakai tema gelap."
+  },
+  "Always use the light theme.": {
+    "Always use the light theme.": "Selalu pakai tema terang."
+  },
+  "Always use this application": {
+    "Always use this application": "Selalu gunakan aplikasi ini"
+  },
+  "Amber": {
+    "Amber": "Amber"
+  },
+  "Another file manager holds it.": {
+    "Another file manager holds it.": "File manager lain menahannya."
+  },
+  "Any size": {
+    "Any size": "Semua ukuran"
+  },
+  "Any time": {
+    "Any time": "Semua waktu"
+  },
+  "Appearance": {
+    "Appearance": "Penampilan"
+  },
+  "Apply": {
+    "Apply": "Terapkan"
+  },
+  "Apply to everything inside": {
+    "Apply to everything inside": "Terapkan ke semua yg ada di dalamnya"
+  },
+  "Archive": {
+    "Archive": "Arsip"
+  },
+  "Archive created": {
+    "Archive created": "Arsip dibuat"
+  },
+  "Archives": {
+    "Archives": "Arsip"
+  },
+  "Ask": {
+    "Ask": "Tanya"
+  },
+  "Ask every time": {
+    "Ask every time": "Tanyakan selalu"
+  },
+  "Audio": {
+    "Audio": "Audio"
+  },
+  "Auto": {
+    "Auto": "Otomatis"
+  },
+  "Automatic": {
+    "Automatic": "Otomatis"
+  },
+  "Automatic uses %1.": {
+    "Automatic uses %1.": "Otomatis akan memakai %1."
+  },
+  "Available": {
+    "Available": "Tersedia"
+  },
+  "Back": {
+    "Back": "Kembali"
+  },
+  "Back to the files": {
+    "Back to the files": "Kembali ke file"
+  },
+  "Backend": {
+    "Backend": "Backend"
+  },
+  "Backend: not reachable, no activation file": {
+    "Backend: not reachable, no activation file": "Backend: tidak bisa diakses, tidak ada file aktivasi"
+  },
+  "Backend: served by this instance": {
+    "Backend: served by this instance": "Backend: dilayani oleh unit ini"
+  },
+  "Backend: started on demand through %1": {
+    "Backend: started on demand through %1": "Backend: dimulai saat diminta melalui %1"
+  },
+  "Background blur": {
+    "Background blur": "Blur background"
+  },
+  "Badges": {
+    "Badges": "Lambang"
+  },
+  "Balanced": {
+    "Balanced": "Imbang"
+  },
+  "Behaviour": {
+    "Behaviour": "Perilaku"
+  },
+  "Being added": {
+    "Being added": "Sedang ditambahkan"
+  },
+  "Blue": {
+    "Blue": "Biru"
+  },
+  "Blurs what shows through the window. Needs an opacity below 100%.": {
+    "Blurs what shows through the window. Needs an opacity below 100%.": "Membuat sesuatu yang tampil melewati jendela menjadi nge-blur. Window perlu mempunyai opasitas di bawah 100%."
+  },
+  "Bookmark this folder": {
+    "Bookmark this folder": "Bookmark folder ini"
+  },
+  "Browse it": {
+    "Browse it": ""
+  },
+  "Browsing %1 without extracting it": {
+    "Browsing %1 without extracting it": ""
+  },
+  "Browsing shows the contents like a folder without unpacking.": {
+    "Browsing shows the contents like a folder without unpacking.": ""
+  },
+  "Cancel": {
+    "Cancel": "Batal"
+  },
+  "Cancelled": {
+    "Cancelled": "Dibatalkan"
+  },
+  "Capabilities": {
+    "Capabilities": "Kapabilitas"
+  },
+  "Changing owner": {
+    "Changing owner": "Mengganti pemilik"
+  },
+  "Changing permissions": {
+    "Changing permissions": "Mengganti izin"
+  },
+  "Choose a JSON color theme file.": {
+    "Choose a JSON color theme file.": "Pilih file warna tema JSON."
+  },
+  "Choose a badge image": {
+    "Choose a badge image": "Pilih gambar lambang"
+  },
+  "Choose a folder": {
+    "Choose a folder": ""
+  },
+  "Choose a folder icon": {
+    "Choose a folder icon": ""
+  },
+  "Choose folder…": {
+    "Choose folder…": "Pilih folder..."
+  },
+  "Clear": {
+    "Clear": "Hapus"
+  },
+  "Clear Recent": {
+    "Clear Recent": "Hapus Riwayat Terkini"
+  },
+  "Clear the clipboard": {
+    "Clear the clipboard": "Hapus clipboard"
+  },
+  "Clear the recent files list?": {
+    "Clear the recent files list?": "Hapus daftar file terkini?"
+  },
+  "Clear the selection": {
+    "Clear the selection": "Hapus seleksi"
+  },
+  "Close": {
+    "Close": "Tutup"
+  },
+  "Close behavior": {
+    "Close behavior": "Perilaku saat ditutup"
+  },
+  "Close other tabs": {
+    "Close other tabs": "Tutup tab lainnya"
+  },
+  "Close tab": {
+    "Close tab": "Tutup tab"
+  },
+  "Close tabs to the right": {
+    "Close tabs to the right": "Tutup tab ke kanan"
+  },
+  "Color source": {
+    "Color source": "Sumber warna"
+  },
+  "Column view": {
+    "Column view": "Tampilan kolom"
+  },
+  "Columns": {
+    "Columns": "Kolom"
+  },
+  "Comfortable": {
+    "Comfortable": "Nyaman"
+  },
+  "Community": {
+    "Community": ""
+  },
+  "Compact": {
+    "Compact": "Padat"
+  },
+  "Compress": {
+    "Compress": "Kompres"
+  },
+  "Compressing": {
+    "Compressing": "Mengompres"
+  },
+  "Compress…": {
+    "Compress…": "Kompres..."
+  },
+  "Confirm": {
+    "Confirm": "Konfirmasi"
+  },
+  "Confirm before moving to the trash": {
+    "Confirm before moving to the trash": "Konfirmasi sebelum dipindahkan ke tempat sampah"
+  },
+  "Connect": {
+    "Connect": "Sambungkan"
+  },
+  "Connect anonymously": {
+    "Connect anonymously": "Sambungkan secara anonim"
+  },
+  "Connect to Server": {
+    "Connect to Server": "Sambungkan ke Server"
+  },
+  "Connect to Server…": {
+    "Connect to Server…": "Sambungkan ke Server..."
+  },
+  "Connected": {
+    "Connected": "Tersambung"
+  },
+  "Connected, but the share has no local folder. The %1 service may not be running.": {
+    "Connected, but the share has no local folder. The %1 service may not be running.": "Tersamung, tapi pembagiannya tidak mempunyai folder lokal. Layanan %1 mungkin tidak sedang berjalan."
+  },
+  "Contents": {
+    "Contents": "Isi/konten"
+  },
+  "Copied": {
+    "Copied": "Disalin"
+  },
+  "Copy": {
+    "Copy": "Salin"
+  },
+  "Copy location path": {
+    "Copy location path": "Salin path lokasi"
+  },
+  "Copy name": {
+    "Copy name": "Salin namanya"
+  },
+  "Copy to": {
+    "Copy to": "Salin ke"
+  },
+  "Copy to…": {
+    "Copy to…": "Salin ke..."
+  },
+  "Copying": {
+    "Copying": "Menyalin"
+  },
+  "Coral": {
+    "Coral": "Koral"
+  },
+  "Could not read that file, expected a JSON color theme.": {
+    "Could not read that file, expected a JSON color theme.": "Tidak bisa membaca file, harusnya berisi warna tema JSON."
+  },
+  "Count items in folders": {
+    "Count items in folders": "Jumlah item di dalam folder"
+  },
+  "Create": {
+    "Create": "Buat"
+  },
+  "Created": {
+    "Created": "Dibuat"
+  },
+  "Creating": {
+    "Creating": "Membuat"
+  },
+  "Ctrl copies, Alt asks.": {
+    "Ctrl copies, Alt asks.": "Ctrl utk salin, Alt utk tanya."
+  },
+  "Ctrl+H toggles per window.": {
+    "Ctrl+H toggles per window.": "Ctrl+H untuk memunculkan/menyembunyikan per window."
+  },
+  "Ctrl+Wheel resizes per window.": {
+    "Ctrl+Wheel resizes per window.": "Ctrl+Scroll mengubah ukuran window."
+  },
+  "Current folder": {
+    "Current folder": "Folder saat ini"
+  },
+  "Custom": {
+    "Custom": "Khusus"
+  },
+  "Cut": {
+    "Cut": "Potong"
+  },
+  "Cyan": {
+    "Cyan": "Cyan"
+  },
+  "Dark": {
+    "Dark": "Gelap"
+  },
+  "Date format": {
+    "Date format": "Format tanggal"
+  },
+  "Default": {
+    "Default": "Bawaan"
+  },
+  "Default application": {
+    "Default application": "Aplikasi bawaan"
+  },
+  "Default applications": {
+    "Default applications": "Aplikasi bawaan"
+  },
+  "Default icon size": {
+    "Default icon size": "Ukuran ikon bawaan"
+  },
+  "Default view": {
+    "Default view": "Tampilan bawaan"
+  },
+  "Delete": {
+    "Delete": "Hapus"
+  },
+  "Delete permanently": {
+    "Delete permanently": "Hapus permanen"
+  },
+  "Delete permanently?": {
+    "Delete permanently?": "Hapus permanen?"
+  },
+  "Deleting": {
+    "Deleting": "Menghapus"
+  },
+  "Dense": {
+    "Dense": "Mepet"
+  },
+  "Density": {
+    "Density": "Kepadatan"
+  },
+  "Details": {
+    "Details": "Rincian"
+  },
+  "Devices": {
+    "Devices": "Perangkat"
+  },
+  "Devices in the sidebar": {
+    "Devices in the sidebar": "Perangkat di sidebar"
+  },
+  "Disconnect": {
+    "Disconnect": "Putuskan"
+  },
+  "Display family": {
+    "Display family": "Famili huruf display"
+  },
+  "Do this for the rest": {
+    "Do this for the rest": "Lakukan ini utk sisa yg lainnya"
+  },
+  "Docs": {
+    "Docs": "Dokumentasi"
+  },
+  "Documents": {
+    "Documents": "Dokumen"
+  },
+  "Domain": {
+    "Domain": "Domain"
+  },
+  "Double click": {
+    "Double click": "Klik dua kali"
+  },
+  "Downloads each file.": {
+    "Downloads each file.": "Download semua file."
+  },
+  "Drag and drop": {
+    "Drag and drop": "Geser dan taruh (dnd)"
+  },
+  "Drives and mounting": {
+    "Drives and mounting": "Drive dan pemasangan"
+  },
+  "Drives are unavailable because %1 is not running": {
+    "Drives are unavailable because %1 is not running": "Drive tidak tersedia karena %1 tidak berjalan"
+  },
+  "Drives are unavailable because the sandbox cannot reach %1": {
+    "Drives are unavailable because the sandbox cannot reach %1": "Drive tidak tersedia karena sandbox tidak bisa mengakses %1"
+  },
+  "Drop on a tab to move files there": {
+    "Drop on a tab to move files there": "Taruh di tab untuk memindahkan file ke sana"
+  },
+  "Dropping without a modifier": {
+    "Dropping without a modifier": "Taruh tanpa tombol modifier"
+  },
+  "Duplicate": {
+    "Duplicate": "Duplikat"
+  },
+  "Duplicate tab": {
+    "Duplicate tab": "Duplikat tab"
+  },
+  "Duplicated": {
+    "Duplicated": "Sudah digandakan"
+  },
+  "Duplicating": {
+    "Duplicating": "Menggandakan"
+  },
+  "Duration": {
+    "Duration": "Durasi"
+  },
+  "Each launcher's own configuration folder.": {
+    "Each launcher's own configuration folder.": "Setiap folder konfigurasi launcher-nya."
+  },
+  "Eject": {
+    "Eject": "Lepas"
+  },
+  "Empty Trash": {
+    "Empty Trash": "Kosongkan Sampah"
+  },
+  "Empty file": {
+    "Empty file": "File kosong"
+  },
+  "Empty the trash?": {
+    "Empty the trash?": "Kosongkan tempat sampah?"
+  },
+  "Emptying the trash": {
+    "Emptying the trash": "Mengosongkan sampah"
+  },
+  "Enter filename...": {
+    "Enter filename...": "Masukkan nama file..."
+  },
+  "Estimating…": {
+    "Estimating…": "Sdg Memperkirakan…"
+  },
+  "Every folder goes back to the default sort and view.": {
+    "Every folder goes back to the default sort and view.": "Semua folder akan kembali memakai sortiran dan tampilan bawaan."
+  },
+  "Everyone": {
+    "Everyone": "Semua orang"
+  },
+  "Everywhere": {
+    "Everywhere": "Semua tempat"
+  },
+  "Execute": {
+    "Execute": "Eksekusi"
+  },
+  "Extract": {
+    "Extract": ""
+  },
+  "Extract all": {
+    "Extract all": ""
+  },
+  "Extract all…": {
+    "Extract all…": ""
+  },
+  "Extract beside it": {
+    "Extract beside it": ""
+  },
+  "Extract here": {
+    "Extract here": "Ekstrak di sini"
+  },
+  "Extract into a new folder": {
+    "Extract into a new folder": ""
+  },
+  "Extract selected": {
+    "Extract selected": ""
+  },
+  "Extract to": {
+    "Extract to": "Ekstrak ke"
+  },
+  "Extracted": {
+    "Extracted": "Sudah diekstrak"
+  },
+  "Extracted to %1": {
+    "Extracted to %1": "Diekstrak ke %1"
+  },
+  "Extracting": {
+    "Extracting": "Mengekstrak"
+  },
+  "Extract…": {
+    "Extract…": ""
+  },
+  "Family": {
+    "Family": "Famili"
+  },
+  "File name size": {
+    "File name size": "Ukuran nama file"
+  },
+  "File operations": {
+    "File operations": "Operasi file"
+  },
+  "File system": {
+    "File system": "File sistem"
+  },
+  "Files": {
+    "Files": "File"
+  },
+  "Files Settings": {
+    "Files Settings": "Pengaturan File"
+  },
+  "Filter": {
+    "Filter": "Filter"
+  },
+  "Finished": {
+    "Finished": "Selesai"
+  },
+  "Focus ring": {
+    "Focus ring": "Ring fokus"
+  },
+  "Focus the sidebar": {
+    "Focus the sidebar": "Fokuskan ke sidebar"
+  },
+  "Folder appearance": {
+    "Folder appearance": "Penampilan folder"
+  },
+  "Folders": {
+    "Folders": "Folder"
+  },
+  "Folders before files": {
+    "Folders before files": "Folder sebelum file"
+  },
+  "Folders open in new tabs and files open in their applications.": {
+    "Folders open in new tabs and files open in their applications.": "Folder dibuka di tab baru dan file dibuka dengan aplikasi yang sesuai."
+  },
+  "Folders open in new tabs, archives are extracted and other files open in their applications.": {
+    "Folders open in new tabs, archives are extracted and other files open in their applications.": "Folder dibuka di tab baru, arsip diekstrak dan file lainnya dibuka dengan aplikasi yang sesuai."
+  },
+  "Folders to skip": {
+    "Folders to skip": "Folder yang dilewati"
+  },
+  "Follow %1 colors, falling back to a preset.": {
+    "Follow %1 colors, falling back to a preset.": "Mengikuti warna %1, saat gagal akan kembali ke preset."
+  },
+  "Following the system color scheme (currently %1).": {
+    "Following the system color scheme (currently %1).": "Mengikuti skema warna sistem (saat ini %1)."
+  },
+  "Font source": {
+    "Font source": "Sumber font"
+  },
+  "Foreground layers": {
+    "Foreground layers": "Lapisan foreground"
+  },
+  "Forget": {
+    "Forget": "Lupakan"
+  },
+  "Forget all folder settings": {
+    "Forget all folder settings": "Lupakan semua pengaturan folder"
+  },
+  "Forget all folder settings?": {
+    "Forget all folder settings?": "Lupakan semua pengaturan folder?"
+  },
+  "Forward": {
+    "Forward": "Teruskan"
+  },
+  "From the index": {
+    "From the index": "Dari indeks"
+  },
+  "Fuzzy": {
+    "Fuzzy": "Pencocokan fleksibel"
+  },
+  "Games": {
+    "Games": "Permainan"
+  },
+  "Games and prefixes %1 installed.": {
+    "Games and prefixes %1 installed.": "Permainan dan prefix %1 terinstal."
+  },
+  "Games folder": {
+    "Games folder": "Folder permainan"
+  },
+  "Games folders": {
+    "Games folders": "Folder permainan"
+  },
+  "Games in the sidebar": {
+    "Games in the sidebar": "Permainan di sidebar"
+  },
+  "General": {
+    "General": "Umum"
+  },
+  "Getting around": {
+    "Getting around": "Berpindah-pindah"
+  },
+  "Go to that tab": {
+    "Go to that tab": "Buka tab itu"
+  },
+  "Go to the home folder": {
+    "Go to the home folder": "Buka folder beranda (home)"
+  },
+  "Go to the parent folder": {
+    "Go to the parent folder": "Buka folder induk"
+  },
+  "Green": {
+    "Green": "Hijau"
+  },
+  "Grid icon size": {
+    "Grid icon size": "Ukuran kisi ikon"
+  },
+  "Grid view": {
+    "Grid view": "Tampilan kisi"
+  },
+  "Group": {
+    "Group": "Grup"
+  },
+  "Hidden files after other files": {
+    "Hidden files after other files": "File tersembunyi setelah file lainnya"
+  },
+  "Home": {
+    "Home": "Beranda"
+  },
+  "Host filesystem": {
+    "Host filesystem": "File sistem host"
+  },
+  "Icons": {
+    "Icons": "Ikon"
+  },
+  "Image pasted": {
+    "Image pasted": "Gambar di-paste"
+  },
+  "Image web address": {
+    "Image web address": "Alamat web gambar"
+  },
+  "Images": {
+    "Images": "Gambar"
+  },
+  "Import": {
+    "Import": "Impor"
+  },
+  "Import your %1 bookmarks?": {
+    "Import your %1 bookmarks?": "Impor bookmark %1 Anda?"
+  },
+  "Include hidden files": {
+    "Include hidden files": "Sertai file tersembunyi"
+  },
+  "Include ignored": {
+    "Include ignored": "Sertai yang diabaikan"
+  },
+  "Index is still building, results may be incomplete": {
+    "Index is still building, results may be incomplete": "Indeksnya masih dibangun, hasilnya mungkin belum komplit"
+  },
+  "Interface density": {
+    "Interface density": "Kepadatan interface"
+  },
+  "Invert the selection": {
+    "Invert the selection": "Balikkan seleksi"
+  },
+  "Items in the trash cannot be opened": {
+    "Items in the trash cannot be opened": "Item di tempat sampah tidak bisa dibuka"
+  },
+  "Jump to a folder you visited": {
+    "Jump to a folder you visited": "Buka folder yang pernah dikunjungi"
+  },
+  "Jump to a name or filter the folder with what you type": {
+    "Jump to a name or filter the folder with what you type": "Langsung ke nama atau filter folder dengan teks yang Anda ketik"
+  },
+  "Jump to name": {
+    "Jump to name": "Cari berdasarkan nama"
+  },
+  "Jump to the start, the end or the next screen": {
+    "Jump to the start, the end or the next screen": "Pindah ke awal, akhir, atau layar berikutnya"
+  },
+  "Keep a list of recent files": {
+    "Keep a list of recent files": "Simpan daftar file terkini"
+  },
+  "Keep both": {
+    "Keep both": "Pertahankan dua-duanya"
+  },
+  "Keep running": {
+    "Keep running": "Tetap berjalan"
+  },
+  "Keeps cards and panes solid when the window is see-through.": {
+    "Keeps cards and panes solid when the window is see-through.": "Buat card dan panel tetap pekat ketika window-nya tembus pandang."
+  },
+  "Keyboard": {
+    "Keyboard": "Keyboard"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Pintasan keyboard"
+  },
+  "Language": {
+    "Language": "Bahasa"
+  },
+  "Larger icons": {
+    "Larger icons": "Ikon lebih besar"
+  },
+  "Last used": {
+    "Last used": "Terakhir digunakan"
+  },
+  "Layer opacity": {
+    "Layer opacity": "Opasitas lapisan"
+  },
+  "Lets the desktop show through the window. Text and controls stay solid.": {
+    "Lets the desktop show through the window. Text and controls stay solid.": "Buat tampilan desktop dapat kelihatan dari window. Teks dan elemen kontrolnya tetap pekat."
+  },
+  "Libraries and %1 prefixes.": {
+    "Libraries and %1 prefixes.": "Pustaka dan prefix %1."
+  },
+  "Library": {
+    "Library": "Pustaka"
+  },
+  "Library · %1": {
+    "Library · %1": "Pustaka · %1"
+  },
+  "Light": {
+    "Light": "Terang"
+  },
+  "Link": {
+    "Link": "Link"
+  },
+  "Linking": {
+    "Linking": "Membuat link"
+  },
+  "Links to": {
+    "Links to": "Link ke"
+  },
+  "List icon size": {
+    "List icon size": "Ukuran ikon pada daftar"
+  },
+  "List view": {
+    "List view": "Tampilan daftar"
+  },
+  "Load colors from your own theme file.": {
+    "Load colors from your own theme file.": "Muat warna dari file tema Anda sendiri."
+  },
+  "Location": {
+    "Location": "Lokasi"
+  },
+  "Lock": {
+    "Lock": "Kunci"
+  },
+  "Long": {
+    "Long": "Lama"
+  },
+  "Longer": {
+    "Longer": "Lebih lama"
+  },
+  "MIT License": {
+    "MIT License": "Lisensi MIT"
+  },
+  "Medium": {
+    "Medium": "Sedang"
+  },
+  "Menu": {
+    "Menu": "Menu"
+  },
+  "Merge": {
+    "Merge": "Gabung"
+  },
+  "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": ""
+  },
+  "Modified": {
+    "Modified": "Diubah"
+  },
+  "Monochrome": {
+    "Monochrome": "Monokrom"
+  },
+  "Monospace family": {
+    "Monospace family": "Famili huruf monospace"
+  },
+  "More actions": {
+    "More actions": "Tindakan lainnya"
+  },
+  "Motion": {
+    "Motion": "Pergerakan"
+  },
+  "Mount": {
+    "Mount": "Mount"
+  },
+  "Mounted and removable drives.": {
+    "Mounted and removable drives.": "Drive yang di-mount dan yang bisa dicopot"
+  },
+  "Mounted network locations and Connect to Server.": {
+    "Mounted network locations and Connect to Server.": "Lokasi jaringan yang di-mount dan Sambungkan ke Server."
+  },
+  "Move": {
+    "Move": "Pindah"
+  },
+  "Move the tab left": {
+    "Move the tab left": "Pindahkan tab ke kiri"
+  },
+  "Move the tab right": {
+    "Move the tab right": "Pindahkan tab ke kanan"
+  },
+  "Move through the folder": {
+    "Move through the folder": "Pindah-pindah folder"
+  },
+  "Move through the sidebar": {
+    "Move through the sidebar": "Pindah-pindah di sidebar"
+  },
+  "Move to": {
+    "Move to": "Pindah ke"
+  },
+  "Move to Trash": {
+    "Move to Trash": "Pindahkan ke Sampah"
+  },
+  "Move to the search filters": {
+    "Move to the search filters": "Pindah ke filter pencarian"
+  },
+  "Move to…": {
+    "Move to…": "Pindah ke…"
+  },
+  "Move, copy across drives": {
+    "Move, copy across drives": "Pindah, salin melintasi drive"
+  },
+  "Moved": {
+    "Moved": "Sudah dipindah"
+  },
+  "Moved to trash": {
+    "Moved to trash": "Sudah dipindah ke sampah"
+  },
+  "Moving": {
+    "Moving": "Memindah"
+  },
+  "Moving to trash": {
+    "Moving to trash": "Memindah ke sampah"
+  },
+  "Name": {
+    "Name": "Nama"
+  },
+  "Name the host terminal to launch.": {
+    "Name the host terminal to launch.": "Namai terminal host untuk menjalankannya."
+  },
+  "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": ""
+  },
+  "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
+    "Names or paths, comma separated. Build and cache folders are skipped anyway.": "Nama atau path, dipisahkan dengan koma. Folder build dan cache akan dilewati."
+  },
+  "Network": {
+    "Network": "Jaringan"
+  },
+  "Network entries in %1 that are not mounted.": {
+    "Network entries in %1 that are not mounted.": ""
+  },
+  "Network in the sidebar": {
+    "Network in the sidebar": "Jaringan di sidebar"
+  },
+  "Network locations are unavailable because %1 is not running": {
+    "Network locations are unavailable because %1 is not running": "Lokasi jaringan tidak tersedia karena %1 tidak berjalan"
+  },
+  "Network locations are unavailable because the sandbox cannot reach %1": {
+    "Network locations are unavailable because the sandbox cannot reach %1": "Lokasi jaringan tidak tersedia karena sandbox-nya tidak bisa mengakses %1"
+  },
+  "Never": {
+    "Never": "Jangan pernah"
+  },
+  "New document": {
+    "New document": "Dokumen baru"
+  },
+  "New folder": {
+    "New folder": "Folder baru"
+  },
+  "New folder with selection": {
+    "New folder with selection": "Folder baru dengan seleksi"
+  },
+  "New tab": {
+    "New tab": "Tab baru"
+  },
+  "New tab folder": {
+    "New tab folder": "Folder tab baru"
+  },
+  "New window": {
+    "New window": "Window baru"
+  },
+  "New window folder": {
+    "New window folder": "Folder window baru"
+  },
+  "Next tab": {
+    "Next tab": "Tab selanjutnya"
+  },
+  "No limit": {
+    "No limit": "Tanpa batas"
+  },
+  "No recent files": {
+    "No recent files": "Tidak ada file terkini"
+  },
+  "No results": {
+    "No results": "Tidak ada hasil"
+  },
+  "No session bus.": {
+    "No session bus.": "Tidak ada bus sesi."
+  },
+  "No theme file selected": {
+    "No theme file selected": "Tidak ada file tema yang dipilih"
+  },
+  "Not available": {
+    "Not available": "Tidak tersedia"
+  },
+  "Not available because the sandbox cannot start programs on the host": {
+    "Not available because the sandbox cannot start programs on the host": "Tidak tersedia karena sandbox tidak bisa membuka program di host"
+  },
+  "Not available inside the sandbox": {
+    "Not available inside the sandbox": "Tidak tersedia di dalam sandbox"
+  },
+  "Not available without access to the host filesystem": {
+    "Not available without access to the host filesystem": "Tidak tersedia tanpa akses ke file sistem host"
+  },
+  "Nothing is running": {
+    "Nothing is running": "Tidak ada yang berjalan"
+  },
+  "Octal": {
+    "Octal": "Oktal"
+  },
+  "Off": {
+    "Off": "Mati"
+  },
+  "Off leaves decorations to the compositor. Applies to new windows.": {
+    "Off leaves decorations to the compositor. Applies to new windows.": "Kalau mati akan memakai dekorasi window dari kompositor. Diterapkan ke window baru."
+  },
+  "Off only mounts.": {
+    "Off only mounts.": "Kalau Mati hanya di-mount saja."
+  },
+  "Offline": {
+    "Offline": "Offline"
+  },
+  "Only launchers with an installed game are listed.": {
+    "Only launchers with an installed game are listed.": "Hanya launcher dengan permainan terinstal yang akan didaftarkan."
+  },
+  "Only the window process serves the portal": {
+    "Only the window process serves the portal": "Hanya proses window yang melayani portal"
+  },
+  "Opacity": {
+    "Opacity": "Opasitas"
+  },
+  "Open": {
+    "Open": "Buka"
+  },
+  "Open %1 items?": {
+    "Open %1 items?": "Buka %1 item?"
+  },
+  "Open and save dialogs": {
+    "Open and save dialogs": "Dialog buka dan simpan"
+  },
+  "Open file": {
+    "Open file": "Buka file"
+  },
+  "Open files": {
+    "Open files": "Buka file"
+  },
+  "Open files with": {
+    "Open files with": "Buka file dengan"
+  },
+  "Open folders from other apps in a new tab": {
+    "Open folders from other apps in a new tab": "Buka folder dari aplikasi lain di tab baru"
+  },
+  "Open in editor": {
+    "Open in editor": "Buka di editor"
+  },
+  "Open in its application": {
+    "Open in its application": ""
+  },
+  "Open in new tab": {
+    "Open in new tab": "Buka di tab baru"
+  },
+  "Open in new window": {
+    "Open in new window": "Buka di window baru"
+  },
+  "Open in terminal": {
+    "Open in terminal": "Buka di terminal"
+  },
+  "Open in the other pane": {
+    "Open in the other pane": "Buka di panel lain"
+  },
+  "Open items with": {
+    "Open items with": "Buka item dengan"
+  },
+  "Open the bookmark menu": {
+    "Open the bookmark menu": "Buka menu bookmark"
+  },
+  "Open the containing folder": {
+    "Open the containing folder": "Buka folder yang berisi"
+  },
+  "Open the context menu": {
+    "Open the context menu": "Buka menu klik kanan"
+  },
+  "Open the place": {
+    "Open the place": "Buka tempat"
+  },
+  "Open the preview in a large view": {
+    "Open the preview in a large view": "Buka pratinjau dalam tampilan yang besar"
+  },
+  "Open unmounted drives on click": {
+    "Open unmounted drives on click": "Buka drive yang belum di-mount saat diklik"
+  },
+  "Open with": {
+    "Open with": "Buka dengan"
+  },
+  "Opening an archive": {
+    "Opening an archive": ""
+  },
+  "Opens on any system. Can be protected with a password.": {
+    "Opens on any system. Can be protected with a password.": ""
+  },
+  "Orange": {
+    "Orange": "Oranye"
+  },
+  "Other applications": {
+    "Other applications": "Aplikasi lainnya"
+  },
+  "Other application…": {
+    "Other application…": "Aplikasi lainnya…"
+  },
+  "Over 100 MB": {
+    "Over 100 MB": "Lebih dari 100 MB"
+  },
+  "Owner": {
+    "Owner": "Pemilik"
+  },
+  "PDF preview is not available. Install %1 support to view this file.": {
+    "PDF preview is not available. Install %1 support to view this file.": "Pratinjau PDF tidak tersedia. Instal dukungan %1 untuk membaca file ini."
+  },
+  "Palette: %1": {
+    "Palette: %1": "Palet: %1"
+  },
+  "Passphrase": {
+    "Passphrase": "Frasa sandi"
+  },
+  "Password": {
+    "Password": "Kata sandi"
+  },
+  "Password required": {
+    "Password required": "Kata sandi diperlukan"
+  },
+  "Paste": {
+    "Paste": "Paste"
+  },
+  "Paste as link": {
+    "Paste as link": "Paste sebagai link"
+  },
+  "Paste into folder": {
+    "Paste into folder": "Paste ke dalam folder"
+  },
+  "Pasted image": {
+    "Pasted image": "Gambar yang di-paste"
+  },
+  "Pasting image": {
+    "Pasting image": "Mem-paste gambar"
+  },
+  "Permissions": {
+    "Permissions": "Perizinan"
+  },
+  "Pink": {
+    "Pink": "Pink"
+  },
+  "Places": {
+    "Places": "Tempat"
+  },
+  "Playful": {
+    "Playful": "Lucu-lucuan"
+  },
+  "Portal file: %1": {
+    "Portal file: %1": "File portal: %1"
+  },
+  "Portal file: not installed": {
+    "Portal file: not installed": "File portal: tidak terinstal"
+  },
+  "Preference: %1 is used": {
+    "Preference: %1 is used": "Preferensi: %1 sedang dipakai"
+  },
+  "Preference: %2 names %1": {
+    "Preference: %2 names %1": "Preferensi: %2 dinamai %1"
+  },
+  "Preference: no file chooser backend configured": {
+    "Preference: no file chooser backend configured": "Preferensi: tidak ada backend pemilih file yang dikonfigurasi"
+  },
+  "Prefix · %1": {
+    "Prefix · %1": "Prefix · %1"
+  },
+  "Prefixes": {
+    "Prefixes": "Prefix"
+  },
+  "Preset": {
+    "Preset": "Preset"
+  },
+  "Preview": {
+    "Preview": "Pratinjau"
+  },
+  "Preview the next or previous selected item": {
+    "Preview the next or previous selected item": "Lihat pratinjau item terpilih berikutnya atau sebelumnya"
+  },
+  "Previous tab": {
+    "Previous tab": "Tab sebelumnya"
+  },
+  "Properties": {
+    "Properties": "Properti"
+  },
+  "Protect with a password": {
+    "Protect with a password": "Lindungi dengan kata sandi"
+  },
+  "Protocol": {
+    "Protocol": "Protokol"
+  },
+  "Purple": {
+    "Purple": "Ungu"
+  },
+  "Quick to make and to open. Keeps permissions and links.": {
+    "Quick to make and to open. Keeps permissions and links.": ""
+  },
+  "Quit": {
+    "Quit": "Keluar"
+  },
+  "Quit while file operations are running?": {
+    "Quit while file operations are running?": "Keluar saat operasi file masih jalan?"
+  },
+  "Radius strength": {
+    "Radius strength": "Kekuatan ngebulat"
+  },
+  "Read": {
+    "Read": "Baca"
+  },
+  "Recent": {
+    "Recent": "Terkini"
+  },
+  "Recently used": {
+    "Recently used": "Baru-baru ini digunakan"
+  },
+  "Recommended": {
+    "Recommended": "Direkomendasikan"
+  },
+  "Red": {
+    "Red": "Merah"
+  },
+  "Redo": {
+    "Redo": "Ulangi"
+  },
+  "Redone": {
+    "Redone": "Sudah dilakukan"
+  },
+  "Reduce motion": {
+    "Reduce motion": "Kurangi pergerakan"
+  },
+  "Regex": {
+    "Regex": "Regex"
+  },
+  "Register as the session file manager": {
+    "Register as the session file manager": "Daftarkan sebagai sesi file manager"
+  },
+  "Relative": {
+    "Relative": "Relatif"
+  },
+  "Relevance": {
+    "Relevance": "Kesesuaian"
+  },
+  "Reload": {
+    "Reload": "Muat ulang"
+  },
+  "Remember password": {
+    "Remember password": "Ingat kata sandi"
+  },
+  "Remember view and sort per folder": {
+    "Remember view and sort per folder": "Ingat tampilan dan sortiran per folder"
+  },
+  "Remove bookmark": {
+    "Remove bookmark": "Hapus bookmark"
+  },
+  "Remove from Recent": {
+    "Remove from Recent": "Hapus dari Terkini"
+  },
+  "Remove the bookmark or eject the drive": {
+    "Remove the bookmark or eject the drive": "Hapus bookmark atau lepas drive"
+  },
+  "Rename": {
+    "Rename": "Ganti nama"
+  },
+  "Rename the bookmark": {
+    "Rename the bookmark": "Ganti nama bookmark"
+  },
+  "Renamed": {
+    "Renamed": "Nama sudah diganti"
+  },
+  "Renaming": {
+    "Renaming": "Mengganti nama"
+  },
+  "Reopen the closed tab": {
+    "Reopen the closed tab": "Buka lagi tab yang tertutup"
+  },
+  "Replace": {
+    "Replace": "Ganti"
+  },
+  "Reset the view": {
+    "Reset the view": "Reset tampilan"
+  },
+  "Reset this folder": {
+    "Reset this folder": "Reset fonder ini"
+  },
+  "Resize icons": {
+    "Resize icons": "Ubah ukuran ikon"
+  },
+  "Resize the preview, or reset its width": {
+    "Resize the preview, or reset its width": "Ubah ukuran pratinjau, atau reset lebarnya"
+  },
+  "Restart": {
+    "Restart": "Mulai ulang"
+  },
+  "Restart the portal service": {
+    "Restart the portal service": "Mulai ulang layanan portal"
+  },
+  "Restart the portal service?": {
+    "Restart the portal service?": "Mulai ulang layanan portal?"
+  },
+  "Restore": {
+    "Restore": "Kembalikan"
+  },
+  "Restore default": {
+    "Restore default": "Kembalikan seperti bawaan"
+  },
+  "Restored": {
+    "Restored": "Sudah dikembalikan"
+  },
+  "Restoring": {
+    "Restoring": "Mengembalikan"
+  },
+  "Results for “%1” in %2": {
+    "Results for “%1” in %2": "Hasil pencarian \"%1\" di %2"
+  },
+  "Results in %1": {
+    "Results in %1": "Hasil pencarian di %1"
+  },
+  "Retry as administrator": {
+    "Retry as administrator": "Coba lagi sebagai administrator"
+  },
+  "Reverse the sort order": {
+    "Reverse the sort order": "Balikkan urutan sortir"
+  },
+  "Revision": {
+    "Revision": "Revisi"
+  },
+  "Ripple effects": {
+    "Ripple effects": "Efek riak"
+  },
+  "Rotate left": {
+    "Rotate left": "Putar ke kiri"
+  },
+  "Rotate right": {
+    "Rotate right": "Putar ke kanan"
+  },
+  "Run": {
+    "Run": "Jalankan"
+  },
+  "Run programs": {
+    "Run programs": "Jalankan program"
+  },
+  "Run this desktop file?": {
+    "Run this desktop file?": "Jalankan file desktop ini?"
+  },
+  "Run this file?": {
+    "Run this file?": "Jalankan file ini?"
+  },
+  "Runtime": {
+    "Runtime": "Runtime"
+  },
+  "Sandbox": {
+    "Sandbox": "Sandbox"
+  },
+  "Save": {
+    "Save": "Simpan"
+  },
+  "Save file": {
+    "Save file": "Simpan file"
+  },
+  "Save files": {
+    "Save files": "Simpan file"
+  },
+  "Save here": {
+    "Save here": "Simpan di sini"
+  },
+  "Saving %1 into the chosen folder": {
+    "Saving %1 into the chosen folder": "Menyimpan %1 ke folder yang dipilih"
+  },
+  "Scale": {
+    "Scale": "Skala ukuran"
+  },
+  "Scroll the preview": {
+    "Scroll the preview": "Scroll pratinjau"
+  },
+  "Search applications": {
+    "Search applications": "Cari aplikasi"
+  },
+  "Search icon": {
+    "Search icon": "Cari ikon"
+  },
+  "Search icons": {
+    "Search icons": "Cari ikon"
+  },
+  "Search in Files": {
+    "Search in Files": "Cari di dalam File"
+  },
+  "Search results": {
+    "Search results": "Hasil pencarian"
+  },
+  "Search settings": {
+    "Search settings": "Pengaturan pencarian"
+  },
+  "Search subfolders": {
+    "Search subfolders": "Cari subfolder"
+  },
+  "Search the disk": {
+    "Search the disk": "Cari disk"
+  },
+  "Search with the %1 index": {
+    "Search with the %1 index": "Cari dengan indeks %1"
+  },
+  "Search your home folder": {
+    "Search your home folder": "Cari folder berandamu"
+  },
+  "Searching…": {
+    "Searching…": "Mencari..."
+  },
+  "Select a range": {
+    "Select a range": "Pilih rentang"
+  },
+  "Select all": {
+    "Select all": "Pilih semua"
+  },
+  "Select folder": {
+    "Select folder": "Pilih folder"
+  },
+  "Selection": {
+    "Selection": "Seleksi"
+  },
+  "Set as wallpaper": {
+    "Set as wallpaper": ""
+  },
+  "Settings": {
+    "Settings": "Setelan"
+  },
+  "Settings folder": {
+    "Settings folder": "Folder setelan"
+  },
+  "Settings folders": {
+    "Settings folders": "Folder setelan"
+  },
+  "Shape": {
+    "Shape": "Bentuk"
+  },
+  "Shared with other apps.": {
+    "Shared with other apps.": "Dibagikan dengan aplikasi lain."
+  },
+  "Shares on %1": {
+    "Shares on %1": "Dibagikan di %1"
+  },
+  "Short": {
+    "Short": "Singkat"
+  },
+  "Shorter": {
+    "Shorter": "Lebih singkat"
+  },
+  "Show": {
+    "Show": "Tampilkan"
+  },
+  "Show all tabs": {
+    "Show all tabs": "Tampilkan semua tab"
+  },
+  "Show devices": {
+    "Show devices": "Tampilkan perangkat"
+  },
+  "Show file extensions": {
+    "Show file extensions": "Tampilkan ekstensi file"
+  },
+  "Show games": {
+    "Show games": "Tampilkan permainan"
+  },
+  "Show hidden files": {
+    "Show hidden files": "Tampilkan file tersembunyi"
+  },
+  "Show network": {
+    "Show network": "Tampilkan jaringan"
+  },
+  "Show system partitions": {
+    "Show system partitions": "Tampilkan partisi sistem"
+  },
+  "Show thumbnails": {
+    "Show thumbnails": "Tampilkan thumbnail"
+  },
+  "Show unmounted network mounts": {
+    "Show unmounted network mounts": ""
+  },
+  "Showing the first %1 results": {
+    "Showing the first %1 results": "Menampilkan hasil %1 pertama"
+  },
+  "Shown in the size column.": {
+    "Shown in the size column.": "Tampil di kolom ukuran."
+  },
+  "Sidebar": {
+    "Sidebar": "Sidebar"
+  },
+  "Sign in": {
+    "Sign in": "Sign-in"
+  },
+  "Single click": {
+    "Single click": "Klik sekali"
+  },
+  "Size": {
+    "Size": "Ukuran"
+  },
+  "Skip": {
+    "Skip": "Lewati"
+  },
+  "Skip images larger than": {
+    "Skip images larger than": "Lewati gambar yang lebih gede dari"
+  },
+  "Small files, slow to make. Keeps permissions and links.": {
+    "Small files, slow to make. Keeps permissions and links.": ""
+  },
+  "Smaller icons": {
+    "Smaller icons": "Ikon lebih kecil"
+  },
+  "Smooth": {
+    "Smooth": "Halus"
+  },
+  "Socket": {
+    "Socket": "Soket"
+  },
+  "Some matches may be missing": {
+    "Some matches may be missing": "Beberapa hasil mungkin tidak muncul"
+  },
+  "Sort by": {
+    "Sort by": "Urut berdasarkan"
+  },
+  "Sort by the next column": {
+    "Sort by the next column": "Urut berdasarkan kolom selanjutnya"
+  },
+  "Sort descending": {
+    "Sort descending": "Urutkan menurun"
+  },
+  "Spacious": {
+    "Spacious": "Lega"
+  },
+  "Split view": {
+    "Split view": "Tampilan belah"
+  },
+  "Spring": {
+    "Spring": "Pegas"
+  },
+  "Square": {
+    "Square": "Kotak"
+  },
+  "Startup folder": {
+    "Startup folder": "Folder yg tampil saat baru dibuka"
+  },
+  "Status": {
+    "Status": "Status"
+  },
+  "Stop measuring": {
+    "Stop measuring": "Berhenti mengukur"
+  },
+  "Such as a separate %1.": {
+    "Such as a separate %1.": "Misalnya %1 yang terpisah."
+  },
+  "Support %1": {
+    "Support %1": "Kasih dukungan utk %1"
+  },
+  "Switch pane": {
+    "Switch pane": "Pindah panel"
+  },
+  "System": {
+    "System": "Sistem"
+  },
+  "System default": {
+    "System default": "Bawaan sistem"
+  },
+  "System locale": {
+    "System locale": "Lokalisasi sistem"
+  },
+  "System preference unavailable, using dark.": {
+    "System preference unavailable, using dark.": "Preferensi sistem tidak tersedia, memakai tema gelap."
+  },
+  "Terminal": {
+    "Terminal": "Terminal"
+  },
+  "Terminal, drag and thumbnails": {
+    "Terminal, drag and thumbnails": "Terminal, geser, dan thumbnail"
+  },
+  "The %1 prefix of each game.": {
+    "The %1 prefix of each game.": "Prefix %1 pada setiap permainan."
+  },
+  "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": {
+    "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": "Perubahannya akan diterapkan setelah %1 dimulai ulang. Dialog buka dan simpan yang terbuka di aplikasi lain akan ditutup."
+  },
+  "The files themselves stay where they are.": {
+    "The files themselves stay where they are.": "File-nya sendiri tetap berada di tempatnya."
+  },
+  "The location stopped responding": {
+    "The location stopped responding": ""
+  },
+  "The portal list is managed by the system.": {
+    "The portal list is managed by the system.": "Daftar portal diatur oleh sistem."
+  },
+  "The running operation will be stopped part way through.": {
+    "The running operation will be stopped part way through.": "Operasi yang berjalan akan dihentikan di tengah-tengah."
+  },
+  "The session bus refused it.": {
+    "The session bus refused it.": "Bus sesi menolaknya."
+  },
+  "The system application chooser opens instead": {
+    "The system application chooser opens instead": "Pemilih aplikasi bawaan sistem yang bakal dibuka"
+  },
+  "The usual choice on Linux. Keeps permissions and links.": {
+    "The usual choice on Linux. Keeps permissions and links.": ""
+  },
+  "Theme": {
+    "Theme": "Tema"
+  },
+  "Theme, shape and motion": {
+    "Theme, shape and motion": "Tema, bentuk, dan pergerakan"
+  },
+  "Thickness": {
+    "Thickness": "Ketebalan"
+  },
+  "This file could not be opened": {
+    "This file could not be opened": "File ini tidak bisa dibuka"
+  },
+  "This folder": {
+    "This folder": "Folder ini"
+  },
+  "This folder is empty": {
+    "This folder is empty": "Folder ini kosong"
+  },
+  "This instance cannot reach the session bus.": {
+    "This instance cannot reach the session bus.": "Daemon ini tidak bisa mengakses bus sesi."
+  },
+  "This is not a valid regular expression": {
+    "This is not a valid regular expression": "Teks ini bukan regular expression (regex) yg valid"
+  },
+  "This item already exists": {
+    "This item already exists": "Item ini sudah ada"
+  },
+  "This month": {
+    "This month": "Bulan ini"
+  },
+  "This server offers no shares": {
+    "This server offers no shares": "Server ini tidak menyediakan file bersama"
+  },
+  "This session": {
+    "This session": "Sesi ini"
+  },
+  "This step cannot be retried as administrator": {
+    "This step cannot be retried as administrator": "Tahap ini tidak bisa dicoba lagi sebagai administrator"
+  },
+  "This week": {
+    "This week": "Minggu ini"
+  },
+  "Thumbnails": {
+    "Thumbnails": "Thumbnail"
+  },
+  "Thumbnails on network locations": {
+    "Thumbnails on network locations": "Thumbnail pada lokasi jaringan"
+  },
+  "Title bars": {
+    "Title bars": "Title bar"
+  },
+  "Today": {
+    "Today": "Hari ini"
+  },
+  "Toggle sidebar": {
+    "Toggle sidebar": "Buka/tutup sidebar"
+  },
+  "Trash": {
+    "Trash": "Sampah"
+  },
+  "Trash is empty": {
+    "Trash is empty": "Sampahnya kosong"
+  },
+  "Trust and run": {
+    "Trust and run": "Percayai dan jalankan"
+  },
+  "Try again": {
+    "Try again": "Coba lagi"
+  },
+  "Type": {
+    "Type": "Jenis"
+  },
+  "Type a location": {
+    "Type a location": "Ketik lokasi"
+  },
+  "Typing in the file list": {
+    "Typing in the file list": "Mengetik di dalam daftar file"
+  },
+  "Typography": {
+    "Typography": "Tipografi"
+  },
+  "Unavailable until its drive is mounted": {
+    "Unavailable until its drive is mounted": "Tidak tersedia sampai drive-nya di-mount"
+  },
+  "Under 1 MB": {
+    "Under 1 MB": "Kurang dari 1 MB"
+  },
+  "Undo": {
+    "Undo": "Urungkan"
+  },
+  "Undone": {
+    "Undone": "Sudah diurungkan"
+  },
+  "Unknown": {
+    "Unknown": "Tidak diketahui"
+  },
+  "Unlock": {
+    "Unlock": "Buka kunci"
+  },
+  "Unlocking": {
+    "Unlocking": ""
+  },
+  "Unmount": {
+    "Unmount": "Lepas"
+  },
+  "Untitled document": {
+    "Untitled document": "Dokumen tanpa judul"
+  },
+  "Untitled folder": {
+    "Untitled folder": "Folder tanpa judul"
+  },
+  "Use": {
+    "Use": "Pakai"
+  },
+  "Use %1 for open and save dialogs": {
+    "Use %1 for open and save dialogs": "Gunakan %1 untuk dialog buka dan simpan"
+  },
+  "Use a bundled color palette.": {
+    "Use a bundled color palette.": "Gunakan palet warna bawaan."
+  },
+  "Use an image from a web address": {
+    "Use an image from a web address": "Gunakan gambar dari alamat web"
+  },
+  "Use an image from this computer": {
+    "Use an image from this computer": "Gunakan gambar dari komputer ini"
+  },
+  "Use these settings for all folders": {
+    "Use these settings for all folders": "Gunakan pengaturan ini untuk semua folder"
+  },
+  "Use this folder": {
+    "Use this folder": "Gunakan folder ini"
+  },
+  "Username": {
+    "Username": "Nama user"
+  },
+  "Using %1 dynamic colors.": {
+    "Using %1 dynamic colors.": "Memakai warna dinamis %1."
+  },
+  "Version": {
+    "Version": "Versi"
+  },
+  "Version and capabilities": {
+    "Version and capabilities": "Versi dan kapabilitas"
+  },
+  "Video": {
+    "Video": "Video"
+  },
+  "View": {
+    "View": "Tampilan"
+  },
+  "Views, sorting and defaults": {
+    "Views, sorting and defaults": "Tampilan, penyortiran, dan bawaan"
+  },
+  "Waiting": {
+    "Waiting": "Menunggu"
+  },
+  "Weight": {
+    "Weight": "Tinggi"
+  },
+  "Where the launcher keeps the games.": {
+    "Where the launcher keeps the games.": "Tempat launcher untuk menyimpan permainan."
+  },
+  "Window": {
+    "Window": "Window"
+  },
+  "Windows": {
+    "Windows": "Window"
+  },
+  "Working": {
+    "Working": "Bekerja"
+  },
+  "Write": {
+    "Write": "Tulis"
+  },
+  "Wrong password": {
+    "Wrong password": "Kata sandi salah"
+  },
+  "Your compositor does not support background blur.": {
+    "Your compositor does not support background blur.": "Kompositormu tidak mendukung blur background."
+  },
+  "Zoom in": {
+    "Zoom in": "Besarkan"
+  },
+  "Zoom out": {
+    "Zoom out": "Kecilkan"
+  },
+  "accessibility animation disable": {
+    "accessibility animation disable": "accessibility animation disable aksesibilitas animasi matikan nonaktifkan"
+  },
+  "animation click feedback": {
+    "animation click feedback": "animation click feedback animasi klik umpan balik"
+  },
+  "animation speed motion": {
+    "animation speed motion": "animation speed motion animasi kecepatan pergerakan perpindahan"
+  },
+  "bounce animation motion": {
+    "bounce animation motion": "bounce animation motion pantulan animasi pergerakan perpindahan"
+  },
+  "capability available sandbox": {
+    "capability available sandbox": "capability available sandbox kapabilitas tersedia wadah ruang terisolasi"
+  },
+  "cards panes contrast glass": {
+    "cards panes contrast glass": "cards panes contrast glass panel kontras kaca"
+  },
+  "config folder launcher wine prefix": {
+    "config folder launcher wine prefix": "config folder launcher wine prefix konfigurasi prefiks"
+  },
+  "console emulator shell command line": {
+    "console emulator shell command line": "console emulator shell command line konsol kontol baris perintah"
+  },
+  "corners rounding shape square": {
+    "corners rounding shape square": "corners rounding shape square pojokan tepian ngebulat bentuk kotak"
+  },
+  "custom theme json file": {
+    "custom theme json file": "custom theme json file tema khusus kustom"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "daemon connected offline socket tersambung soket"
+  },
+  "daemon path unix": {
+    "daemon path unix": "daemon path unix jalur"
+  },
+  "daemon protocol": {
+    "daemon protocol": "daemon protocol protokol"
+  },
+  "daemon release build": {
+    "daemon release build": "daemon release build rakitan rilis"
+  },
+  "dark": {
+    "dark": "gelap"
+  },
+  "decorations csd window header": {
+    "decorations csd window header": "decorations csd window header dekorasi jendela"
+  },
+  "default file manager dbus reveal": {
+    "default file manager dbus reveal": "default file manager dbus reveal bawaan pengelola manajer tampilkan"
+  },
+  "default folder directory start open home": {
+    "default folder directory start open home": "default folder directory start open home direktori folder bawaan mulai buka beranda rumah"
+  },
+  "delete confirmation prompt": {
+    "delete confirmation prompt": "delete confirmation prompt pesan konfirmasi hapus"
+  },
+  "density compact dense spacious comfortable spacing padding rows": {
+    "density compact dense spacious comfortable spacing padding rows": "density compact dense spacious comfortable spacing padding rows kerapatan padat mepet lega nyaman jarak dalam baris"
+  },
+  "directories first sort": {
+    "directories first sort": "directories first sort urutan sortiran direktori pertama"
+  },
+  "documentation help manual": {
+    "documentation help manual": "documentation help manual dokumentasi bantuan panduan"
+  },
+  "dotfiles invisible": {
+    "dotfiles invisible": "dotfiles invisible tidak terlihat tidak kelihatan"
+  },
+  "dotfiles sort last bottom": {
+    "dotfiles sort last bottom": "dotfiles sort last bottom sortir terakhir bawah"
+  },
+  "drag drop copy move ask default action": {
+    "drag drop copy move ask default action": "drag drop copy move ask default action seret geser jatuhkan taruh pindahkan tanya tindakan aksi bawaan"
+  },
+  "drives usb volumes sidebar hide": {
+    "drives usb volumes sidebar hide": "drives usb volumes sidebar hide flashdisk flashdrive sembunyikan"
+  },
+  "flatpak app id": {
+    "flatpak app id": "flatpak app id aplikasi"
+  },
+  "focus ring width outline": {
+    "focus ring width outline": "focus ring width outline ketebalan lebar garis luar cincin fokus"
+  },
+  "folder memory per-folder remember": {
+    "folder memory per-folder remember": "folder memory per-folder remember memori ingatan tiap folder"
+  },
+  "font bold typography": {
+    "font bold typography": "font bold typography huruf tebal tipografi"
+  },
+  "font family typeface dms system qt": {
+    "font family typeface dms system qt": "font family typeface dms system qt famili keluarga huruf sistem"
+  },
+  "font size text zoom typography": {
+    "font size text zoom typography": "font size text zoom typography ukuran huruf teks besaran perbesar tipografi"
+  },
+  "font text names icons tiles rows": {
+    "font text names icons tiles rows": "font text names icons tiles rows huruf teks nama ikon petak baris"
+  },
+  "font typeface": {
+    "font typeface": "font typeface huruf"
+  },
+  "font typeface code mono": {
+    "font typeface code mono": "font typeface code mono huruf kode"
+  },
+  "font typeface headline title": {
+    "font typeface headline title": "font typeface headline title huruf judul"
+  },
+  "frosted glass compositor": {
+    "frosted glass compositor": "frosted glass compositor kompositor kaca embun beku"
+  },
+  "fstab cifs nfs sshfs automount sidebar hide": {
+    "fstab cifs nfs sshfs automount sidebar hide": ""
+  },
+  "games library steamapps common": {
+    "games library steamapps common": "games library steamapps common permainan pustaka umum"
+  },
+  "gvfs smb sftp remote servers sidebar hide": {
+    "gvfs smb sftp remote servers sidebar hide": "gvfs smb sftp remote servers sidebar hide peladen sembunyikan"
+  },
+  "h j k l move, / searches and letters run commands instead of jumping to a name.": {
+    "h j k l move, / searches and letters run commands instead of jumping to a name.": "h j k l untuk berpindah, / untuk mencari, dan huruf untuk menjalankan perintah alih-alih menuju nama file."
+  },
+  "h j k l move, / searches.": {
+    "h j k l move, / searches.": "h j k l untuk berpindah, / untuk mencari."
+  },
+  "heroic epic gog amazon": {
+    "heroic epic gog amazon": "heroic epic gog amazon"
+  },
+  "history recently used opened sidebar": {
+    "history recently used opened sidebar": "history recently used opened sidebar histori terkini baru ini baru-baru ini baru baru ini dipakai terbuka dibuka"
+  },
+  "hjkl keyboard navigation modal": {
+    "hjkl keyboard navigation modal": "hjkl keyboard navigation modal pesan navigasi papan ketik"
+  },
+  "internal drives udisks home boot": {
+    "internal drives udisks home boot": "internal drives udisks home boot beranda rumah"
+  },
+  "keyboard outline accessibility": {
+    "keyboard outline accessibility": "keyboard outline accessibility aksesibilitas garis luar papan ketik"
+  },
+  "keys bindings hotkeys F1": {
+    "keys bindings hotkeys F1": "keys bindings hotkeys F1 pemetaan peta tetapan tombol"
+  },
+  "light": {
+    "light": "terang"
+  },
+  "light dark mode system color scheme": {
+    "light dark mode system color scheme": "light dark mode system color scheme terang gelap skema warna sistem"
+  },
+  "list grid columns icons tiles": {
+    "list grid columns icons tiles": "list grid columns icons tiles daftar kisi kolom ikon petakan"
+  },
+  "locale translation interface": {
+    "locale translation interface": "locale translation interface lokalisasi terjemahan tampilan antarmuka"
+  },
+  "lutris wine prefix": {
+    "lutris wine prefix": "lutris wine prefix prefiks"
+  },
+  "mount usb removable sidebar": {
+    "mount usb removable sidebar": "mount usb removable sidebar flashdisk flashdrive bisa dilepas dicopot"
+  },
+  "order direction ascending reverse": {
+    "order direction ascending reverse": "order direction ascending reverse arah urutan menaik meningkat berbalik kebalikan mundur"
+  },
+  "order name size modified type date": {
+    "order name size modified type date": "order name size modified type date urutan nama ukuran diubah dimodifikasi jenis tipe tanggal"
+  },
+  "palette dms preset custom accent": {
+    "palette dms preset custom accent": "palette dms preset custom accent palet kustom khusus aksen"
+  },
+  "portal file chooser picker xdg": {
+    "portal file chooser picker xdg": "portal file chooser picker xdg pemilih file berkas"
+  },
+  "preset palette swatch colors": {
+    "preset palette swatch colors": "preset palette swatch colors contoh warna palet"
+  },
+  "previews images video pdf": {
+    "previews images video pdf": "previews images video pdf pratinjau"
+  },
+  "quit exit hide daemon keep running": {
+    "quit exit hide daemon keep running": "quit exit hide daemon keep running tutup keluar tetap berjalan"
+  },
+  "reddit subreddit forum": {
+    "reddit subreddit forum": ""
+  },
+  "remote sftp smb previews": {
+    "remote sftp smb previews": "remote sftp smb previews pratinjau"
+  },
+  "reset clear per-folder memory": {
+    "reset clear per-folder memory": "reset clear per-folder memory bersihkan hapus memori tiap folder semula bawaan"
+  },
+  "search dotfiles recursive": {
+    "search dotfiles recursive": "search dotfiles recursive cari rekursif"
+  },
+  "search exclude ignore": {
+    "search exclude ignore": "search exclude ignore"
+  },
+  "single double click activate": {
+    "single double click activate": "single double click activate aktivasi aktif sekali satu kali dua kali klik"
+  },
+  "size column entries": {
+    "size column entries": "size column entries ukuran kolom entri entry"
+  },
+  "source code repository issues": {
+    "source code repository issues": "source code repository issues kode sumber repositori isu"
+  },
+  "steam heroic lutris proton games sidebar hide": {
+    "steam heroic lutris proton games sidebar hide": "steam heroic lutris proton games sidebar hide permainan sembunyikan"
+  },
+  "steam proton valve": {
+    "steam proton valve": "steam proton valve"
+  },
+  "suffix type filename": {
+    "suffix type filename": "suffix type filename jenis sufiks nama file"
+  },
+  "tabs external open location": {
+    "tabs external open location": "tabs external open location eksternal buka lokasi"
+  },
+  "thumbnail size limit cap megabytes": {
+    "thumbnail size limit cap megabytes": "thumbnail size limit cap megabytes batas ukuran megabita"
+  },
+  "time modified timestamp iso relative seconds": {
+    "time modified timestamp iso relative seconds": "time modified timestamp iso relative seconds waktu dimodifikasi detik relatif"
+  },
+  "transparency translucent glass see-through": {
+    "transparency translucent glass see-through": "transparency translucent glass see-through transparansi kaca tembus pandang"
+  },
+  "type-ahead jump filter search keyboard": {
+    "type-ahead jump filter search keyboard": "type-ahead jump filter search keyboard prediksi ketikan lompat saring cari papan ketik"
+  },
+  "wine prefix proton compatdata": {
+    "wine prefix proton compatdata": "wine prefix proton compatdata prefiks"
+  },
+  "xdg-desktop-portal": {
+    "xdg-desktop-portal": "xdg-desktop-portal"
+  },
+  "xdg-open handlr mimeo opener default application launch": {
+    "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo opener default application launch pembuka aplikasi bawaan"
+  },
+  "zip tar unpack compressed extract browse": {
+    "zip tar unpack compressed extract browse": ""
+  },
+  "zoom rows": {
+    "zoom rows": "zoom rows besaran ukuran baris"
+  },
+  "zoom thumbnails tiles": {
+    "zoom thumbnails tiles": "zoom thumbnails tiles besaran ukuran petak"
+  }
+}
