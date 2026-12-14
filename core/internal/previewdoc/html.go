@@ -83,6 +83,7 @@ func (w *htmlWalker) addBlock(b Block) bool {
 		w.capped = true
 		return false
 	}
+	b.Runs = tidyRuns(b.Runs)
 	w.blocks = append(w.blocks, b)
 	return true
 }
@@ -305,22 +306,16 @@ func (w *htmlWalker) collectList(listNode *xhtml.Node, listDepth, domDepth int) 
 		for gc := c.FirstChild; gc != nil; gc = gc.NextSibling {
 			if gc.Type == xhtml.ElementNode && (strings.EqualFold(gc.Data, "ul") || strings.EqualFold(gc.Data, "ol")) {
 				if strings.TrimSpace(runsPlainText(runs)) != "" {
-					items = append(items, ListItem{Depth: listDepth, Runs: runs})
+					items = append(items, ListItem{Depth: listDepth, Runs: tidyRuns(runs)})
 					runs = nil
 				}
 				items = append(items, w.collectList(gc, listDepth+1, domDepth+1)...)
 				continue
 			}
-			if gc.Type == xhtml.TextNode {
-				if v := collapseWS(gc.Data); v != "" {
-					runs = append(runs, Run{Text: v})
-				}
-			} else if gc.Type == xhtml.ElementNode && !htmlOmittedTags[strings.ToLower(gc.Data)] {
-				runs = append(runs, w.collectInline(gc, htmlInline{}, domDepth+1, nil)...)
-			}
+			runs = append(runs, w.collectNode(gc, htmlInline{}, domDepth+1, nil)...)
 		}
 		if strings.TrimSpace(runsPlainText(runs)) != "" {
-			items = append(items, ListItem{Depth: listDepth, Runs: runs})
+			items = append(items, ListItem{Depth: listDepth, Runs: tidyRuns(runs)})
 		}
 	}
 	return items
@@ -434,7 +429,10 @@ func htmlExtractText(n *xhtml.Node) string {
 func collapseWS(s string) string {
 	fields := strings.Fields(s)
 	if len(fields) == 0 {
-		return ""
+		if s == "" {
+			return ""
+		}
+		return " "
 	}
 	out := strings.Join(fields, " ")
 	if strings.HasPrefix(s, " ") || strings.HasPrefix(s, "\t") || strings.HasPrefix(s, "\n") {
@@ -442,6 +440,30 @@ func collapseWS(s string) string {
 	}
 	if strings.HasSuffix(s, " ") || strings.HasSuffix(s, "\t") || strings.HasSuffix(s, "\n") {
 		out = out + " "
+	}
+	return out
+}
+
+func tidyRuns(runs []Run) []Run {
+	out := runs[:0]
+	atBreak := true
+	for _, r := range runs {
+		if atBreak {
+			r.Text = strings.TrimLeft(r.Text, " ")
+		}
+		if r.Text == "" {
+			continue
+		}
+		atBreak = strings.HasSuffix(r.Text, " ") || strings.HasSuffix(r.Text, "\n")
+		out = append(out, r)
+	}
+	for len(out) > 0 {
+		last := &out[len(out)-1]
+		last.Text = strings.TrimRight(last.Text, " ")
+		if last.Text != "" {
+			break
+		}
+		out = out[:len(out)-1]
 	}
 	return out
 }

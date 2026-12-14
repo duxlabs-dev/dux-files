@@ -459,7 +459,7 @@ func (p *docxParser) extractImgRel(rid string) *Block {
 		return nil
 	}
 	member := resolveZipRel("word/document.xml", rel.Target)
-	data, err := p.sz.ReadEntry(member, maxImageBytes)
+	data, err := p.sz.ReadImage(member)
 	if err != nil {
 		return nil
 	}
@@ -693,7 +693,7 @@ func collectODTInline(dec *xml.Decoder, sz *safeZip, docPath string, imgCount *i
 			case "image":
 				if *imgCount < maxEmbeddedImgs {
 					if href := xmlAttr(v, "href"); href != "" && !strings.Contains(href, "://") {
-						if d, err := sz.ReadEntry(href, maxImageBytes); err == nil {
+						if d, err := sz.ReadImage(href); err == nil {
 							if out, err := extractEmbeddedImage(docPath, href, d); err == nil {
 								*imgCount++
 								imgs = append(imgs, Block{Type: "image", Src: out, Alt: href})
@@ -1033,6 +1033,7 @@ func inspectPPTX(ctx context.Context, path string, opts Options) (Result, error)
 		}
 		sXML, err := sz.ReadXML(target)
 		if err != nil {
+			capped = true
 			continue
 		}
 		sRels := parseRels(sz, slideRelsPath(target))
@@ -1108,7 +1109,7 @@ func parsePPTXSlide(data []byte, sz *safeZip, docPath, member string, rels map[s
 				if rid := xmlAttr(se, "embed"); rid != "" {
 					if rel, ok := rels[rid]; ok && !strings.EqualFold(rel.TargetMode, "External") {
 						im := resolveZipRel(member, rel.Target)
-						if d, err := sz.ReadEntry(im, maxImageBytes); err == nil {
+						if d, err := sz.ReadImage(im); err == nil {
 							if out, err := extractEmbeddedImage(docPath, im, d); err == nil {
 								*imgCount++
 								blocks = append(blocks, Block{Type: "image", Src: out, Alt: im})
@@ -1429,7 +1430,7 @@ func parseODPPage(dec *xml.Decoder, idx int, pageName string, sz *safeZip, docPa
 			case "image":
 				if !inNotes && *imgCount < maxSlideImgs {
 					if href := xmlAttr(v, "href"); href != "" && !strings.Contains(href, "://") {
-						if d, err := sz.ReadEntry(href, maxImageBytes); err == nil {
+						if d, err := sz.ReadImage(href); err == nil {
 							if out, err := extractEmbeddedImage(docPath, href, d); err == nil {
 								*imgCount++
 								blocks = append(blocks, Block{Type: "image", Src: out, Alt: href})
