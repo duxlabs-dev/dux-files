@@ -34,11 +34,11 @@ DFILES_ENABLE_HOTRELOAD=1 core/bin/dfiles run -c quickshell
 
 ### Quickshell runtime (dux-qt-base)
 
-`dfiles qs` runs the UI on `libdux-qt-base.so.0`. By default `make build` does not embed it, and `dfiles` loads the first one it finds:
+`dfiles qs` runs the UI on `libdux-qt-base.so.0`. `make build` embeds it only when none is installed (`QTBASE=0` or `QTBASE=1` forces either way), and `dfiles` loads the first one it finds:
 
 1. the copy embedded in `dfiles`, if it was built with `QTBASE=1`
 2. `libdux-qt-base.so.0` next to `dfiles`, or in `../lib/dfiles/` relative to it
-3. the system library dirs (`LD_LIBRARY_PATH`, `ld.so.conf`, `/usr/lib64`, `/usr/lib`, `/lib64`, `/lib`, `/usr/local/lib64`, `/usr/local/lib`)
+3. the dynamic linker search path: `LD_LIBRARY_PATH`, the dirs in `ld.so.conf`, then `/usr/lib` and `/lib` (or their `lib64` variants)
 
 Without one, `dfiles run` refuses to start.
 

@@ -25,6 +25,11 @@ SHELL_DIR=quickshell
 ASSETS_DIR=assets
 DESKTOP_ID=dev.duxlabs.files
 
+# Embed the dux-qt-base runtime when none is installed, so a plain `make` always starts.
+# QTBASE=0 or QTBASE=1 forces either way.
+QTBASE ?= $(if $(shell /sbin/ldconfig -p 2>/dev/null | grep -F libdux-qt-base.so.0),0,1)
+export QTBASE
+
 .PHONY: all build dev run clean test fmt vet lint-qml test-qml flatpak-build flatpak-run flatpak-lint flatpak-modules update-common update-qtbase i18n-extract i18n-local i18n-test i18n-push i18n-sync i18n-check install install-bin install-icon install-desktop install-metainfo install-polkit install-dbus install-portal install-systemd uninstall uninstall-bin uninstall-icon uninstall-desktop uninstall-metainfo uninstall-polkit uninstall-dbus uninstall-portal uninstall-systemd help
 
 FLATPAK_MANIFEST=distro/flatpak/$(DESKTOP_ID).yml
@@ -199,6 +204,7 @@ uninstall: uninstall-desktop uninstall-metainfo uninstall-icon uninstall-bin uni
 help:
 	@echo "Build:"
 	@echo "  build              - Build the dfiles binary (release flags, UI embedded)"
+	@echo "                       embeds the dux-qt-base runtime when none is installed (QTBASE=0/1 to force)"
 	@echo "  dev                - Fast development build"
 	@echo "  run                - Build and run against the in-repo quickshell config"
 	@echo "  clean / test / fmt / vet"
