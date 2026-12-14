@@ -405,60 +405,16 @@ Item {
         }
     }
 
-    Rectangle {
+    PreviewOutline {
         id: outlinePanel
 
         visible: root.outlineOpen && root.hasOutline
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        width: visible ? Math.min(250, Math.max(140, root.width * 0.35)) : 0
-        color: Theme.surfaceContainer
-        radius: Theme.cornerRadiusM
-        border.width: Theme.outlineWidth
-        border.color: Theme.outlineVariant
-
-        DListView {
-            anchors.fill: parent
-            anchors.margins: Theme.spacingXS
-            clip: true
-            model: root.outline
-            spacing: 2
-
-            delegate: Rectangle {
-                id: secRow
-
-                required property var modelData
-
-                width: ListView.view ? ListView.view.width : 0
-                height: Math.max(28, secText.implicitHeight + Theme.spacingXS * 2)
-                radius: Theme.cornerRadiusS
-                color: secMouse.containsMouse ? Theme.surfaceContainerHigh : "transparent"
-
-                StyledText {
-                    id: secText
-
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.leftMargin: Theme.spacingS + Math.max(0, Math.min((secRow.modelData.level ?? 1) - 1, 4)) * Theme.spacingM
-                    anchors.rightMargin: Theme.spacingS
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: secRow.modelData.title ?? ""
-                    color: Theme.surfaceText
-                    font.pixelSize: Theme.fontSizeSmall
-                    elide: Text.ElideRight
-                }
-
-                MouseArea {
-                    id: secMouse
-
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.jumpToBlock(secRow.modelData.target ?? 0)
-                }
-            }
-        }
+        items: root.outline
+        baseLevel: 1
+        onActivated: (index, item) => root.jumpToBlock(item.target ?? 0)
     }
 
     Item {

@@ -123,64 +123,17 @@ Item {
         target: bookmarks
     }
 
-    Rectangle {
+    PreviewOutline {
         id: outlinePanel
 
         visible: root.outlineOpen && root.hasOutline
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        width: visible ? Math.min(260, Math.max(140, root.width * 0.35)) : 0
-        color: Theme.surfaceContainer
-        radius: Theme.cornerRadiusM
-        border.width: Theme.outlineWidth
-        border.color: Theme.outlineVariant
-
-        DListView {
-            anchors.fill: parent
-            anchors.margins: Theme.spacingXS
-            clip: true
-            model: root.outlineItems
-            spacing: 2
-
-            delegate: Rectangle {
-                id: bmRow
-
-                required property var modelData
-                readonly property string title: modelData.title
-                readonly property int page: modelData.page
-                readonly property int level: modelData.level
-
-                width: ListView.view.width
-                height: Math.max(28, bmText.implicitHeight + Theme.spacingXS * 2)
-                radius: Theme.cornerRadiusS
-                color: bmMouse.containsMouse ? Theme.surfaceContainerHigh : "transparent"
-
-                StyledText {
-                    id: bmText
-
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.leftMargin: Theme.spacingS + Math.min(bmRow.level, 4) * Theme.spacingM
-                    anchors.rightMargin: Theme.spacingS
-                    anchors.verticalCenter: parent.verticalCenter
-                    text: bmRow.title
-                    color: bmRow.page === root.currentPage ? Theme.primary : Theme.surfaceText
-                    font.pixelSize: Theme.fontSizeSmall
-                    font.weight: bmRow.page === root.currentPage ? Theme.fontWeightMedium : Theme.fontWeight
-                    elide: Text.ElideRight
-                }
-
-                MouseArea {
-                    id: bmMouse
-
-                    anchors.fill: parent
-                    hoverEnabled: true
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: root.goToPage(bmRow.page)
-                }
-            }
-        }
+        maximumWidth: 260
+        items: root.outlineItems
+        isCurrent: item => item.page === root.currentPage
+        onActivated: (index, item) => root.goToPage(item.page)
     }
 
     Item {

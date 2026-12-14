@@ -171,6 +171,13 @@ ShellRoot {
                 tryCompare(view.pageView, "ready", true);
                 tryVerify(() => view.pageView.hasOutline);
                 compare(view.pageView.outlineItems.map(item => [item.title, item.level, item.page]), [["Chapter 1", 0, 0], ["Section 1.1", 1, 1], ["Section 1.2", 1, 2], ["Deep 1.2.1", 2, 2], ["Chapter 2", 0, 3]]);
+                view.outlineOpen = true;
+                const outline = fixture.findItem(view, item => item.baseLevel !== undefined && item.isCurrent !== undefined);
+                verify(outline !== null);
+                compare(outline.visible, true);
+                outline.activated(4, outline.items[4]);
+                tryCompare(view.pageView, "currentPage", 3);
+                view.outlineOpen = false;
                 view.zoom = 2;
                 compare(view.pageView.zoom, 2);
                 view.angle = 90;

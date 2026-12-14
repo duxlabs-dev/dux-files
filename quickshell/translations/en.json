@@ -1316,7 +1316,7 @@
   {
     "term": "First slide",
     "context": "First slide",
-    "reference": "Modules/PreviewSlides.qml:306",
+    "reference": "Modules/PreviewSlides.qml:263",
     "comment": "tooltip on button jumping to first slide"
   },
   {
@@ -1682,7 +1682,7 @@
   {
     "term": "Last slide",
     "context": "Last slide",
-    "reference": "Modules/PreviewSlides.qml:348",
+    "reference": "Modules/PreviewSlides.qml:305",
     "comment": "tooltip on button jumping to last slide"
   },
   {
@@ -2102,13 +2102,13 @@
   {
     "term": "Next section",
     "context": "Next section",
-    "reference": "Modules/PreviewDocument.qml:572",
+    "reference": "Modules/PreviewDocument.qml:528",
     "comment": "tooltip on button loading next section of a long document"
   },
   {
     "term": "Next slide",
     "context": "Next slide",
-    "reference": "Modules/PreviewSlides.qml:340",
+    "reference": "Modules/PreviewSlides.qml:297",
     "comment": "tooltip on button going to next slide"
   },
   {
@@ -2426,7 +2426,7 @@
   {
     "term": "Part %1 of %2",
     "context": "Part %1 of %2",
-    "reference": "Modules/PreviewDocument.qml:562",
+    "reference": "Modules/PreviewDocument.qml:518",
     "comment": "page indicator for very long documents in preview"
   },
   {
@@ -2606,13 +2606,13 @@
   {
     "term": "Previous section",
     "context": "Previous section",
-    "reference": "Modules/PreviewDocument.qml:556",
+    "reference": "Modules/PreviewDocument.qml:512",
     "comment": "tooltip on button loading previous section of a long document"
   },
   {
     "term": "Previous slide",
     "context": "Previous slide",
-    "reference": "Modules/PreviewSlides.qml:313",
+    "reference": "Modules/PreviewSlides.qml:270",
     "comment": "tooltip on button going to previous slide"
   },
   {
@@ -3290,7 +3290,7 @@
   {
     "term": "Slide %1 of %2",
     "context": "Slide %1 of %2",
-    "reference": "Modules/PreviewSlides.qml:322",
+    "reference": "Modules/PreviewSlides.qml:279",
     "comment": "slide counter in presentation preview"
   },
   {
@@ -3356,7 +3356,7 @@
   {
     "term": "Speaker notes",
     "context": "Speaker notes",
-    "reference": "Modules/PreviewSlides.qml:266",
+    "reference": "Modules/PreviewSlides.qml:223",
     "comment": "label above slide speaker notes in preview"
   },
   {
@@ -3626,7 +3626,7 @@
   {
     "term": "Toggle speaker notes",
     "context": "Toggle speaker notes",
-    "reference": "Modules/PreviewSlides.qml:333",
+    "reference": "Modules/PreviewSlides.qml:290",
     "comment": "tooltip on button toggling speaker notes"
   },
   {
