@@ -171,7 +171,7 @@ Item {
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
-        height: visible ? 36 : 0
+        height: visible ? Theme.buttonHeightXS + Theme.spacingXS : 0
         contentWidth: sheetRow.implicitWidth
         contentHeight: height
         horizontal: true
@@ -196,7 +196,7 @@ Item {
 
                     readonly property bool selected: index === root.activeSheet
 
-                    height: 30
+                    height: Theme.buttonHeightXXS
                     width: tabLabel.implicitWidth + Theme.spacingM * 2
                     radius: Theme.cornerRadiusS
                     color: selected ? Theme.primaryContainer : (tabMouse.containsMouse ? Theme.surfaceContainerHigh : Theme.surfaceContainer)
@@ -205,7 +205,7 @@ Item {
                         id: tabLabel
 
                         anchors.centerIn: parent
-                        text: tabPill.modelData.name ?? ""
+                        text: tabPill.modelData.name || I18n.tr("Sheet %1", "spreadsheet tab label when the sheet has no name, %1 is its position").arg(tabPill.index + 1)
                         color: tabPill.selected ? Theme.onPrimaryContainer : Theme.surfaceText
                         font.pixelSize: Theme.fontSizeSmall
                         font.weight: tabPill.selected ? Theme.fontWeightMedium : Theme.fontWeight
@@ -285,7 +285,7 @@ Item {
                             anchors.leftMargin: Theme.spacingS
                             anchors.rightMargin: Theme.spacingS
                             text: {
-                                const name = colHeader.modelData.name ?? "";
+                                const name = colHeader.modelData.name || I18n.tr("Column %1", "table header when the column has no name, %1 is its position").arg(colHeader.index + 1);
                                 if (root.sortCol !== colHeader.index)
                                     return name;
                                 return name + (root.sortDesc ? " ↓" : " ↑");

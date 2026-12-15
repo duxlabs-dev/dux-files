@@ -12,7 +12,6 @@ import qs.DCommon.FileBrowser
 import qs.Modules.Settings
 import "../DCommon/Common/WindowFit.js" as WindowFit
 import "../DCommon/Common/WindowLayout.js" as WindowLayout
-import "../Common/PreviewView.js" as PreviewView
 
 FloatingWindow {
     id: window
@@ -70,7 +69,6 @@ FloatingWindow {
         return entries.length === 1 && !activePane.archiveActive ? entries[0] : null;
     }
     readonly property bool previewExpandable: preview.supports(previewTarget)
-    readonly property real richImageSizeLimit: SettingsData.thumbnailSizeLimitMb > 0 ? SettingsData.thumbnailSizeLimitMb * 1000000 : -1
 
     Component.onDestruction: FileOpsService.forget(opScope)
 
@@ -110,7 +108,7 @@ FloatingWindow {
     onActivePaneChanged: pushSelection()
 
     Component.onCompleted: {
-        registerInlinePreview();
+        PreviewHooks.register();
         keepOwnBrowsing();
         splitRatio = SessionData.splitRatio;
         splitStacked = SessionData.splitStacked;
@@ -131,21 +129,6 @@ FloatingWindow {
         if (initial.length > 0)
             openLocations(initial, true);
         pushSelection(true);
-    }
-
-    function registerInlinePreview() {
-        FileBrowserMetrics.richPreviewViewer = Qt.resolvedUrl("PreviewInline.qml");
-        FileBrowserMetrics.richPreviewSupports = entry => PreviewView.inlineSupports(entry, window.richImageSizeLimit, window.richBackendAvailable);
-        FileBrowserMetrics.previewExpandSupports = entry => Boolean(entry && !entry.isDir && PreviewView.kindFor(entry.mime ?? "", entry.name ?? "") !== "");
-        FileBrowserMetrics.previewExpandAction = (entry, backingWindow) => WindowService.previewExpandRequested(entry, backingWindow);
-    }
-
-    // Probing writes the service, so it can't run inside the pane's binding.
-    function richBackendAvailable(kind) {
-        const service = kind === "pdf" ? PdfService : MediaService;
-        if (!service.available && !service.unavailable)
-            Qt.callLater(service.ensureProbed);
-        return service.available;
     }
 
     function claimToplevel() {

@@ -397,6 +397,16 @@ ShellRoot {
             preview.stepEntryRequested(1);
             check([preview.open, preview.entry?.path, preview.zoom, pane.selection.paths], [true, "/tmp/document2", 2, ["/tmp/document2"]]);
             preview.dismiss();
+            const second = mainWindow.createObject(root, {
+                "windowId": 2
+            });
+            second.destroy();
+            wait(0);
+            check(FileBrowserMetrics.richPreviewSupports({
+                "name": "notes.md",
+                "mime": "text/markdown",
+                "isDir": false
+            }), true);
 
             const host = win.sidebar;
             const splitter = findIn(host, DSidebarSplitter);

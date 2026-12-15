@@ -218,12 +218,16 @@ Item {
             font.pixelSize: {
                 if (bType !== "heading")
                     return Theme.fontSizeMedium;
-                const lvl = blockData?.level ?? 1;
-                if (lvl === 1)
-                    return Theme.fontSizeLarge + 6;
-                if (lvl === 2)
-                    return Theme.fontSizeLarge + 2;
-                return Theme.fontSizeLarge;
+                switch (blockData?.level ?? 1) {
+                case 1:
+                    return Theme.fontSizeXXLarge;
+                case 2:
+                    return Theme.fontSizeXLarge;
+                case 3:
+                    return Theme.fontSizeLarge;
+                default:
+                    return Theme.fontSizeMedium;
+                }
             }
             font.weight: bType === "heading" ? Theme.shiftedFontWeight(Font.Bold) : Theme.fontWeight
         }
@@ -395,7 +399,7 @@ Item {
 
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 1
+                Layout.preferredHeight: Theme.dividerWidth
                 color: Theme.outlineVariant
             }
 
@@ -407,7 +411,7 @@ Item {
 
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 1
+                Layout.preferredHeight: Theme.dividerWidth
                 color: Theme.outlineVariant
             }
         }
@@ -421,7 +425,7 @@ Item {
             property real maxWidth: 600
 
             width: maxWidth
-            height: 1
+            height: Theme.dividerWidth
             color: Theme.outlineVariant
         }
     }
