@@ -507,7 +507,7 @@ Item {
             }
         }
 
-        FileMenu {
+        DMenu {
             id: menu
 
             property Item anchor: overflowButton
@@ -541,7 +541,7 @@ Item {
             Repeater {
                 model: topbar.viewModes
 
-                FileMenuItem {
+                DMenuItem {
                     required property var modelData
 
                     visible: menu.modeRows
@@ -552,29 +552,29 @@ Item {
                 }
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: menu.viewOnly
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.viewRows
                 text: I18n.tr("Zoom in", "menu entry making the file view bigger")
                 iconName: "zoom_in"
                 onClicked: topbar.zoomRequested(1)
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.viewRows
                 text: I18n.tr("Zoom out", "menu entry making the file view smaller")
                 iconName: "zoom_out"
                 onClicked: topbar.zoomRequested(-1)
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: menu.viewOnly
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.modeRows
                 text: topbar.previewLabel
                 iconName: "view_sidebar"
@@ -582,14 +582,14 @@ Item {
                 onClicked: menu.pick(() => topbar.previewToggled())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.viewRows && topbar.previewExpandable
                 text: topbar.previewExpandLabel
                 iconName: "open_in_full"
                 onClicked: menu.pick(() => topbar.previewExpandRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.foldedView && topbar.showSplit
                 text: I18n.tr("Split view", "tooltip on the button showing a second pane")
                 iconName: "splitscreen_vertical_add"
@@ -597,7 +597,7 @@ Item {
                 onClicked: menu.pick(() => topbar.splitToggled())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 id: columnsRow
 
                 visible: menu.viewRows && topbar.allowColumns && topbar.viewMode === "list" && !topbar.virtualActive && !topbar.resultsActive
@@ -607,18 +607,18 @@ Item {
                 onClicked: topbar.columnsMenuRequested(menu, columnsRow)
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: menu.viewOnly && topbar.folderRemembered
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.folderRows
                 text: topbar.useForAllLabel
                 iconName: "done_all"
                 onClicked: menu.pick(() => topbar.useForAllFoldersRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.folderRows
                 enabled: topbar.folderHasSettings
                 text: topbar.resetFolderLabel
@@ -626,18 +626,18 @@ Item {
                 onClicked: menu.pick(() => topbar.resetFolderRequested())
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: menu.foldedView
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows && !topbar.creationBlocked
                 text: FileActions.label("newFolder")
                 iconName: FileActions.icon("newFolder")
                 onClicked: menu.pick(() => topbar.newFolderRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 id: newDocumentRow
 
                 visible: menu.moreRows && !topbar.creationBlocked
@@ -647,25 +647,25 @@ Item {
                 onClicked: topbar.newDocumentRequested(menu, newDocumentRow)
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: menu.moreRows && !topbar.creationBlocked
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows
                 text: FileActions.label("newWindow")
                 iconName: FileActions.icon("newWindow")
                 onClicked: menu.pick(() => topbar.newWindowRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows && !topbar.creationBlocked
                 text: FileActions.label("properties")
                 iconName: FileActions.icon("properties")
                 onClicked: menu.pick(() => topbar.propertiesRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows
                 enabled: !topbar.virtualActive
                 text: FileActions.label("copyPath")
@@ -673,14 +673,14 @@ Item {
                 onClicked: menu.pick(() => topbar.copyPathRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows
                 text: FileActions.label("reload")
                 iconName: FileActions.icon("reload")
                 onClicked: menu.pick(() => topbar.reloadRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows && SandboxService.available("terminal")
                 enabled: !topbar.creationBlocked
                 text: FileActions.label("openTerminal")
@@ -688,14 +688,14 @@ Item {
                 onClicked: menu.pick(() => topbar.terminalRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows
                 text: FileActions.label("shortcuts")
                 iconName: FileActions.icon("shortcuts")
                 onClicked: menu.pick(() => topbar.shortcutsRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows
                 text: FileActions.label("settings")
                 iconName: FileActions.icon("settings")
