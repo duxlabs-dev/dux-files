@@ -8,9 +8,11 @@ type Options struct {
 	Limit  int
 }
 
-// Warning reports truncation or content blocked for safety or privacy.
+// Warning reports truncation or content blocked for safety or privacy. The UI
+// translates Code and Count; Message is an English fallback.
 type Warning struct {
 	Code    string `json:"code"`
+	Count   int    `json:"count,omitempty"`
 	Message string `json:"message"`
 }
 
@@ -33,10 +35,13 @@ type Run struct {
 	Href      string `json:"href,omitempty"`
 }
 
-// ListItem represents a list row with optional GFM task state.
+// ListItem represents a list row with optional GFM task state. Nested lists
+// are flattened with Depth, so each item carries its own list's numbering.
 type ListItem struct {
 	Checked *bool `json:"checked,omitempty"`
 	Depth   int   `json:"depth,omitempty"`
+	Ordered bool  `json:"ordered,omitempty"`
+	Number  int   `json:"number,omitempty"`
 	Runs    []Run `json:"runs"`
 }
 

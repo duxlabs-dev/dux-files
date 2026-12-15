@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"fmt"
 	"path/filepath"
+	"strconv"
 	"strings"
 
 	xhtml "golang.org/x/net/html"
@@ -42,12 +43,14 @@ func inspectHTML(path string) (Result, error) {
 	if w.omittedActive > 0 {
 		warnings = append(warnings, Warning{
 			Code:    "unsafe_content_omitted",
+			Count:   w.omittedActive,
 			Message: fmt.Sprintf("Omitted %d active or embedded element(s).", w.omittedActive),
 		})
 	}
 	if w.remoteImages > 0 {
 		warnings = append(warnings, Warning{
 			Code:    "remote_image_blocked",
+			Count:   w.remoteImages,
 			Message: fmt.Sprintf("Blocked %d remote image(s) to avoid network requests.", w.remoteImages),
 		})
 	}
@@ -297,16 +300,31 @@ func (w *htmlWalker) collectList(listNode *xhtml.Node, listDepth, domDepth int) 
 	if listDepth > 8 {
 		listDepth = 8
 	}
+	ordered := strings.EqualFold(listNode.Data, "ol")
+	number := 1
+	if n, err := strconv.Atoi(strings.TrimSpace(htmlAttr(listNode, "start"))); ordered && err == nil {
+		number = n
+	}
 	var items []ListItem
+	addItem := func(runs []Run) {
+		item := ListItem{Depth: listDepth, Runs: tidyRuns(runs), Ordered: ordered}
+		if ordered {
+			item.Number = number
+			number++
+		}
+		items = append(items, item)
+	}
 	for c := listNode.FirstChild; c != nil; c = c.NextSibling {
 		if c.Type != xhtml.ElementNode || !strings.EqualFold(c.Data, "li") {
 			continue
 		}
 		var runs []Run
+		numbered := false
 		for gc := c.FirstChild; gc != nil; gc = gc.NextSibling {
 			if gc.Type == xhtml.ElementNode && (strings.EqualFold(gc.Data, "ul") || strings.EqualFold(gc.Data, "ol")) {
 				if strings.TrimSpace(runsPlainText(runs)) != "" {
-					items = append(items, ListItem{Depth: listDepth, Runs: tidyRuns(runs)})
+					addItem(runs)
+					numbered = true
 					runs = nil
 				}
 				items = append(items, w.collectList(gc, listDepth+1, domDepth+1)...)
@@ -315,7 +333,12 @@ func (w *htmlWalker) collectList(listNode *xhtml.Node, listDepth, domDepth int) 
 			runs = append(runs, w.collectNode(gc, htmlInline{}, domDepth+1, nil)...)
 		}
 		if strings.TrimSpace(runsPlainText(runs)) != "" {
-			items = append(items, ListItem{Depth: listDepth, Runs: tidyRuns(runs)})
+			if numbered {
+				// Text after a nested list continues the same <li>.
+				items = append(items, ListItem{Depth: listDepth, Runs: tidyRuns(runs)})
+			} else {
+				addItem(runs)
+			}
 		}
 	}
 	return items

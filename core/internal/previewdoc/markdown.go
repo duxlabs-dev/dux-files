@@ -44,12 +44,14 @@ func inspectMarkdown(path string) (Result, error) {
 	if p.remoteImgs > 0 {
 		warnings = append(warnings, Warning{
 			Code:    "remote_image_blocked",
+			Count:   p.remoteImgs,
 			Message: fmt.Sprintf("Blocked %d remote image(s) to avoid network requests.", p.remoteImgs),
 		})
 	}
 	if p.escapedImgs > 0 {
 		warnings = append(warnings, Warning{
 			Code:    "asset_escape_blocked",
+			Count:   p.escapedImgs,
 			Message: fmt.Sprintf("Skipped %d image path(s) outside the document folder.", p.escapedImgs),
 		})
 	}
@@ -207,6 +209,11 @@ func (p *mdParser) listItems(list *ast.List, level, depth int, imgs *[]Block) []
 		return nil
 	}
 	level = min(level, 8)
+	ordered := list.IsOrdered()
+	number := list.Start
+	if ordered && number <= 0 {
+		number = 1
+	}
 	var items []ListItem
 	for li := list.FirstChild(); li != nil; li = li.NextSibling() {
 		var runs []Run
@@ -232,7 +239,12 @@ func (p *mdParser) listItems(list *ast.List, level, depth int, imgs *[]Block) []
 			}
 		}
 		if strings.TrimSpace(runsPlainText(runs)) != "" || checked != nil {
-			items = append(items, ListItem{Checked: checked, Depth: level, Runs: runs})
+			item := ListItem{Checked: checked, Depth: level, Runs: runs, Ordered: ordered}
+			if ordered {
+				item.Number = number
+				number++
+			}
+			items = append(items, item)
 		}
 		items = append(items, nested...)
 	}

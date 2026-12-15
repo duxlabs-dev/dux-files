@@ -43,6 +43,8 @@ type previewResult struct {
 	LineOffset int    `json:"lineOffset,omitempty"`
 	TotalLines int    `json:"totalLines,omitempty"`
 	HasMore    bool   `json:"hasMore,omitempty"`
+	// ScanCapped means TotalLines stopped at the scan cap, not at the end.
+	ScanCapped bool `json:"scanCapped,omitempty"`
 }
 
 type imageSizeResult struct {
@@ -263,6 +265,7 @@ func readPreviewPage(ctx context.Context, path string, lineOffset, lineLimit, ma
 		buf        bytes.Buffer
 		pageCapped bool
 		hasMore    bool
+		scanCapped bool
 	)
 	for {
 		if ctx.Err() != nil {
@@ -296,7 +299,13 @@ func readPreviewPage(ctx context.Context, path string, lineOffset, lineLimit, ma
 			hasMore = true
 		}
 
-		if totalLines >= previewMaxScanLines || scanned >= previewMaxScanBytes || errors.Is(readErr, io.EOF) {
+		if errors.Is(readErr, io.EOF) {
+			break
+		}
+		if totalLines >= previewMaxScanLines || scanned >= previewMaxScanBytes {
+			if _, err := reader.Peek(1); err == nil {
+				scanCapped = true
+			}
 			break
 		}
 	}
@@ -309,5 +318,6 @@ func readPreviewPage(ctx context.Context, path string, lineOffset, lineLimit, ma
 		TotalLines: totalLines,
 		Truncated:  hasMore || pageCapped || lineOffset > 0,
 		HasMore:    hasMore,
+		ScanCapped: scanCapped,
 	}, nil
 }
