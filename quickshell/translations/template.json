@@ -784,6 +784,13 @@
     "comment": ""
   },
   {
+    "term": "Column %1",
+    "translation": "",
+    "context": "table header when the column has no name, %1 is its position",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Column view",
     "translation": "",
     "context": "view mode showing folders side by side",
@@ -3717,6 +3724,13 @@
     "comment": ""
   },
   {
+    "term": "Sheet %1",
+    "translation": "",
+    "context": "spreadsheet tab label when the sheet has no name, %1 is its position",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Sheets",
     "translation": "",
     "context": "preview row label for spreadsheet sheet count",
@@ -3874,6 +3888,13 @@
     "term": "Skip images larger than",
     "translation": "",
     "context": "thumbnail size cap slider label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Slide %1",
+    "translation": "",
+    "context": "slide outline entry when the slide has no title, %1 is its number",
     "reference": "",
     "comment": ""
   },

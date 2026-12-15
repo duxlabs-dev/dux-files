@@ -14,7 +14,7 @@
   {
     "term": "%1 bookmarks imported",
     "context": "%1 bookmarks imported",
-    "reference": "Modules/MainWindow.qml:156",
+    "reference": "Modules/MainWindow.qml:139",
     "comment": "toast after importing gtk bookmarks"
   },
   {
@@ -670,6 +670,12 @@
     "context": "Color source",
     "reference": "Modules/Settings/SettingsContent.qml:1098",
     "comment": "color source setting label"
+  },
+  {
+    "term": "Column %1",
+    "context": "Column %1",
+    "reference": "Modules/PreviewTable.qml:288",
+    "comment": "table header when the column has no name, %1 is its position"
   },
   {
     "term": "Column view",
@@ -1562,13 +1568,13 @@
   {
     "term": "Import",
     "context": "Import",
-    "reference": "Modules/MainWindow.qml:154",
+    "reference": "Modules/MainWindow.qml:137",
     "comment": "toast action importing gtk bookmarks"
   },
   {
     "term": "Import your %1 bookmarks?",
     "context": "Import your %1 bookmarks?",
-    "reference": "Modules/MainWindow.qml:153",
+    "reference": "Modules/MainWindow.qml:136",
     "comment": "toast offering to copy the gtk file chooser bookmarks once, %1 is GTK"
   },
   {
@@ -2114,7 +2120,7 @@
   {
     "term": "Next section",
     "context": "Next section",
-    "reference": "Modules/PreviewDocument.qml:551",
+    "reference": "Modules/PreviewDocument.qml:555",
     "comment": "tooltip on button loading next section of a long document"
   },
   {
@@ -2426,7 +2432,7 @@
   {
     "term": "Page %1",
     "context": "Page %1",
-    "reference": "Modules/PreviewDocument.qml:403",
+    "reference": "Modules/PreviewDocument.qml:407",
     "comment": "page break label inside document preview"
   },
   {
@@ -2444,7 +2450,7 @@
   {
     "term": "Part %1 of %2",
     "context": "Part %1 of %2",
-    "reference": "Modules/PreviewDocument.qml:541",
+    "reference": "Modules/PreviewDocument.qml:545",
     "comment": "page indicator for very long documents in preview"
   },
   {
@@ -2630,7 +2636,7 @@
   {
     "term": "Previous section",
     "context": "Previous section",
-    "reference": "Modules/PreviewDocument.qml:535",
+    "reference": "Modules/PreviewDocument.qml:539",
     "comment": "tooltip on button loading previous section of a long document"
   },
   {
@@ -3186,6 +3192,12 @@
     "comment": "header above the shares of a browsed server, %1 is the server"
   },
   {
+    "term": "Sheet %1",
+    "context": "Sheet %1",
+    "reference": "Modules/PreviewTable.qml:208",
+    "comment": "spreadsheet tab label when the sheet has no name, %1 is its position"
+  },
+  {
     "term": "Sheets",
     "context": "Sheets",
     "reference": "Modules/PreviewInline.qml:121",
@@ -3322,6 +3334,12 @@
     "context": "Skip images larger than",
     "reference": "Modules/Settings/SettingsContent.qml:1465",
     "comment": "thumbnail size cap slider label"
+  },
+  {
+    "term": "Slide %1",
+    "context": "Slide %1",
+    "reference": "Modules/PreviewSlides.qml:98",
+    "comment": "slide outline entry when the slide has no title, %1 is its number"
   },
   {
     "term": "Slide %1 of %2",
@@ -3656,7 +3674,7 @@
   {
     "term": "Toggle sidebar",
     "context": "Toggle sidebar",
-    "reference": "Common/Shortcuts.qml:238, Modules/FilesTopbar.qml:289, Modules/MainWindow.qml:656",
+    "reference": "Common/Shortcuts.qml:238, Modules/FilesTopbar.qml:289, Modules/MainWindow.qml:639",
     "comment": "tooltip on the button showing or hiding the sidebar"
   },
   {

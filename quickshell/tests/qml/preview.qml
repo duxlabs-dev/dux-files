@@ -488,6 +488,26 @@ ShellRoot {
             deck.destroy();
         }
 
+        function test_slides_untitled_outline_is_translated() {
+            const deck = slidesComponent.createObject(host);
+            deck.slides = [{
+                "index": 0,
+                "title": "Intro",
+                "blocks": [],
+                "notes": ""
+            }, {
+                "index": 1,
+                "title": "",
+                "blocks": [],
+                "notes": ""
+            }];
+            deck.outlineOpen = true;
+            const outline = fixture.findItem(deck, item => item && Array.isArray(item.items) && item.items.length === 2);
+            verify(outline !== null);
+            compare(outline.items.map(i => i.title), ["1. Intro", "Slide 2"]);
+            deck.destroy();
+        }
+
         function cleanupTestCase() {
             if (!fixture.pdfChecked)
                 fixture.failures++;

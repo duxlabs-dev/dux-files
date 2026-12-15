@@ -95,7 +95,7 @@ Item {
         minimumWidth: 130
         maximumWidth: 240
         items: root.slides.map((slide, i) => ({
-                    "title": `${i + 1}. ${slide.title ?? ""}`
+                    "title": slide.title ? `${i + 1}. ${slide.title}` : I18n.tr("Slide %1", "slide outline entry when the slide has no title, %1 is its number").arg(i + 1)
                 }))
         isCurrent: (item, index) => index === root.currentSlide
         onActivated: index => root.goToSlide(index)
@@ -168,7 +168,7 @@ Item {
                                 visible: blk.bType === "heading" || blk.bType === "paragraph"
                                 width: parent.width
                                 runs: blk.modelData.runs
-                                font.pixelSize: blk.bType === "heading" ? Theme.fontSizeLarge + 6 : Theme.fontSizeMedium + 1
+                                font.pixelSize: blk.bType === "heading" ? Theme.fontSizeXLarge : Theme.fontSizeMedium
                                 font.weight: blk.bType === "heading" ? Theme.shiftedFontWeight(Font.Bold) : Theme.fontWeight
                             }
 
