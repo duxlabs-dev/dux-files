@@ -55,7 +55,7 @@ Singleton {
             },
             "openInPane": {
                 "icon": "splitscreen_vertical_add",
-                "label": I18n.tr("Open in the other pane", "context menu entry opening a folder beside the current one"),
+                "label": I18n.tr("Open in split view", "context menu entry opening a folder in the pane beside the current one, turning split view on if needed"),
                 "contexts": browsingRecentArchive
             },
             "openContainingFolder": {
