@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Window
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
@@ -23,6 +24,7 @@ Item {
     property bool mediaMuted: false
     property int pixelWidth: 0
     property int pixelHeight: 0
+    property bool imageMeasured: false
     property int contentRevision: 0
 
     readonly property string path: activeEntry?.path ?? ""
@@ -32,6 +34,18 @@ Item {
     readonly property bool animatedImage: kind === "image" && PreviewView.isAnimatedImage(mime, name)
     readonly property string effectiveKind: (sourceMode && (kind === "document" || kind === "table")) ? "text" : kind
     readonly property bool overlayActive: FileBrowserMetrics.previewOverlayOpen
+    // Rounded up so resizing the drawer doesn't reload the image every pixel.
+    readonly property var animatedSourceSize: {
+        if (pixelWidth <= 0 || pixelHeight <= 0)
+            return undefined;
+        const dpr = Screen.devicePixelRatio > 0 ? Screen.devicePixelRatio : 1;
+        const boxWidth = Math.ceil(contentArea.width * dpr / 256) * 256;
+        const boxHeight = Math.ceil(contentArea.height * dpr / 256) * 256;
+        const scale = Math.min(boxWidth / pixelWidth, boxHeight / pixelHeight);
+        if (!(scale > 0) || scale >= 1)
+            return undefined;
+        return Qt.size(Math.max(1, Math.round(pixelWidth * scale)), Math.max(1, Math.round(pixelHeight * scale)));
+    }
 
     readonly property var pageView: content.pageView
     readonly property var mediaView: content.mediaView
@@ -136,6 +150,7 @@ Item {
         zoom = 1;
         pixelWidth = 0;
         pixelHeight = 0;
+        imageMeasured = false;
     }
 
     function load(initial) {
@@ -171,19 +186,26 @@ Item {
             MediaService.ensureProbed();
         else if (nextKind === "text")
             SyntaxService.ensureProbed();
-        else if (nextKind === "image")
+        else if (nextKind === "image") {
+            imageMeasured = false;
             measureImage(next.path);
+        }
     }
 
     function measureImage(targetPath) {
-        if (typeof pane?.backend?.imageSize !== "function")
+        if (typeof pane?.backend?.imageSize !== "function") {
+            imageMeasured = true;
             return;
+        }
         const req = requestId;
         pane.backend.imageSize(targetPath, result => {
-            if (!viewer || req !== viewer.requestId || result.error)
+            if (!viewer || req !== viewer.requestId)
                 return;
-            viewer.pixelWidth = result.width ?? 0;
-            viewer.pixelHeight = result.height ?? 0;
+            if (!result.error) {
+                viewer.pixelWidth = result.width ?? 0;
+                viewer.pixelHeight = result.height ?? 0;
+            }
+            viewer.imageMeasured = true;
         });
     }
 
@@ -372,7 +394,8 @@ Item {
             id: animatedPicture
 
             anchors.fill: parent
-            source: visible && viewer.path !== "" ? FilePaths.toFileUrl(viewer.path) : ""
+            source: visible && viewer.path !== "" && viewer.imageMeasured ? FilePaths.toFileUrl(viewer.path) : ""
+            sourceSize: viewer.animatedSourceSize
             visible: viewer.effectiveKind === "image" && viewer.animatedImage
             fillMode: Image.PreserveAspectFit
             asynchronous: true

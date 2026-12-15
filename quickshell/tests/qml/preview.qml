@@ -229,6 +229,9 @@ ShellRoot {
             verify(findBar !== null);
             compare(findBar.visible, true);
             verify(findBar.height > 0);
+            const findField = fixture.findItem(findBar, item => item.cursorPosition !== undefined && item.echoMode !== undefined);
+            verify(findField !== null);
+            compare(findField.clip, true);
             view.closeFind();
 
             view.present({
@@ -270,16 +273,7 @@ ShellRoot {
             // Verify integrated FilePreviewPane loads PreviewInline for rich files
             let expandedEntry = null;
             FileBrowserMetrics.richPreviewViewer = Qt.resolvedUrl("Modules/PreviewInline.qml");
-            FileBrowserMetrics.richPreviewSupports = entry => {
-                if (!entry || entry.isDir)
-                    return false;
-                const k = PreviewView.kindFor(entry.mime ?? "", entry.name ?? "");
-                if (k === "")
-                    return false;
-                if (k === "image")
-                    return PreviewView.isAnimatedImage(entry.mime ?? "", entry.name ?? "");
-                return true;
-            };
+            FileBrowserMetrics.richPreviewSupports = entry => PreviewView.inlineSupports(entry, -1, () => true);
             FileBrowserMetrics.previewExpandSupports = entry => Boolean(entry && !entry.isDir && PreviewView.kindFor(entry.mime ?? "", entry.name ?? "") !== "");
             FileBrowserMetrics.previewExpandAction = entry => {
                 expandedEntry = entry;
@@ -415,6 +409,63 @@ ShellRoot {
             doc.width = 760;
             tryCompare(tblBox, "needsHScroll", false);
             compare(tblFlick.contentWidth, tblFlick.width);
+            doc.destroy();
+        }
+
+        function test_document_lists_and_warnings() {
+            const doc = docComponent.createObject(host);
+            doc.warnings = [{
+                    "code": "remote_image_blocked",
+                    "count": 2,
+                    "message": "Blocked 2 remote image(s) to avoid network requests."
+                }, {
+                    "code": "future_code",
+                    "message": "Fallback text"
+                }];
+            doc.blocks = [{
+                    "type": "list",
+                    "ordered": true,
+                    "items": [{
+                            "ordered": true,
+                            "number": 3,
+                            "runs": [{
+                                    "text": "a"
+                                }]
+                        }, {
+                            "depth": 1,
+                            "runs": [{
+                                    "text": "x"
+                                }]
+                        }, {
+                            "depth": 1,
+                            "runs": [{
+                                    "text": "y"
+                                }]
+                        }, {
+                            "ordered": true,
+                            "number": 4,
+                            "runs": [{
+                                    "text": "b"
+                                }]
+                        }]
+                }];
+            const markers = [];
+            const collect = item => {
+                for (const child of item.children ?? []) {
+                    if (["3.", "4.", "•", "1.", "2."].includes(child.text))
+                        markers.push(child.text);
+                    collect(child);
+                }
+            };
+            tryVerify(() => {
+                markers.length = 0;
+                collect(doc);
+                return markers.length === 4;
+            });
+            compare(markers, ["3.", "•", "•", "4."]);
+            const banner = fixture.findItem(doc, item => typeof item.text === "string" && item.text.indexOf("Fallback text") >= 0);
+            verify(banner !== null);
+            compare(banner.text, "Remote images blocked: 2 · Fallback text");
             doc.destroy();
         }
 

@@ -1602,6 +1602,12 @@
     "comment": "search filter chip for pictures"
   },
   {
+    "term": "Images outside the document folder skipped: %1",
+    "context": "Images outside the document folder skipped: %1",
+    "reference": "Modules/PreviewDocument.qml:68",
+    "comment": "preview warning, %1 is how many images point outside the folder of the document"
+  },
+  {
     "term": "Import",
     "context": "Import",
     "reference": "Modules/MainWindow.qml:144",
@@ -1780,6 +1786,12 @@
     "context": "Lines %1–%2 of %3",
     "reference": "Modules/PreviewText.qml:197",
     "comment": "status indicator for paged text preview"
+  },
+  {
+    "term": "Lines %1–%2 of %3+",
+    "context": "Lines %1–%2 of %3+",
+    "reference": "Modules/PreviewText.qml:216",
+    "comment": "status indicator for paged text preview when the file is longer than the preview reads, %3 is the number of lines read"
   },
   {
     "term": "Link",
@@ -2274,6 +2286,12 @@
     "comment": "games setting description"
   },
   {
+    "term": "Only the beginning of this document is shown",
+    "context": "Only the beginning of this document is shown",
+    "reference": "Modules/PreviewDocument.qml:62",
+    "comment": "preview warning when a document is too large to read whole"
+  },
+  {
     "term": "Only the window process serves the portal",
     "context": "Only the window process serves the portal",
     "reference": "Common/FilesFormat.qml:39",
@@ -2616,6 +2634,12 @@
     "comment": "view menu entry and shortcut showing or hiding the preview drawer"
   },
   {
+    "term": "Preview stops at the block limit",
+    "context": "Preview stops at the block limit",
+    "reference": "Modules/PreviewDocument.qml:64",
+    "comment": "preview warning when a document has more paragraphs, headings or tables than the preview shows"
+  },
+  {
     "term": "Preview the next or previous selected item",
     "context": "Preview the next or previous selected item",
     "reference": "Common/Shortcuts.qml:345",
@@ -2806,6 +2830,12 @@
     "context": "Remember view and sort per folder",
     "reference": "Modules/Settings/SettingsContent.qml:847",
     "comment": "setting label for per-folder sort and view memory"
+  },
+  {
+    "term": "Remote images blocked: %1",
+    "context": "Remote images blocked: %1",
+    "reference": "Modules/PreviewDocument.qml:66",
+    "comment": "preview warning, images on the web are not loaded to avoid network requests, %1 is how many"
   },
   {
     "term": "Remove bookmark",
@@ -3052,6 +3082,12 @@
     "context": "Scale",
     "reference": "Modules/Settings/SettingsContent.qml:1174",
     "comment": "font scale slider label"
+  },
+  {
+    "term": "Scripts and embedded content omitted: %1",
+    "context": "Scripts and embedded content omitted: %1",
+    "reference": "Modules/PreviewDocument.qml:70",
+    "comment": "preview warning for html files, %1 is how many scripts, frames or embedded objects were left out"
   },
   {
     "term": "Scroll the preview",

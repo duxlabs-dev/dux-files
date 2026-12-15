@@ -39,6 +39,7 @@ Item {
         source: active ? "PreviewPdf.qml" : ""
         onLoaded: {
             item.source = Qt.binding(() => FilePaths.toFileUrl(root.path));
+            item.revision = Qt.binding(() => root.revision);
             item.zoom = Qt.binding(() => root.zoom);
             item.angle = Qt.binding(() => root.angle);
             item.outlineOpen = Qt.binding(() => root.outlineOpen);
