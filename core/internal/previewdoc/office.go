@@ -408,15 +408,29 @@ func (p *docxParser) parseRun(dec *xml.Decoder, href string) (Run, bool, *Block)
 		switch v := tok.(type) {
 		case xml.StartElement:
 			depth++
+			// Only w:r/w:rPr styles this run, not runs inside a text box.
+			runProp := depth == 3
 			switch v.Name.Local {
+			case "Fallback":
+				// The VML copy of a text box already read under mc:Choice.
+				_ = skipElement(dec)
+				depth--
 			case "b":
-				bold = xmlAttrBoolDefaultTrue(v, "val")
+				if runProp {
+					bold = xmlAttrBoolDefaultTrue(v, "val")
+				}
 			case "i":
-				italic = xmlAttrBoolDefaultTrue(v, "val")
+				if runProp {
+					italic = xmlAttrBoolDefaultTrue(v, "val")
+				}
 			case "u":
-				underline = xmlAttrBoolDefaultTrue(v, "val")
+				if runProp {
+					underline = xmlAttrBoolDefaultTrue(v, "val")
+				}
 			case "strike", "dstrike":
-				strike = xmlAttrBoolDefaultTrue(v, "val")
+				if runProp {
+					strike = xmlAttrBoolDefaultTrue(v, "val")
+				}
 			case "t":
 				inT = true
 			case "tab":
@@ -688,6 +702,9 @@ func collectODTInline(dec *xml.Decoder, sz *safeZip, docPath string, imgCount *i
 				runs = append(runs, Run{Text: "\t"})
 			case "line-break":
 				runs = append(runs, Run{Text: "\n"})
+			case "note", "annotation":
+				_ = skipElement(dec)
+				depth--
 			case "a":
 				hrefStack = append(hrefStack, sanitizeHref(xmlAttr(v, "href")))
 			case "image":
@@ -858,6 +875,12 @@ func inspectRTF(path string) (Result, error) {
 			}
 			nx := raw[i+1]
 			switch nx {
+			case '\n', '\r':
+				// Same as \par; TextEdit ends every paragraph this way.
+				i++
+				if !cur().skip {
+					flushPara()
+				}
 			case '\\', '{', '}':
 				i++
 				if !cur().skip {
@@ -931,8 +954,10 @@ func inspectRTF(path string) (Result, error) {
 						}
 					case "line":
 						buf.WriteByte('\n')
-					case "tab":
+					case "tab", "cell":
 						buf.WriteByte('\t')
+					case "row":
+						flushPara()
 					case "b":
 						flushRun()
 						cur().b = !hasP || param != 0

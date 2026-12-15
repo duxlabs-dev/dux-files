@@ -165,3 +165,25 @@ func TestPreviewPageNoMoreAfterScanLineCap(t *testing.T) {
 	assert.Equal(t, 5, res.Lines)
 	assert.False(t, res.HasMore)
 }
+
+func TestPreviewPageReportsScanCap(t *testing.T) {
+	dir := t.TempDir()
+	capped := filepath.Join(dir, "long.log")
+	require.NoError(t, os.WriteFile(capped, []byte(strings.Repeat("\n", previewMaxScanLines+50)), 0o644))
+	res, err := readPreviewPage(context.Background(), capped, 0, 10, 1024)
+	require.NoError(t, err)
+	assert.True(t, res.ScanCapped)
+	assert.Equal(t, previewMaxScanLines, res.TotalLines)
+
+	exact := filepath.Join(dir, "exact.log")
+	require.NoError(t, os.WriteFile(exact, []byte(strings.Repeat("\n", previewMaxScanLines)), 0o644))
+	res, err = readPreviewPage(context.Background(), exact, 0, 10, 1024)
+	require.NoError(t, err)
+	assert.False(t, res.ScanCapped)
+
+	small := filepath.Join(dir, "small.log")
+	require.NoError(t, os.WriteFile(small, []byte("a\nb\n"), 0o644))
+	res, err = readPreviewPage(context.Background(), small, 0, 10, 1024)
+	require.NoError(t, err)
+	assert.False(t, res.ScanCapped)
+}

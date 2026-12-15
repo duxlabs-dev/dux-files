@@ -11,6 +11,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 )
 
 const (
@@ -25,7 +26,10 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 	}
 	defer f.Close()
 
-	br := bufio.NewReaderSize(f, 32*1024)
+	// A stray quote or a file with no newlines is buffered as one record.
+	limited := &io.LimitedReader{R: f, N: maxCSVScanBytes}
+	byteCapped := func() bool { return limited.N <= 0 && info.Size() > maxCSVScanBytes }
+	br := bufio.NewReaderSize(limited, 32*1024)
 	if bom, _ := br.Peek(3); string(bom) == "\uFEFF" {
 		_, _ = br.Discard(3)
 	}
@@ -36,6 +40,9 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 	r.LazyQuotes = true
 
 	headerRow, err := r.Read()
+	if err != nil && byteCapped() && len(headerRow) > 0 {
+		err = nil
+	}
 	if err != nil {
 		if errors.Is(err, io.EOF) {
 			return Result{
@@ -57,7 +64,7 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 	numHits := make([]int, len(headerRow))
 	nonEmpty := make([]int, len(headerRow))
 	for i, h := range headerRow {
-		lbl := strings.TrimSpace(h)
+		lbl := strings.TrimSpace(clipCell(h))
 		if lbl == "" {
 			lbl = fmt.Sprintf("Column %d", i+1)
 		}
@@ -78,6 +85,10 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 			break
 		}
 		if err != nil {
+			if byteCapped() {
+				scanCapped = true
+				break
+			}
 			return Result{}, err
 		}
 		if len(rec) > len(cols) && len(cols) < maxTableCols {
@@ -109,7 +120,9 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 		}
 		if totalRows >= rowOffset && len(rows) < rowLimit {
 			norm := make([]string, len(cols))
-			copy(norm, rec)
+			for i, v := range rec {
+				norm[i] = clipCell(v)
+			}
 			rows = append(rows, norm)
 		} else if totalRows >= rowOffset {
 			hasMore = true
@@ -119,6 +132,9 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 			scanCapped = true
 			break
 		}
+	}
+	if byteCapped() {
+		scanCapped = true
 	}
 	finalizeTable(cols, rows, numHits, nonEmpty)
 	name := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
@@ -139,6 +155,18 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 			HasMore:     hasMore,
 		},
 	}, nil
+}
+
+// clipCell bounds a cell to maxCellBytes without splitting a UTF-8 sequence.
+func clipCell(v string) string {
+	if len(v) <= maxCellBytes {
+		return v
+	}
+	cut := maxCellBytes
+	for cut > 0 && !utf8.RuneStart(v[cut]) {
+		cut--
+	}
+	return v[:cut] + "…"
 }
 
 func detectCSVDelim(p string, br *bufio.Reader) rune {
@@ -283,6 +311,11 @@ func parseXLSXSharedStrings(sz *safeZip) []string {
 			}
 			switch v := t.(type) {
 			case xml.StartElement:
+				if v.Name.Local == "rPh" {
+					// Phonetic guide for IME-typed text, not cell content.
+					_ = skipElement(dec)
+					continue
+				}
 				depth++
 				if v.Name.Local == "t" {
 					inT = true
@@ -438,6 +471,10 @@ func parseXLSXCell(dec *xml.Decoder, cellType string, shared []string) string {
 		}
 		switch v := tok.(type) {
 		case xml.StartElement:
+			if v.Name.Local == "rPh" {
+				_ = skipElement(dec)
+				continue
+			}
 			depth++
 			switch v.Name.Local {
 			case "v":

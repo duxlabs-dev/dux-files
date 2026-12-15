@@ -45,6 +45,8 @@ const (
 	maxEmbeddedImgs  = 32
 	maxSlideImgs     = 200
 	maxImageBytes    = 8 << 20
+	maxCSVScanBytes  = 16 << 20
+	maxCellBytes     = 4096
 )
 
 func openRegular(p string) (*os.File, os.FileInfo, error) {

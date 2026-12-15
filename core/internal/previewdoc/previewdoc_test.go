@@ -347,3 +347,141 @@ func TestImagesDoNotUseTheXMLBudget(t *testing.T) {
 	_, err = sz.ReadXML("slide.xml")
 	require.NoError(t, err)
 }
+
+func TestRTFBackslashNewlineAndTables(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "t.rtf")
+	src := "{\\rtf1\\ansi Hello\\\nWorld\\\r\nAgain\\par\n" +
+		"\\trowd Name\\cell Age\\cell\\row Bob\\cell 42\\cell\\row}"
+	require.NoError(t, os.WriteFile(p, []byte(src), 0o644))
+	res, err := Inspect(context.Background(), p, "application/rtf", Options{})
+	require.NoError(t, err)
+	var texts []string
+	for _, b := range res.Blocks {
+		texts = append(texts, strings.TrimSpace(runsPlainText(b.Runs)))
+	}
+	assert.Equal(t, []string{"Hello", "World", "Again", "Name\tAge", "Bob\t42"}, texts)
+}
+
+func TestDOCXTextBoxNotDuplicated(t *testing.T) {
+	const ns = `xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ` +
+		`xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" ` +
+		`xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape" ` +
+		`xmlns:v="urn:schemas-microsoft-com:vml"`
+	box := `<w:txbxContent><w:p><w:r><w:rPr><w:b/></w:rPr><w:t>Total</w:t></w:r></w:p></w:txbxContent>`
+	doc := `<?xml version="1.0"?><w:document ` + ns + `><w:body><w:p>` +
+		`<w:r><w:t xml:space="preserve">Sum: </w:t></w:r>` +
+		`<w:r><mc:AlternateContent><mc:Choice Requires="wps"><w:drawing><wps:txbx>` + box +
+		`</wps:txbx></w:drawing></mc:Choice><mc:Fallback><w:pict><v:textbox>` + box +
+		`</v:textbox></w:pict></mc:Fallback></mc:AlternateContent></w:r>` +
+		`</w:p></w:body></w:document>`
+	p := writeZip(t, "box.docx", map[string][]byte{"word/document.xml": []byte(doc)})
+	res, err := Inspect(context.Background(), p, "", Options{})
+	require.NoError(t, err)
+	require.Len(t, res.Blocks, 1)
+	assert.Equal(t, "Sum: Total", runsPlainText(res.Blocks[0].Runs))
+	for _, r := range res.Blocks[0].Runs {
+		assert.False(t, r.Bold, "text box formatting leaked into %q", r.Text)
+	}
+}
+
+func TestODTSkipsNotesAndAnnotations(t *testing.T) {
+	const ns = `xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" ` +
+		`xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" ` +
+		`xmlns:dc="http://purl.org/dc/elements/1.1/"`
+	content := `<?xml version="1.0"?><office:document-content ` + ns + `><office:body><office:text>` +
+		`<text:p>See source.<text:note text:note-class="footnote"><text:note-citation>1</text:note-citation>` +
+		`<text:note-body><text:p>Smith 2020</text:p></text:note-body></text:note></text:p>` +
+		`<text:p>Body<office:annotation><dc:creator>John</dc:creator><dc:date>2024-05-01T10:22:00</dc:date>` +
+		`<text:p>comment text</text:p></office:annotation> text</text:p>` +
+		`</office:text></office:body></office:document-content>`
+	p := writeZip(t, "notes.odt", map[string][]byte{"content.xml": []byte(content)})
+	res, err := Inspect(context.Background(), p, "", Options{})
+	require.NoError(t, err)
+	var texts []string
+	for _, b := range res.Blocks {
+		texts = append(texts, runsPlainText(b.Runs))
+	}
+	assert.Equal(t, []string{"See source.", "Body text"}, texts)
+}
+
+func TestXLSXSkipsPhoneticRuns(t *testing.T) {
+	const ns = `xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"`
+	entries := map[string][]byte{
+		"xl/workbook.xml": []byte(`<?xml version="1.0"?><workbook ` + ns +
+			` xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+			`<sheets><sheet name="S" sheetId="1" r:id="rId1"/></sheets></workbook>`),
+		"xl/_rels/workbook.xml.rels": []byte(`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+			`<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`),
+		"xl/sharedStrings.xml": []byte(`<?xml version="1.0"?><sst ` + ns + `><si><t>都市</t></si>` +
+			`<si><t>東京</t><rPh sb="0" eb="2"><t>トウキョウ</t></rPh><phoneticPr fontId="1"/></si></sst>`),
+		"xl/worksheets/sheet1.xml": []byte(`<?xml version="1.0"?><worksheet ` + ns + `><sheetData>` +
+			`<row r="1"><c r="A1" t="s"><v>0</v></c></row>` +
+			`<row r="2"><c r="A2" t="s"><v>1</v></c><c r="B2" t="inlineStr"><is><t>大阪</t><rPh sb="0" eb="2"><t>オオサカ</t></rPh></is></c></row>` +
+			`</sheetData></worksheet>`),
+	}
+	p := writeZip(t, "jp.xlsx", entries)
+	res, err := Inspect(context.Background(), p, "", Options{})
+	require.NoError(t, err)
+	require.Len(t, res.Table.Rows, 1)
+	assert.Equal(t, "東京", res.Table.Rows[0][0])
+	assert.Equal(t, "大阪", res.Table.Rows[0][1])
+}
+
+func TestCSVStrayQuoteIsBounded(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "songs.tsv")
+	var sb strings.Builder
+	sb.WriteString("artist\tsong\n\"Weird Al\" Yankovic\tEat It\n")
+	line := strings.Repeat("x", 1023) + "\n"
+	for sb.Len() < maxCSVScanBytes+64*1024 {
+		sb.WriteString(line)
+	}
+	require.NoError(t, os.WriteFile(p, []byte(sb.String()), 0o644))
+	res, err := Inspect(context.Background(), p, "text/tab-separated-values", Options{})
+	require.NoError(t, err)
+	assert.True(t, res.Truncated)
+	for _, row := range res.Table.Rows {
+		for _, cell := range row {
+			assert.LessOrEqual(t, len(cell), maxCellBytes+len("…"))
+		}
+	}
+}
+
+func TestNestedListItemsCarryTheirOwnNumbering(t *testing.T) {
+	dir := t.TempDir()
+	md := filepath.Join(dir, "l.md")
+	require.NoError(t, os.WriteFile(md, []byte("3. a\n   - x\n   - y\n4. b\n"), 0o644))
+	res, err := Inspect(context.Background(), md, "text/markdown", Options{})
+	require.NoError(t, err)
+	require.Len(t, res.Blocks, 1)
+	type it struct {
+		ordered bool
+		number  int
+		depth   int
+	}
+	var got []it
+	for _, i := range res.Blocks[0].Items {
+		got = append(got, it{i.Ordered, i.Number, i.Depth})
+	}
+	assert.Equal(t, []it{{true, 3, 0}, {false, 0, 1}, {false, 0, 1}, {true, 4, 0}}, got)
+
+	html := filepath.Join(dir, "l.html")
+	require.NoError(t, os.WriteFile(html, []byte(`<ol><li>a<ul><li>x</li><li>y</li></ul></li><li>b</li></ol>`), 0o644))
+	res, err = Inspect(context.Background(), html, "text/html", Options{})
+	require.NoError(t, err)
+	require.Len(t, res.Blocks, 1)
+	got = nil
+	for _, i := range res.Blocks[0].Items {
+		got = append(got, it{i.Ordered, i.Number, i.Depth})
+	}
+	assert.Equal(t, []it{{true, 1, 0}, {false, 0, 1}, {false, 0, 1}, {true, 2, 0}}, got)
+}
+
+func TestWarningsCarryCount(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "r.md")
+	require.NoError(t, os.WriteFile(p, []byte("![a](https://x/a.png) ![b](https://x/b.png)\n"), 0o644))
+	res, err := Inspect(context.Background(), p, "text/markdown", Options{})
+	require.NoError(t, err)
+	require.NotEmpty(t, res.Warnings)
+	assert.Equal(t, "remote_image_blocked", res.Warnings[0].Code)
+	assert.Equal(t, 2, res.Warnings[0].Count)
+}
