@@ -81,6 +81,17 @@ func xmlAttrBoolDefaultTrue(se xml.StartElement, local string) bool {
 	return true
 }
 
+func truncationWarnings(inputTruncated, blocksCapped bool) []Warning {
+	var warnings []Warning
+	if inputTruncated {
+		warnings = append(warnings, Warning{Code: "input_truncated", Message: "Document truncated for preview."})
+	}
+	if blocksCapped {
+		warnings = append(warnings, Warning{Code: "blocks_capped", Message: "Block limit reached."})
+	}
+	return warnings
+}
+
 func skipElement(dec *xml.Decoder) error {
 	depth := 1
 	for depth > 0 {
@@ -128,15 +139,11 @@ func inspectDOCX(ctx context.Context, path string) (Result, error) {
 	}
 	p.flushList()
 
-	var warnings []Warning
-	if p.capped {
-		warnings = append(warnings, Warning{Code: "blocks_capped", Message: "Block limit reached."})
-	}
 	return Result{
 		Kind:      "document",
 		Size:      sz.fileSize,
 		Truncated: p.capped,
-		Warnings:  warnings,
+		Warnings:  truncationWarnings(false, p.capped),
 		Outline:   p.outline,
 		Blocks:    p.blocks,
 	}, nil
@@ -673,7 +680,7 @@ func inspectODT(ctx context.Context, path string) (Result, error) {
 			}
 		}
 	}
-	return Result{Kind: "document", Size: sz.fileSize, Truncated: capped, Outline: outline, Blocks: blocks}, nil
+	return Result{Kind: "document", Size: sz.fileSize, Truncated: capped, Warnings: truncationWarnings(false, capped), Outline: outline, Blocks: blocks}, nil
 }
 
 func collectODTInline(dec *xml.Decoder, sz *safeZip, docPath string, imgCount *int) ([]Run, []Block) {
@@ -1005,7 +1012,7 @@ func inspectRTF(path string) (Result, error) {
 		}
 	}
 	flushPara()
-	return Result{Kind: "document", Size: fileSize, Truncated: truncated || capped, Blocks: blocks}, nil
+	return Result{Kind: "document", Size: fileSize, Truncated: truncated || capped, Warnings: truncationWarnings(truncated, capped), Blocks: blocks}, nil
 }
 
 // --- PPTX & ODP ---
@@ -1064,9 +1071,6 @@ func inspectPPTX(ctx context.Context, path string, opts Options) (Result, error)
 		sRels := parseRels(sz, slideRelsPath(target))
 		title, blocks := parsePPTXSlide(sXML, sz, path, target, sRels, &imgCount)
 		notes := parsePPTXNotes(sz, target, sRels)
-		if title == "" {
-			title = fmt.Sprintf("Slide %d", i+1)
-		}
 		slides = append(slides, Slide{Index: i, Title: title, Blocks: blocks, Notes: notes})
 		outline = append(outline, OutlineItem{ID: fmt.Sprintf("slide-%d", i+1), Title: title, Level: 1, Target: i})
 	}
@@ -1475,11 +1479,7 @@ func parseODPPage(dec *xml.Decoder, idx int, pageName string, sz *safeZip, docPa
 		}
 	}
 	if title == "" {
-		if pageName != "" {
-			title = pageName
-		} else {
-			title = fmt.Sprintf("Slide %d", idx+1)
-		}
+		title = pageName
 	}
 	return Slide{Index: idx, Title: title, Blocks: blocks, Notes: strings.Join(notes, "\n")}
 }

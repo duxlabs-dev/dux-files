@@ -64,11 +64,7 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 	numHits := make([]int, len(headerRow))
 	nonEmpty := make([]int, len(headerRow))
 	for i, h := range headerRow {
-		lbl := strings.TrimSpace(clipCell(h))
-		if lbl == "" {
-			lbl = fmt.Sprintf("Column %d", i+1)
-		}
-		cols[i] = ColumnInfo{Index: i, Name: lbl}
+		cols[i] = ColumnInfo{Index: i, Name: strings.TrimSpace(clipCell(h))}
 	}
 
 	rowOffset, rowLimit := normalizeTableWindow(opts)
@@ -98,7 +94,7 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 				colCapped = true
 			}
 			for i := len(cols); i < target; i++ {
-				cols = append(cols, ColumnInfo{Index: i, Name: fmt.Sprintf("Column %d", i+1)})
+				cols = append(cols, ColumnInfo{Index: i})
 				numHits = append(numHits, 0)
 				nonEmpty = append(nonEmpty, 0)
 			}
@@ -348,7 +344,7 @@ func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, shared []string, rowO
 		}
 		for len(cols) < n {
 			idx := len(cols)
-			cols = append(cols, ColumnInfo{Index: idx, Name: fmt.Sprintf("Column %d", idx+1)})
+			cols = append(cols, ColumnInfo{Index: idx})
 			numHits = append(numHits, 0)
 			nonEmpty = append(nonEmpty, 0)
 		}
@@ -603,11 +599,7 @@ func streamODS(ctx context.Context, sz *safeZip, targetIdx, rowOffset, rowLimit 
 		if !ok || se.Name.Local != "table" {
 			continue
 		}
-		name := xmlAttr(se, "name")
-		if name == "" {
-			name = fmt.Sprintf("Sheet %d", len(names)+1)
-		}
-		names = append(names, name)
+		names = append(names, xmlAttr(se, "name"))
 		if len(names)-1 != targetIdx {
 			if skipElement(dec) != nil {
 				break
@@ -634,7 +626,7 @@ func parseODSTable(ctx context.Context, dec *xml.Decoder, rowOffset, rowLimit in
 		}
 		for len(cols) < n {
 			idx := len(cols)
-			cols = append(cols, ColumnInfo{Index: idx, Name: fmt.Sprintf("Column %d", idx+1)})
+			cols = append(cols, ColumnInfo{Index: idx})
 			numHits = append(numHits, 0)
 			nonEmpty = append(nonEmpty, 0)
 		}
@@ -774,7 +766,12 @@ func parseODSCell(dec *xml.Decoder) string {
 		}
 		switch v := tok.(type) {
 		case xml.StartElement:
-			depth++
+			switch v.Name.Local {
+			case "annotation", "note":
+				_ = skipElement(dec)
+			default:
+				depth++
+			}
 		case xml.CharData:
 			cur.Write(v)
 		case xml.EndElement:

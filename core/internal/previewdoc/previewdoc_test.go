@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -183,8 +184,8 @@ func TestDOCXLastRenderedPageBreakIsIgnored(t *testing.T) {
 }
 
 func TestExtractEmbeddedImageUsesPrivateContentKeyedDir(t *testing.T) {
-	runtime := t.TempDir()
-	t.Setenv("XDG_RUNTIME_DIR", runtime)
+	cache := t.TempDir()
+	t.Setenv("XDG_CACHE_HOME", cache)
 
 	a, err := extractEmbeddedImage("/docs/a.docx", "media/img.png", []byte("one"))
 	require.NoError(t, err)
@@ -194,18 +195,43 @@ func TestExtractEmbeddedImageUsesPrivateContentKeyedDir(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, a, b)
 	assert.NotEqual(t, a, c)
-	assert.True(t, strings.HasPrefix(a, runtime))
+	assert.Equal(t, filepath.Join(cache, "dfiles", "preview-assets"), filepath.Dir(a))
 }
 
 func TestExtractEmbeddedImageRejectsSharedCacheDir(t *testing.T) {
-	runtime := t.TempDir()
-	t.Setenv("XDG_RUNTIME_DIR", runtime)
-	dir := filepath.Join(runtime, "dfiles-preview-assets")
-	require.NoError(t, os.Mkdir(dir, 0o755))
+	cache := t.TempDir()
+	t.Setenv("XDG_CACHE_HOME", cache)
+	dir := filepath.Join(cache, "dfiles", "preview-assets")
+	require.NoError(t, os.MkdirAll(dir, 0o755))
 	require.NoError(t, os.Chmod(dir, 0o755))
 
 	_, err := extractEmbeddedImage("/docs/a.docx", "media/img.png", []byte("one"))
 	assert.Error(t, err)
+}
+
+func TestPruneAssetDirDropsExpiredThenOldestOverCap(t *testing.T) {
+	dir := t.TempDir()
+	now := time.Now()
+	write := func(name string, size int, age time.Duration) {
+		p := filepath.Join(dir, name)
+		require.NoError(t, os.WriteFile(p, make([]byte, size), 0o600))
+		require.NoError(t, os.Chtimes(p, now.Add(-age), now.Add(-age)))
+	}
+	write("expired.png", 10, 48*time.Hour)
+	write("old.png", 40, 3*time.Hour)
+	write("mid.png", 40, 2*time.Hour)
+	write("new.png", 40, time.Hour)
+	write(".tmp-123", 40, 0)
+
+	pruneAssetDir(dir, now.Add(-24*time.Hour), 100)
+
+	var left []string
+	entries, err := os.ReadDir(dir)
+	require.NoError(t, err)
+	for _, e := range entries {
+		left = append(left, e.Name())
+	}
+	assert.ElementsMatch(t, []string{".tmp-123", "mid.png", "new.png"}, left)
 }
 
 func TestMarkdownInlineEdgeCases(t *testing.T) {
@@ -402,6 +428,49 @@ func TestODTSkipsNotesAndAnnotations(t *testing.T) {
 		texts = append(texts, runsPlainText(b.Runs))
 	}
 	assert.Equal(t, []string{"See source.", "Body text"}, texts)
+}
+
+func warningCodes(ws []Warning) []string {
+	var codes []string
+	for _, w := range ws {
+		codes = append(codes, w.Code)
+	}
+	return codes
+}
+
+func TestRTFTruncationIsReported(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "big.rtf")
+	body := strings.Repeat("word ", maxDocBytes/5+10)
+	require.NoError(t, os.WriteFile(p, []byte("{\\rtf1\\ansi "+body+"}"), 0o644))
+	res, err := Inspect(context.Background(), p, "application/rtf", Options{})
+	require.NoError(t, err)
+	assert.True(t, res.Truncated)
+	assert.Equal(t, []string{"input_truncated"}, warningCodes(res.Warnings))
+}
+
+func TestODTBlockCapIsReported(t *testing.T) {
+	const ns = `xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" ` +
+		`xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"`
+	content := `<?xml version="1.0"?><office:document-content ` + ns + `><office:body><office:text>` +
+		strings.Repeat(`<text:p>line</text:p>`, maxBlocks+1) +
+		`</office:text></office:body></office:document-content>`
+	p := writeZip(t, "long.odt", map[string][]byte{"content.xml": []byte(content)})
+	res, err := Inspect(context.Background(), p, "", Options{})
+	require.NoError(t, err)
+	assert.True(t, res.Truncated)
+	assert.Equal(t, []string{"blocks_capped"}, warningCodes(res.Warnings))
+}
+
+func TestODSCellsSkipAnnotations(t *testing.T) {
+	content := `<?xml version="1.0"?><office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" xmlns:dc="http://purl.org/dc/elements/1.1/"><office:body><office:spreadsheet>` +
+		`<table:table table:name="S"><table:table-row><table:table-cell><text:p>H</text:p></table:table-cell></table:table-row>` +
+		`<table:table-row><table:table-cell><office:annotation><dc:creator>John</dc:creator><dc:date>2024-05-01T10:22:00</dc:date>` +
+		`<text:p>check this</text:p></office:annotation><text:p>42</text:p></table:table-cell></table:table-row></table:table>` +
+		`</office:spreadsheet></office:body></office:document-content>`
+	p := writeZip(t, "notes.ods", map[string][]byte{"content.xml": []byte(content)})
+	res, err := Inspect(context.Background(), p, "", Options{})
+	require.NoError(t, err)
+	assert.Equal(t, [][]string{{"42"}}, res.Table.Rows)
 }
 
 func TestXLSXSkipsPhoneticRuns(t *testing.T) {
