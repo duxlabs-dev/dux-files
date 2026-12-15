@@ -18,6 +18,7 @@ FileMenu {
 
     signal tabRequested(string path)
     signal windowRequested(string path)
+    signal paneRequested(string path)
     signal renameRequested(string path)
     signal removeRequested(string path)
     signal copyPathRequested(string path)
@@ -55,6 +56,16 @@ FileMenu {
         onClicked: {
             menu.close();
             menu.windowRequested(menu.path);
+        }
+    }
+
+    FileMenuItem {
+        visible: !menu.unmounted
+        text: FileActions.label("openInPane")
+        iconName: FileActions.icon("openInPane")
+        onClicked: {
+            menu.close();
+            menu.paneRequested(menu.path);
         }
     }
 

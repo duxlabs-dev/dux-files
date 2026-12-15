@@ -104,6 +104,8 @@ FloatingWindow {
         keepOwnBrowsing();
         const initial = WindowService.takePendingLocations(windowId);
         if (primary) {
+            if (SettingsData.folderFor(SettingsData.startupFolder, "") !== "")
+                SessionData.splitView = false;
             splitView = SessionData.splitView;
             splitRatio = SessionData.splitRatio;
             tabManager.restoreSession();

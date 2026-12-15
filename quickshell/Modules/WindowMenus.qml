@@ -161,6 +161,7 @@ Item {
         anchorItem: menus.anchorItem
         onTabRequested: path => menus.mainWindow.tabManager.newTab(path, false)
         onWindowRequested: path => menus.mainWindow.actions.newWindowAt(path)
+        onPaneRequested: path => menus.mainWindow.actions.openInOtherPane(path)
         onRenameRequested: path => menus.mainWindow.dialogs.renameBookmark(path)
         onRemoveRequested: path => BookmarksService.remove(path)
         onCopyPathRequested: path => menus.mainWindow.paneActions.copyText(path)
