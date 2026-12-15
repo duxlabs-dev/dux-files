@@ -118,11 +118,13 @@ Item {
         property string dest: ""
 
         anchorItem: controller.anchorItem
+        x: controller.anchorItem.width / 2 - width / 2
+        y: controller.anchorItem.height / 2 - height / 2
 
         function present(paths, target) {
             pending = paths;
             dest = target;
-            openAt(controller.anchorItem.width / 2 - width / 2, controller.anchorItem.height / 2 - height / 2);
+            open();
         }
 
         FileMenuItem {
