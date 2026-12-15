@@ -368,6 +368,26 @@ ShellRoot {
             tryCompare(sidebarJobs, "visible", true);
             check(topbarJobs.visible, false);
             FileOpsService.jobs = [];
+            pane.navigate("/tmp");
+            const directory = pane.body.directory;
+            entries(directory);
+            directory.entries.setProperty(0, "isDir", true);
+            directory.entries.setProperty(0, "mime", "inode/directory");
+            directory.entries.setProperty(3, "mime", "application/zip");
+            directory.entries.setProperty(3, "name", "archive.zip");
+            directory.entries.remove(4, directory.entries.count - 4);
+            const preview = win.preview;
+            pane.selection.select("/tmp/document1");
+            preview.present(win.previewTarget);
+            check(preview.entry?.path, "/tmp/document1");
+            preview.stepEntryRequested(-1);
+            check([preview.open, preview.entry?.path, pane.selection.paths], [true, "/tmp/document1", ["/tmp/document1"]]);
+            preview.stepEntryRequested(1);
+            check(preview.entry?.path, "/tmp/document2");
+            preview.zoom = 2;
+            preview.stepEntryRequested(1);
+            check([preview.open, preview.entry?.path, preview.zoom, pane.selection.paths], [true, "/tmp/document2", 2, ["/tmp/document2"]]);
+            preview.dismiss();
             root.log.info("FIXTURE PASS");
         }
     }

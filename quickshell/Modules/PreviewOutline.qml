@@ -24,7 +24,7 @@ Rectangle {
         anchors.margins: Theme.spacingXS
         clip: true
         model: root.items
-        spacing: 2
+        spacing: Theme.spacingXXS
 
         delegate: Rectangle {
             id: row
@@ -36,7 +36,7 @@ Rectangle {
             readonly property int depth: Math.max(0, Math.min((modelData.level ?? root.baseLevel) - root.baseLevel, 4))
 
             width: ListView.view ? ListView.view.width : 0
-            height: Math.max(28, label.implicitHeight + Theme.spacingXS * 2)
+            height: Math.max(Theme.buttonHeightXXS, label.implicitHeight + Theme.spacingXS * 2)
             radius: Theme.cornerRadiusS
             color: current ? Theme.primaryContainer : (mouse.containsMouse ? Theme.surfaceContainerHigh : "transparent")
 

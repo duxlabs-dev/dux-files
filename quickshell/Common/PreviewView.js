@@ -60,6 +60,24 @@ function kindFor(mime, name) {
     return "";
 }
 
+function inlineSupports(entry, imageSizeLimit, backendAvailable) {
+    if (!entry || entry.isDir)
+        return false;
+    const kind = kindFor(entry.mime ?? "", entry.name ?? "");
+    switch (kind) {
+    case "":
+        return false;
+    case "image":
+        return isAnimatedImage(entry.mime ?? "", entry.name ?? "") && (imageSizeLimit < 0 || (entry.size ?? 0) <= imageSizeLimit);
+    case "pdf":
+    case "video":
+    case "audio":
+        return backendAvailable(kind) === true;
+    default:
+        return true;
+    }
+}
+
 function clampZoom(zoom) {
     return Math.min(maxZoom, Math.max(minZoom, zoom));
 }

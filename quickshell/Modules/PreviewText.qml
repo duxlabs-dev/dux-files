@@ -22,6 +22,7 @@ Item {
     property int lineCount: 0
     property int totalLines: 0
     property bool hasMore: false
+    property bool scanCapped: false
     property int requestId: 0
     property var matches: []
     property int currentMatch: -1
@@ -32,10 +33,24 @@ Item {
     readonly property bool hasPrevPage: lineOffset > 0
     readonly property bool hasNextPage: hasMore
 
+    function clearFile() {
+        contentText = "";
+        binary = false;
+        lineOffset = 0;
+        lineCount = 0;
+        totalLines = 0;
+        hasMore = false;
+        scanCapped = false;
+        matches = [];
+        currentMatch = -1;
+    }
+
     function loadPage(offset) {
         const req = ++requestId;
         if (path === "") {
-            contentText = "";
+            loading = false;
+            errorText = "";
+            clearFile();
             return;
         }
         loading = true;
@@ -47,7 +62,7 @@ Item {
             root.loading = false;
             if (result.error) {
                 root.errorText = result.error;
-                root.contentText = "";
+                root.clearFile();
                 return;
             }
             root.binary = result.binary === true;
@@ -56,6 +71,7 @@ Item {
             root.lineCount = result.lines ?? 0;
             root.totalLines = result.totalLines ?? root.lineCount;
             root.hasMore = result.hasMore === true;
+            root.scanCapped = result.scanCapped === true;
             flick.contentY = 0;
             root.recomputeMatches();
         });
@@ -181,7 +197,7 @@ Item {
     RowLayout {
         id: pageBar
 
-        visible: root.hasPrevPage || root.hasNextPage
+        visible: root.hasPrevPage || root.hasNextPage || root.scanCapped
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
@@ -196,7 +212,9 @@ Item {
 
         StyledText {
             Layout.fillWidth: true
-            text: I18n.tr("Lines %1–%2 of %3", "status indicator for paged text preview").arg(root.lineOffset + 1).arg(root.lineOffset + root.lineCount).arg(root.totalLines)
+            text: root.scanCapped
+                ? I18n.tr("Lines %1–%2 of %3+", "status indicator for paged text preview when the file is longer than the preview reads, %3 is the number of lines read").arg(root.lineOffset + 1).arg(root.lineOffset + root.lineCount).arg(root.totalLines)
+                : I18n.tr("Lines %1–%2 of %3", "status indicator for paged text preview").arg(root.lineOffset + 1).arg(root.lineOffset + root.lineCount).arg(root.totalLines)
             color: Theme.surfaceVariantText
             font.pixelSize: Theme.fontSizeSmall
             horizontalAlignment: Text.AlignHCenter

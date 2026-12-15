@@ -43,6 +43,7 @@ Rectangle {
             id: field
 
             Layout.fillWidth: true
+            clip: true
             text: root.query
             color: Theme.surfaceText
             selectionColor: Theme.primary

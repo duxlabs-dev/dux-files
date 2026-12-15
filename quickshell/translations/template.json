@@ -1813,6 +1813,13 @@
     "comment": ""
   },
   {
+    "term": "Images outside the document folder skipped: %1",
+    "translation": "",
+    "context": "preview warning, %1 is how many images point outside the folder of the document",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Import",
     "translation": "",
     "context": "toast action importing gtk bookmarks",
@@ -2019,6 +2026,13 @@
     "term": "Lines %1–%2 of %3",
     "translation": "",
     "context": "status indicator for paged text preview",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Lines %1–%2 of %3+",
+    "translation": "",
+    "context": "status indicator for paged text preview when the file is longer than the preview reads, %3 is the number of lines read",
     "reference": "",
     "comment": ""
   },
@@ -2590,6 +2604,13 @@
     "comment": ""
   },
   {
+    "term": "Only the beginning of this document is shown",
+    "translation": "",
+    "context": "preview warning when a document is too large to read whole",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Only the window process serves the portal",
     "translation": "",
     "context": "explanation when a daemon without a window answers a portal question",
@@ -2996,6 +3017,13 @@
     "comment": ""
   },
   {
+    "term": "Preview stops at the block limit",
+    "translation": "",
+    "context": "preview warning when a document has more paragraphs, headings or tables than the preview shows",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Preview the next or previous selected item",
     "translation": "",
     "context": "keyboard shortcut",
@@ -3216,6 +3244,13 @@
     "term": "Remember view and sort per folder",
     "translation": "",
     "context": "setting label for per-folder sort and view memory",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Remote images blocked: %1",
+    "translation": "",
+    "context": "preview warning, images on the web are not loaded to avoid network requests, %1 is how many",
     "reference": "",
     "comment": ""
   },
@@ -3510,6 +3545,13 @@
     "term": "Scale",
     "translation": "",
     "context": "font scale slider label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Scripts and embedded content omitted: %1",
+    "translation": "",
+    "context": "preview warning for html files, %1 is how many scripts, frames or embedded objects were left out",
     "reference": "",
     "comment": ""
   },

@@ -36,13 +36,26 @@ Item {
     readonly property real rowHeight: 30
     readonly property real tableWidth: Math.max(width, columns.length * colWidth + indexWidth)
 
+    function clearFile() {
+        sourceToggle = false;
+        sheets = [];
+        activeSheet = 0;
+        columns = [];
+        rawRows = [];
+        displayRows = [];
+        rowOffset = 0;
+        totalRows = 0;
+        hasMore = false;
+        sortCol = -1;
+        sortDesc = false;
+    }
+
     function load(sheetIdx, offset) {
         const req = ++requestId;
         if (path === "") {
-            columns = [];
-            rawRows = [];
-            displayRows = [];
-            sheets = [];
+            loading = false;
+            errorText = "";
+            clearFile();
             return;
         }
         loading = true;
@@ -58,9 +71,7 @@ Item {
             root.loading = false;
             if (result.error || !result.table) {
                 root.errorText = result.error ?? I18n.tr("This file could not be opened", "large preview placeholder");
-                root.columns = [];
-                root.rawRows = [];
-                root.displayRows = [];
+                root.clearFile();
                 return;
             }
             const t = result.table;
@@ -139,7 +150,7 @@ Item {
     }
 
     function scrollPage(direction) {
-        rowList.contentY = Math.max(0, Math.min(Math.max(0, rowList.contentHeight - rowList.height), rowList.contentY + direction * rowList.height * 0.85));
+        rowList.contentY = Math.max(rowList.originY, Math.min(rowList.maximumContentY, rowList.contentY + direction * rowList.height * 0.85));
     }
 
     onPathChanged: reloadTimer.restart()

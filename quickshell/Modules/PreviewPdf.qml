@@ -9,6 +9,9 @@ Item {
     id: root
 
     property url source: ""
+    property int revision: 0
+    property bool reloading: false
+    property int restorePage: -1
     property real zoom: 1
     property real angle: 0
     property real fitScale: 1
@@ -90,6 +93,14 @@ Item {
         view.copySelectionToClipboard();
     }
 
+    onRevisionChanged: {
+        if (document.status !== PdfDocument.Ready && document.status !== PdfDocument.Error)
+            return;
+        restorePage = currentPage;
+        reloading = true;
+        reloading = false;
+    }
+    onSourceChanged: restorePage = -1
     onZoomChanged: applyView()
     onAngleChanged: applyView()
     onWidthChanged: applyView()
@@ -98,7 +109,7 @@ Item {
     PdfDocument {
         id: document
 
-        source: root.source
+        source: root.reloading ? "" : root.source
     }
 
     PdfBookmarkModel {
@@ -164,6 +175,11 @@ Item {
 
         function onStatusChanged() {
             root.applyView();
+            if (document.status === PdfDocument.Ready && root.restorePage >= 0) {
+                const page = root.restorePage;
+                root.restorePage = -1;
+                root.goToPage(page);
+            }
         }
     }
 }

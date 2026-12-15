@@ -63,6 +63,7 @@ FloatingWindow {
         return entries.length === 1 && !activePane.archiveActive ? entries[0] : null;
     }
     readonly property bool previewExpandable: preview.supports(previewTarget)
+    readonly property real richImageSizeLimit: SettingsData.thumbnailSizeLimitMb > 0 ? SettingsData.thumbnailSizeLimitMb * 1000000 : -1
 
     Component.onDestruction: FileOpsService.forget(opScope)
 
@@ -124,18 +125,17 @@ FloatingWindow {
 
     function registerInlinePreview() {
         FileBrowserMetrics.richPreviewViewer = Qt.resolvedUrl("PreviewInline.qml");
-        FileBrowserMetrics.richPreviewSupports = entry => {
-            if (!entry || entry.isDir)
-                return false;
-            const kind = PreviewView.kindFor(entry.mime ?? "", entry.name ?? "");
-            if (kind === "")
-                return false;
-            if (kind === "image")
-                return PreviewView.isAnimatedImage(entry.mime ?? "", entry.name ?? "");
-            return true;
-        };
+        FileBrowserMetrics.richPreviewSupports = entry => PreviewView.inlineSupports(entry, window.richImageSizeLimit, window.richBackendAvailable);
         FileBrowserMetrics.previewExpandSupports = entry => Boolean(entry && !entry.isDir && PreviewView.kindFor(entry.mime ?? "", entry.name ?? "") !== "");
         FileBrowserMetrics.previewExpandAction = (entry, backingWindow) => WindowService.previewExpandRequested(entry, backingWindow);
+    }
+
+    // Probing writes the service, so it can't run inside the pane's binding.
+    function richBackendAvailable(kind) {
+        const service = kind === "pdf" ? PdfService : MediaService;
+        if (!service.available && !service.unavailable)
+            Qt.callLater(service.ensureProbed);
+        return service.available;
     }
 
     function claimToplevel() {
@@ -1001,19 +1001,23 @@ FloatingWindow {
                 const body = window.activePane?.body;
                 if (!body)
                     return;
-                let previous = window.previewTarget;
+                // Skip unsupported entries; at the edge, stay on the current file.
+                const start = body.cursorIndex();
+                let previous = start;
                 for (let i = 0; i < 1000; i++) {
                     body.moveCursor(delta, Qt.NoModifier);
+                    const index = body.cursorIndex();
+                    if (index === previous)
+                        break;
                     const next = window.previewTarget;
                     if (next && previewOverlay.supports(next)) {
                         previewOverlay.present(next);
                         return;
                     }
-                    if (next?.path === previous?.path)
-                        break;
-                    previous = next;
+                    previous = index;
                 }
-                previewOverlay.dismiss();
+                if (start >= 0 && body.cursorIndex() !== start)
+                    body.jumpTo(start, Qt.NoModifier);
             }
         }
     }

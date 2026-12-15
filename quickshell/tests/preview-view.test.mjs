@@ -5,7 +5,7 @@ import { source } from "./qml-script.mjs";
 
 const ctx = vm.createContext({});
 vm.runInContext(source("../Common/PreviewView.js").replace(/^\.pragma.*$/gm, ""), ctx);
-const view = vm.runInContext("({kindFor, isAnimatedImage, clampZoom, steppedZoom, canZoom, normalizeAngle, panLimit, clampPan, formatTime, runsToRichText})", ctx);
+const view = vm.runInContext("({kindFor, isAnimatedImage, inlineSupports, clampZoom, steppedZoom, canZoom, normalizeAngle, panLimit, clampPan, formatTime, runsToRichText})", ctx);
 
 test("kindFor classifies media, documents, tables, slides, code and unsupported binaries", () => {
     assert.equal(view.kindFor("application/pdf"), "pdf");
@@ -29,6 +29,24 @@ test("animated images are distinguished from static ones", () => {
     assert.equal(view.isAnimatedImage("image/gif", "a.gif"), true);
     assert.equal(view.isAnimatedImage("image/webp", "a.webp"), true);
     assert.equal(view.isAnimatedImage("image/png", "a.png"), false);
+});
+
+test("inlineSupports falls back to thumbnails without a backend or past the image limit", () => {
+    const entry = (name, mime, size = 1000) => ({ name, mime, size, isDir: false });
+    const all = () => true;
+    const none = () => false;
+    assert.equal(view.inlineSupports(null, -1, all), false);
+    assert.equal(view.inlineSupports({ name: "dir", isDir: true }, -1, all), false);
+    assert.equal(view.inlineSupports(entry("a.bin", "application/octet-stream"), -1, all), false);
+    assert.equal(view.inlineSupports(entry("a.png", "image/png"), -1, all), false);
+    assert.equal(view.inlineSupports(entry("a.gif", "image/gif", 500), 1000, all), true);
+    assert.equal(view.inlineSupports(entry("a.webp", "image/webp", 2000), 1000, all), false);
+    assert.equal(view.inlineSupports(entry("a.webp", "image/webp", 2000), -1, all), true);
+    assert.equal(view.inlineSupports(entry("a.mp4", "video/mp4"), -1, all), true);
+    assert.equal(view.inlineSupports(entry("a.mp4", "video/mp4"), -1, none), false);
+    assert.equal(view.inlineSupports(entry("a.pdf", "application/pdf"), -1, kind => kind === "pdf"), true);
+    assert.equal(view.inlineSupports(entry("a.flac", "audio/flac"), -1, kind => kind === "pdf"), false);
+    assert.equal(view.inlineSupports(entry("a.md", "text/markdown"), -1, none), true);
 });
 
 test("formatTime renders mm:ss and h:mm:ss", () => {

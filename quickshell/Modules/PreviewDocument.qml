@@ -55,6 +55,24 @@ Item {
         }
     }
 
+    function warningText(w) {
+        const count = w?.count ?? 0;
+        switch (w?.code) {
+        case "input_truncated":
+            return I18n.tr("Only the beginning of this document is shown", "preview warning when a document is too large to read whole");
+        case "blocks_capped":
+            return I18n.tr("Preview stops at the block limit", "preview warning when a document has more paragraphs, headings or tables than the preview shows");
+        case "remote_image_blocked":
+            return I18n.tr("Remote images blocked: %1", "preview warning, images on the web are not loaded to avoid network requests, %1 is how many").arg(count);
+        case "asset_escape_blocked":
+            return I18n.tr("Images outside the document folder skipped: %1", "preview warning, %1 is how many images point outside the folder of the document").arg(count);
+        case "unsafe_content_omitted":
+            return I18n.tr("Scripts and embedded content omitted: %1", "preview warning for html files, %1 is how many scripts, frames or embedded objects were left out").arg(count);
+        default:
+            return w?.message ?? "";
+        }
+    }
+
     function load() {
         const req = ++requestId;
         if (path === "") {
@@ -80,7 +98,10 @@ Item {
                 root.errorText = result.error;
                 root.blocks = [];
                 root.outline = [];
+                root.warnings = [];
+                root.sourceToggle = false;
                 root.blockPage = 0;
+                root.pendingLocalJump = -1;
                 return;
             }
             root.blockPage = 0;
@@ -320,7 +341,7 @@ Item {
                                 return "☑";
                             if (listRow.modelData.checked === false)
                                 return "☐";
-                            return listCol.blockData?.ordered ? `${listRow.index + 1}.` : "•";
+                            return listRow.modelData.ordered === true ? `${listRow.modelData.number ?? 0}.` : "•";
                         }
                         color: listRow.modelData.checked === true ? Theme.primary : Theme.surfaceVariantText
                         font.pixelSize: Theme.fontSizeMedium
@@ -440,9 +461,11 @@ Item {
             StyledText {
                 id: warnText
 
-                anchors.fill: parent
+                anchors.top: parent.top
+                anchors.left: parent.left
+                anchors.right: parent.right
                 anchors.margins: Theme.spacingS
-                text: root.warnings.map(w => w.message).join(" · ")
+                text: root.warnings.map(w => root.warningText(w)).filter(t => t !== "").join(" · ")
                 color: Theme.surfaceVariantText
                 font.pixelSize: Theme.fontSizeSmall
                 wrapMode: Text.Wrap
