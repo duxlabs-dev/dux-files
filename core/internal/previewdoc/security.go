@@ -13,6 +13,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"sort"
 	"strconv"
 	"strings"
 	"sync"
@@ -23,12 +24,15 @@ import (
 
 const (
 	assetMaxAge     = 24 * time.Hour
+	assetMaxBytes   = 128 << 20
 	assetPruneEvery = 10 * time.Minute
+	assetPruneAfter = 16 << 20
 )
 
 var (
 	assetPruneMu   sync.Mutex
 	assetLastPrune time.Time
+	assetWritten   int64
 )
 
 const (
@@ -396,23 +400,20 @@ func extractEmbeddedImage(docPath, innerName string, data []byte) (string, error
 		_ = os.Remove(tmp.Name())
 		return "", err
 	}
-	pruneAssetCache(dir)
+	pruneAssetCache(dir, len(data))
 	return outPath, nil
 }
 
 func assetCacheDir() (string, error) {
-	base := os.Getenv("XDG_RUNTIME_DIR")
-	if base == "" {
-		cache, err := os.UserCacheDir()
-		if err != nil {
-			return "", err
-		}
-		base = filepath.Join(cache, "dfiles")
-		if err := os.MkdirAll(base, 0o700); err != nil {
-			return "", err
-		}
+	cache, err := os.UserCacheDir()
+	if err != nil {
+		return "", err
 	}
-	dir := filepath.Join(base, "dfiles-preview-assets")
+	base := filepath.Join(cache, "dfiles")
+	if err := os.MkdirAll(base, 0o700); err != nil {
+		return "", err
+	}
+	dir := filepath.Join(base, "preview-assets")
 	if err := os.Mkdir(dir, 0o700); err != nil && !errors.Is(err, os.ErrExist) {
 		return "", err
 	}
@@ -432,24 +433,51 @@ func assetCacheDir() (string, error) {
 	return dir, nil
 }
 
-func pruneAssetCache(dir string) {
+func pruneAssetCache(dir string, written int) {
 	assetPruneMu.Lock()
 	defer assetPruneMu.Unlock()
-	if time.Since(assetLastPrune) < assetPruneEvery {
+	assetWritten += int64(written)
+	if time.Since(assetLastPrune) < assetPruneEvery && assetWritten < assetPruneAfter {
 		return
 	}
 	assetLastPrune = time.Now()
+	assetWritten = 0
+	pruneAssetDir(dir, assetLastPrune.Add(-assetMaxAge), assetMaxBytes)
+}
+
+func pruneAssetDir(dir string, cutoff time.Time, maxBytes int64) {
 	entries, err := os.ReadDir(dir)
 	if err != nil {
 		return
 	}
-	cutoff := time.Now().Add(-assetMaxAge)
+	type asset struct {
+		path string
+		mod  time.Time
+		size int64
+	}
+	kept := make([]asset, 0, len(entries))
 	for _, e := range entries {
 		info, err := e.Info()
-		if err != nil || info.ModTime().After(cutoff) {
+		if err != nil || !info.Mode().IsRegular() {
 			continue
 		}
-		_ = os.Remove(filepath.Join(dir, e.Name()))
+		p := filepath.Join(dir, e.Name())
+		if info.ModTime().Before(cutoff) {
+			_ = os.Remove(p)
+			continue
+		}
+		if strings.HasPrefix(e.Name(), ".tmp-") {
+			continue
+		}
+		kept = append(kept, asset{p, info.ModTime(), info.Size()})
+	}
+	sort.Slice(kept, func(i, j int) bool { return kept[i].mod.After(kept[j].mod) })
+	var total int64
+	for _, a := range kept {
+		total += a.size
+		if total > maxBytes {
+			_ = os.Remove(a.path)
+		}
 	}
 }
 

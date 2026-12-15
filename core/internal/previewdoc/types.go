@@ -62,7 +62,8 @@ type Block struct {
 	Page     int        `json:"page,omitempty"`
 }
 
-// SheetInfo describes a sheet in a workbook or delimited file.
+// SheetInfo describes a sheet in a workbook or delimited file. Name is empty
+// when the file has none.
 type SheetInfo struct {
 	Index   int    `json:"index"`
 	Name    string `json:"name"`
@@ -70,7 +71,8 @@ type SheetInfo struct {
 	Columns int    `json:"columns"`
 }
 
-// ColumnInfo describes a table column header and numeric hint.
+// ColumnInfo describes a table column header and numeric hint. Name is empty
+// when the file has none; the UI labels it by Index.
 type ColumnInfo struct {
 	Index   int    `json:"index"`
 	Name    string `json:"name"`
@@ -89,7 +91,8 @@ type TableData struct {
 	HasMore     bool         `json:"hasMore"`
 }
 
-// Slide holds the blocks and speaker notes for a single slide.
+// Slide holds the blocks and speaker notes for a single slide. Title is empty
+// when the slide has none.
 type Slide struct {
 	Index  int     `json:"index"`
 	Title  string  `json:"title"`
