@@ -44,6 +44,18 @@ Singleton {
         }
     }
 
+    function operationError(code, fallback) {
+        if (code === "ETIMEDOUT")
+            return I18n.tr("The location stopped responding", "file operation error when a network location stops answering");
+        return FileFormat.operationError(code, fallback);
+    }
+
+    function mountAction(mount) {
+        if (!mount.mounted)
+            return I18n.tr("Mount", "device action");
+        return mount.kernel ? I18n.tr("Unmount", "device action") : I18n.tr("Disconnect", "network mount action");
+    }
+
     function matching(count, text) {
         return I18n.tr("%1 matching “%2”", "filter bar above a folder listing, count then the typed text").arg(FileFormat.count(count)).arg(text);
     }
@@ -93,6 +105,32 @@ Singleton {
             return true;
         }
         return false;
+    }
+
+    function browsable(mime) {
+        switch (mime) {
+        case "application/zip":
+        case "application/x-tar":
+        case "application/x-compressed-tar":
+        case "application/x-bzip-compressed-tar":
+        case "application/x-bzip2-compressed-tar":
+        case "application/x-xz-compressed-tar":
+        case "application/x-zstd-compressed-tar":
+        case "application/x-lzma-compressed-tar":
+        case "application/x-lzip-compressed-tar":
+        case "application/x-7z-compressed":
+        case "application/vnd.rar":
+        case "application/x-rar":
+        case "application/x-cpio":
+            return true;
+        }
+        return false;
+    }
+
+    function archiveAction(entry, archiveOpen) {
+        if (entry.isDir || archiveOpen === "app" || !extractable(entry.mime))
+            return "";
+        return archiveOpen === "browse" && browsable(entry.mime) ? "browse" : "extract";
     }
 
     function isRunnable(mime, executable) {

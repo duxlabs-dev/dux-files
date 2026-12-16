@@ -4,6 +4,7 @@ import (
 	"context"
 	"strconv"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/duxlabs-dev/dux-go/files"
@@ -42,6 +43,7 @@ const (
 	KindDuplicate      Kind = "duplicate"
 	KindNewFolderWith  Kind = "newFolderWith"
 	KindPasteImage     Kind = "pasteImage"
+	KindUnlockArchive  Kind = "unlockArchive"
 )
 
 type replay string
@@ -155,6 +157,9 @@ type spec struct {
 	template  string
 	format    string
 	password  string
+	entries   []string
+	layout    string
+	toCache   bool
 	mode      uint32
 	uid       int
 	gid       int
@@ -182,6 +187,8 @@ func (s spec) replayable() bool {
 	case s.kind == KindPasteImage:
 		return false
 	case s.kind == KindCompress && s.password != "":
+		return false
+	case s.toCache:
 		return false
 	}
 	return true
@@ -217,6 +224,10 @@ type job struct {
 	redoable  bool
 	lastTick  time.Time
 	rate      rateMeter
+	stalledAt string
+	temps     map[string]FS
+
+	network atomic.Bool
 }
 
 func (j *job) view() View {
@@ -269,6 +280,18 @@ func (j *job) movedLocked() []Moved {
 		moved = append(moved, Moved{From: p.dst, To: p.src})
 	}
 	return moved
+}
+
+func (j *job) unscope(scope string) {
+	j.mu.Lock()
+	if scope == "" || j.terminal || j.spec.scope != scope {
+		j.mu.Unlock()
+		return
+	}
+	j.spec.scope = ""
+	view := j.viewLocked()
+	j.mu.Unlock()
+	j.mgr.publishJob(view)
 }
 
 func (j *job) setState(state State) {

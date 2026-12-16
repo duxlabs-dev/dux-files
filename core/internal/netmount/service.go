@@ -1,6 +1,7 @@
 package netmount
 
 import (
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -32,10 +33,15 @@ type Service struct {
 	stop      chan struct{}
 	stopped   sync.Once
 
+	readTables func() (mountinfo, fstab string)
+	viewer     viewer
+	tableWatch *tableWatch
+
 	mu         sync.RWMutex
 	conn       *dbus.Conn
 	mountables []Mountable
 	mounts     []Mount
+	kernel     []Mount
 	available  bool
 	reason     string
 	ops        map[dbus.ObjectPath]*mountOp
@@ -63,6 +69,8 @@ func NewService(bus Publisher, configDir string) *Service {
 }
 
 func (s *Service) Start() error {
+	s.startKernel()
+
 	conn, err := dbus.ConnectSessionBus(dbus.WithIncomingInterceptor(s.intercept))
 	if err != nil {
 		s.unavailable("the session bus is unavailable")
@@ -102,7 +110,56 @@ func (s *Service) watch(conn *dbus.Conn) {
 }
 
 func (s *Service) Close() {
-	s.stopped.Do(func() { close(s.stop) })
+	s.stopped.Do(func() {
+		close(s.stop)
+		if s.tableWatch != nil {
+			s.tableWatch.Stop()
+		}
+	})
+}
+
+func (s *Service) startKernel() {
+	s.viewer = currentViewer()
+	s.readTables = readHostTables
+	s.refreshKernel()
+
+	watch, err := watchMountTable()
+	if err != nil {
+		log.Debugf("network: mount table watch unavailable: %v", err)
+		return
+	}
+	s.tableWatch = watch
+	go s.followMountTable(watch)
+}
+
+func (s *Service) followMountTable(watch *tableWatch) {
+	defer watch.release()
+	for watch.waitForChange() {
+		time.Sleep(coalesceDelay)
+		s.syncKernel()
+	}
+}
+
+func (s *Service) refreshKernel() bool {
+	if s.readTables == nil {
+		return false
+	}
+	mountinfo, fstab := s.readTables()
+	next := kernelMounts(parseMountinfo(mountinfo), parseFstab(fstab), s.viewer)
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if slices.Equal(s.kernel, next) {
+		return false
+	}
+	s.kernel = next
+	return true
+}
+
+func (s *Service) syncKernel() {
+	if s.refreshKernel() {
+		s.publishMounts()
+	}
 }
 
 func (s *Service) loop(conn *dbus.Conn, signals chan *dbus.Signal) {
@@ -191,7 +248,7 @@ func (s *Service) reload(conn *dbus.Conn) {
 func (s *Service) Snapshot() Snapshot {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	return Snapshot{Kind: "mounts", Available: s.available, Reason: s.reason, Schemes: availableSchemes(s.mountables), Mounts: s.mounts}
+	return Snapshot{Kind: "mounts", Available: s.available, Reason: s.reason, Schemes: availableSchemes(s.mountables), Mounts: slices.Concat(s.mounts, s.kernel)}
 }
 
 type Connected struct {
@@ -285,15 +342,49 @@ func (s *Service) remember(server Server) {
 	}
 }
 
+func (s *Service) Mount(id string) (Mount, error) {
+	mount, found := s.find(id)
+	switch {
+	case !found:
+		return Mount{}, wire.Fail(files.CodeNotFound, "unknown mount: %s", id)
+	case mount.Mounted:
+		return mount, nil
+	}
+	if err := mountKernel(mount); err != nil {
+		return Mount{}, err
+	}
+
+	s.syncKernel()
+	current, _ := s.find(mount.ID)
+	if !current.Mounted {
+		return Mount{}, wire.Fail(files.CodeIO, "%s did not mount", mount.Path)
+	}
+	return current, nil
+}
+
+func (s *Service) unmountKernel(mount Mount) error {
+	if !mount.Mounted {
+		return nil
+	}
+	if err := runMountCommand("umount", mount.Path); err != nil {
+		return err
+	}
+	s.syncKernel()
+	return nil
+}
+
 func (s *Service) Disconnect(id string) error {
+	mount, found := s.find(id)
+	switch {
+	case !found:
+		return wire.Fail(files.CodeNotFound, "unknown mount: %s", id)
+	case mount.Kernel:
+		return s.unmountKernel(mount)
+	}
+
 	conn := s.connection()
 	if conn == nil {
 		return wire.Fail(files.CodeNotSupported, "gvfs is not running")
-	}
-
-	mount, found := s.find(id)
-	if !found {
-		return wire.Fail(files.CodeNotFound, "unknown mount: %s", id)
 	}
 
 	op := s.newOp(mount.URI)
@@ -339,7 +430,7 @@ func (s *Service) Forget(uri string) {
 func (s *Service) find(id string) (Mount, bool) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	for _, mount := range s.mounts {
+	for _, mount := range slices.Concat(s.mounts, s.kernel) {
 		if mount.ID == id || mount.URI == id || mount.Path == id {
 			return mount, true
 		}

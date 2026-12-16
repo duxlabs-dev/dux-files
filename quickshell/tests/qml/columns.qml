@@ -66,7 +66,7 @@ ShellRoot {
                     "mime": "image/png",
                     "extension": "png"
                 })],
-            "/home/me/docs/sub": []
+            "/home/me/docs/sub": [entry("/home/me/docs/sub", "draft.txt")]
         })
 
     readonly property QtObject fakeService: QtObject {
@@ -180,6 +180,15 @@ ShellRoot {
         browser.selection.select("/home/me/docs/sub");
         check("a selected folder opens a lookahead column", columns().lookaheadPath, "/home/me/docs/sub");
 
+        browser.dragEnabled = true;
+        const drags = [];
+        browser.dragRequested.connect((paths, entry) => drags.push([paths, entry.name]));
+        const lookahead = columns().columnFor("/home/me/docs/sub", 2);
+        check("the lookahead column allows dragging", lookahead.list.dragEnabled, true);
+        lookahead.list.itemDragStarted(0);
+        check("dragging in the lookahead drags that item and leaves the active column alone", [drags, browser.path, browser.selection.paths], [[[["/home/me/docs/sub/draft.txt"], "draft.txt"]], "/home/me/docs", ["/home/me/docs/sub"]]);
+        browser.dragEnabled = false;
+
         browser.selection.select("/home/me/docs/readme.txt");
         check("a selected file closes the lookahead", columns().lookaheadPath, "");
         check("the preview pane is at least its minimum and grows into the free width", [columns().trailingWidth >= FileBrowserMetrics.previewPaneWidth, columns().trailingWidth <= 1200], [true, true]);
@@ -191,7 +200,7 @@ ShellRoot {
         check("entering the cursor folder makes it the active column", browser.path, "/home/me/docs/sub");
         check("the chain grows by one", columns().ancestors, ["/home/me", "/home/me/docs"]);
         check("the folder on screen is not listed again", fixture.watches - listedBefore, 0);
-        check("the active column keeps the lookahead's rows", browser.body.directory.count, 0);
+        check("the active column keeps the lookahead's rows", browser.body.directory.count, 1);
 
         browser.body.leaveColumn();
         check("leaving goes to the parent", browser.path, "/home/me/docs");
@@ -228,6 +237,17 @@ ShellRoot {
         };
         browser.body.handleKey(stray);
         check("a key handed to the body moves the cursor", [stray.accepted, browser.selection.cursorPath], [true, "/home/me/docs/sub"]);
+
+        const type = letter => browser.body.handleKey({
+                "key": 0,
+                "modifiers": Qt.NoModifier,
+                "text": letter,
+                "accepted": false
+            });
+        type("r");
+        check("a typed letter jumps to the name starting with it", browser.selection.cursorPath, "/home/me/docs/readme.txt");
+        type("l");
+        check("a prefix no name starts with leaves the cursor where it was", browser.selection.cursorPath, "/home/me/docs/readme.txt");
 
         browser.navigate("/");
         check("the root chain is empty at /", columns().ancestors, []);

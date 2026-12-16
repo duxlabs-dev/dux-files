@@ -60,16 +60,18 @@ github.com/clipperhouse/uax29/v2/graphemes
 ## explicit; go 1.18
 github.com/cyphar/filepath-securejoin
 github.com/cyphar/filepath-securejoin/internal/consts
-# github.com/duxlabs-dev/dux-go v1.6.3-0.20261107145002-3c9896096bc7
+# github.com/duxlabs-dev/dux-go v1.6.3-0.20261216025238-4c34faf8f642
 ## explicit; go 1.27
 github.com/duxlabs-dev/dux-go/dbusutil
+github.com/duxlabs-dev/dux-go/elevate
+github.com/duxlabs-dev/dux-go/elevate/helper
 github.com/duxlabs-dev/dux-go/files
 github.com/duxlabs-dev/dux-go/ipc
 github.com/duxlabs-dev/dux-go/ipc/params
 github.com/duxlabs-dev/dux-go/log
 github.com/duxlabs-dev/dux-go/paths
 github.com/duxlabs-dev/dux-go/portal
-github.com/duxlabs-dev/dux-go/qtbase
+github.com/duxlabs-dev/dux-go/qtruntime
 github.com/duxlabs-dev/dux-go/shellapp
 github.com/duxlabs-dev/dux-go/shellapp/shellfs
 github.com/duxlabs-dev/dux-go/syncmap

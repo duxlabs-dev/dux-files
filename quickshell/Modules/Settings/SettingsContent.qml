@@ -18,6 +18,11 @@ Item {
     property var matchCounts: []
 
     readonly property bool searching: searchQuery.trim() !== ""
+    readonly property Item scroller: {
+        if (searching)
+            return resultsPage;
+        return pages.count > currentIndex ? pages.itemAt(currentIndex).item : null;
+    }
     readonly property date sampleTime: new Date()
     readonly property var pageComponents: [generalPage, appearancePage, behaviourPage, devicesPage, aboutPage]
     readonly property var pageLabels: [I18n.tr("General", "settings sidebar tab label"), I18n.tr("Appearance", "settings sidebar tab label"), I18n.tr("Behaviour", "settings sidebar tab label"), I18n.tr("Devices", "sidebar section listing drives and volumes"), I18n.tr("About", "settings sidebar tab label")]
@@ -137,6 +142,11 @@ Item {
     readonly property var listSizeOptions: FileBrowserMetrics.listIconSizes.map((size, index) => ({
                 label: I18n.tr("%1 px", "icon size option").arg(size),
                 value: index
+            }))
+
+    readonly property var motionDurationOptions: [I18n.tr("Off", "animation duration option"), I18n.tr("Shorter", "animation duration option"), I18n.tr("Short", "animation duration option"), I18n.tr("Medium", "animation duration option"), I18n.tr("Long", "animation duration option"), I18n.tr("Longer", "animation duration option")].map((label, index) => ({
+                label: label,
+                value: index - 1
             }))
 
     readonly property var sortOptions: [
@@ -423,7 +433,7 @@ Item {
         if (!page)
             return;
         page.revealRow(row);
-        row.flash();
+        flashTimer.flash(row);
     }
 
     onSearchQueryChanged: rebuild.restart()
@@ -436,6 +446,28 @@ Item {
 
         interval: 0
         onTriggered: root.rebuildResults()
+    }
+
+    Timer {
+        id: flashTimer
+
+        property Item row: null
+
+        function flash(next) {
+            clear();
+            row = next;
+            row.highlighted = true;
+            restart();
+        }
+
+        function clear() {
+            if (row)
+                row.highlighted = false;
+            row = null;
+        }
+
+        interval: SettingsMetrics.flashHold
+        onTriggered: clear()
     }
 
     Timer {
@@ -495,6 +527,23 @@ Item {
         onDoubleClicked: root.windowDragControls.tryToggleMaximize()
     }
 
+    // The page scrolls away behind its header
+    Loader {
+        anchors.left: pagesHost.left
+        anchors.right: pagesHost.right
+        height: pageHeader.height
+        active: root.scroller?.isSettingsPage ?? false
+        sourceComponent: DEdgeFade {
+            target: root.scroller
+
+            Binding {
+                target: root.scroller
+                property: "fadeEdges"
+                value: false
+            }
+        }
+    }
+
     Item {
         id: pageHeader
 
@@ -552,8 +601,11 @@ Item {
         anchors.fill: pagesHost
         visible: root.searching
         color: "transparent"
+        clip: true
 
         SettingsPage {
+            id: resultsPage
+
             StyledText {
                 visible: root.results.length === 0
                 width: parent.width
@@ -740,11 +792,26 @@ Item {
                     onToggled: checked => SettingsData.openLocationIn = checked ? "tab" : "current"
                 }
 
-                SettingsToggleRow {
-                    text: I18n.tr("Extract archives on open", "setting label for opening archives")
-                    keywords: I18n.tr("zip tar unpack compressed", "settings search keywords, space separated, add synonyms in your language")
-                    description: I18n.tr("Unpacks into a folder beside it.", "setting description for opening archives")
-                    settingKey: "extractOnOpen"
+                OptionDropdownRow {
+                    text: I18n.tr("Opening an archive", "setting label for what happens when an archive is opened")
+                    keywords: I18n.tr("zip tar unpack compressed extract browse", "settings search keywords, space separated, add synonyms in your language")
+                    description: I18n.tr("Browsing shows the contents like a folder without unpacking.", "setting description for opening archives")
+                    optionList: [
+                        {
+                            "value": "browse",
+                            "label": I18n.tr("Browse it", "archive open setting option showing the archive contents like a folder")
+                        },
+                        {
+                            "value": "extract",
+                            "label": I18n.tr("Extract beside it", "archive open setting option unpacking the archive next to itself")
+                        },
+                        {
+                            "value": "app",
+                            "label": I18n.tr("Open in its application", "archive open setting option handing the archive to the default application")
+                        }
+                    ]
+                    current: SettingsData.archiveOpen
+                    onPicked: value => SettingsData.archiveOpen = value
                 }
 
                 OptionDropdownRow {
@@ -1269,19 +1336,17 @@ Item {
             SettingsCard {
                 title: I18n.tr("Motion", "appearance settings section label")
 
-                SettingsSliderRow {
-                    text: I18n.tr("Duration", "animation duration slider label")
+                OptionDropdownRow {
+                    text: I18n.tr("Duration", "animation duration setting label")
                     keywords: I18n.tr("animation speed motion", "settings search keywords, space separated, add synonyms in your language")
-                    minimumLabel: I18n.tr("Off", "animation duration slider label at zero")
-                    minimum: 0
-                    maximum: 1000
-                    unit: "ms"
-                    value: SettingsData.animationDuration
-                    settingKey: "animationDuration"
-                    onSliderValueChanged: newValue => SettingsData.animationDuration = newValue
+                    settingKey: "motionDuration"
+                    optionList: root.motionDurationOptions
+                    current: SettingsData.motionDuration
+                    onPicked: value => SettingsData.motionDuration = value
                 }
 
                 SettingsButtonGroupRow {
+                    visible: !Theme.motionOff
                     text: I18n.tr("Spring", "spring bounce setting label")
                     keywords: I18n.tr("bounce animation motion", "settings search keywords, space separated, add synonyms in your language")
                     model: [I18n.tr("Smooth", "spring bounce option"), I18n.tr("Balanced", "spring bounce option"), I18n.tr("Playful", "spring bounce option")]
@@ -1293,12 +1358,14 @@ Item {
                 }
 
                 SettingsToggleRow {
+                    visible: !Theme.motionOff
                     text: I18n.tr("Ripple effects", "ripple effects toggle label")
                     keywords: I18n.tr("animation click feedback", "settings search keywords, space separated, add synonyms in your language")
                     settingKey: "enableRippleEffects"
                 }
 
                 SettingsToggleRow {
+                    visible: !Theme.motionOff
                     text: I18n.tr("Reduce motion", "reduce motion toggle label")
                     keywords: I18n.tr("accessibility animation disable", "settings search keywords, space separated, add synonyms in your language")
                     settingKey: "reduceMotion"
@@ -1486,6 +1553,14 @@ Item {
                     keywords: I18n.tr("gvfs smb sftp remote servers sidebar hide", "settings search keywords, space separated, add synonyms in your language")
                     description: I18n.tr("Mounted network locations and Connect to Server.", "network setting description")
                     settingKey: "showNetworkSection"
+                }
+
+                SettingsToggleRow {
+                    text: I18n.tr("Show unmounted network mounts", "network setting label")
+                    keywords: I18n.tr("fstab cifs nfs sshfs automount sidebar hide", "settings search keywords, space separated, add synonyms in your language")
+                    description: I18n.tr("Network entries in %1 that are not mounted.", "network setting description, %1 is a file path").arg("/etc/fstab")
+                    enabled: SettingsData.showNetworkSection
+                    settingKey: "showUnmountedNetworkMounts"
                 }
             }
 

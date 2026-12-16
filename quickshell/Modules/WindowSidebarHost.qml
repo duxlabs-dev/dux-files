@@ -85,12 +85,17 @@ Item {
         onTabRequested: path => host.mainWindow.tabManager.newTab(path, true)
         onUnlockRequested: device => host.mainWindow.dialogs.askUnlock(device)
         onConnectRequested: host.mainWindow.dialogs.askServer()
+        onMountMenuRequested: (mount, pointX, pointY) => host.mainWindow.menus.presentMountMenu(mount, sidebar, pointX, pointY)
         onBookmarkMenuRequested: (path, pointX, pointY) => host.mainWindow.menus.presentPlaceMenu("bookmark", path, sidebar, pointX, pointY)
         onTrashMenuRequested: (pointX, pointY) => host.mainWindow.menus.presentPlaceMenu("trash", TrashService.filesPath, sidebar, pointX, pointY)
         onRecentMenuRequested: (pointX, pointY) => host.mainWindow.menus.presentPlaceMenu("recent", RecentService.path, sidebar, pointX, pointY)
         onBookmarkRenameRequested: path => host.mainWindow.dialogs.renameBookmark(path)
         onLeaveRequested: host.leave()
-        onDropRequested: (path, drop) => host.mainWindow.drag.applyDrop(DragService.pathsFrom(drop), path, DragService.overrideFor(drop.proposedAction))
+        onDropRequested: (path, drop) => {
+            if (DragService.extractArkDrop(drop, path))
+                return;
+            host.mainWindow.drag.applyDrop(DragService.pathsFrom(drop), path, DragService.overrideFor(drop.proposedAction));
+        }
     }
 
     Item {
@@ -114,9 +119,9 @@ Item {
         Behavior on width {
             enabled: Theme.animationsEnabled
             NumberAnimation {
-                duration: Theme.expressiveDurations.expressiveFastSpatial
+                duration: Theme.expressiveDurations.expressiveSlowEffects
                 easing.type: Easing.BezierSpline
-                easing.bezierCurve: Theme.expressiveCurves.standard
+                easing.bezierCurve: Theme.expressiveCurves.expressiveSlowEffects
             }
         }
 
@@ -151,8 +156,9 @@ Item {
         Behavior on opacity {
             enabled: Theme.animationsEnabled
             NumberAnimation {
-                duration: Theme.shortDuration
-                easing.type: Theme.standardEasing
+                duration: Theme.expressiveDurations.expressiveFastEffects
+                easing.type: Easing.BezierSpline
+                easing.bezierCurve: Theme.expressiveCurves.expressiveFastEffects
             }
         }
 

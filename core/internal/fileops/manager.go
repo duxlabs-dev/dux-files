@@ -1,11 +1,15 @@
 package fileops
 
 import (
+	"cmp"
 	"context"
 	"errors"
+	"slices"
 	"strconv"
 	"sync"
 	"time"
+
+	"github.com/duxlabs-dev/dux-go/log"
 )
 
 const (
@@ -14,6 +18,8 @@ const (
 	undoCap       = 50
 	tickInterval  = 500 * time.Millisecond
 )
+
+var cancelGrace = 3 * time.Second
 
 type Publisher interface {
 	Publish(topic string, data any)
@@ -84,6 +90,9 @@ type Manager struct {
 	redo      map[string][]spec
 	epoch     map[string]uint64
 	portalKey string
+
+	archives    *archiveCache
+	memberCache string
 }
 
 func NewManager(bus Publisher, stater Stater) *Manager {
@@ -95,15 +104,25 @@ func NewManager(bus Publisher, stater Stater) *Manager {
 		undo:   map[string][]undoEntry{},
 		redo:   map[string][]spec{},
 		epoch:  map[string]uint64{},
+
+		archives: newArchiveCache(),
 	}
 }
 
 func (m *Manager) Forget(scope string) {
 	m.mu.Lock()
-	defer m.mu.Unlock()
 	delete(m.undo, scope)
 	delete(m.redo, scope)
 	delete(m.epoch, scope)
+	unfinished := make([]*job, 0, len(m.order))
+	for _, id := range m.order {
+		unfinished = append(unfinished, m.active[id])
+	}
+	m.mu.Unlock()
+
+	for _, j := range unfinished {
+		j.unscope(scope)
+	}
 }
 
 func (m *Manager) SetElevator(e Elevator) {
@@ -196,12 +215,31 @@ func (m *Manager) run(j *job) {
 	defer func() { <-m.slots }()
 
 	j.setState(StateRunning)
-	j.finish(execute(j))
+	result := make(chan error, 1)
+	go func() { result <- execute(j) }()
+	j.finish(j.await(result))
+}
+
+func (j *job) await(result <-chan error) error {
+	select {
+	case err := <-result:
+		return err
+	case <-j.ctx.Done():
+	}
+
+	select {
+	case err := <-result:
+		return cmp.Or(j.stallError(), err)
+	case <-time.After(cancelGrace):
+		log.Warnf("fileops %s: still blocked in a system call, finishing without it", j.id)
+		go j.discardTemps()
+		return j.stallError()
+	}
 }
 
 func (j *job) finish(err error) {
 	j.mu.Lock()
-	j.cancelled = j.cancelled || j.ctx.Err() != nil
+	j.cancelled = j.cancelled || (j.ctx.Err() != nil && j.stalledAt == "")
 	j.terminal = true
 	j.endedMs = time.Now().UnixMilli()
 	j.conflict = nil
@@ -234,6 +272,16 @@ func (j *job) finish(err error) {
 	j.mu.Unlock()
 	j.mgr.retire(view)
 	j.mgr.publishJob(view)
+	logFinished(view)
+}
+
+func logFinished(view View) {
+	took := time.Duration(view.EndedMs-view.StartedMs) * time.Millisecond
+	if view.StartedMs == 0 {
+		took = 0
+	}
+	log.Debugf("fileops %s: %s %s in %s, %d/%d files, %d bytes, %d skipped, %d warnings",
+		view.ID, view.Kind, view.State, took, view.Progress.FilesDone, view.Progress.FilesTotal, view.Progress.BytesDone, view.Skipped, view.Warnings)
 }
 
 func (j *job) outcome() (*undoEntry, *spec) {
@@ -392,13 +440,17 @@ func (m *Manager) Respond(jobID string, answer Answer) error {
 	}
 
 	j.mu.Lock()
-	claimed := j.pendingID != "" && j.pendingID == answer.ID
-	if claimed {
+	waiting := j.pendingID != "" && j.pendingID == answer.ID
+	offered := waiting && slices.Contains(j.offeredLocked(), answer.Action)
+	if offered {
 		j.pendingID = ""
 	}
 	j.mu.Unlock()
-	if !claimed {
+	switch {
+	case !waiting:
 		return errors.New("job is not waiting for that answer: " + jobID)
+	case !offered:
+		return errors.New("action is not offered for that answer: " + string(answer.Action))
 	}
 
 	select {
@@ -460,6 +512,18 @@ func (j *job) ask(payload event, state State) Answer {
 	}
 }
 
+func (j *job) offeredLocked() []Action {
+	switch {
+	case j.conflict != nil:
+		return j.conflict.Actions
+	case j.failure != nil:
+		return j.failure.Actions
+	case j.password != nil:
+		return j.password.Actions
+	}
+	return nil
+}
+
 func (e event) answerID() string {
 	switch {
 	case e.Conflict != nil:
@@ -475,7 +539,7 @@ func (e event) answerID() string {
 func (j *job) tick(force bool) {
 	j.mu.Lock()
 	now := time.Now()
-	if !force && now.Sub(j.lastTick) < tickInterval {
+	if j.terminal || (!force && now.Sub(j.lastTick) < tickInterval) {
 		j.mu.Unlock()
 		return
 	}

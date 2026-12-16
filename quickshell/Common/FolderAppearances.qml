@@ -16,6 +16,7 @@ Singleton {
 
     property var entries: ({})
     property var _catalog: ({})
+    property int _catalogRevision: 0
 
     signal changed(string key)
 
@@ -60,11 +61,15 @@ Singleton {
     }
 
     function refreshCatalog() {
-        if (_catalog.badges)
+        const revision = Paths.iconThemeRevision;
+        if (_catalog.badges && _catalogRevision === revision)
             return;
-        DuxFilesService.call("files.iconCatalog", null, result => {
+        DuxFilesService.call("files.iconCatalog", {
+            "theme": Quickshell.iconTheme
+        }, result => {
             if (result.error)
                 return;
+            _catalogRevision = revision;
             _catalog = result;
         });
     }

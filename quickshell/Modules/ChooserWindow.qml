@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
+import "../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: window
@@ -91,10 +92,11 @@ FloatingWindow {
     readonly property bool textEditing: surface.focusItem instanceof TextInput || surface.focusItem instanceof TextEdit
     readonly property bool dialogOpen: overwriteDialog.visible || connectDialog.visible || unlockDialog.visible || conflictDialog.visible || errorDialog.visible || credentialDialog.visible || paneActions.trashDialogOpen
 
+    appId: "dev.duxlabs.files.chooser"
     title: (request?.title ?? "") !== "" ? request.title : defaultTitle
-    implicitWidth: Math.min(FileBrowserMetrics.pickerWidth, (screen?.width ?? FileBrowserMetrics.pickerWidth) * FileBrowserMetrics.pickerScreenFraction)
-    implicitHeight: Math.min(FileBrowserMetrics.pickerHeight, (screen?.height ?? FileBrowserMetrics.pickerHeight) * FileBrowserMetrics.pickerScreenFraction)
-    minimumSize: Qt.size(FileBrowserMetrics.pickerMinWidth, FileBrowserMetrics.pickerMinHeight)
+    implicitWidth: WindowFit.width(window, FileBrowserMetrics.pickerWidth)
+    implicitHeight: WindowFit.height(window, FileBrowserMetrics.pickerHeight)
+    minimumSize: WindowFit.minimumSize(window, FileBrowserMetrics.pickerMinWidth, FileBrowserMetrics.pickerMinHeight)
     color: Theme.windowSurface
     surfaceFormat.opaque: false
     visible: request !== null
@@ -107,11 +109,7 @@ FloatingWindow {
         blurWidth: window.width
         blurHeight: window.height
     }
-    Component.onCompleted: {
-        if ("appId" in window)
-            window.appId = "dev.duxlabs.files.chooser";
-        start();
-    }
+    Component.onCompleted: start()
     Component.onDestruction: FileOpsService.forget(opScope)
 
     function start() {
@@ -374,6 +372,13 @@ FloatingWindow {
         return true;
     }
 
+    function editorContains(position) {
+        const inTopbar = topbar.mapFromItem(surface, position.x, position.y);
+        if (topbar.searchFocused && topbar.searchContains(inTopbar.x, inTopbar.y))
+            return true;
+        return pane.editingPath && topbar.pathContains(inTopbar.x, inTopbar.y);
+    }
+
     function dismissEditors(position) {
         const inPane = pane.mapFromItem(surface, position.x, position.y);
         pane.dismissPathEditor(inPane.x, inPane.y);
@@ -456,9 +461,9 @@ FloatingWindow {
             Behavior on width {
                 enabled: Theme.animationsEnabled
                 NumberAnimation {
-                    duration: Theme.expressiveDurations.expressiveFastSpatial
+                    duration: Theme.expressiveDurations.expressiveSlowEffects
                     easing.type: Easing.BezierSpline
-                    easing.bezierCurve: Theme.expressiveCurves.standard
+                    easing.bezierCurve: Theme.expressiveCurves.expressiveSlowEffects
                 }
             }
 
@@ -517,6 +522,7 @@ FloatingWindow {
                 showViewControls: false
                 flatNavigation: true
                 hostsPath: true
+                pathEditing: pane.editingPath
                 placeTitle: pane.placeTitle
                 selectionCount: pane.editingPath ? 0 : pane.selection.count
                 selectionBytes: pane.body.selectedBytes()
@@ -525,6 +531,7 @@ FloatingWindow {
                 compact: window.compact
                 backEnabled: pane.canGoBack
                 forwardEnabled: pane.canGoForward
+                upEnabled: pane.canGoUp
                 sortKey: pane.effectiveSortKey
                 sortDescending: pane.effectiveSortDescending
                 resultsActive: pane.resultsActive
@@ -553,6 +560,7 @@ FloatingWindow {
                 onHiddenToggled: window.setShowHidden(!window.showHidden)
                 onBackRequested: pane.back()
                 onForwardRequested: pane.forward()
+                onUpRequested: pane.up()
                 onNewFolderRequested: menus.runAction("newFolder")
                 onNewDocumentRequested: (parentMenu, row) => menus.showNewDocumentSubmenu(parentMenu, row)
             }
@@ -586,6 +594,7 @@ FloatingWindow {
                     typeAhead: true
                     dragEnabled: false
                     dropEnabled: false
+                    archiveBanner: false
                     onActivateRequested: entry => window.activate(entry)
                     onOpenRequested: entries => window.openEntries(entries)
                     onItemMenuRequested: (index, pointX, pointY, modifiers) => menus.showItemMenu(pointX, pointY)
@@ -811,12 +820,26 @@ FloatingWindow {
         }
 
         Item {
+            readonly property bool editorActive: pane.editingPath || topbar.searchFocused
+
             anchors.fill: parent
             z: 1
 
+            HoverHandler {
+                id: hoverTracker
+
+                enabled: parent.editorActive
+            }
+
+            HoverHandler {
+                enabled: parent.editorActive && !window.editorContains(hoverTracker.point.position)
+                blocking: true
+                cursorShape: Qt.ArrowCursor
+            }
+
             TapHandler {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-                enabled: pane.editingPath || topbar.searchFocused
+                enabled: parent.editorActive
                 onPressedChanged: {
                     if (pressed)
                         window.dismissEditors(point.position);
@@ -911,7 +934,10 @@ FloatingWindow {
         }
 
         Toast {
-            anchors.fill: parent
+            x: content.x + listSegment.x
+            y: content.y + listSegment.y
+            width: listSegment.width
+            height: listSegment.height
             shown: surface.Window.active
         }
     }

@@ -41,6 +41,8 @@ func (r *runner) compress() error {
 	}); err != nil {
 		return skipToNil(err)
 	}
+	r.job.holdTemp(tmp, local)
+	defer r.job.dropTemp(tmp)
 	discard := func() {
 		_ = out.Close()
 		_ = os.Remove(tmp)
@@ -171,16 +173,18 @@ func (r *runner) pack(w archiveWriter, src string) error {
 }
 
 func (r *runner) stream(path string, in io.Reader, out io.Writer) error {
-	buf := make([]byte, copyChunk)
+	chunk := borrowChunk()
+	defer chunks.Put(chunk)
+	buf := *chunk
 	for {
 		if r.job.closed() {
 			return context.Canceled
 		}
-		n, readErr := in.Read(buf)
+		n, readErr, writeErr := r.relay(path, in, out, buf)
+		if writeErr != nil {
+			return writeErr
+		}
 		if n > 0 {
-			if _, err := out.Write(buf[:n]); err != nil {
-				return err
-			}
 			r.advance(path, 0, int64(n))
 		}
 		if readErr == io.EOF {
@@ -190,6 +194,16 @@ func (r *runner) stream(path string, in io.Reader, out io.Writer) error {
 			return readErr
 		}
 	}
+}
+
+func (r *runner) relay(path string, in io.Reader, out io.Writer, buf []byte) (n int, readErr, writeErr error) {
+	defer r.job.deadline(path)()
+	n, readErr = in.Read(buf)
+	if n == 0 {
+		return 0, readErr, nil
+	}
+	_, writeErr = out.Write(buf[:n])
+	return n, readErr, writeErr
 }
 
 type zipWriter struct {

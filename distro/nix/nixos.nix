@@ -10,6 +10,8 @@ in
 {
   imports = [ (import ./options.nix args) ];
 
+  disabledModules = [ "programs/dux-files.nix" ];
+
   config = lib.mkIf cfg.enable {
     environment.systemPackages = [ cfg.package ];
     environment.pathsToLink = [ "/share/polkit-1" ];

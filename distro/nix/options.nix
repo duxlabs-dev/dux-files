@@ -14,7 +14,11 @@ in
       "dux-files"
       "quickshell"
       "package"
-    ] "The Quickshell runtime is embedded in dfiles as dux-qt-base; set programs.dux-files.duxQtBase.package instead.")
+    ] "The Quickshell runtime is embedded in dfiles as dux-qt-runtime; set programs.dux-files.duxQtRuntime.package instead.")
+    (lib.mkRenamedOptionModule
+      [ "programs" "dux-files" "duxQtBase" "package" ]
+      [ "programs" "dux-files" "duxQtRuntime" "package" ]
+    )
   ];
 
   options.programs.dux-files = {
@@ -22,14 +26,14 @@ in
 
     package = lib.mkOption {
       type = types.package;
-      default = dfilesPkgs.dux-files.override { duxQtBase = config.programs.dux-files.duxQtBase.package; };
-      defaultText = lib.literalExpression "dfilesPkgs.dux-files.override { duxQtBase = config.programs.dux-files.duxQtBase.package; }";
-      description = "The Dux Files package to use (defaults to be built from source against duxQtBase.package)";
+      default = dfilesPkgs.dux-files.override { duxQtRuntime = config.programs.dux-files.duxQtRuntime.package; };
+      defaultText = lib.literalExpression "dfilesPkgs.dux-files.override { duxQtRuntime = config.programs.dux-files.duxQtRuntime.package; }";
+      description = "The Dux Files package to use (defaults to be built from source against duxQtRuntime.package)";
     };
 
-    duxQtBase = {
-      package = lib.mkPackageOption dfilesPkgs "dux-qt-base" {
-        extraDescription = "The Quickshell runtime library embedded in the dfiles package (defaults to the pinned dux-qt-base flake input, built against this system's nixpkgs).";
+    duxQtRuntime = {
+      package = lib.mkPackageOption dfilesPkgs "dux-qt-runtime" {
+        extraDescription = "The Quickshell runtime library embedded in the dfiles package (defaults to the pinned dux-qt-runtime flake input, built against this system's nixpkgs).";
       };
     };
 

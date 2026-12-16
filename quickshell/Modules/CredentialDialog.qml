@@ -9,6 +9,7 @@ OverlayDialog {
     id: root
 
     property var ask: null
+    property string anonymousUri: ""
     readonly property bool isQuestion: ask !== null && ask.type === "question"
     readonly property var saveOptions: [I18n.tr("Never", "credential dialog option that forgets the password"), I18n.tr("This session", "credential dialog option that keeps the password until logout"), I18n.tr("Always", "credential dialog option that stores the password in the keyring")]
 
@@ -19,7 +20,7 @@ OverlayDialog {
         userField.text = request.defaultUser || "";
         domainField.text = request.defaultDomain || "";
         passwordField.text = "";
-        anonymousToggle.checked = false;
+        anonymousToggle.checked = request.canAnonymous === true && request.uri === anonymousUri;
         saveDropdown.currentValue = saveOptions[0];
         open();
     }
@@ -27,6 +28,7 @@ OverlayDialog {
     function submit() {
         if (!ask)
             return;
+        anonymousUri = anonymousToggle.checked ? ask.uri : "";
         NetworkService.answer(ask.id, {
             "password": passwordField.text,
             "user": userField.text,

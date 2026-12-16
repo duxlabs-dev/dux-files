@@ -21,10 +21,12 @@ type Catalog struct {
 }
 
 const (
-	maxNames      = 1500
-	minFolderSize = 48
-	badgeDirs     = "emblems,apps"
-	iconDirs      = "places"
+	maxNames        = 1500
+	minFolderSize   = 48
+	maxInheritDepth = 8
+	maxNestDepth    = 3
+	badgeDirs       = "emblems,apps"
+	iconDirs        = "places"
 )
 
 // Roots lists the icon theme directories XDG points at.
@@ -61,6 +63,10 @@ func iniValue(path, section, key string) string {
 	if err != nil {
 		return ""
 	}
+	return iniKey(data, section, key)
+}
+
+func iniKey(data []byte, section, key string) string {
 	for line := range ini.Lines(data) {
 		if !line.Header && line.Group == section && line.Key == key {
 			return line.Value
@@ -69,14 +75,13 @@ func iniValue(path, section, key string) string {
 	return ""
 }
 
-// Scan collects badge and folder icon names, from every installed theme when
-// the configured one is unknown.
+// Scan collects badge and folder icon names from theme and its parents, or from every installed theme when theme is unknown.
 func Scan(roots []string, theme string) Catalog {
 	badges := map[string]bool{}
 	icons := map[string]bool{}
-	themes := []string{theme}
-	if theme == "" || !exists(roots, theme) {
-		themes = installed(roots)
+	themes := installed(roots)
+	if theme != "" && exists(roots, theme) {
+		themes = lineage(roots, theme)
 	}
 	for _, name := range themes {
 		for _, root := range roots {
@@ -89,6 +94,41 @@ func Scan(roots []string, theme string) Catalog {
 		}
 	}
 	return Catalog{Badges: sorted(badges), Icons: plainVariants(sorted(icons))}
+}
+
+func lineage(roots []string, theme string) []string {
+	names := []string{}
+	seen := map[string]bool{}
+	var visit func(name string, depth int)
+	visit = func(name string, depth int) {
+		if seen[name] || depth > maxInheritDepth {
+			return
+		}
+		seen[name] = true
+		names = append(names, name)
+		for _, parent := range inherits(roots, name) {
+			visit(parent, depth+1)
+		}
+	}
+	visit(theme, 0)
+	return names
+}
+
+func inherits(roots []string, theme string) []string {
+	for _, root := range roots {
+		data, err := os.ReadFile(filepath.Join(root, theme, "index.theme"))
+		if err != nil {
+			continue
+		}
+		parents := []string{}
+		for _, name := range strings.Split(iniKey(data, "Icon Theme", "Inherits"), ",") {
+			if name = strings.TrimSpace(name); name != "" {
+				parents = append(parents, name)
+			}
+		}
+		return parents
+	}
+	return nil
 }
 
 func installed(roots []string) []string {
@@ -120,19 +160,25 @@ func exists(roots []string, theme string) bool {
 
 // walk adds the icon names under dir to badges or icons, whichever is non-nil.
 func walk(dir, families string, badges, icons map[string]bool) {
-	_ = filepath.WalkDir(dir, func(path string, entry fs.DirEntry, err error) error {
-		if err != nil {
-			return nil
-		}
-		if entry.IsDir() {
-			if path != dir && !isFamily(strings.Split(entry.Name(), "@")[0], families) {
-				return filepath.SkipDir
+	walkNested(dir, families, badges, icons, 0)
+}
+
+func walkNested(dir, families string, badges, icons map[string]bool, depth int) {
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return
+	}
+	for _, entry := range entries {
+		path := filepath.Join(dir, entry.Name())
+		if isDir(entry, path) {
+			if depth < maxNestDepth && isFamily(strings.Split(entry.Name(), "@")[0], families) {
+				walkNested(path, families, badges, icons, depth+1)
 			}
-			return nil
+			continue
 		}
 		icon, ok := iconName(entry.Name())
 		if !ok || strings.HasSuffix(icon, "-symbolic") {
-			return nil
+			continue
 		}
 		if badges != nil && len(badges) < maxNames {
 			badges[icon] = true
@@ -140,8 +186,19 @@ func walk(dir, families string, badges, icons map[string]bool) {
 		if icons != nil && strings.HasPrefix(icon, "folder") && isLarge(path) && len(icons) < maxNames {
 			icons[icon] = true
 		}
-		return nil
-	})
+	}
+}
+
+// Dark and light variants link their size folders into the base theme.
+func isDir(entry fs.DirEntry, path string) bool {
+	if entry.Type()&fs.ModeSymlink == 0 {
+		return entry.IsDir()
+	}
+	if _, linkedIcon := iconName(entry.Name()); linkedIcon {
+		return false
+	}
+	info, err := os.Stat(path)
+	return err == nil && info.IsDir()
 }
 
 // isLarge reports whether an icon file is scalable or at least minFolderSize,
@@ -218,8 +275,11 @@ func sorted(set map[string]bool) []string {
 	return names
 }
 
-// Default scans the icon theme this user has configured.
-func Default() Catalog {
+// Default scans the named icon theme, or the configured one when theme is empty.
+func Default(theme string) Catalog {
 	home, _ := os.UserHomeDir()
-	return Scan(Roots(home, xdg.DataHome(), xdg.DataDirs()), Theme(home))
+	if theme == "" {
+		theme = Theme(home)
+	}
+	return Scan(Roots(home, xdg.DataHome(), xdg.DataDirs()), theme)
 }

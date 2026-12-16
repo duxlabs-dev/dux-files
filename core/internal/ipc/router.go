@@ -14,6 +14,7 @@ import (
 	"github.com/duxlabs-dev/dux-files/core/internal/mimeapps"
 	"github.com/duxlabs-dev/dux-files/core/internal/netmount"
 	"github.com/duxlabs-dev/dux-files/core/internal/search"
+	"github.com/duxlabs-dev/dux-files/core/internal/selection"
 	"github.com/duxlabs-dev/dux-go/ipc/params"
 )
 
@@ -52,6 +53,8 @@ func Route(ctx context.Context, w *ConnWriter, req Request, deps Deps) {
 		HandleRecent(ctx, w, req, deps)
 	case strings.HasPrefix(req.Method, "location."):
 		HandleLocation(ctx, w, req)
+	case req.Method == "files.dndExtract":
+		HandleDndExtract(ctx, w, req)
 	case req.Method == "files.preview":
 		HandlePreview(ctx, w, req)
 	case req.Method == "files.imageSize":
@@ -61,6 +64,9 @@ func Route(ctx context.Context, w *ConnWriter, req Request, deps Deps) {
 	case strings.HasPrefix(req.Method, "files."):
 		if deps.Files == nil {
 			wire.RespondError(w, req.ID, wire.Fail(files.CodeNotSupported, "file service unavailable"))
+			return
+		}
+		if handleArchiveFiles(w, req, deps) {
 			return
 		}
 		deps.Files.Handle(ctx, w, req)
@@ -80,6 +86,7 @@ var services = []service{
 	{"device service", devices.Handles, func(d Deps) bool { return d.Devices != nil }, func(_ context.Context, w *ConnWriter, req Request, d Deps) { d.Devices.Handle(w, req) }},
 	{"network service", netmount.Handles, func(d Deps) bool { return d.Network != nil }, func(_ context.Context, w *ConnWriter, req Request, d Deps) { d.Network.Handle(w, req) }},
 	{"clipboard", clipboard.Handles, func(d Deps) bool { return d.Clipboard != nil }, func(_ context.Context, w *ConnWriter, req Request, d Deps) { d.Clipboard.Handle(w, req) }},
+	{"selection", selection.Handles, func(d Deps) bool { return d.Selection != nil }, func(_ context.Context, w *ConnWriter, req Request, d Deps) { d.Selection.Handle(w, req) }},
 	{"application service", mimeapps.Handles, func(d Deps) bool { return d.Apps != nil }, func(ctx context.Context, w *ConnWriter, req Request, d Deps) {
 		d.Apps.Handle(ctx, w, withTerminalDefault(req, d))
 	}},

@@ -41,10 +41,12 @@ Item {
     function trashPaths(paths, subject) {
         if (paths.length === 0)
             return;
-        if (!SettingsData.confirmTrash) {
+        const permanent = !NetworkService.trashable(paths);
+        if (!permanent && !SettingsData.confirmTrash) {
             FileOpsService.trash(paths, opScope);
             return;
         }
+        trashDialog.permanent = permanent;
         trashDialog.pending = paths;
         trashDialog.subject = subject ?? subjectFor(paths);
         trashDialog.open();
@@ -78,7 +80,7 @@ Item {
             if (job.scope !== actions.opScope)
                 return;
             if (job.state === "failed") {
-                ToastService.info(FileFormat.operationError(job.code, job.error));
+                ToastService.info(FilesFormat.operationError(job.code, job.error));
                 return;
             }
             if (job.kind === "newFolder" || job.kind === "newFile")
@@ -90,13 +92,17 @@ Item {
         id: trashDialog
 
         property var pending: []
+        property bool permanent: false
 
-        title: FileActions.label("trash")
-        message: I18n.tr("%1 will be moved to the trash.", "trash confirmation explanation").arg(subject)
-        confirmText: FileActions.label("trash")
-        danger: false
+        title: permanent ? I18n.tr("Delete permanently?", "permanent delete confirmation header") : FileActions.label("trash")
+        message: permanent ? I18n.tr("%1 will be deleted permanently. This cannot be undone.", "permanent delete confirmation explanation").arg(subject) : I18n.tr("%1 will be moved to the trash.", "trash confirmation explanation").arg(subject)
+        confirmText: permanent ? I18n.tr("Delete", "confirm dialog default confirm button") : FileActions.label("trash")
+        danger: permanent
         onConfirmed: {
-            FileOpsService.trash(pending, actions.opScope);
+            if (permanent)
+                FileOpsService.deletePermanently(pending);
+            else
+                FileOpsService.trash(pending, actions.opScope);
             pending = [];
         }
     }

@@ -1,7 +1,3 @@
-import QtQuick
-import qs.Common
+import qs.DCommon.Settings as DSettings
 
-Column {
-    width: parent?.width ?? 0
-    spacing: Theme.groupedListGap
-}
+DSettings.SettingsGroup {}

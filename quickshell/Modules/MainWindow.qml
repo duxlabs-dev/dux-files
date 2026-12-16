@@ -8,6 +8,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
+import "../DCommon/Common/WindowFit.js" as WindowFit
 
 FloatingWindow {
     id: window
@@ -25,6 +26,7 @@ FloatingWindow {
     property bool showHidden: SessionData.lastUsed("showHidden", SettingsData.showHidden)
     property bool previewOpen: SessionData.lastUsed("previewOpen", true)
     property bool overviewOpen: false
+    property var pushedSelection: null
 
     readonly property string opScope: "window" + windowId
     readonly property var cutSet: {
@@ -58,7 +60,7 @@ FloatingWindow {
     readonly property bool lastActive: WindowService.lastActiveId === windowId
     readonly property var previewTarget: {
         const entries = selectedEntries();
-        return entries.length === 1 ? entries[0] : null;
+        return entries.length === 1 && !activePane.archiveActive ? entries[0] : null;
     }
     readonly property bool previewExpandable: preview.supports(previewTarget)
 
@@ -70,9 +72,9 @@ FloatingWindow {
     Component.onDestruction: FileOpsService.forget(opScope)
 
     title: tabManager.folderTitle(currentPath)
-    implicitWidth: SessionData.windowWidth
-    implicitHeight: SessionData.windowHeight
-    minimumSize: Qt.size(FilesMetrics.windowMinWidth, FilesMetrics.windowMinHeight)
+    implicitWidth: WindowFit.width(window, SessionData.windowWidth)
+    implicitHeight: WindowFit.height(window, SessionData.windowHeight)
+    minimumSize: WindowFit.minimumSize(window, FilesMetrics.windowMinWidth, FilesMetrics.windowMinHeight)
     color: Theme.windowSurface
     surfaceFormat.opaque: false
     visible: true
@@ -97,10 +99,19 @@ FloatingWindow {
             SessionData.windowHeight = height;
     }
 
+    onLastActiveChanged: {
+        if (lastActive)
+            pushSelection(true);
+    }
+
+    onActivePaneChanged: pushSelection()
+
     Component.onCompleted: {
         keepOwnBrowsing();
         const initial = WindowService.takePendingLocations(windowId);
         if (primary) {
+            if (SettingsData.folderFor(SettingsData.startupFolder, "") !== "")
+                SessionData.splitView = false;
             splitView = SessionData.splitView;
             splitRatio = SessionData.splitRatio;
             tabManager.restoreSession();
@@ -114,6 +125,7 @@ FloatingWindow {
         primaryPane.focusBody();
         if (initial.length > 0)
             openLocations(initial, true);
+        pushSelection(true);
     }
 
     function claimToplevel() {
@@ -194,8 +206,13 @@ FloatingWindow {
     }
 
     function openArchive(path, inNewTab) {
+        if (SettingsData.archiveOpen === "browse" && ArchiveService.rootByName(path) === path) {
+            ArchiveService.adopt(path);
+            openPath(path, inNewTab);
+            return;
+        }
         openPath(FilePaths.parentOf(path), inNewTab);
-        if (!SettingsData.extractOnOpen) {
+        if (SettingsData.archiveOpen === "app") {
             activePane.reveal([path]);
             return;
         }
@@ -296,6 +313,56 @@ FloatingWindow {
         return selectedEntries()[0] ?? null;
     }
 
+    function absoluteSelection() {
+        const paths = [];
+        const pane = window.activePane;
+        if (!pane || !pane.selection)
+            return paths;
+        for (const path of pane.selection.paths) {
+            if (typeof path === "string" && path.startsWith("/"))
+                paths.push(path);
+        }
+        return paths;
+    }
+
+    function sameSelection(a, b) {
+        if (b === null || a.length !== b.length)
+            return false;
+        for (let i = 0; i < a.length; i++) {
+            if (a[i] !== b[i])
+                return false;
+        }
+        return true;
+    }
+
+    // Push only the active window's active-pane selection to the daemon's
+    // single cache; force skips the content check (window focus or reconnect).
+    function pushSelection(force) {
+        if (!window.lastActive)
+            return;
+        const paths = absoluteSelection();
+        if (!force && sameSelection(paths, window.pushedSelection))
+            return;
+        window.pushedSelection = paths;
+        DuxFilesService.reportSelection(paths);
+    }
+
+    function editorContains(position) {
+        const inTopbar = topbar.mapFromItem(surface, position.x, position.y);
+        if (topbar.searchFocused && topbar.searchContains(inTopbar.x, inTopbar.y))
+            return true;
+        if (!window.splitView)
+            return primaryPane.editingPath && topbar.pathContains(inTopbar.x, inTopbar.y);
+        for (const pane of [primaryPane, secondPane]) {
+            if (!pane || !pane.editingPath)
+                continue;
+            const inPane = pane.mapFromItem(surface, position.x, position.y);
+            if (inPane.x >= FilesMetrics.paneBodyMarginH && inPane.x <= pane.width - FilesMetrics.paneBodyMarginH && inPane.y >= FilesMetrics.paneBodyMargin && inPane.y <= FilesMetrics.paneBodyMargin + FileBrowserMetrics.pathPillHeight)
+                return true;
+        }
+        return false;
+    }
+
     function dismissEditors(position) {
         for (const pane of [primaryPane, secondPane]) {
             if (!pane)
@@ -351,6 +418,54 @@ FloatingWindow {
         }
     }
 
+    Connections {
+        target: DevicesService
+
+        function onMountsRemoved(paths) {
+            tabManager.closeMounts(paths);
+        }
+    }
+
+    Connections {
+        target: NetworkService
+
+        function onMountsAdded(paths) {
+            tabManager.reloadMounts(paths);
+        }
+
+        function onMountsRemoved(paths) {
+            tabManager.closeMounts(paths);
+        }
+    }
+
+    Connections {
+        target: window.activePane?.selection
+
+        function onPathsChanged() {
+            window.pushSelection();
+        }
+    }
+
+    Connections {
+        target: window.activePane
+
+        function onSelectionChanged() {
+            window.pushSelection();
+        }
+    }
+
+    Connections {
+        target: DuxFilesService
+
+        function onConnectedChanged() {
+            if (!DuxFilesService.connected) {
+                window.pushedSelection = null;
+                return;
+            }
+            window.pushSelection(true);
+        }
+    }
+
     TabManager {
         id: tabManager
 
@@ -387,7 +502,7 @@ FloatingWindow {
         onItemMenuRequested: (index, pointX, pointY, modifiers) => window.menus.showItemMenu(pointX, pointY)
         onBackgroundMenuRequested: (pointX, pointY) => window.menus.showBackgroundMenu(pointX, pointY)
         onDropRequested: (paths, dest, action) => window.drag.applyDrop(paths, dest, action)
-        onDragRequested: paths => window.drag.beginDrag(paths, window.firstSelected())
+        onDragRequested: (paths, entry) => window.drag.beginDrag(paths, entry)
         onRenameRequested: (target, name) => FileOpsService.rename(target, name, window.opScope)
         onSortRequested: key => pane.toggleSort(key)
         onColumnsMenuRequested: (pointX, pointY) => window.menus.showColumnsMenu(pointX, pointY)
@@ -404,6 +519,8 @@ FloatingWindow {
         onEmptyTrashRequested: window.actions.runAction("emptyTrash")
         onRemoveFromRecentRequested: window.actions.runAction("removeFromRecent")
         onClearRecentRequested: window.actions.runAction("clearRecent")
+        onExtractRequested: everything => window.actions.runAction(everything ? "extractAll" : "extractTo")
+        onArchivePasswordRequested: archive => FileOpsService.unlockArchive(archive)
         onFilterRequested: text => topbar.openFilter(text)
         onFilterFocusRequested: topbar.focusFilter()
         onPathChanged: {
@@ -590,6 +707,7 @@ FloatingWindow {
                     splitView: window.splitView
                     backEnabled: window.activePane.canGoBack
                     forwardEnabled: window.activePane.canGoForward
+                    upEnabled: window.activePane.canGoUp
                     sortKey: window.activePane.effectiveSortKey
                     sortDescending: window.activePane.effectiveSortDescending
                     resultsActive: window.activePane.resultsActive
@@ -598,10 +716,11 @@ FloatingWindow {
                     showViewControls: false
                     flatNavigation: true
                     hostsPath: true
+                    pathEditing: window.activePane.editingPath
                     placeTitle: window.splitView ? window.title : window.activePane.placeTitle
                     selectionCount: window.activePane.editingPath ? 0 : window.selectedPaths().length
                     selectionBytes: window.activePane.body.selectedBytes()
-                    selectionActions: !window.activePane.virtualActive
+                    selectionActions: !window.activePane.virtualActive && !window.activePane.archiveActive
                     showTabOverview: true
                     overviewOpen: window.overviewOpen
                     tabCount: window.tabManager.tabs.length
@@ -613,6 +732,7 @@ FloatingWindow {
                     previewExpandable: window.previewExpandable
                     trashActive: window.activePane.trashActive
                     recentActive: window.activePane.recentActive
+                    readOnly: window.activePane.archiveActive
                     filterText: window.activePane.nameFilter
                     currentPath: window.currentPath
                     onFilterChanged: text => window.activePane.nameFilter = text
@@ -638,6 +758,7 @@ FloatingWindow {
                     onSidebarToggled: sidebarHost.toggle()
                     onBackRequested: window.activePane.back()
                     onForwardRequested: window.activePane.forward()
+                    onUpRequested: window.activePane.up()
                     onSplitToggled: window.toggleSplit()
                     onSortKeySelected: key => window.activePane.sortBy(key)
                     onSortDirectionToggled: window.activePane.flipSort()
@@ -785,7 +906,7 @@ FloatingWindow {
                 anchors.bottom: parent.bottom
                 anchors.right: parent.right
                 body: window.activePane.body
-                open: window.previewOpen && !window.activePane.body.columnsMode
+                open: window.previewOpen && !window.activePane.body.columnsMode && !window.activePane.archiveActive
                 available: content.width
                 preferredWidth: CacheData.previewWidth
                 onResized: width => window.activePane.setPreviewWidth(width)
@@ -811,16 +932,31 @@ FloatingWindow {
             anchorItem: surface
             opScope: window.opScope
             currentPath: window.currentPath
+            internalOnly: window.activePane.archiveActive
             onTrashRequested: (paths, subject) => window.paneActions.trashPaths(paths, subject)
         }
 
         Item {
+            readonly property bool editorActive: primaryPane.editingPath || (window.secondPane?.editingPath ?? false) || topbar.searchFocused
+
             anchors.fill: parent
             z: 1
 
+            HoverHandler {
+                id: hoverTracker
+
+                enabled: parent.editorActive
+            }
+
+            HoverHandler {
+                enabled: parent.editorActive && !window.editorContains(hoverTracker.point.position)
+                blocking: true
+                cursorShape: Qt.ArrowCursor
+            }
+
             TapHandler {
                 acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-                enabled: primaryPane.editingPath || (window.secondPane?.editingPath ?? false) || topbar.searchFocused
+                enabled: parent.editorActive
                 onPressedChanged: {
                     if (pressed)
                         window.dismissEditors(point.position);
@@ -927,7 +1063,10 @@ FloatingWindow {
     }
 
     Toast {
-        anchors.fill: surface
+        x: surface.x + content.x + card.x
+        y: surface.y + content.y + card.y
+        width: card.width
+        height: card.height
         shown: window.lastActive
     }
 }

@@ -1,14 +1,19 @@
 {
   description = "Dux Files";
 
+  nixConfig = {
+    extra-substituters = [ "https://nix-cache.duxlabs.dev" ];
+    extra-trusted-public-keys = [ "dux-1:lrBykuzHKu9F6WsCbK83C9/uOrfqUY1kflRZtrUcMF0=" ];
+  };
+
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     dank-qml-common = {
       url = "github:duxlabs-dev/dux-qml-common";
       flake = false;
     };
-    dux-qt-base = {
-      url = "github:duxlabs-dev/dux-qt-base";
+    dux-qt-runtime = {
+      url = "github:duxlabs-dev/dux-qt-runtime";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -18,7 +23,7 @@
       self,
       nixpkgs,
       dank-qml-common,
-      dux-qt-base,
+      dux-qt-runtime,
       ...
     }:
     let
@@ -48,7 +53,7 @@
           system: fn system nixpkgs.legacyPackages.${system}
         );
 
-      duxQtBaseFor = pkgs: (dux-qt-base.overlays.default pkgs pkgs).dux-qt-base;
+      duxQtRuntimeFor = pkgs: (dux-qt-runtime.overlays.default pkgs pkgs).dux-qt-runtime;
 
       mkQmlImportPath =
         pkgs: qmlPkgs:
@@ -74,7 +79,7 @@
             withPdfPreview ? true,
             withMediaPreview ? true,
             withSyntaxHighlighting ? true,
-            duxQtBase ? duxQtBaseFor pkgs,
+            duxQtRuntime ? duxQtRuntimeFor pkgs,
           }:
           let
             version = "2.1.0";
@@ -97,13 +102,13 @@
             pname = "dux-files";
             src = ./.;
             modRoot = "core";
-            vendorHash = "sha256-SpAsdVhDcASiVa8iotFwWI1nVk5zUcE32qIvydFMddM=";
+            vendorHash = "sha256-ouRtYLE5yRa39Z6BupAT6oJzwXEt+NrIEVt/7cIaiVw=";
 
             subPackages = [ "cmd/dfiles" ];
 
             tags = [
               "withshell"
-              "withqtbase"
+              "withqtruntime"
             ];
 
             # Mirror `make -C core sync-shell`. The flake src excludes submodule
@@ -121,11 +126,11 @@
                 core/internal/shellembed/dist/translations/extract_translations.py
             '';
 
-            # embed the runtime library the same way make qtbase does; buildGoModule copies preBuild
-            # into the vendor derivation, which would make the vendorHash build depend on dux-qt-base
+            # embed the runtime library the same way make qtruntime does; buildGoModule copies preBuild
+            # into the vendor derivation, which would make the vendorHash build depend on dux-qt-runtime
             preConfigure = ''
-              install -Dm644 ${duxQtBase}/lib/libdux-qt-base.so.0 core/internal/qtbaseembed/lib/libdux-qt-base.so.0
-              sha256sum core/internal/qtbaseembed/lib/libdux-qt-base.so.0 | cut -c1-16 > core/internal/qtbaseembed/lib/.dankrev
+              install -Dm644 ${duxQtRuntime}/lib/libdux-qt-runtime.so.0 core/internal/qtruntimeembed/lib/libdux-qt-runtime.so.0
+              sha256sum core/internal/qtruntimeembed/lib/libdux-qt-runtime.so.0 | cut -c1-16 > core/internal/qtruntimeembed/lib/.dankrev
             '';
 
             ldflags = [
@@ -193,7 +198,8 @@
 
       buildDfilesPkgs = pkgs: {
         dux-files = mkDfiles pkgs;
-        dux-qt-base = duxQtBaseFor pkgs;
+        dux-qt-runtime = duxQtRuntimeFor pkgs;
+        dux-qt-base = duxQtRuntimeFor pkgs;
       };
     in
     {

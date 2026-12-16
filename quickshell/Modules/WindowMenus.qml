@@ -4,6 +4,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.DCommon.FileBrowser
+import qs.DCommon.Widgets
 
 Item {
     id: menus
@@ -14,6 +15,11 @@ Item {
     function selectionIsDirectory() {
         const entries = mainWindow.selectedEntries();
         return entries.length > 0 && entries.every(entry => entry.isDir);
+    }
+
+    function selectionIsImage() {
+        const entries = mainWindow.selectedEntries();
+        return entries.length === 1 && !entries[0].isDir && (entries[0].mime ?? "").startsWith("image/");
     }
 
     function selectionIsExtractable() {
@@ -112,6 +118,10 @@ Item {
         placeMenu.present(kind, path, source, pointX, pointY);
     }
 
+    function presentMountMenu(mount, source, pointX, pointY) {
+        placeMenu.presentMount(mount, source, pointX, pointY);
+    }
+
     function presentTabMenu(index, source, pointX, pointY) {
         tabMenu.present(index, source, pointX, pointY);
     }
@@ -125,11 +135,14 @@ Item {
         anchorItem: menus.anchorItem
         selectionCount: live ? menus.mainWindow.selectedPaths().length : 0
         hasDirectory: live && menus.selectionIsDirectory()
+        singleImage: live && menus.selectionIsImage()
         hasClipboard: live && ClipboardService.hasFiles
         extractable: live && menus.selectionIsExtractable()
         inResults: live && menus.mainWindow.activePane.resultsActive
         inTrash: live && menus.mainWindow.activePane.trashActive
+        trashAvailable: !live || NetworkService.trashable(menus.mainWindow.selectedPaths())
         inRecent: live && menus.mainWindow.activePane.recentActive
+        inArchive: live && menus.mainWindow.activePane.archiveActive
         selectedBookmarked: live && menus.selectionIsDirectory() && BookmarksService.has(menus.mainWindow.selectedPaths()[0] ?? "")
         onActionTriggered: id => menus.mainWindow.actions.runAction(id)
         onClosed: live = false
@@ -149,15 +162,17 @@ Item {
         anchorItem: menus.anchorItem
         onTabRequested: path => menus.mainWindow.tabManager.newTab(path, false)
         onWindowRequested: path => menus.mainWindow.actions.newWindowAt(path)
+        onPaneRequested: path => menus.mainWindow.actions.openInOtherPane(path)
         onRenameRequested: path => menus.mainWindow.dialogs.renameBookmark(path)
         onRemoveRequested: path => BookmarksService.remove(path)
         onCopyPathRequested: path => menus.mainWindow.paneActions.copyText(path)
         onPropertiesRequested: path => menus.mainWindow.dialogs.showPropertiesFor([path])
+        onMountToggled: mount => NetworkService.toggle(mount)
         onEmptyTrashRequested: menus.mainWindow.dialogs.confirmEmptyTrash()
         onClearRecentRequested: menus.mainWindow.dialogs.confirmClearRecent()
     }
 
-    FileMenu {
+    DMenu {
         id: tabMenu
 
         property int index: -1
@@ -170,7 +185,7 @@ Item {
             openAt(point.x, point.y);
         }
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Duplicate tab", "tab context menu entry opening a copy of this tab beside it")
             iconName: "tab_duplicate"
             onClicked: {
@@ -179,7 +194,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Reopen the closed tab", "keyboard shortcut")
             iconName: "history"
             enabled: menus.mainWindow.tabManager.closedTabs.length > 0
@@ -189,9 +204,9 @@ Item {
             }
         }
 
-        FileMenuDivider {}
+        DMenuDivider {}
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Close tab", "tooltip on the button closing a tab")
             iconName: "close"
             enabled: menus.mainWindow.tabManager.tabs.length > 1
@@ -201,7 +216,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Close other tabs", "tab context menu entry closing every tab but this one")
             iconName: "tab_close"
             enabled: menus.mainWindow.tabManager.tabs.length > 1
@@ -211,7 +226,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Close tabs to the right", "tab context menu entry closing the tabs after this one")
             iconName: "tab_close_right"
             enabled: tabMenu.index < menus.mainWindow.tabManager.tabs.length - 1
@@ -222,7 +237,7 @@ Item {
         }
     }
 
-    FileMenu {
+    DMenu {
         id: columnsMenu
 
         anchorItem: menus.anchorItem
@@ -230,7 +245,7 @@ Item {
         Repeater {
             model: FileColumns.optional
 
-            FileMenuItem {
+            DMenuItem {
                 required property var modelData
 
                 text: FileColumns.label(modelData.id)
@@ -251,12 +266,13 @@ Item {
         hasClipboard: ClipboardService.hasFiles
         inTrash: menus.mainWindow.activePane.trashActive
         inRecent: menus.mainWindow.activePane.recentActive
+        inArchive: menus.mainWindow.activePane.archiveActive
         trashCount: TrashService.count
         recentCount: menus.mainWindow.activePane.recentView?.model.total ?? 0
         onActionTriggered: id => menus.mainWindow.actions.runAction(id)
     }
 
-    FileMenu {
+    DMenu {
         id: openWithMenu
 
         property var apps: []
@@ -270,10 +286,11 @@ Item {
         Repeater {
             model: openWithMenu.apps
 
-            FileMenuItem {
+            DMenuItem {
                 required property var modelData
 
                 text: modelData.name
+                appIcon: modelData.icon ?? ""
                 checked: modelData.isDefault === true
                 onClicked: {
                     openWithMenu.close();
@@ -282,11 +299,11 @@ Item {
             }
         }
 
-        FileMenuDivider {
+        DMenuDivider {
             visible: openWithMenu.apps.length > 0
         }
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Other application…", "open with menu entry opening the full application picker")
             iconName: "more_horiz"
             onClicked: {

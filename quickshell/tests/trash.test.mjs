@@ -110,3 +110,30 @@ test("restore sends one job per trash directory", () => {
         { names: ["photo.jpg"], dir: "/media/disk/.Trash-1000", scope: "window1" }
     ]);
 });
+
+test("trash on a gvfs mount asks for a permanent delete instead", () => {
+    const trashed = [];
+    const dialog = { open() {} };
+    const ctx = vm.createContext({
+        mounts: [{ path: "/run/user/1000/gvfs/ftp:host=nas", mounted: true }, { path: "/mnt/nas", kernel: true, mounted: true }, { path: "" }],
+        opScope: "window1",
+        SettingsData: { confirmTrash: false },
+        FileOpsService: { trash: paths => trashed.push(...paths) },
+        trashDialog: dialog,
+        subjectFor: paths => paths[0]
+    });
+    ctx.NetworkService = ctx;
+    lift(source("../Services/NetworkService.qml"), "trashable", ctx);
+    lift(source("../Modules/PaneActions.qml"), "trashPaths", ctx);
+
+    const elsewhere = ["/home/me/a.txt", "/mnt/nas/b.txt", "/run/user/1000/gvfs/ftp:host=nas-2/c.txt"];
+    ctx.trashPaths(elsewhere);
+    assert.deepEqual(trashed, elsewhere);
+    assert.equal(dialog.permanent, undefined);
+
+    const mixed = ["/home/me/a.txt", "/run/user/1000/gvfs/ftp:host=nas/dir/b.txt"];
+    ctx.trashPaths(mixed);
+    assert.deepEqual(trashed, elsewhere);
+    assert.equal(dialog.permanent, true);
+    assert.deepEqual(dialog.pending, mixed);
+});

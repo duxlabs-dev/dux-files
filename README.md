@@ -20,13 +20,13 @@ Tabs, a split view with two panes, and list, grid and column views. Sort and vie
 Type to jump to a name or filter the folder, jump to any folder you have visited before, and reopen closed tabs.
 
 **Search**
-Recursive search by name with filters. Uses [danksearch](https://github.com/duxlabs-dev/dux-search) when it is running and walks the tree when it isn't.
+Recursive search by name or file contents, with filters and regular expressions. Uses [danksearch](https://github.com/duxlabs-dev/dux-search) when it is running and searches the disk when it isn't, with `fd` and `ripgrep` when they are installed.
 
 **File operations**
 Copy, move, rename, trash and delete run as jobs with progress and conflict handling, and most of them can be undone. Denied operations offer Retry as administrator through polkit.
 
 **Archives**
-Opening an archive extracts it next to itself, like Nautilus. Compress to zip, tar.gz, tar.xz and tar.zst. All pure Go, no external tools.
+Open an archive to browse it like a folder, nothing is unpacked until you ask. Copy or drag entries out, or extract the selection or the whole archive into a folder you pick. Extracting beside the archive on open, like Nautilus, is a setting. Reads zip (deflate, zstd, bzip2, lzma), tar (gz, bz2, xz, zst, lzma, lz), 7z, rar and cpio. Compress to zip, tar.gz, tar.xz and tar.zst. All pure Go, no external tools.
 
 **Devices and network**
 Mount, unmount and eject drives through udisks2. Connect to sftp, smb, ftp, WebDAV, nfs and afp shares through gvfs.
@@ -44,7 +44,7 @@ Owns `org.freedesktop.FileManager1`, so "show in folder" from browsers and other
 
 ### From source
 
-You need Go and dux-qt-base, the Dux build of Quickshell that runs the UI (the `dux-qt-base` package, `libdux-qt-base0` on Debian and Ubuntu). `make QTBASE=1` builds it from the `dux-qt-base` submodule and embeds it in `dfiles` instead.
+You need Go and dux-qt-runtime, the Dux build of Quickshell that runs the UI (the `dux-qt-runtime` package, `libdux-qt-runtime0` on Debian and Ubuntu). When it is not installed, `make` builds it from the `dux-qt-runtime` submodule and embeds it in `dfiles`, which needs CMake, Ninja and its [build dependencies](https://github.com/duxlabs-dev/dux-qt-runtime/blob/master/BUILD.md#dependencies).
 
 ```bash
 git clone --recurse-submodules https://github.com/duxlabs-dev/dux-files.git
@@ -91,8 +91,10 @@ Picked up from `PATH` when the daemon starts:
 | `poppler` (`poppler-utils` on Debian) | pdf thumbnails |
 | `gvfs` | network shares and the trash on removable drives |
 | `udisks2` | the devices sidebar |
+| `ripgrep` 12 or newer | searching file contents without a danksearch index |
+| `fd` 8.7 or newer (`fdfind` on Debian) | faster name search on the disk |
 
-Images in png, jpeg, gif, bmp, tiff and webp are decoded in-process. Anything else uses the freedesktop thumbnailers installed on the system, so packages that ship one (glycin, gsf, evince, totem) just work. `dfiles ipc system.capabilities` shows what was found.
+Images in png, jpeg, gif, bmp, tiff and webp are decoded in-process. Anything else uses the freedesktop thumbnailers installed on the system, so packages that ship one (glycin, gsf, evince, totem) just work. `dfiles ipc system.capabilities` shows what was found. `ripgrep` and `fd` are looked up when a search runs, so installing them needs no restart.
 
 PDF previews use the optional `QtQuick.Pdf` QML module: `qt6-webengine` on Arch, `qt6-qtpdf` on Fedora, `qt6-pdf-imports` on openSUSE, `qml6-module-qtquick-pdf` on Debian and Ubuntu. The nix package wires it in by default, `dux-files.override { withPdfPreview = false; }` drops it.
 Without it, the preview shows an installation hint; image previews and the rest of the file manager still work.
@@ -135,6 +137,8 @@ dfiles search <root> <query>
 dfiles ipc list                 # Every IPC method the daemon exposes
 dfiles ipc <method> key=value...
 ```
+
+Network and FUSE mounts made outside dfiles appear in the sidebar, and so do `/etc/fstab` entries for them, mounted or not. `x-gvfs-show`, `x-gvfs-hide`, `x-gvfs-name` and `x-gvfs-icon` in the fstab options are honored. `network.mount id=...` mounts an entry, `network.disconnect id=...` unmounts it, `network.mounts` lists them.
 
 Jobs started from the CLI answer their own prompts. A restore that finds its original path taken keeps both (`--conflict skip|replace` changes that), and a failed item is skipped, reported, and makes the command exit 1.
 

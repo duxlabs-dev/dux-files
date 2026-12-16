@@ -3,13 +3,16 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Common
 import qs.Services
+import qs.DCommon.Common
 import qs.DCommon.FileBrowser
+import qs.DCommon.Widgets
 
-FileMenu {
+DMenu {
     id: menu
 
     property int selectionCount: 0
     property bool hasDirectory: false
+    property bool singleImage: false
     property bool hasClipboard: false
     property bool forFolder: false
     property bool forPicker: false
@@ -17,7 +20,9 @@ FileMenu {
     property bool extractable: false
     property bool inResults: false
     property bool inTrash: false
+    property bool trashAvailable: true
     property bool inRecent: false
+    property bool inArchive: false
     property int trashCount: 0
     property int recentCount: 0
 
@@ -32,6 +37,8 @@ FileMenu {
             return "trash";
         if (inRecent)
             return "recent";
+        if (inArchive)
+            return "archive";
         return inResults ? "results" : "folder";
     }
     readonly property var entries: collapse((forFolder ? backgroundRows : itemRows).filter(row => row.visible !== false && (row.id === "separator" || FileActions.available(row.id, context))))
@@ -46,6 +53,8 @@ FileMenu {
             "enabled": selectionCount > 0
         }), FileActions.row("openWithMenu", {
             "enabled": selectionCount > 0
+        }), FileActions.row("setWallpaper", {
+            "visible": singleImage && SandboxService.available("setWallpaper")
         }), FileActions.row("openInNewTab", {
             "visible": singleFolder
         }), FileActions.row("openInNewWindow", {
@@ -83,7 +92,7 @@ FileMenu {
             "visible": extractable && !crossFolder
         }), FileActions.row("extractTo", {
             "enabled": selectionCount > 0,
-            "visible": extractable
+            "visible": extractable || inArchive
         }), FileActions.row("openContainingFolder", {
             "enabled": selectionCount === 1,
             "visible": crossFolder
@@ -91,7 +100,7 @@ FileMenu {
             "enabled": selectionCount > 0
         }), separator, FileActions.row("trash", {
             "enabled": selectionCount > 0,
-            "visible": !inTrash
+            "visible": !inTrash && trashAvailable
         }), FileActions.row("deletePermanently", {
             "enabled": selectionCount > 0
         }), separator, FileActions.row("copyPath", {
@@ -102,7 +111,7 @@ FileMenu {
             "visible": singleFolder && !crossFolder
         }), FileActions.row("properties")]
 
-    readonly property var backgroundRows: [FileActions.row("newFolder"), FileActions.row("newDocument"), FileActions.row("paste", {
+    readonly property var backgroundRows: [FileActions.row("extractAll"), separator, FileActions.row("newFolder"), FileActions.row("newDocument"), FileActions.row("paste", {
             "enabled": hasClipboard
         }), FileActions.row("pasteLink", {
             "enabled": hasClipboard
@@ -140,13 +149,15 @@ FileMenu {
             readonly property bool separator: modelData.id === "separator"
 
             width: parent?.width ?? 0
-            height: separator ? FileBrowserMetrics.menuDividerHeight : Theme.menuItemHeight
+            height: separator ? Style.menuDividerHeight : menuItem.implicitHeight
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: slot.separator
             }
 
-            FileMenuItem {
+            DMenuItem {
+                id: menuItem
+
                 anchors.fill: parent
                 visible: !slot.separator
                 text: slot.separator ? "" : slot.modelData.label
