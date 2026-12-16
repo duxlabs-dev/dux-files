@@ -128,6 +128,7 @@ FilePlaceSection {
             }
             subtitle: modelData.device || ""
             iconName: modelData.encrypted && !modelData.unlocked ? "lock" : modelData.iconName
+            preferGlyph: true
             ringValue: modelData.mounted ? DevicesService.usageRatio(modelData.mountPoint) : -1
             selected: modelData.mounted && (modelData.mountPoints?.length ? modelData.mountPoints : [modelData.mountPoint]).includes(section.currentPath)
             tooltipText: {
@@ -168,6 +169,7 @@ FilePlaceSection {
 
             label: modelData.name
             iconName: modelData.iconName
+            preferGlyph: true
             actionIcon: "play_arrow"
             actionTooltip: I18n.tr("Mount", "device action")
             busy: section.busyId === modelData.id
