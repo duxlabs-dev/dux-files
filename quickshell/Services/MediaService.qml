@@ -7,16 +7,16 @@ import Quickshell
 Singleton {
     id: root
 
-    readonly property var log: Log.scoped("MediaService")
-    readonly property bool available: _probe?.status === Component.Ready
-    readonly property bool unavailable: _probe?.status === Component.Error
-    property Component _probe: null
+    readonly property BackendProbe _probe: BackendProbe {
+        probeUrl: Qt.resolvedUrl("MediaProbe.qml")
+        name: "MediaService"
+        moduleName: "QtMultimedia"
+    }
+
+    readonly property bool available: _probe.available
+    readonly property bool unavailable: _probe.unavailable
 
     function ensureProbed() {
-        if (_probe)
-            return;
-        _probe = Qt.createComponent(Qt.resolvedUrl("MediaProbe.qml"), Component.PreferSynchronous, root);
-        if (unavailable)
-            log.warn("QtMultimedia not available");
+        _probe.ensureProbed();
     }
 }

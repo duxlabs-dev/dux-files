@@ -16,6 +16,7 @@ ShellRoot {
 
     property var window: null
     property bool ready: false
+    property bool hooksReadyBeforeWindow: false
     property int mountRequests: 0
     property var mountReply: null
 
@@ -36,6 +37,12 @@ ShellRoot {
         DC.Host.session = SessionService;
         DC.Host.cache = CacheData;
         DC.Host.files = DirectoryService;
+        PreviewHooks.register();
+        hooksReadyBeforeWindow = typeof FileBrowserMetrics.richPreviewSupports === "function" && FileBrowserMetrics.richPreviewSupports({
+            "name": "notes.md",
+            "mime": "text/markdown",
+            "isDir": false
+        }) === true;
         window = mainWindow.createObject(root);
         ready = true;
     }
@@ -388,6 +395,7 @@ ShellRoot {
             preview.stepEntryRequested(1);
             check([preview.open, preview.entry?.path, preview.zoom, pane.selection.paths], [true, "/tmp/document2", 2, ["/tmp/document2"]]);
             preview.dismiss();
+            check(root.hooksReadyBeforeWindow, true);
             const second = mainWindow.createObject(root, {
                 "windowId": 2
             });

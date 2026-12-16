@@ -146,7 +146,7 @@ Item {
 
     function nextRows() {
         if (hasMore)
-            load(activeSheet, rowOffset + pageSize);
+            load(activeSheet, rowOffset + Math.max(1, rawRows.length));
     }
 
     function scrollPage(direction) {

@@ -101,7 +101,6 @@ FloatingWindow {
     onActivePaneChanged: pushSelection()
 
     Component.onCompleted: {
-        PreviewHooks.register();
         keepOwnBrowsing();
         const initial = WindowService.takePendingLocations(windowId);
         if (primary) {
