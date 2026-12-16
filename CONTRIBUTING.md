@@ -6,7 +6,7 @@ To contribute fork this repository, make your changes, and open a pull request.
 
 ## Setup
 
-Clone with submodules. The shared widget library ([dux-qml-common](https://github.com/duxlabs-dev/dux-qml-common)) is vendored at `dux-qml-common/` and symlinked into `quickshell/DCommon`, and the quickshell runtime ([dux-qt-base](https://github.com/duxlabs-dev/dux-qt-base)) at `dux-qt-base/`:
+Clone with submodules. The shared widget library ([dux-qml-common](https://github.com/duxlabs-dev/dux-qml-common)) is vendored at `dux-qml-common/` and symlinked into `quickshell/DCommon`, and the quickshell runtime ([dux-qt-runtime](https://github.com/duxlabs-dev/dux-qt-runtime)) at `dux-qt-runtime/`:
 
 ```bash
 git clone --recurse-submodules https://github.com/duxlabs-dev/dux-files.git
@@ -32,12 +32,12 @@ DFILES_ENABLE_HOTRELOAD=1 core/bin/dfiles run -c quickshell
 
 `dfiles ipc list` prints every IPC method the daemon exposes.
 
-### Quickshell runtime (dux-qt-base)
+### Quickshell runtime (dux-qt-runtime)
 
-`dfiles qs` runs the UI on `libdux-qt-base.so.0`. `make build` embeds it only when none is installed (`QTBASE=0` or `QTBASE=1` forces either way), and `dfiles` loads the first one it finds:
+`dfiles qs` runs the UI on `libdux-qt-runtime.so.0`. `make build` embeds it only when none is installed (`QTRUNTIME=0` or `QTRUNTIME=1` forces either way), and `dfiles` loads the first one it finds:
 
-1. the copy embedded in `dfiles`, if it was built with `QTBASE=1`
-2. `libdux-qt-base.so.0` next to `dfiles`, or in `../lib/dfiles/` relative to it
+1. the copy embedded in `dfiles`, if it was built with `QTRUNTIME=1`
+2. `libdux-qt-runtime.so.0` next to `dfiles`, or in `../lib/dfiles/` relative to it
 3. the dynamic linker search path: `LD_LIBRARY_PATH`, the dirs in `ld.so.conf`, then `/usr/lib` and `/lib` (or their `lib64` variants)
 
 Without one, `dfiles run` refuses to start.
@@ -45,12 +45,12 @@ Without one, `dfiles run` refuses to start.
 To build and install the library from the submodule:
 
 ```bash
-cd dux-qt-base
+cd dux-qt-runtime
 just release        # configures RelWithDebInfo into build/, prefix /usr/local
 sudo just install
 ```
 
-To embed it in `dfiles` instead, run `make QTBASE=1`. An embedded copy always wins over an installed one. Bump the submodule and flake input together with `make update-qtbase`.
+To embed it in `dfiles` instead, run `make QTRUNTIME=1`. An embedded copy always wins over an installed one. Bump the submodule and flake input together with `make update-qtruntime`.
 
 ## Shared widgets (dux-qml-common)
 
