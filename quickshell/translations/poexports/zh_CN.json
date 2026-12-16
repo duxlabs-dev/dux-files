@@ -84,7 +84,7 @@
     "%1 will be moved to the trash.": "%1 将被移到回收站。"
   },
   "%1 with seconds": {
-    "%1 with seconds": ""
+    "%1 with seconds": "精确到秒的 %1"
   },
   "%1 · %2": {
     "%1 · %2": "%1 · %2"
@@ -176,6 +176,9 @@
   "Appearance": {
     "Appearance": "外观"
   },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": ""
+  },
   "Apply": {
     "Apply": "应用"
   },
@@ -234,7 +237,7 @@
     "Background blur": ""
   },
   "Badges": {
-    "Badges": ""
+    "Badges": "徽标"
   },
   "Balanced": {
     "Balanced": "平衡"
@@ -288,10 +291,10 @@
     "Choose a folder": ""
   },
   "Choose a folder icon": {
-    "Choose a folder icon": ""
+    "Choose a folder icon": "选择文件夹图标"
   },
   "Choose folder…": {
-    "Choose folder…": ""
+    "Choose folder…": "选择文件夹…"
   },
   "Clear": {
     "Clear": ""
@@ -311,6 +314,9 @@
   "Close": {
     "Close": "关闭"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "关闭行为"
   },
@@ -322,6 +328,9 @@
   },
   "Close tabs to the right": {
     "Close tabs to the right": "关闭右侧标签页"
+  },
+  "Close window": {
+    "Close window": ""
   },
   "Color source": {
     "Color source": "颜色来源"
@@ -340,6 +349,9 @@
   },
   "Compact": {
     "Compact": ""
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Compress": {
     "Compress": "压缩"
@@ -426,7 +438,7 @@
     "Ctrl+Wheel resizes per window.": "Ctrl+滚轮按窗口调整大小。"
   },
   "Current folder": {
-    "Current folder": ""
+    "Current folder": "当前文件夹"
   },
   "Custom": {
     "Custom": "自定义"
@@ -441,7 +453,7 @@
     "Dark": "深色"
   },
   "Date format": {
-    "Date format": ""
+    "Date format": "日期格式"
   },
   "Default": {
     "Default": ""
@@ -645,7 +657,7 @@
     "Focus the sidebar": "聚焦侧边栏"
   },
   "Folder appearance": {
-    "Folder appearance": ""
+    "Folder appearance": "文件夹外观"
   },
   "Folders": {
     "Folders": "文件夹"
@@ -735,7 +747,7 @@
     "Group": "所属组"
   },
   "Hidden files after other files": {
-    "Hidden files after other files": ""
+    "Hidden files after other files": "普通文件优先于隐藏文件"
   },
   "Home": {
     "Home": "主文件夹"
@@ -744,7 +756,7 @@
     "Host filesystem": "主机文件系统"
   },
   "Icons": {
-    "Icons": ""
+    "Icons": "图标"
   },
   "Image pasted": {
     "Image pasted": "已粘贴图片"
@@ -816,7 +828,7 @@
     "Larger icons": "放大图标"
   },
   "Last used": {
-    "Last used": ""
+    "Last used": "上次访问的文件夹"
   },
   "Layer opacity": {
     "Layer opacity": ""
@@ -868,6 +880,9 @@
   },
   "MIT License": {
     "MIT License": "MIT 许可证"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Medium": {
     "Medium": ""
@@ -990,13 +1005,13 @@
     "New tab": "新建标签页"
   },
   "New tab folder": {
-    "New tab folder": ""
+    "New tab folder": "新建标签页时启动的文件夹"
   },
   "New window": {
     "New window": "新建窗口"
   },
   "New window folder": {
-    "New window folder": ""
+    "New window folder": "新建窗口时启动的文件夹"
   },
   "Next tab": {
     "Next tab": "下一个标签页"
@@ -1015,6 +1030,9 @@
   },
   "No theme file selected": {
     "No theme file selected": "未选择主题文件"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
   },
   "Not available": {
     "Not available": "不可用"
@@ -1036,9 +1054,6 @@
   },
   "Off": {
     "Off": "关闭"
-  },
-  "Off leaves decorations to the compositor. Applies to new windows.": {
-    "Off leaves decorations to the compositor. Applies to new windows.": "关闭时将窗口装饰交给合成器。对新窗口生效。"
   },
   "Off only mounts.": {
     "Off only mounts.": "关闭时仅挂载。"
@@ -1088,11 +1103,11 @@
   "Open in new window": {
     "Open in new window": "在新窗口中打开"
   },
+  "Open in split view": {
+    "Open in split view": ""
+  },
   "Open in terminal": {
     "Open in terminal": "在终端中打开"
-  },
-  "Open in the other pane": {
-    "Open in the other pane": "在另一窗格中打开"
   },
   "Open items with": {
     "Open items with": "打开项目的方式"
@@ -1269,7 +1284,7 @@
     "Register as the session file manager": "注册为会话文件管理器"
   },
   "Relative": {
-    "Relative": ""
+    "Relative": "相对日期"
   },
   "Relevance": {
     "Relevance": "相关度"
@@ -1410,10 +1425,10 @@
     "Search applications": "搜索应用"
   },
   "Search icon": {
-    "Search icon": ""
+    "Search icon": "搜索图标"
   },
   "Search icons": {
-    "Search icons": ""
+    "Search icons": "搜索图标"
   },
   "Search in Files": {
     "Search in Files": "在文件中搜索"
@@ -1488,7 +1503,7 @@
     "Show devices": ""
   },
   "Show file extensions": {
-    "Show file extensions": ""
+    "Show file extensions": "显示文件后缀名"
   },
   "Show games": {
     "Show games": ""
@@ -1569,7 +1584,7 @@
     "Square": "直角"
   },
   "Startup folder": {
-    "Startup folder": ""
+    "Startup folder": "首页"
   },
   "Status": {
     "Status": "状态"
@@ -1593,7 +1608,7 @@
     "System default": "系统默认"
   },
   "System locale": {
-    "System locale": ""
+    "System locale": "跟随系统"
   },
   "System preference unavailable, using dark.": {
     "System preference unavailable, using dark.": "系统偏好不可用，使用深色。"
@@ -1679,9 +1694,6 @@
   "Thumbnails on network locations": {
     "Thumbnails on network locations": "网络位置上的缩略图"
   },
-  "Title bars": {
-    "Title bars": "标题栏"
-  },
   "Today": {
     "Today": "今天"
   },
@@ -1714,6 +1726,9 @@
   },
   "Unavailable until its drive is mounted": {
     "Unavailable until its drive is mounted": ""
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": ""
   },
   "Under 1 MB": {
     "Under 1 MB": "小于 1 MB"
@@ -1752,10 +1767,10 @@
     "Use a bundled color palette.": "使用内置调色板。"
   },
   "Use an image from a web address": {
-    "Use an image from a web address": ""
+    "Use an image from a web address": "从网络地址选择图片"
   },
   "Use an image from this computer": {
-    "Use an image from this computer": ""
+    "Use an image from this computer": "从本地选择图片"
   },
   "Use these settings for all folders": {
     "Use these settings for all folders": "对所有文件夹使用这些设置"
@@ -1795,6 +1810,9 @@
   },
   "Window": {
     "Window": "窗口"
+  },
+  "Window layout": {
+    "Window layout": ""
   },
   "Windows": {
     "Windows": "窗口"
@@ -1862,8 +1880,8 @@
   "dark": {
     "dark": "深色"
   },
-  "decorations csd window header": {
-    "decorations csd window header": "窗口装饰 csd 标题栏"
+  "decorations csd ssd window header": {
+    "decorations csd ssd window header": ""
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "默认 文件管理器 dbus 显示"
@@ -2041,6 +2059,9 @@
   },
   "time modified timestamp iso relative seconds": {
     "time modified timestamp iso relative seconds": ""
+  },
+  "title bar header handle hidden buttons chrome": {
+    "title bar header handle hidden buttons chrome": ""
   },
   "transparency translucent glass see-through": {
     "transparency translucent glass see-through": ""

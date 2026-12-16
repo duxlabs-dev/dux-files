@@ -2,19 +2,19 @@
   {
     "term": "%1 already exist in this folder. Do you want to overwrite them?",
     "context": "%1 already exist in this folder. Do you want to overwrite them?",
-    "reference": "Modules/ChooserWindow.qml:872",
+    "reference": "Modules/ChooserWindow.qml:892",
     "comment": "file chooser overwrite dialog message, %1 lists the file names"
   },
   {
     "term": "%1 already exists in this folder.",
     "context": "%1 already exists in this folder.",
-    "reference": "Modules/ConflictDialog.qml:19, Modules/ChooserWindow.qml:872",
+    "reference": "Modules/ConflictDialog.qml:19, Modules/ChooserWindow.qml:892",
     "comment": "file conflict dialog explanation"
   },
   {
     "term": "%1 bookmarks imported",
     "context": "%1 bookmarks imported",
-    "reference": "Modules/MainWindow.qml:129",
+    "reference": "Modules/MainWindow.qml:145",
     "comment": "toast after importing gtk bookmarks"
   },
   {
@@ -32,7 +32,7 @@
   {
     "term": "%1 follows the handler on your %2.",
     "context": "%1 follows the handler on your %2.",
-    "reference": "Modules/Settings/SettingsContent.qml:1434",
+    "reference": "Modules/Settings/SettingsContent.qml:1473",
     "comment": "file opener setting description, %1 is a command, %2 is an environment variable"
   },
   {
@@ -50,7 +50,7 @@
   {
     "term": "%1 has not been marked as trusted. Running it allows it to start any program.",
     "context": "%1 has not been marked as trusted. Running it allows it to start any program.",
-    "reference": "Modules/WindowDialogs.qml:240",
+    "reference": "Modules/WindowDialogs.qml:247",
     "comment": "untrusted desktop file dialog explanation"
   },
   {
@@ -62,7 +62,7 @@
   {
     "term": "%1 holds it; Files takes over when it quits.",
     "context": "%1 holds it; Files takes over when it quits.",
-    "reference": "Modules/Settings/SettingsContent.qml:354",
+    "reference": "Modules/Settings/SettingsContent.qml:359",
     "comment": "file manager registration setting description while another file manager holds the name"
   },
   {
@@ -92,7 +92,7 @@
   {
     "term": "%1 keys",
     "context": "%1 keys",
-    "reference": "Modules/ShortcutsOverlay.qml:101, Modules/Settings/SettingsContent.qml:1022",
+    "reference": "Modules/ShortcutsOverlay.qml:101, Modules/Settings/SettingsContent.qml:1044",
     "comment": "toggle label for vim style navigation, %1 is Vim"
   },
   {
@@ -116,25 +116,25 @@
   {
     "term": "%1 not detected, using %2.",
     "context": "%1 not detected, using %2.",
-    "reference": "Modules/Settings/SettingsContent.qml:1225",
+    "reference": "Modules/Settings/SettingsContent.qml:1247",
     "comment": "auto font source status when the shell is missing, %1 is Dux Shell, %2 is a font family"
   },
   {
     "term": "%1 not detected, using the %2 preset.",
     "context": "%1 not detected, using the %2 preset.",
-    "reference": "Modules/Settings/SettingsContent.qml:1119",
+    "reference": "Modules/Settings/SettingsContent.qml:1141",
     "comment": "auto color source status when the shell is missing, %1 is Dux Shell, %2 is a preset name"
   },
   {
     "term": "%1 px",
     "context": "%1 px",
-    "reference": "Modules/Settings/SettingsContent.qml:138, Modules/Settings/SettingsContent.qml:143",
+    "reference": "Modules/Settings/SettingsContent.qml:143, Modules/Settings/SettingsContent.qml:148",
     "comment": "icon size option"
   },
   {
     "term": "%1 running operations will be stopped part way through.",
     "context": "%1 running operations will be stopped part way through.",
-    "reference": "Modules/WindowDialogs.qml:385",
+    "reference": "Modules/WindowDialogs.qml:395",
     "comment": "quit confirmation explanation for several running file operations"
   },
   {
@@ -146,19 +146,19 @@
   {
     "term": "%1 selected",
     "context": "%1 selected",
-    "reference": "Modules/FilesTopbar.qml:60",
+    "reference": "Modules/FilesTopbar.qml:63",
     "comment": "count of selected items"
   },
   {
     "term": "%1 used · %2 free · %3 total",
     "context": "%1 used · %2 free · %3 total",
-    "reference": "Modules/DevicesSection.qml:138",
+    "reference": "Modules/DevicesSection.qml:139",
     "comment": "storage volume usage, free space and total capacity"
   },
   {
     "term": "%1 will be deleted permanently. This cannot be undone.",
     "context": "%1 will be deleted permanently. This cannot be undone.",
-    "reference": "Modules/PaneActions.qml:98, Modules/WindowDialogs.qml:360, Modules/WindowDialogs.qml:398",
+    "reference": "Modules/PaneActions.qml:98, Modules/WindowDialogs.qml:370, Modules/WindowDialogs.qml:408",
     "comment": "permanent delete confirmation explanation"
   },
   {
@@ -170,7 +170,7 @@
   {
     "term": "%1 with seconds",
     "context": "%1 with seconds",
-    "reference": "Modules/Settings/SettingsContent.qml:114",
+    "reference": "Modules/Settings/SettingsContent.qml:119",
     "comment": "date format option, year-month-day hour:minute:second, %1 is ISO 8601"
   },
   {
@@ -218,13 +218,13 @@
   {
     "term": "50 is the %1 default.",
     "context": "50 is the %1 default.",
-    "reference": "Modules/Settings/SettingsContent.qml:1187",
+    "reference": "Modules/Settings/SettingsContent.qml:1209",
     "comment": "radius strength slider description, %1 is Material"
   },
   {
     "term": "? or F1 in the main window.",
     "context": "? or F1 in the main window.",
-    "reference": "Modules/Settings/SettingsContent.qml:1049",
+    "reference": "Modules/Settings/SettingsContent.qml:1071",
     "comment": "keyboard shortcuts settings row description"
   },
   {
@@ -236,7 +236,7 @@
   {
     "term": "About",
     "context": "About",
-    "reference": "Modules/Settings/SettingsContent.qml:28, Modules/Settings/SettingsSidebar.qml:89",
+    "reference": "Modules/Settings/SettingsContent.qml:32, Modules/Settings/SettingsSidebar.qml:89",
     "comment": "settings sidebar tab label"
   },
   {
@@ -248,13 +248,13 @@
   {
     "term": "Add or remove one item",
     "context": "Add or remove one item",
-    "reference": "Common/Shortcuts.qml:410",
+    "reference": "Common/Shortcuts.qml:417",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Add or remove the item under the cursor",
     "context": "Add or remove the item under the cursor",
-    "reference": "Common/Shortcuts.qml:394",
+    "reference": "Common/Shortcuts.qml:401",
     "comment": "keyboard shortcut"
   },
   {
@@ -308,13 +308,13 @@
   {
     "term": "Always use the dark theme.",
     "context": "Always use the dark theme.",
-    "reference": "Modules/Settings/SettingsContent.qml:1074",
+    "reference": "Modules/Settings/SettingsContent.qml:1096",
     "comment": "theme mode setting description"
   },
   {
     "term": "Always use the light theme.",
     "context": "Always use the light theme.",
-    "reference": "Modules/Settings/SettingsContent.qml:1072",
+    "reference": "Modules/Settings/SettingsContent.qml:1094",
     "comment": "theme mode setting description"
   },
   {
@@ -332,7 +332,7 @@
   {
     "term": "Another file manager holds it.",
     "context": "Another file manager holds it.",
-    "reference": "Modules/Settings/SettingsContent.qml:356",
+    "reference": "Modules/Settings/SettingsContent.qml:361",
     "comment": "file manager registration setting description while an unknown file manager holds the name"
   },
   {
@@ -350,8 +350,14 @@
   {
     "term": "Appearance",
     "context": "Appearance",
-    "reference": "Modules/Settings/SettingsContent.qml:28, Modules/Settings/SettingsSidebar.qml:66",
+    "reference": "Modules/Settings/SettingsContent.qml:32, Modules/Settings/SettingsSidebar.qml:66",
     "comment": "settings sidebar tab label"
+  },
+  {
+    "term": "Applies once the window is reopened",
+    "context": "Applies once the window is reopened",
+    "reference": "Modules/Settings/SettingsContent.qml:1324",
+    "comment": "compositor title bars toggle description"
   },
   {
     "term": "Apply",
@@ -392,7 +398,7 @@
   {
     "term": "Ask every time",
     "context": "Ask every time",
-    "reference": "Modules/Settings/SettingsContent.qml:185",
+    "reference": "Modules/Settings/SettingsContent.qml:190",
     "comment": "drag default action option"
   },
   {
@@ -404,19 +410,19 @@
   {
     "term": "Auto",
     "context": "Auto",
-    "reference": "Modules/Settings/SettingsContent.qml:38, Modules/Settings/SettingsContent.qml:53, Modules/Settings/SettingsContent.qml:1082",
+    "reference": "Modules/Settings/SettingsContent.qml:43, Modules/Settings/SettingsContent.qml:58, Modules/Settings/SettingsContent.qml:1104",
     "comment": "color source button group option following DMS | font source button group option following DMS | theme mode button group option"
   },
   {
     "term": "Automatic",
     "context": "Automatic",
-    "reference": "Modules/Settings/SettingsContent.qml:203",
+    "reference": "Modules/Settings/SettingsContent.qml:208",
     "comment": "terminal dropdown option following $TERMINAL and the installed emulators"
   },
   {
     "term": "Automatic uses %1.",
     "context": "Automatic uses %1.",
-    "reference": "Modules/Settings/SettingsContent.qml:1421",
+    "reference": "Modules/Settings/SettingsContent.qml:1460",
     "comment": "terminal setting description, %1 is an environment variable"
   },
   {
@@ -428,13 +434,13 @@
   {
     "term": "Back",
     "context": "Back",
-    "reference": "Common/Shortcuts.qml:100, Modules/FilesTopbar.qml:298",
+    "reference": "Common/Shortcuts.qml:100, Modules/FilesTopbar.qml:303",
     "comment": "tooltip on the button going to the previous location"
   },
   {
     "term": "Back to the files",
     "context": "Back to the files",
-    "reference": "Common/Shortcuts.qml:572",
+    "reference": "Common/Shortcuts.qml:579",
     "comment": "keyboard shortcut"
   },
   {
@@ -446,25 +452,25 @@
   {
     "term": "Backend: not reachable, no activation file",
     "context": "Backend: not reachable, no activation file",
-    "reference": "Modules/Settings/SettingsContent.qml:325",
+    "reference": "Modules/Settings/SettingsContent.qml:330",
     "comment": "portal chooser status line"
   },
   {
     "term": "Backend: served by this instance",
     "context": "Backend: served by this instance",
-    "reference": "Modules/Settings/SettingsContent.qml:322",
+    "reference": "Modules/Settings/SettingsContent.qml:327",
     "comment": "portal chooser status line"
   },
   {
     "term": "Backend: started on demand through %1",
     "context": "Backend: started on demand through %1",
-    "reference": "Modules/Settings/SettingsContent.qml:324",
+    "reference": "Modules/Settings/SettingsContent.qml:329",
     "comment": "portal chooser status line, %1 is a path"
   },
   {
     "term": "Background blur",
     "context": "Background blur",
-    "reference": "Modules/Settings/SettingsContent.qml:1323, Modules/Settings/SettingsContent.qml:1331",
+    "reference": "Modules/Settings/SettingsContent.qml:1362, Modules/Settings/SettingsContent.qml:1370",
     "comment": "toggle asking the compositor to blur behind see-through windows"
   },
   {
@@ -476,13 +482,13 @@
   {
     "term": "Balanced",
     "context": "Balanced",
-    "reference": "Modules/Settings/SettingsContent.qml:1352",
+    "reference": "Modules/Settings/SettingsContent.qml:1391",
     "comment": "spring bounce option"
   },
   {
     "term": "Behaviour",
     "context": "Behaviour",
-    "reference": "Modules/Settings/SettingsContent.qml:28, Modules/Settings/SettingsSidebar.qml:73",
+    "reference": "Modules/Settings/SettingsContent.qml:32, Modules/Settings/SettingsSidebar.qml:73",
     "comment": "settings sidebar tab label"
   },
   {
@@ -500,7 +506,7 @@
   {
     "term": "Blurs what shows through the window. Needs an opacity below 100%.",
     "context": "Blurs what shows through the window. Needs an opacity below 100%.",
-    "reference": "Modules/Settings/SettingsContent.qml:1325",
+    "reference": "Modules/Settings/SettingsContent.qml:1364",
     "comment": "background blur toggle description"
   },
   {
@@ -512,25 +518,25 @@
   {
     "term": "Browse it",
     "context": "Browse it",
-    "reference": "Modules/Settings/SettingsContent.qml:802",
+    "reference": "Modules/Settings/SettingsContent.qml:824",
     "comment": "archive open setting option showing the archive contents like a folder"
   },
   {
     "term": "Browsing %1 without extracting it",
     "context": "Browsing %1 without extracting it",
-    "reference": "Modules/FilesPane.qml:727",
+    "reference": "Modules/FilesPane.qml:730",
     "comment": "banner above the listing while browsing inside an archive, %1 is the archive file name"
   },
   {
     "term": "Browsing shows the contents like a folder without unpacking.",
     "context": "Browsing shows the contents like a folder without unpacking.",
-    "reference": "Modules/Settings/SettingsContent.qml:798",
+    "reference": "Modules/Settings/SettingsContent.qml:820",
     "comment": "setting description for opening archives"
   },
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "Modules/DragController.qml:156, Modules/JobRow.qml:83, Modules/ChooserWindow.qml:787, Modules/OverlayDialog.qml:11",
+    "reference": "Modules/DragController.qml:159, Modules/JobRow.qml:83, Modules/ChooserWindow.qml:793, Modules/OverlayDialog.qml:11",
     "comment": "dialog button to cancel"
   },
   {
@@ -560,13 +566,13 @@
   {
     "term": "Choose a JSON color theme file.",
     "context": "Choose a JSON color theme file.",
-    "reference": "Modules/Settings/SettingsContent.qml:1167",
+    "reference": "Modules/Settings/SettingsContent.qml:1189",
     "comment": "custom theme hint when none selected"
   },
   {
     "term": "Choose a badge image",
     "context": "Choose a badge image",
-    "reference": "Modules/WindowDialogs.qml:205",
+    "reference": "Modules/WindowDialogs.qml:212",
     "comment": "file picker title for a folder badge image"
   },
   {
@@ -578,13 +584,13 @@
   {
     "term": "Choose a folder icon",
     "context": "Choose a folder icon",
-    "reference": "Modules/WindowDialogs.qml:205",
+    "reference": "Modules/WindowDialogs.qml:212",
     "comment": "file picker title for a folder icon image"
   },
   {
     "term": "Choose folder…",
     "context": "Choose folder…",
-    "reference": "Modules/Settings/SettingsContent.qml:677",
+    "reference": "Modules/Settings/SettingsContent.qml:693",
     "comment": "setting option opening a folder picker"
   },
   {
@@ -596,7 +602,7 @@
   {
     "term": "Clear Recent",
     "context": "Clear Recent",
-    "reference": "Common/FileActions.qml:196, Modules/WindowDialogs.qml:372, Modules/RecentView.qml:40",
+    "reference": "Common/FileActions.qml:196, Modules/WindowDialogs.qml:382, Modules/RecentView.qml:40",
     "comment": "action emptying the recently used list without touching the files"
   },
   {
@@ -608,13 +614,13 @@
   {
     "term": "Clear the recent files list?",
     "context": "Clear the recent files list?",
-    "reference": "Modules/WindowDialogs.qml:370",
+    "reference": "Modules/WindowDialogs.qml:380",
     "comment": "confirmation header before emptying the recently used list"
   },
   {
     "term": "Clear the selection",
     "context": "Clear the selection",
-    "reference": "Common/Shortcuts.qml:417, Modules/FilesTopbar.qml:786",
+    "reference": "Common/Shortcuts.qml:424, Modules/FilesTopbar.qml:838",
     "comment": "keyboard shortcut | tooltip on the button clearing the file selection"
   },
   {
@@ -624,51 +630,63 @@
     "comment": "dialog button closing the dialog | dialog button dismissing a dialog | dialog button to close | tooltip on the button closing the large preview"
   },
   {
+    "term": "Close Settings",
+    "context": "Close Settings",
+    "reference": "Modules/Settings/SettingsContent.qml:565",
+    "comment": "tooltip on the button leaving settings"
+  },
+  {
     "term": "Close behavior",
     "context": "Close behavior",
-    "reference": "Modules/Settings/SettingsContent.qml:740",
+    "reference": "Modules/Settings/SettingsContent.qml:756",
     "comment": "close behavior setting label"
   },
   {
     "term": "Close other tabs",
     "context": "Close other tabs",
-    "reference": "Modules/WindowMenus.qml:218",
+    "reference": "Modules/WindowMenus.qml:225",
     "comment": "tab context menu entry closing every tab but this one"
   },
   {
     "term": "Close tab",
     "context": "Close tab",
-    "reference": "Common/Shortcuts.qml:173, Modules/FilesTab.qml:123, Modules/WindowMenus.qml:208, Modules/TabOverview.qml:233",
+    "reference": "Common/Shortcuts.qml:180, Modules/WindowMenus.qml:215, Modules/TabOverview.qml:233",
     "comment": "tooltip on the button closing a tab"
   },
   {
     "term": "Close tabs to the right",
     "context": "Close tabs to the right",
-    "reference": "Modules/WindowMenus.qml:228",
+    "reference": "Modules/WindowMenus.qml:235",
     "comment": "tab context menu entry closing the tabs after this one"
+  },
+  {
+    "term": "Close window",
+    "context": "Close window",
+    "reference": "Common/FileActions.qml:251",
+    "comment": "menu entry and keyboard shortcut closing this file manager window"
   },
   {
     "term": "Color source",
     "context": "Color source",
-    "reference": "Modules/Settings/SettingsContent.qml:1098",
+    "reference": "Modules/Settings/SettingsContent.qml:1120",
     "comment": "color source setting label"
   },
   {
     "term": "Column view",
     "context": "Column view",
-    "reference": "Common/Shortcuts.qml:267, Modules/FilesTopbar.qml:82, Modules/Settings/SettingsContent.qml:95",
+    "reference": "Common/Shortcuts.qml:274, Modules/FilesTopbar.qml:85, Modules/Settings/SettingsContent.qml:100",
     "comment": "view mode showing folders side by side"
   },
   {
     "term": "Columns",
     "context": "Columns",
-    "reference": "Modules/FilesTopbar.qml:593",
+    "reference": "Modules/FilesTopbar.qml:638",
     "comment": "view menu entry choosing which list columns are shown"
   },
   {
     "term": "Comfortable",
     "context": "Comfortable",
-    "reference": "Modules/Settings/SettingsContent.qml:72",
+    "reference": "Modules/Settings/SettingsContent.qml:77",
     "comment": "interface density option with the default spacing"
   },
   {
@@ -680,8 +698,14 @@
   {
     "term": "Compact",
     "context": "Compact",
-    "reference": "Modules/Settings/SettingsContent.qml:76",
+    "reference": "Modules/Settings/SettingsContent.qml:81",
     "comment": "interface density option fitting the most items on screen"
+  },
+  {
+    "term": "Compositor title bars",
+    "context": "Compositor title bars",
+    "reference": "Modules/Settings/SettingsContent.qml:1322",
+    "comment": "toggle: the compositor decorates the window instead of the app"
   },
   {
     "term": "Compress",
@@ -710,7 +734,7 @@
   {
     "term": "Confirm before moving to the trash",
     "context": "Confirm before moving to the trash",
-    "reference": "Modules/Settings/SettingsContent.qml:1005",
+    "reference": "Modules/Settings/SettingsContent.qml:1027",
     "comment": "setting label"
   },
   {
@@ -764,7 +788,7 @@
   {
     "term": "Copy",
     "context": "Copy",
-    "reference": "Common/FileActions.qml:93, Modules/DragController.qml:129, Modules/DragActionChip.qml:30, Modules/Settings/SettingsContent.qml:177",
+    "reference": "Common/FileActions.qml:93, Modules/DragController.qml:132, Modules/DragActionChip.qml:30, Modules/Settings/SettingsContent.qml:182",
     "comment": "context menu entry copying the selection"
   },
   {
@@ -782,7 +806,7 @@
   {
     "term": "Copy to",
     "context": "Copy to",
-    "reference": "Modules/WindowDialogs.qml:338",
+    "reference": "Modules/WindowDialogs.qml:345",
     "comment": "folder picker title for copying the selection"
   },
   {
@@ -806,13 +830,13 @@
   {
     "term": "Could not read that file, expected a JSON color theme.",
     "context": "Could not read that file, expected a JSON color theme.",
-    "reference": "Modules/Settings/SettingsContent.qml:1170",
+    "reference": "Modules/Settings/SettingsContent.qml:1192",
     "comment": "custom theme error when file is invalid"
   },
   {
     "term": "Count items in folders",
     "context": "Count items in folders",
-    "reference": "Modules/Settings/SettingsContent.qml:977",
+    "reference": "Modules/Settings/SettingsContent.qml:999",
     "comment": "folder counts toggle label"
   },
   {
@@ -836,31 +860,31 @@
   {
     "term": "Ctrl copies, Alt asks.",
     "context": "Ctrl copies, Alt asks.",
-    "reference": "Modules/Settings/SettingsContent.qml:1447",
+    "reference": "Modules/Settings/SettingsContent.qml:1486",
     "comment": "drag default action setting description"
   },
   {
     "term": "Ctrl+H toggles per window.",
     "context": "Ctrl+H toggles per window.",
-    "reference": "Modules/Settings/SettingsContent.qml:900",
+    "reference": "Modules/Settings/SettingsContent.qml:922",
     "comment": "show hidden files setting description"
   },
   {
     "term": "Ctrl+Wheel resizes per window.",
     "context": "Ctrl+Wheel resizes per window.",
-    "reference": "Modules/Settings/SettingsContent.qml:962",
+    "reference": "Modules/Settings/SettingsContent.qml:984",
     "comment": "icon size setting description"
   },
   {
     "term": "Current folder",
     "context": "Current folder",
-    "reference": "Modules/Settings/SettingsContent.qml:126",
+    "reference": "Modules/Settings/SettingsContent.qml:131",
     "comment": "folder setting option keeping the folder in use"
   },
   {
     "term": "Custom",
     "context": "Custom",
-    "reference": "Modules/Settings/SettingsContent.qml:46, Modules/Settings/SettingsContent.qml:61",
+    "reference": "Modules/Settings/SettingsContent.qml:51, Modules/Settings/SettingsContent.qml:66",
     "comment": "color source button group option for a custom theme file | font source button group option for app-chosen fonts"
   },
   {
@@ -878,25 +902,25 @@
   {
     "term": "Dark",
     "context": "Dark",
-    "reference": "Modules/Settings/SettingsContent.qml:1090",
+    "reference": "Modules/Settings/SettingsContent.qml:1112",
     "comment": "theme mode button group option"
   },
   {
     "term": "Date format",
     "context": "Date format",
-    "reference": "Modules/Settings/SettingsContent.qml:922",
+    "reference": "Modules/Settings/SettingsContent.qml:944",
     "comment": "setting label for how file timestamps are shown"
   },
   {
     "term": "Default",
     "context": "Default",
-    "reference": "Modules/Settings/SettingsContent.qml:695",
+    "reference": "Modules/Settings/SettingsContent.qml:711",
     "comment": "font family dropdown option for the bundled font"
   },
   {
     "term": "Default application",
     "context": "Default application",
-    "reference": "Modules/Settings/SettingsContent.qml:192",
+    "reference": "Modules/Settings/SettingsContent.qml:197",
     "comment": "opener dropdown option launching the app registered for the file type"
   },
   {
@@ -908,13 +932,13 @@
   {
     "term": "Default icon size",
     "context": "Default icon size",
-    "reference": "Common/Shortcuts.qml:288",
+    "reference": "Common/Shortcuts.qml:295",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Default view",
     "context": "Default view",
-    "reference": "Modules/Settings/SettingsContent.qml:876",
+    "reference": "Modules/Settings/SettingsContent.qml:898",
     "comment": "setting label for the view a new window starts in"
   },
   {
@@ -932,7 +956,7 @@
   {
     "term": "Delete permanently?",
     "context": "Delete permanently?",
-    "reference": "Modules/PaneActions.qml:97, Modules/WindowDialogs.qml:397",
+    "reference": "Modules/PaneActions.qml:97, Modules/WindowDialogs.qml:407",
     "comment": "permanent delete confirmation header"
   },
   {
@@ -944,13 +968,13 @@
   {
     "term": "Dense",
     "context": "Dense",
-    "reference": "Modules/Settings/SettingsContent.qml:80",
+    "reference": "Modules/Settings/SettingsContent.qml:85",
     "comment": "interface density option denser than compact for small text and tight rows"
   },
   {
     "term": "Density",
     "context": "Density",
-    "reference": "Modules/Settings/SettingsContent.qml:1199",
+    "reference": "Modules/Settings/SettingsContent.qml:1221",
     "comment": "appearance settings section label"
   },
   {
@@ -962,13 +986,13 @@
   {
     "term": "Devices",
     "context": "Devices",
-    "reference": "Modules/DevicesSection.qml:92, Modules/Settings/SettingsContent.qml:28, Modules/Settings/SettingsAboutPage.qml:36, Modules/Settings/SettingsSidebar.qml:81",
+    "reference": "Modules/DevicesSection.qml:92, Modules/Settings/SettingsContent.qml:32, Modules/Settings/SettingsAboutPage.qml:36, Modules/Settings/SettingsSidebar.qml:81",
     "comment": "sidebar section listing drives and volumes"
   },
   {
     "term": "Devices in the sidebar",
     "context": "Devices in the sidebar",
-    "reference": "Modules/Settings/SettingsContent.qml:1522",
+    "reference": "Modules/Settings/SettingsContent.qml:1561",
     "comment": "devices settings section label"
   },
   {
@@ -980,7 +1004,7 @@
   {
     "term": "Display family",
     "context": "Display family",
-    "reference": "Modules/Settings/SettingsContent.qml:1247",
+    "reference": "Modules/Settings/SettingsContent.qml:1269",
     "comment": "display font family dropdown label"
   },
   {
@@ -1010,19 +1034,19 @@
   {
     "term": "Double click",
     "context": "Double click",
-    "reference": "Modules/Settings/SettingsContent.qml:993",
+    "reference": "Modules/Settings/SettingsContent.qml:1015",
     "comment": "click to open option"
   },
   {
     "term": "Downloads each file.",
     "context": "Downloads each file.",
-    "reference": "Modules/Settings/SettingsContent.qml:1481",
+    "reference": "Modules/Settings/SettingsContent.qml:1520",
     "comment": "network thumbnails toggle description"
   },
   {
     "term": "Drag and drop",
     "context": "Drag and drop",
-    "reference": "Modules/Settings/SettingsContent.qml:1442",
+    "reference": "Modules/Settings/SettingsContent.qml:1481",
     "comment": "behaviour settings section label"
   },
   {
@@ -1052,7 +1076,7 @@
   {
     "term": "Dropping without a modifier",
     "context": "Dropping without a modifier",
-    "reference": "Modules/Settings/SettingsContent.qml:1445",
+    "reference": "Modules/Settings/SettingsContent.qml:1484",
     "comment": "drag default action setting label"
   },
   {
@@ -1064,7 +1088,7 @@
   {
     "term": "Duplicate tab",
     "context": "Duplicate tab",
-    "reference": "Modules/WindowMenus.qml:187",
+    "reference": "Modules/WindowMenus.qml:194",
     "comment": "tab context menu entry opening a copy of this tab beside it"
   },
   {
@@ -1082,13 +1106,13 @@
   {
     "term": "Duration",
     "context": "Duration",
-    "reference": "Modules/Settings/SettingsContent.qml:1340",
+    "reference": "Modules/Settings/SettingsContent.qml:1379",
     "comment": "animation duration setting label"
   },
   {
     "term": "Each launcher's own configuration folder.",
     "context": "Each launcher's own configuration folder.",
-    "reference": "Modules/Settings/SettingsContent.qml:1604",
+    "reference": "Modules/Settings/SettingsContent.qml:1643",
     "comment": "games setting description for the settings folders"
   },
   {
@@ -1100,19 +1124,19 @@
   {
     "term": "Empty Trash",
     "context": "Empty Trash",
-    "reference": "Common/FileActions.qml:185, Modules/WindowDialogs.qml:361, Modules/TrashView.qml:42",
+    "reference": "Common/FileActions.qml:185, Modules/WindowDialogs.qml:371, Modules/TrashView.qml:42",
     "comment": "action deleting everything in the trash"
   },
   {
     "term": "Empty file",
     "context": "Empty file",
-    "reference": "Modules/NewDocumentMenu.qml:47",
+    "reference": "Modules/NewDocumentMenu.qml:48",
     "comment": "new document menu entry creating a blank file"
   },
   {
     "term": "Empty the trash?",
     "context": "Empty the trash?",
-    "reference": "Modules/WindowDialogs.qml:359",
+    "reference": "Modules/WindowDialogs.qml:369",
     "comment": "confirmation header before deleting everything in the trash"
   },
   {
@@ -1124,7 +1148,7 @@
   {
     "term": "Enter filename...",
     "context": "Enter filename...",
-    "reference": "Modules/ChooserWindow.qml:751",
+    "reference": "Modules/ChooserWindow.qml:757",
     "comment": "file browser save filename input placeholder"
   },
   {
@@ -1136,7 +1160,7 @@
   {
     "term": "Every folder goes back to the default sort and view.",
     "context": "Every folder goes back to the default sort and view.",
-    "reference": "Modules/Settings/SettingsContent.qml:516",
+    "reference": "Modules/Settings/SettingsContent.qml:521",
     "comment": "dialog message before clearing every remembered folder sort and view"
   },
   {
@@ -1166,7 +1190,7 @@
   {
     "term": "Extract all",
     "context": "Extract all",
-    "reference": "Modules/FilesPane.qml:752",
+    "reference": "Modules/FilesPane.qml:755",
     "comment": "button unpacking the whole archive being browsed"
   },
   {
@@ -1178,7 +1202,7 @@
   {
     "term": "Extract beside it",
     "context": "Extract beside it",
-    "reference": "Modules/Settings/SettingsContent.qml:806",
+    "reference": "Modules/Settings/SettingsContent.qml:828",
     "comment": "archive open setting option unpacking the archive next to itself"
   },
   {
@@ -1196,13 +1220,13 @@
   {
     "term": "Extract selected",
     "context": "Extract selected",
-    "reference": "Modules/FilesPane.qml:742",
+    "reference": "Modules/FilesPane.qml:745",
     "comment": "button unpacking the selected entries of the archive being browsed"
   },
   {
     "term": "Extract to",
     "context": "Extract to",
-    "reference": "Modules/WindowDialogs.qml:312, Modules/ExtractDialog.qml:58",
+    "reference": "Modules/WindowDialogs.qml:319, Modules/ExtractDialog.qml:58",
     "comment": "folder picker title for unpacking archives"
   },
   {
@@ -1232,19 +1256,19 @@
   {
     "term": "Family",
     "context": "Family",
-    "reference": "Modules/Settings/SettingsContent.qml:1230",
+    "reference": "Modules/Settings/SettingsContent.qml:1252",
     "comment": "font family dropdown label"
   },
   {
     "term": "File name size",
     "context": "File name size",
-    "reference": "Modules/Settings/SettingsContent.qml:911",
+    "reference": "Modules/Settings/SettingsContent.qml:933",
     "comment": "slider label for the font size of file names in grid, list and column views"
   },
   {
     "term": "File operations",
     "context": "File operations",
-    "reference": "Modules/JobsPopover.qml:45, Modules/JobsButton.qml:16, Modules/SidebarJobs.qml:15",
+    "reference": "Modules/JobsPopover.qml:45, Modules/JobsButton.qml:16, Modules/SidebarJobs.qml:14",
     "comment": "jobs popover header"
   },
   {
@@ -1256,19 +1280,19 @@
   {
     "term": "Files",
     "context": "Files",
-    "reference": "Common/Shortcuts.qml:591, Modules/TabManager.qml:288, Modules/Settings/SettingsContent.qml:985, Modules/Settings/SettingsAboutPage.qml:97",
+    "reference": "Common/Shortcuts.qml:598, Modules/TabManager.qml:312, Modules/Settings/SettingsContent.qml:1007, Modules/Settings/SettingsAboutPage.qml:97",
     "comment": "keyboard shortcut group | main window title"
   },
   {
     "term": "Files Settings",
     "context": "Files Settings",
-    "reference": "Modules/Settings/SettingsModal.qml:44",
+    "reference": "Modules/Settings/SettingsModal.qml:38",
     "comment": "settings window title"
   },
   {
     "term": "Filter",
     "context": "Filter",
-    "reference": "Modules/Settings/SettingsContent.qml:1038",
+    "reference": "Modules/Settings/SettingsContent.qml:1060",
     "comment": "typing in the file list option"
   },
   {
@@ -1280,13 +1304,13 @@
   {
     "term": "Focus ring",
     "context": "Focus ring",
-    "reference": "Modules/Settings/SettingsContent.qml:1376, Modules/Settings/SettingsContent.qml:1379",
+    "reference": "Modules/Settings/SettingsContent.qml:1415, Modules/Settings/SettingsContent.qml:1418",
     "comment": "appearance settings section label | focus ring toggle label"
   },
   {
     "term": "Focus the sidebar",
     "context": "Focus the sidebar",
-    "reference": "Common/Shortcuts.qml:245",
+    "reference": "Common/Shortcuts.qml:252",
     "comment": "keyboard shortcut"
   },
   {
@@ -1304,73 +1328,73 @@
   {
     "term": "Folders before files",
     "context": "Folders before files",
-    "reference": "Modules/Settings/SettingsContent.qml:931",
+    "reference": "Modules/Settings/SettingsContent.qml:953",
     "comment": "folders first toggle label"
   },
   {
     "term": "Folders open in new tabs and files open in their applications.",
     "context": "Folders open in new tabs and files open in their applications.",
-    "reference": "Modules/WindowDialogs.qml:298",
+    "reference": "Modules/WindowDialogs.qml:305",
     "comment": "explanation in the confirmation before opening many items"
   },
   {
     "term": "Folders open in new tabs, archives are extracted and other files open in their applications.",
     "context": "Folders open in new tabs, archives are extracted and other files open in their applications.",
-    "reference": "Modules/WindowDialogs.qml:298",
+    "reference": "Modules/WindowDialogs.qml:305",
     "comment": "explanation in the confirmation before opening many items, some of them archives"
   },
   {
     "term": "Folders to skip",
     "context": "Folders to skip",
-    "reference": "Modules/Settings/SettingsContent.qml:1497",
+    "reference": "Modules/Settings/SettingsContent.qml:1536",
     "comment": "search exclusions setting label"
   },
   {
     "term": "Follow %1 colors, falling back to a preset.",
     "context": "Follow %1 colors, falling back to a preset.",
-    "reference": "Modules/Settings/SettingsContent.qml:1107",
+    "reference": "Modules/Settings/SettingsContent.qml:1129",
     "comment": "color source description for auto, %1 is Dux Shell"
   },
   {
     "term": "Following the system color scheme (currently %1).",
     "context": "Following the system color scheme (currently %1).",
-    "reference": "Modules/Settings/SettingsContent.qml:1076",
+    "reference": "Modules/Settings/SettingsContent.qml:1098",
     "comment": "theme mode setting description"
   },
   {
     "term": "Font source",
     "context": "Font source",
-    "reference": "Modules/Settings/SettingsContent.qml:1214",
+    "reference": "Modules/Settings/SettingsContent.qml:1236",
     "comment": "font source setting label"
   },
   {
     "term": "Foreground layers",
     "context": "Foreground layers",
-    "reference": "Modules/Settings/SettingsContent.qml:1304",
+    "reference": "Modules/Settings/SettingsContent.qml:1343",
     "comment": "toggle keeping cards and panes solid over a see-through window"
   },
   {
     "term": "Forget",
     "context": "Forget",
-    "reference": "Modules/Settings/SettingsContent.qml:517",
+    "reference": "Modules/Settings/SettingsContent.qml:522",
     "comment": "dialog button clearing the remembered folder settings"
   },
   {
     "term": "Forget all folder settings",
     "context": "Forget all folder settings",
-    "reference": "Modules/Settings/SettingsContent.qml:953",
+    "reference": "Modules/Settings/SettingsContent.qml:975",
     "comment": "settings row clearing every remembered folder sort and view"
   },
   {
     "term": "Forget all folder settings?",
     "context": "Forget all folder settings?",
-    "reference": "Modules/Settings/SettingsContent.qml:515",
+    "reference": "Modules/Settings/SettingsContent.qml:520",
     "comment": "dialog title before clearing every remembered folder sort and view"
   },
   {
     "term": "Forward",
     "context": "Forward",
-    "reference": "Common/Shortcuts.qml:108, Modules/FilesTopbar.qml:307",
+    "reference": "Common/Shortcuts.qml:108, Modules/FilesTopbar.qml:312",
     "comment": "tooltip on the button going to the next location"
   },
   {
@@ -1394,7 +1418,7 @@
   {
     "term": "Games and prefixes %1 installed.",
     "context": "Games and prefixes %1 installed.",
-    "reference": "Modules/Settings/SettingsContent.qml:1588, Modules/Settings/SettingsContent.qml:1596",
+    "reference": "Modules/Settings/SettingsContent.qml:1627, Modules/Settings/SettingsContent.qml:1635",
     "comment": "games setting description, %1 is a game launcher name"
   },
   {
@@ -1406,31 +1430,31 @@
   {
     "term": "Games folders",
     "context": "Games folders",
-    "reference": "Modules/Settings/SettingsContent.qml:1618",
+    "reference": "Modules/Settings/SettingsContent.qml:1657",
     "comment": "games setting label hiding the folders holding the games"
   },
   {
     "term": "Games in the sidebar",
     "context": "Games in the sidebar",
-    "reference": "Modules/Settings/SettingsContent.qml:1568",
+    "reference": "Modules/Settings/SettingsContent.qml:1607",
     "comment": "games settings section label"
   },
   {
     "term": "General",
     "context": "General",
-    "reference": "Modules/Settings/SettingsContent.qml:28, Modules/Settings/SettingsSidebar.qml:59",
+    "reference": "Modules/Settings/SettingsContent.qml:32, Modules/Settings/SettingsSidebar.qml:59",
     "comment": "settings sidebar tab label"
   },
   {
     "term": "Getting around",
     "context": "Getting around",
-    "reference": "Common/Shortcuts.qml:579",
+    "reference": "Common/Shortcuts.qml:586",
     "comment": "keyboard shortcut group"
   },
   {
     "term": "Go to that tab",
     "context": "Go to that tab",
-    "reference": "Common/Shortcuts.qml:203",
+    "reference": "Common/Shortcuts.qml:210",
     "comment": "keyboard shortcut"
   },
   {
@@ -1442,8 +1466,8 @@
   {
     "term": "Go to the parent folder",
     "context": "Go to the parent folder",
-    "reference": "Common/Shortcuts.qml:84",
-    "comment": "keyboard shortcut"
+    "reference": "Common/Shortcuts.qml:84, Modules/FilesTopbar.qml:330",
+    "comment": "keyboard shortcut | tooltip on the button going up to the parent folder"
   },
   {
     "term": "Green",
@@ -1454,13 +1478,13 @@
   {
     "term": "Grid icon size",
     "context": "Grid icon size",
-    "reference": "Modules/Settings/SettingsContent.qml:960",
+    "reference": "Modules/Settings/SettingsContent.qml:982",
     "comment": "setting label for the grid view icon size"
   },
   {
     "term": "Grid view",
     "context": "Grid view",
-    "reference": "Common/Shortcuts.qml:260, Modules/FilesTopbar.qml:72, Modules/Settings/SettingsContent.qml:91",
+    "reference": "Common/Shortcuts.qml:267, Modules/FilesTopbar.qml:75, Modules/Settings/SettingsContent.qml:96",
     "comment": "view mode showing items as tiles"
   },
   {
@@ -1472,13 +1496,13 @@
   {
     "term": "Hidden files after other files",
     "context": "Hidden files after other files",
-    "reference": "Modules/Settings/SettingsContent.qml:937",
+    "reference": "Modules/Settings/SettingsContent.qml:959",
     "comment": "hidden files last toggle label"
   },
   {
     "term": "Home",
     "context": "Home",
-    "reference": "Common/SearchFilters.qml:51, Modules/BookmarksSection.qml:55, Modules/TabManager.qml:294, Modules/Settings/SettingsContent.qml:121",
+    "reference": "Common/SearchFilters.qml:51, Modules/BookmarksSection.qml:55, Modules/TabManager.qml:318, Modules/Settings/SettingsContent.qml:126",
     "comment": "file browser quick access location | sidebar entry for the user's home folder"
   },
   {
@@ -1514,19 +1538,19 @@
   {
     "term": "Import",
     "context": "Import",
-    "reference": "Modules/MainWindow.qml:127",
+    "reference": "Modules/MainWindow.qml:143",
     "comment": "toast action importing gtk bookmarks"
   },
   {
     "term": "Import your %1 bookmarks?",
     "context": "Import your %1 bookmarks?",
-    "reference": "Modules/MainWindow.qml:126",
+    "reference": "Modules/MainWindow.qml:142",
     "comment": "toast offering to copy the gtk file chooser bookmarks once, %1 is GTK"
   },
   {
     "term": "Include hidden files",
     "context": "Include hidden files",
-    "reference": "Modules/Settings/SettingsContent.qml:1491",
+    "reference": "Modules/Settings/SettingsContent.qml:1530",
     "comment": "search hidden files toggle label"
   },
   {
@@ -1544,13 +1568,13 @@
   {
     "term": "Interface density",
     "context": "Interface density",
-    "reference": "Modules/Settings/SettingsContent.qml:1202",
+    "reference": "Modules/Settings/SettingsContent.qml:1224",
     "comment": "interface density setting label"
   },
   {
     "term": "Invert the selection",
     "context": "Invert the selection",
-    "reference": "Common/Shortcuts.qml:387",
+    "reference": "Common/Shortcuts.qml:394",
     "comment": "keyboard shortcut"
   },
   {
@@ -1574,7 +1598,7 @@
   {
     "term": "Jump to name",
     "context": "Jump to name",
-    "reference": "Modules/Settings/SettingsContent.qml:1034",
+    "reference": "Modules/Settings/SettingsContent.qml:1056",
     "comment": "typing in the file list option"
   },
   {
@@ -1586,7 +1610,7 @@
   {
     "term": "Keep a list of recent files",
     "context": "Keep a list of recent files",
-    "reference": "Modules/Settings/SettingsContent.qml:1011",
+    "reference": "Modules/Settings/SettingsContent.qml:1033",
     "comment": "setting label for the recently used files list"
   },
   {
@@ -1598,61 +1622,61 @@
   {
     "term": "Keep running",
     "context": "Keep running",
-    "reference": "Modules/Settings/SettingsContent.qml:745",
+    "reference": "Modules/Settings/SettingsContent.qml:761",
     "comment": "close behavior button group option keeping the daemon warm"
   },
   {
     "term": "Keeps cards and panes solid when the window is see-through.",
     "context": "Keeps cards and panes solid when the window is see-through.",
-    "reference": "Modules/Settings/SettingsContent.qml:1306",
+    "reference": "Modules/Settings/SettingsContent.qml:1345",
     "comment": "foreground layers toggle description"
   },
   {
     "term": "Keyboard",
     "context": "Keyboard",
-    "reference": "Modules/Settings/SettingsContent.qml:1019",
+    "reference": "Modules/Settings/SettingsContent.qml:1041",
     "comment": "general settings section label"
   },
   {
     "term": "Keyboard shortcuts",
     "context": "Keyboard shortcuts",
-    "reference": "Common/FileActions.qml:241, Modules/ShortcutsOverlay.qml:12, Modules/Settings/SettingsContent.qml:1047",
+    "reference": "Common/FileActions.qml:241, Modules/ShortcutsOverlay.qml:12, Modules/Settings/SettingsContent.qml:1069",
     "comment": "overlay listing every keyboard shortcut"
   },
   {
     "term": "Language",
     "context": "Language",
-    "reference": "Modules/Settings/SettingsContent.qml:818",
+    "reference": "Modules/Settings/SettingsContent.qml:840",
     "comment": "interface language setting label"
   },
   {
     "term": "Larger icons",
     "context": "Larger icons",
-    "reference": "Common/Shortcuts.qml:274",
+    "reference": "Common/Shortcuts.qml:281",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Last used",
     "context": "Last used",
-    "reference": "Modules/Settings/SettingsContent.qml:762",
+    "reference": "Modules/Settings/SettingsContent.qml:784",
     "comment": "startup folder option restoring the previous tabs"
   },
   {
     "term": "Layer opacity",
     "context": "Layer opacity",
-    "reference": "Modules/Settings/SettingsContent.qml:1311",
+    "reference": "Modules/Settings/SettingsContent.qml:1350",
     "comment": "foreground layer opacity slider label"
   },
   {
     "term": "Lets the desktop show through the window. Text and controls stay solid.",
     "context": "Lets the desktop show through the window. Text and controls stay solid.",
-    "reference": "Modules/Settings/SettingsContent.qml:1294",
+    "reference": "Modules/Settings/SettingsContent.qml:1333",
     "comment": "window opacity slider description"
   },
   {
     "term": "Libraries and %1 prefixes.",
     "context": "Libraries and %1 prefixes.",
-    "reference": "Modules/Settings/SettingsContent.qml:1580",
+    "reference": "Modules/Settings/SettingsContent.qml:1619",
     "comment": "steam games setting description, %1 is Proton"
   },
   {
@@ -1670,13 +1694,13 @@
   {
     "term": "Light",
     "context": "Light",
-    "reference": "Modules/Settings/SettingsContent.qml:1086",
+    "reference": "Modules/Settings/SettingsContent.qml:1108",
     "comment": "theme mode button group option"
   },
   {
     "term": "Link",
     "context": "Link",
-    "reference": "Modules/DragController.qml:147, Modules/DragActionChip.qml:32",
+    "reference": "Modules/DragController.qml:150, Modules/DragActionChip.qml:32",
     "comment": "drag label for creating a symlink"
   },
   {
@@ -1694,19 +1718,19 @@
   {
     "term": "List icon size",
     "context": "List icon size",
-    "reference": "Modules/Settings/SettingsContent.qml:969",
+    "reference": "Modules/Settings/SettingsContent.qml:991",
     "comment": "setting label for the list view icon size"
   },
   {
     "term": "List view",
     "context": "List view",
-    "reference": "Common/Shortcuts.qml:253, Modules/FilesTopbar.qml:77, Modules/Settings/SettingsContent.qml:87",
+    "reference": "Common/Shortcuts.qml:260, Modules/FilesTopbar.qml:80, Modules/Settings/SettingsContent.qml:92",
     "comment": "view mode showing one row per item"
   },
   {
     "term": "Load colors from your own theme file.",
     "context": "Load colors from your own theme file.",
-    "reference": "Modules/Settings/SettingsContent.qml:1105",
+    "reference": "Modules/Settings/SettingsContent.qml:1127",
     "comment": "color source description for custom"
   },
   {
@@ -1724,13 +1748,13 @@
   {
     "term": "Long",
     "context": "Long",
-    "reference": "Modules/Settings/SettingsContent.qml:147",
+    "reference": "Modules/Settings/SettingsContent.qml:152",
     "comment": "animation duration option"
   },
   {
     "term": "Longer",
     "context": "Longer",
-    "reference": "Modules/Settings/SettingsContent.qml:147",
+    "reference": "Modules/Settings/SettingsContent.qml:152",
     "comment": "animation duration option"
   },
   {
@@ -1740,15 +1764,21 @@
     "comment": "about page license footer link"
   },
   {
+    "term": "Maximize",
+    "context": "Maximize",
+    "reference": "Modules/WindowMenus.qml:254",
+    "comment": "window menu entry filling the screen with the window"
+  },
+  {
     "term": "Medium",
     "context": "Medium",
-    "reference": "Modules/Settings/SettingsContent.qml:147",
+    "reference": "Modules/Settings/SettingsContent.qml:152",
     "comment": "animation duration option"
   },
   {
     "term": "Menu",
     "context": "Menu",
-    "reference": "Modules/Settings/SettingsModal.qml:184",
+    "reference": "Modules/Settings/SettingsView.qml:174",
     "comment": "settings header button that shows the section list on narrow windows"
   },
   {
@@ -1766,7 +1796,7 @@
   {
     "term": "Modified",
     "context": "Modified",
-    "reference": "Modules/PropertiesDialog.qml:98, Modules/Settings/SettingsContent.qml:162",
+    "reference": "Modules/PropertiesDialog.qml:98, Modules/Settings/SettingsContent.qml:167",
     "comment": "file browser sort criterion option | file list column header"
   },
   {
@@ -1778,55 +1808,55 @@
   {
     "term": "Monospace family",
     "context": "Monospace family",
-    "reference": "Modules/Settings/SettingsContent.qml:1238",
+    "reference": "Modules/Settings/SettingsContent.qml:1260",
     "comment": "monospace font family dropdown label"
   },
   {
     "term": "More actions",
     "context": "More actions",
-    "reference": "Modules/FilesTopbar.qml:494",
+    "reference": "Modules/FilesTopbar.qml:539",
     "comment": "tooltip on the overflow menu button"
   },
   {
     "term": "Motion",
     "context": "Motion",
-    "reference": "Modules/Settings/SettingsContent.qml:1337",
+    "reference": "Modules/Settings/SettingsContent.qml:1376",
     "comment": "appearance settings section label"
   },
   {
     "term": "Mount",
     "context": "Mount",
-    "reference": "Common/FilesFormat.qml:55, Modules/DevicesSection.qml:80, Modules/DevicesSection.qml:172",
+    "reference": "Common/FilesFormat.qml:55, Modules/DevicesSection.qml:80, Modules/DevicesSection.qml:174",
     "comment": "device action"
   },
   {
     "term": "Mounted and removable drives.",
     "context": "Mounted and removable drives.",
-    "reference": "Modules/Settings/SettingsContent.qml:1527",
+    "reference": "Modules/Settings/SettingsContent.qml:1566",
     "comment": "devices setting description"
   },
   {
     "term": "Mounted network locations and Connect to Server.",
     "context": "Mounted network locations and Connect to Server.",
-    "reference": "Modules/Settings/SettingsContent.qml:1554",
+    "reference": "Modules/Settings/SettingsContent.qml:1593",
     "comment": "network setting description"
   },
   {
     "term": "Move",
     "context": "Move",
-    "reference": "Modules/DragController.qml:138, Modules/DragActionChip.qml:38, Modules/Settings/SettingsContent.qml:181",
+    "reference": "Modules/DragController.qml:141, Modules/DragActionChip.qml:38, Modules/Settings/SettingsContent.qml:186",
     "comment": "drag label for moving files"
   },
   {
     "term": "Move the tab left",
     "context": "Move the tab left",
-    "reference": "Common/Shortcuts.qml:210",
+    "reference": "Common/Shortcuts.qml:217",
     "comment": "keyboard shortcut moving the tab toward the start of the tab row"
   },
   {
     "term": "Move the tab right",
     "context": "Move the tab right",
-    "reference": "Common/Shortcuts.qml:217",
+    "reference": "Common/Shortcuts.qml:224",
     "comment": "keyboard shortcut moving the tab toward the end of the tab row"
   },
   {
@@ -1838,13 +1868,13 @@
   {
     "term": "Move through the sidebar",
     "context": "Move through the sidebar",
-    "reference": "Common/Shortcuts.qml:536",
+    "reference": "Common/Shortcuts.qml:543",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Move to",
     "context": "Move to",
-    "reference": "Modules/WindowDialogs.qml:338",
+    "reference": "Modules/WindowDialogs.qml:345",
     "comment": "folder picker title for moving the selection"
   },
   {
@@ -1868,7 +1898,7 @@
   {
     "term": "Move, copy across drives",
     "context": "Move, copy across drives",
-    "reference": "Modules/Settings/SettingsContent.qml:173",
+    "reference": "Modules/Settings/SettingsContent.qml:178",
     "comment": "drag default action option"
   },
   {
@@ -1898,13 +1928,13 @@
   {
     "term": "Name",
     "context": "Name",
-    "reference": "Modules/PropertiesDialog.qml:190, Modules/NameDialog.qml:33, Modules/CompressDialog.qml:73, Modules/Settings/SettingsContent.qml:154",
+    "reference": "Modules/PropertiesDialog.qml:190, Modules/NameDialog.qml:33, Modules/CompressDialog.qml:73, Modules/Settings/SettingsContent.qml:159",
     "comment": "file browser sort criterion option | label for a file name input"
   },
   {
     "term": "Name the host terminal to launch.",
     "context": "Name the host terminal to launch.",
-    "reference": "Modules/Settings/SettingsContent.qml:1421",
+    "reference": "Modules/Settings/SettingsContent.qml:1460",
     "comment": "terminal setting description inside flatpak"
   },
   {
@@ -1916,7 +1946,7 @@
   {
     "term": "Names or paths, comma separated. Build and cache folders are skipped anyway.",
     "context": "Names or paths, comma separated. Build and cache folders are skipped anyway.",
-    "reference": "Modules/Settings/SettingsContent.qml:1499",
+    "reference": "Modules/Settings/SettingsContent.qml:1538",
     "comment": "search exclusions setting description"
   },
   {
@@ -1928,13 +1958,13 @@
   {
     "term": "Network entries in %1 that are not mounted.",
     "context": "Network entries in %1 that are not mounted.",
-    "reference": "Modules/Settings/SettingsContent.qml:1561",
+    "reference": "Modules/Settings/SettingsContent.qml:1600",
     "comment": "network setting description, %1 is a file path"
   },
   {
     "term": "Network in the sidebar",
     "context": "Network in the sidebar",
-    "reference": "Modules/Settings/SettingsContent.qml:1549",
+    "reference": "Modules/Settings/SettingsContent.qml:1588",
     "comment": "network settings section label"
   },
   {
@@ -1964,7 +1994,7 @@
   {
     "term": "New folder",
     "context": "New folder",
-    "reference": "Common/FileActions.qml:133, Modules/FilesTopbar.qml:326",
+    "reference": "Common/FileActions.qml:133, Modules/FilesTopbar.qml:340",
     "comment": "file browser toolbar button creating a folder | new folder dialog header"
   },
   {
@@ -1976,13 +2006,13 @@
   {
     "term": "New tab",
     "context": "New tab",
-    "reference": "Common/Shortcuts.qml:165, Modules/TabOverview.qml:324, Modules/TabRow.qml:276",
+    "reference": "Common/Shortcuts.qml:172, Modules/MainWindow.qml:657, Modules/TabOverview.qml:324",
     "comment": "context menu entry opening a folder in a new tab | tooltip on the button opening a new tab"
   },
   {
     "term": "New tab folder",
     "context": "New tab folder",
-    "reference": "Modules/Settings/SettingsContent.qml:774",
+    "reference": "Modules/Settings/SettingsContent.qml:796",
     "comment": "setting label for the folder a new tab opens in"
   },
   {
@@ -1994,44 +2024,50 @@
   {
     "term": "New window folder",
     "context": "New window folder",
-    "reference": "Modules/Settings/SettingsContent.qml:768",
+    "reference": "Modules/Settings/SettingsContent.qml:790",
     "comment": "setting label for the folder a new window opens in"
   },
   {
     "term": "Next tab",
     "context": "Next tab",
-    "reference": "Common/Shortcuts.qml:187, Modules/TabRow.qml:266",
+    "reference": "Common/Shortcuts.qml:194",
     "comment": "keyboard shortcut"
   },
   {
     "term": "No limit",
     "context": "No limit",
-    "reference": "Modules/Settings/SettingsContent.qml:1467",
+    "reference": "Modules/Settings/SettingsContent.qml:1506",
     "comment": "thumbnail size cap slider label at zero"
   },
   {
     "term": "No recent files",
     "context": "No recent files",
-    "reference": "Modules/BookmarksSection.qml:93, Modules/RecentView.qml:18",
+    "reference": "Modules/BookmarksSection.qml:94, Modules/RecentView.qml:18",
     "comment": "recent files view placeholder when nothing was opened yet"
   },
   {
     "term": "No results",
     "context": "No results",
-    "reference": "Modules/FilesPane.qml:616, Modules/RecentView.qml:18, Modules/TrashView.qml:19, Modules/SearchResults.qml:42, Modules/Settings/SettingsContent.qml:612",
+    "reference": "Modules/FilesPane.qml:619, Modules/RecentView.qml:18, Modules/TrashView.qml:19, Modules/SearchResults.qml:42, Modules/Settings/SettingsContent.qml:628",
     "comment": "search results header when nothing matched"
   },
   {
     "term": "No session bus.",
     "context": "No session bus.",
-    "reference": "Modules/Settings/SettingsContent.qml:352",
+    "reference": "Modules/Settings/SettingsContent.qml:357",
     "comment": "file manager registration setting description when the daemon has no session bus connection"
   },
   {
     "term": "No theme file selected",
     "context": "No theme file selected",
-    "reference": "Modules/Settings/SettingsContent.qml:1163",
+    "reference": "Modules/Settings/SettingsContent.qml:1185",
     "comment": "custom theme empty state title"
+  },
+  {
+    "term": "No title area, close with Ctrl+Q",
+    "context": "No title area, close with Ctrl+Q",
+    "reference": "Modules/Settings/SettingsContent.qml:1315",
+    "comment": "window layout description; Ctrl+Q closes the window"
   },
   {
     "term": "Not available",
@@ -2072,19 +2108,13 @@
   {
     "term": "Off",
     "context": "Off",
-    "reference": "Modules/Settings/SettingsContent.qml:147",
+    "reference": "Modules/Settings/SettingsContent.qml:152",
     "comment": "animation duration option"
-  },
-  {
-    "term": "Off leaves decorations to the compositor. Applies to new windows.",
-    "context": "Off leaves decorations to the compositor. Applies to new windows.",
-    "reference": "Modules/Settings/SettingsContent.qml:1287",
-    "comment": "window title bars toggle description"
   },
   {
     "term": "Off only mounts.",
     "context": "Off only mounts.",
-    "reference": "Modules/Settings/SettingsContent.qml:1542",
+    "reference": "Modules/Settings/SettingsContent.qml:1581",
     "comment": "devices setting description"
   },
   {
@@ -2096,7 +2126,7 @@
   {
     "term": "Only launchers with an installed game are listed.",
     "context": "Only launchers with an installed game are listed.",
-    "reference": "Modules/Settings/SettingsContent.qml:1573",
+    "reference": "Modules/Settings/SettingsContent.qml:1612",
     "comment": "games setting description"
   },
   {
@@ -2108,25 +2138,25 @@
   {
     "term": "Opacity",
     "context": "Opacity",
-    "reference": "Modules/Settings/SettingsContent.qml:1292",
+    "reference": "Modules/Settings/SettingsContent.qml:1331",
     "comment": "window opacity slider label"
   },
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Common/FileActions.qml:21, Modules/OpenWithDialog.qml:160, Modules/WindowDialogs.qml:299, Modules/ChooserWindow.qml:59",
+    "reference": "Common/FileActions.qml:21, Modules/OpenWithDialog.qml:160, Modules/WindowDialogs.qml:306, Modules/ChooserWindow.qml:59",
     "comment": "context menu entry opening a file | file browser open button"
   },
   {
     "term": "Open %1 items?",
     "context": "Open %1 items?",
-    "reference": "Modules/WindowDialogs.qml:297",
+    "reference": "Modules/WindowDialogs.qml:304",
     "comment": "confirmation before opening many selected items at once"
   },
   {
     "term": "Open and save dialogs",
     "context": "Open and save dialogs",
-    "reference": "Modules/Settings/SettingsContent.qml:827",
+    "reference": "Modules/Settings/SettingsContent.qml:849",
     "comment": "general settings section label for the portal file chooser"
   },
   {
@@ -2138,19 +2168,19 @@
   {
     "term": "Open files",
     "context": "Open files",
-    "reference": "Modules/ChooserWindow.qml:71, Modules/Settings/SettingsContent.qml:1429",
+    "reference": "Modules/ChooserWindow.qml:71, Modules/Settings/SettingsContent.qml:1468",
     "comment": "behaviour settings section label for the file opener | file chooser default title when picking several files"
   },
   {
     "term": "Open files with",
     "context": "Open files with",
-    "reference": "Modules/Settings/SettingsContent.qml:1432",
+    "reference": "Modules/Settings/SettingsContent.qml:1471",
     "comment": "file opener setting label"
   },
   {
     "term": "Open folders from other apps in a new tab",
     "context": "Open folders from other apps in a new tab",
-    "reference": "Modules/Settings/SettingsContent.qml:789",
+    "reference": "Modules/Settings/SettingsContent.qml:811",
     "comment": "setting label for external open requests"
   },
   {
@@ -2162,7 +2192,7 @@
   {
     "term": "Open in its application",
     "context": "Open in its application",
-    "reference": "Modules/Settings/SettingsContent.qml:810",
+    "reference": "Modules/Settings/SettingsContent.qml:832",
     "comment": "archive open setting option handing the archive to the default application"
   },
   {
@@ -2178,27 +2208,27 @@
     "comment": "context menu entry opening a folder in another window"
   },
   {
-    "term": "Open in terminal",
-    "context": "Open in terminal",
-    "reference": "Common/FileActions.qml:68, Modules/Settings/SettingsContent.qml:1416, Modules/Settings/SettingsAboutPage.qml:44",
-    "comment": "context menu entry opening a terminal"
+    "term": "Open in split view",
+    "context": "Open in split view",
+    "reference": "Common/FileActions.qml:58",
+    "comment": "context menu entry opening a folder in the pane beside the current one, turning split view on if needed"
   },
   {
-    "term": "Open in the other pane",
-    "context": "Open in the other pane",
-    "reference": "Common/FileActions.qml:58",
-    "comment": "context menu entry opening a folder beside the current one"
+    "term": "Open in terminal",
+    "context": "Open in terminal",
+    "reference": "Common/FileActions.qml:68, Modules/Settings/SettingsContent.qml:1455, Modules/Settings/SettingsAboutPage.qml:44",
+    "comment": "context menu entry opening a terminal"
   },
   {
     "term": "Open items with",
     "context": "Open items with",
-    "reference": "Modules/Settings/SettingsContent.qml:988",
+    "reference": "Modules/Settings/SettingsContent.qml:1010",
     "comment": "setting label choosing single or double click"
   },
   {
     "term": "Open the bookmark menu",
     "context": "Open the bookmark menu",
-    "reference": "Common/Shortcuts.qml:565",
+    "reference": "Common/Shortcuts.qml:572",
     "comment": "keyboard shortcut"
   },
   {
@@ -2210,25 +2240,25 @@
   {
     "term": "Open the context menu",
     "context": "Open the context menu",
-    "reference": "Common/Shortcuts.qml:529",
+    "reference": "Common/Shortcuts.qml:536",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Open the place",
     "context": "Open the place",
-    "reference": "Common/Shortcuts.qml:544",
+    "reference": "Common/Shortcuts.qml:551",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Open the preview in a large view",
     "context": "Open the preview in a large view",
-    "reference": "Common/Shortcuts.qml:331, Modules/FilesTopbar.qml:86",
+    "reference": "Common/Shortcuts.qml:338, Modules/FilesTopbar.qml:89",
     "comment": "keyboard shortcut opening the preview overlay"
   },
   {
     "term": "Open unmounted drives on click",
     "context": "Open unmounted drives on click",
-    "reference": "Modules/Settings/SettingsContent.qml:1540",
+    "reference": "Modules/Settings/SettingsContent.qml:1579",
     "comment": "devices setting label"
   },
   {
@@ -2240,7 +2270,7 @@
   {
     "term": "Opening an archive",
     "context": "Opening an archive",
-    "reference": "Modules/Settings/SettingsContent.qml:796",
+    "reference": "Modules/Settings/SettingsContent.qml:818",
     "comment": "setting label for what happens when an archive is opened"
   },
   {
@@ -2264,7 +2294,7 @@
   {
     "term": "Other application…",
     "context": "Other application…",
-    "reference": "Modules/WindowMenus.qml:305",
+    "reference": "Modules/WindowMenus.qml:339",
     "comment": "open with menu entry opening the full application picker"
   },
   {
@@ -2288,7 +2318,7 @@
   {
     "term": "Palette: %1",
     "context": "Palette: %1",
-    "reference": "Modules/Settings/SettingsContent.qml:1124",
+    "reference": "Modules/Settings/SettingsContent.qml:1146",
     "comment": "selected preset palette name"
   },
   {
@@ -2360,37 +2390,37 @@
   {
     "term": "Playful",
     "context": "Playful",
-    "reference": "Modules/Settings/SettingsContent.qml:1352",
+    "reference": "Modules/Settings/SettingsContent.qml:1391",
     "comment": "spring bounce option"
   },
   {
     "term": "Portal file: %1",
     "context": "Portal file: %1",
-    "reference": "Modules/Settings/SettingsContent.qml:305",
+    "reference": "Modules/Settings/SettingsContent.qml:310",
     "comment": "portal chooser status line, %1 is a path"
   },
   {
     "term": "Portal file: not installed",
     "context": "Portal file: not installed",
-    "reference": "Modules/Settings/SettingsContent.qml:304",
+    "reference": "Modules/Settings/SettingsContent.qml:309",
     "comment": "portal chooser status line"
   },
   {
     "term": "Preference: %1 is used",
     "context": "Preference: %1 is used",
-    "reference": "Modules/Settings/SettingsContent.qml:314",
+    "reference": "Modules/Settings/SettingsContent.qml:319",
     "comment": "portal chooser status line, %1 is another backend name"
   },
   {
     "term": "Preference: %2 names %1",
     "context": "Preference: %2 names %1",
-    "reference": "Modules/Settings/SettingsContent.qml:312",
+    "reference": "Modules/Settings/SettingsContent.qml:317",
     "comment": "portal chooser status line, %1 is the app name, %2 is a path"
   },
   {
     "term": "Preference: no file chooser backend configured",
     "context": "Preference: no file chooser backend configured",
-    "reference": "Modules/Settings/SettingsContent.qml:315",
+    "reference": "Modules/Settings/SettingsContent.qml:320",
     "comment": "portal chooser status line"
   },
   {
@@ -2402,31 +2432,31 @@
   {
     "term": "Prefixes",
     "context": "Prefixes",
-    "reference": "Modules/Settings/SettingsContent.qml:1610",
+    "reference": "Modules/Settings/SettingsContent.qml:1649",
     "comment": "games setting label hiding wine prefixes"
   },
   {
     "term": "Preset",
     "context": "Preset",
-    "reference": "Modules/Settings/SettingsContent.qml:42",
+    "reference": "Modules/Settings/SettingsContent.qml:47",
     "comment": "color source button group option for bundled palettes"
   },
   {
     "term": "Preview",
     "context": "Preview",
-    "reference": "Common/Shortcuts.qml:324, Modules/FilesTopbar.qml:85",
+    "reference": "Common/Shortcuts.qml:331, Modules/FilesTopbar.qml:88",
     "comment": "view menu entry and shortcut showing or hiding the preview drawer"
   },
   {
     "term": "Preview the next or previous selected item",
     "context": "Preview the next or previous selected item",
-    "reference": "Common/Shortcuts.qml:338",
+    "reference": "Common/Shortcuts.qml:345",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Previous tab",
     "context": "Previous tab",
-    "reference": "Common/Shortcuts.qml:195, Modules/TabRow.qml:166",
+    "reference": "Common/Shortcuts.qml:202",
     "comment": "keyboard shortcut"
   },
   {
@@ -2462,19 +2492,19 @@
   {
     "term": "Quit",
     "context": "Quit",
-    "reference": "Modules/WindowDialogs.qml:386, Modules/Settings/SettingsContent.qml:749",
+    "reference": "Modules/WindowDialogs.qml:396, Modules/Settings/SettingsContent.qml:765",
     "comment": "close behavior button group option to quit the app"
   },
   {
     "term": "Quit while file operations are running?",
     "context": "Quit while file operations are running?",
-    "reference": "Modules/WindowDialogs.qml:384",
+    "reference": "Modules/WindowDialogs.qml:394",
     "comment": "confirmation header when closing the last window would stop running file operations"
   },
   {
     "term": "Radius strength",
     "context": "Radius strength",
-    "reference": "Modules/Settings/SettingsContent.qml:1185",
+    "reference": "Modules/Settings/SettingsContent.qml:1207",
     "comment": "global component corner rounding"
   },
   {
@@ -2486,7 +2516,7 @@
   {
     "term": "Recent",
     "context": "Recent",
-    "reference": "Modules/BookmarksSection.qml:87, Modules/ConnectServerDialog.qml:138, Modules/RecentView.qml:13, Modules/TabManager.qml:292",
+    "reference": "Modules/BookmarksSection.qml:87, Modules/ConnectServerDialog.qml:138, Modules/RecentView.qml:13, Modules/TabManager.qml:316",
     "comment": "header above previously used servers | recent files view header and sidebar entry"
   },
   {
@@ -2510,7 +2540,7 @@
   {
     "term": "Redo",
     "context": "Redo",
-    "reference": "Common/Shortcuts.qml:487, Modules/FileOpenFlow.qml:224",
+    "reference": "Common/Shortcuts.qml:494, Modules/FileOpenFlow.qml:224",
     "comment": "toast action repeating the operation that was just undone"
   },
   {
@@ -2522,7 +2552,7 @@
   {
     "term": "Reduce motion",
     "context": "Reduce motion",
-    "reference": "Modules/Settings/SettingsContent.qml:1369",
+    "reference": "Modules/Settings/SettingsContent.qml:1408",
     "comment": "reduce motion toggle label"
   },
   {
@@ -2534,19 +2564,19 @@
   {
     "term": "Register as the session file manager",
     "context": "Register as the session file manager",
-    "reference": "Modules/Settings/SettingsContent.qml:780",
+    "reference": "Modules/Settings/SettingsContent.qml:802",
     "comment": "setting label for owning org.freedesktop.FileManager1"
   },
   {
     "term": "Relative",
     "context": "Relative",
-    "reference": "Modules/Settings/SettingsContent.qml:106",
+    "reference": "Modules/Settings/SettingsContent.qml:111",
     "comment": "date format option showing today, yesterday or the weekday"
   },
   {
     "term": "Relevance",
     "context": "Relevance",
-    "reference": "Modules/FilesTopbar.qml:96",
+    "reference": "Modules/FilesTopbar.qml:99",
     "comment": "sort criterion for search results, best match first"
   },
   {
@@ -2564,7 +2594,7 @@
   {
     "term": "Remember view and sort per folder",
     "context": "Remember view and sort per folder",
-    "reference": "Modules/Settings/SettingsContent.qml:943",
+    "reference": "Modules/Settings/SettingsContent.qml:965",
     "comment": "setting label for per-folder sort and view memory"
   },
   {
@@ -2582,19 +2612,19 @@
   {
     "term": "Remove the bookmark or eject the drive",
     "context": "Remove the bookmark or eject the drive",
-    "reference": "Common/Shortcuts.qml:551",
+    "reference": "Common/Shortcuts.qml:558",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Rename",
     "context": "Rename",
-    "reference": "Common/FileActions.qml:123, Modules/WindowDialogs.qml:277, Modules/WindowDialogs.qml:278",
+    "reference": "Common/FileActions.qml:123, Modules/WindowDialogs.qml:284, Modules/WindowDialogs.qml:285",
     "comment": "rename dialog header"
   },
   {
     "term": "Rename the bookmark",
     "context": "Rename the bookmark",
-    "reference": "Common/Shortcuts.qml:558",
+    "reference": "Common/Shortcuts.qml:565",
     "comment": "keyboard shortcut"
   },
   {
@@ -2612,13 +2642,13 @@
   {
     "term": "Reopen the closed tab",
     "context": "Reopen the closed tab",
-    "reference": "Common/Shortcuts.qml:180, Modules/WindowMenus.qml:196",
+    "reference": "Common/Shortcuts.qml:187, Modules/WindowMenus.qml:203",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Replace",
     "context": "Replace",
-    "reference": "Modules/ConflictDialog.qml:68, Modules/ChooserWindow.qml:873",
+    "reference": "Modules/ConflictDialog.qml:68, Modules/ChooserWindow.qml:893",
     "comment": "file conflict dialog button to overwrite the existing item"
   },
   {
@@ -2630,44 +2660,44 @@
   {
     "term": "Reset this folder",
     "context": "Reset this folder",
-    "reference": "Modules/FilesTopbar.qml:88",
+    "reference": "Modules/FilesTopbar.qml:91",
     "comment": "view menu entry dropping this folder's own sort and view"
   },
   {
     "term": "Resize icons",
     "context": "Resize icons",
-    "reference": "Common/Shortcuts.qml:295",
+    "reference": "Common/Shortcuts.qml:302",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Resize the preview, or reset its width",
     "context": "Resize the preview, or reset its width",
-    "reference": "Common/Shortcuts.qml:352",
+    "reference": "Common/Shortcuts.qml:359",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Restart",
     "context": "Restart",
-    "reference": "Modules/Settings/SettingsContent.qml:507",
+    "reference": "Modules/Settings/SettingsContent.qml:512",
     "comment": "dialog button restarting xdg-desktop-portal"
   },
   {
     "term": "Restart the portal service",
     "context": "Restart the portal service",
-    "reference": "Modules/Settings/SettingsContent.qml:865",
+    "reference": "Modules/Settings/SettingsContent.qml:887",
     "comment": "settings row restarting xdg-desktop-portal"
   },
   {
     "term": "Restart the portal service?",
     "context": "Restart the portal service?",
-    "reference": "Modules/Settings/SettingsContent.qml:505",
+    "reference": "Modules/Settings/SettingsContent.qml:510",
     "comment": "dialog title before restarting xdg-desktop-portal"
   },
   {
     "term": "Restore",
     "context": "Restore",
-    "reference": "Common/FileActions.qml:180, Modules/TrashView.qml:31, Modules/FileOpenFlow.qml:244",
-    "comment": "trash action returning items to where they were deleted from"
+    "reference": "Common/FileActions.qml:180, Modules/TrashView.qml:31, Modules/FileOpenFlow.qml:244, Modules/WindowMenus.qml:254",
+    "comment": "trash action returning items to where they were deleted from | window menu entry returning a maximized window to its size"
   },
   {
     "term": "Restore default",
@@ -2708,7 +2738,7 @@
   {
     "term": "Reverse the sort order",
     "context": "Reverse the sort order",
-    "reference": "Common/Shortcuts.qml:309",
+    "reference": "Common/Shortcuts.qml:316",
     "comment": "keyboard shortcut flipping between ascending and descending"
   },
   {
@@ -2720,7 +2750,7 @@
   {
     "term": "Ripple effects",
     "context": "Ripple effects",
-    "reference": "Modules/Settings/SettingsContent.qml:1362",
+    "reference": "Modules/Settings/SettingsContent.qml:1401",
     "comment": "ripple effects toggle label"
   },
   {
@@ -2750,7 +2780,7 @@
   {
     "term": "Run this desktop file?",
     "context": "Run this desktop file?",
-    "reference": "Modules/WindowDialogs.qml:239",
+    "reference": "Modules/WindowDialogs.qml:246",
     "comment": "untrusted desktop file dialog header"
   },
   {
@@ -2798,19 +2828,19 @@
   {
     "term": "Saving %1 into the chosen folder",
     "context": "Saving %1 into the chosen folder",
-    "reference": "Modules/ChooserWindow.qml:717",
+    "reference": "Modules/ChooserWindow.qml:723",
     "comment": "file chooser footer listing the names an app wants to save"
   },
   {
     "term": "Scale",
     "context": "Scale",
-    "reference": "Modules/Settings/SettingsContent.qml:1270",
+    "reference": "Modules/Settings/SettingsContent.qml:1292",
     "comment": "font scale slider label"
   },
   {
     "term": "Scroll the preview",
     "context": "Scroll the preview",
-    "reference": "Common/Shortcuts.qml:345",
+    "reference": "Common/Shortcuts.qml:352",
     "comment": "keyboard shortcut"
   },
   {
@@ -2834,13 +2864,13 @@
   {
     "term": "Search in Files",
     "context": "Search in Files",
-    "reference": "Common/Shortcuts.qml:137, Modules/FilesTopbar.qml:430, Modules/FilesTopbar.qml:721, Modules/Settings/SettingsContent.qml:1488",
+    "reference": "Common/Shortcuts.qml:137, Modules/FilesTopbar.qml:444, Modules/FilesTopbar.qml:773, Modules/Settings/SettingsContent.qml:1527",
     "comment": "placeholder in the search field"
   },
   {
     "term": "Search results",
     "context": "Search results",
-    "reference": "Modules/Settings/SettingsContent.qml:562",
+    "reference": "Modules/Settings/SettingsContent.qml:578",
     "comment": "settings page header while a search query is typed"
   },
   {
@@ -2852,7 +2882,7 @@
   {
     "term": "Search subfolders",
     "context": "Search subfolders",
-    "reference": "Modules/FilesPane.qml:799",
+    "reference": "Modules/FilesPane.qml:802",
     "comment": "chip that turns the folder filter into a recursive search"
   },
   {
@@ -2882,7 +2912,7 @@
   {
     "term": "Select a range",
     "context": "Select a range",
-    "reference": "Common/Shortcuts.qml:402",
+    "reference": "Common/Shortcuts.qml:409",
     "comment": "keyboard shortcut"
   },
   {
@@ -2894,13 +2924,13 @@
   {
     "term": "Select folder",
     "context": "Select folder",
-    "reference": "Modules/ChooserWindow.qml:70, Modules/Settings/SettingsContent.qml:726",
+    "reference": "Modules/ChooserWindow.qml:70, Modules/Settings/SettingsContent.qml:742",
     "comment": "file chooser default title when picking a folder | folder picker window title"
   },
   {
     "term": "Selection",
     "context": "Selection",
-    "reference": "Common/Shortcuts.qml:587",
+    "reference": "Common/Shortcuts.qml:594",
     "comment": "keyboard shortcut group"
   },
   {
@@ -2912,7 +2942,7 @@
   {
     "term": "Settings",
     "context": "Settings",
-    "reference": "Common/FileActions.qml:246, Modules/Settings/SettingsModal.qml:177",
+    "reference": "Common/FileActions.qml:246, Modules/Settings/SettingsView.qml:167",
     "comment": "settings window header title"
   },
   {
@@ -2924,19 +2954,19 @@
   {
     "term": "Settings folders",
     "context": "Settings folders",
-    "reference": "Modules/Settings/SettingsContent.qml:1602",
+    "reference": "Modules/Settings/SettingsContent.qml:1641",
     "comment": "games setting label hiding the launcher config folders"
   },
   {
     "term": "Shape",
     "context": "Shape",
-    "reference": "Modules/Settings/SettingsContent.qml:1182",
+    "reference": "Modules/Settings/SettingsContent.qml:1204",
     "comment": "appearance settings section label"
   },
   {
     "term": "Shared with other apps.",
     "context": "Shared with other apps.",
-    "reference": "Modules/Settings/SettingsContent.qml:1013",
+    "reference": "Modules/Settings/SettingsContent.qml:1035",
     "comment": "setting description for the recently used files list"
   },
   {
@@ -2948,13 +2978,13 @@
   {
     "term": "Short",
     "context": "Short",
-    "reference": "Modules/Settings/SettingsContent.qml:147",
+    "reference": "Modules/Settings/SettingsContent.qml:152",
     "comment": "animation duration option"
   },
   {
     "term": "Shorter",
     "context": "Shorter",
-    "reference": "Modules/Settings/SettingsContent.qml:147",
+    "reference": "Modules/Settings/SettingsContent.qml:152",
     "comment": "animation duration option"
   },
   {
@@ -2966,55 +2996,55 @@
   {
     "term": "Show all tabs",
     "context": "Show all tabs",
-    "reference": "Modules/FilesTopbar.qml:449",
+    "reference": "Modules/FilesTopbar.qml:463",
     "comment": "tooltip on the button opening the tab overview"
   },
   {
     "term": "Show devices",
     "context": "Show devices",
-    "reference": "Modules/Settings/SettingsContent.qml:1525",
+    "reference": "Modules/Settings/SettingsContent.qml:1564",
     "comment": "devices setting label"
   },
   {
     "term": "Show file extensions",
     "context": "Show file extensions",
-    "reference": "Modules/Settings/SettingsContent.qml:905",
+    "reference": "Modules/Settings/SettingsContent.qml:927",
     "comment": "toggle showing the file type suffix in names"
   },
   {
     "term": "Show games",
     "context": "Show games",
-    "reference": "Modules/Settings/SettingsContent.qml:1571",
+    "reference": "Modules/Settings/SettingsContent.qml:1610",
     "comment": "games setting label"
   },
   {
     "term": "Show hidden files",
     "context": "Show hidden files",
-    "reference": "Common/FileActions.qml:206, Modules/SearchChips.qml:163, Modules/Settings/SettingsContent.qml:898",
+    "reference": "Common/FileActions.qml:206, Modules/SearchChips.qml:163, Modules/Settings/SettingsContent.qml:920",
     "comment": "menu entry listing dot files"
   },
   {
     "term": "Show network",
     "context": "Show network",
-    "reference": "Modules/Settings/SettingsContent.qml:1552",
+    "reference": "Modules/Settings/SettingsContent.qml:1591",
     "comment": "network setting label"
   },
   {
     "term": "Show system partitions",
     "context": "Show system partitions",
-    "reference": "Modules/Settings/SettingsContent.qml:1532",
+    "reference": "Modules/Settings/SettingsContent.qml:1571",
     "comment": "devices setting label"
   },
   {
     "term": "Show thumbnails",
     "context": "Show thumbnails",
-    "reference": "Modules/Settings/SettingsContent.qml:1458",
+    "reference": "Modules/Settings/SettingsContent.qml:1497",
     "comment": "thumbnails toggle label"
   },
   {
     "term": "Show unmounted network mounts",
     "context": "Show unmounted network mounts",
-    "reference": "Modules/Settings/SettingsContent.qml:1559",
+    "reference": "Modules/Settings/SettingsContent.qml:1598",
     "comment": "network setting label"
   },
   {
@@ -3026,13 +3056,13 @@
   {
     "term": "Shown in the size column.",
     "context": "Shown in the size column.",
-    "reference": "Modules/Settings/SettingsContent.qml:979",
+    "reference": "Modules/Settings/SettingsContent.qml:1001",
     "comment": "folder counts toggle description"
   },
   {
     "term": "Sidebar",
     "context": "Sidebar",
-    "reference": "Common/Shortcuts.qml:595",
+    "reference": "Common/Shortcuts.qml:602",
     "comment": "keyboard shortcut group"
   },
   {
@@ -3044,13 +3074,13 @@
   {
     "term": "Single click",
     "context": "Single click",
-    "reference": "Modules/Settings/SettingsContent.qml:997",
+    "reference": "Modules/Settings/SettingsContent.qml:1019",
     "comment": "click to open option"
   },
   {
     "term": "Size",
     "context": "Size",
-    "reference": "Modules/PropertiesDialog.qml:83, Modules/Settings/SettingsContent.qml:158",
+    "reference": "Modules/PropertiesDialog.qml:83, Modules/Settings/SettingsContent.qml:163",
     "comment": "file browser sort criterion option | file list column header"
   },
   {
@@ -3062,7 +3092,7 @@
   {
     "term": "Skip images larger than",
     "context": "Skip images larger than",
-    "reference": "Modules/Settings/SettingsContent.qml:1465",
+    "reference": "Modules/Settings/SettingsContent.qml:1504",
     "comment": "thumbnail size cap slider label"
   },
   {
@@ -3074,13 +3104,13 @@
   {
     "term": "Smaller icons",
     "context": "Smaller icons",
-    "reference": "Common/Shortcuts.qml:281",
+    "reference": "Common/Shortcuts.qml:288",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Smooth",
     "context": "Smooth",
-    "reference": "Modules/Settings/SettingsContent.qml:1352",
+    "reference": "Modules/Settings/SettingsContent.qml:1391",
     "comment": "spring bounce option"
   },
   {
@@ -3098,49 +3128,49 @@
   {
     "term": "Sort by",
     "context": "Sort by",
-    "reference": "Modules/Settings/SettingsContent.qml:884",
+    "reference": "Modules/Settings/SettingsContent.qml:906",
     "comment": "setting label for the default sort key"
   },
   {
     "term": "Sort by the next column",
     "context": "Sort by the next column",
-    "reference": "Common/Shortcuts.qml:302",
+    "reference": "Common/Shortcuts.qml:309",
     "comment": "keyboard shortcut cycling the sort criterion"
   },
   {
     "term": "Sort descending",
     "context": "Sort descending",
-    "reference": "Modules/Settings/SettingsContent.qml:892",
+    "reference": "Modules/Settings/SettingsContent.qml:914",
     "comment": "sort direction option"
   },
   {
     "term": "Spacious",
     "context": "Spacious",
-    "reference": "Modules/Settings/SettingsContent.qml:68",
+    "reference": "Modules/Settings/SettingsContent.qml:73",
     "comment": "interface density option with the most room between items"
   },
   {
     "term": "Split view",
     "context": "Split view",
-    "reference": "Common/Shortcuts.qml:224, Modules/FilesTopbar.qml:395, Modules/FilesTopbar.qml:583",
+    "reference": "Common/Shortcuts.qml:231, Modules/FilesTopbar.qml:409, Modules/FilesTopbar.qml:628",
     "comment": "tooltip on the button showing a second pane"
   },
   {
     "term": "Spring",
     "context": "Spring",
-    "reference": "Modules/Settings/SettingsContent.qml:1350",
+    "reference": "Modules/Settings/SettingsContent.qml:1389",
     "comment": "spring bounce setting label"
   },
   {
     "term": "Square",
     "context": "Square",
-    "reference": "Modules/Settings/SettingsContent.qml:1188",
+    "reference": "Modules/Settings/SettingsContent.qml:1210",
     "comment": "radius strength slider label at zero"
   },
   {
     "term": "Startup folder",
     "context": "Startup folder",
-    "reference": "Modules/Settings/SettingsContent.qml:757",
+    "reference": "Modules/Settings/SettingsContent.qml:779",
     "comment": "setting label for the folder shown when the app opens"
   },
   {
@@ -3158,7 +3188,7 @@
   {
     "term": "Such as a separate %1.",
     "context": "Such as a separate %1.",
-    "reference": "Modules/Settings/SettingsContent.qml:1534",
+    "reference": "Modules/Settings/SettingsContent.qml:1573",
     "comment": "devices setting description, %1 is a mount point"
   },
   {
@@ -3170,37 +3200,37 @@
   {
     "term": "Switch pane",
     "context": "Switch pane",
-    "reference": "Common/Shortcuts.qml:231",
+    "reference": "Common/Shortcuts.qml:238",
     "comment": "keyboard shortcut"
   },
   {
     "term": "System",
     "context": "System",
-    "reference": "Modules/Settings/SettingsContent.qml:57",
+    "reference": "Modules/Settings/SettingsContent.qml:62",
     "comment": "font source button group option for the Qt system font"
   },
   {
     "term": "System default",
     "context": "System default",
-    "reference": "Modules/Settings/SettingsContent.qml:218",
+    "reference": "Modules/Settings/SettingsContent.qml:223",
     "comment": "language dropdown option that follows the system language"
   },
   {
     "term": "System locale",
     "context": "System locale",
-    "reference": "Modules/Settings/SettingsContent.qml:102",
+    "reference": "Modules/Settings/SettingsContent.qml:107",
     "comment": "date format option using the locale's short date and time"
   },
   {
     "term": "System preference unavailable, using dark.",
     "context": "System preference unavailable, using dark.",
-    "reference": "Modules/Settings/SettingsContent.qml:1076",
+    "reference": "Modules/Settings/SettingsContent.qml:1098",
     "comment": "theme mode setting description"
   },
   {
     "term": "Terminal",
     "context": "Terminal",
-    "reference": "Modules/Settings/SettingsContent.qml:1419",
+    "reference": "Modules/Settings/SettingsContent.qml:1458",
     "comment": "setting label for the terminal emulator"
   },
   {
@@ -3212,19 +3242,19 @@
   {
     "term": "The %1 prefix of each game.",
     "context": "The %1 prefix of each game.",
-    "reference": "Modules/Settings/SettingsContent.qml:1612",
+    "reference": "Modules/Settings/SettingsContent.qml:1651",
     "comment": "games setting description for the wine prefixes, %1 is Wine"
   },
   {
     "term": "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.",
     "context": "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.",
-    "reference": "Modules/Settings/SettingsContent.qml:506",
+    "reference": "Modules/Settings/SettingsContent.qml:511",
     "comment": "dialog message before restarting the portal, %1 is the service name"
   },
   {
     "term": "The files themselves stay where they are.",
     "context": "The files themselves stay where they are.",
-    "reference": "Modules/WindowDialogs.qml:371",
+    "reference": "Modules/WindowDialogs.qml:381",
     "comment": "explanation under the clear recent confirmation"
   },
   {
@@ -3236,19 +3266,19 @@
   {
     "term": "The portal list is managed by the system.",
     "context": "The portal list is managed by the system.",
-    "reference": "Modules/Settings/SettingsContent.qml:297",
+    "reference": "Modules/Settings/SettingsContent.qml:302",
     "comment": "portal chooser setting description when XDG_DESKTOP_PORTAL_DIR is set"
   },
   {
     "term": "The running operation will be stopped part way through.",
     "context": "The running operation will be stopped part way through.",
-    "reference": "Modules/WindowDialogs.qml:385",
+    "reference": "Modules/WindowDialogs.qml:395",
     "comment": "quit confirmation explanation for a single running file operation"
   },
   {
     "term": "The session bus refused it.",
     "context": "The session bus refused it.",
-    "reference": "Modules/Settings/SettingsContent.qml:358",
+    "reference": "Modules/Settings/SettingsContent.qml:363",
     "comment": "file manager registration setting description when requesting the name failed"
   },
   {
@@ -3266,7 +3296,7 @@
   {
     "term": "Theme",
     "context": "Theme",
-    "reference": "Modules/Settings/SettingsContent.qml:1064, Modules/Settings/SettingsContent.qml:1067",
+    "reference": "Modules/Settings/SettingsContent.qml:1086, Modules/Settings/SettingsContent.qml:1089",
     "comment": "appearance settings section label | theme mode setting label"
   },
   {
@@ -3278,7 +3308,7 @@
   {
     "term": "Thickness",
     "context": "Thickness",
-    "reference": "Modules/Settings/SettingsContent.qml:1385",
+    "reference": "Modules/Settings/SettingsContent.qml:1424",
     "comment": "focus ring thickness slider label"
   },
   {
@@ -3296,7 +3326,7 @@
   {
     "term": "This folder is empty",
     "context": "This folder is empty",
-    "reference": "Modules/FilesPane.qml:617",
+    "reference": "Modules/FilesPane.qml:620",
     "comment": "empty directory placeholder"
   },
   {
@@ -3314,7 +3344,7 @@
   {
     "term": "This item already exists",
     "context": "This item already exists",
-    "reference": "Modules/ConflictDialog.qml:15, Modules/ChooserWindow.qml:871",
+    "reference": "Modules/ConflictDialog.qml:15, Modules/ChooserWindow.qml:891",
     "comment": "file conflict dialog header"
   },
   {
@@ -3350,20 +3380,14 @@
   {
     "term": "Thumbnails",
     "context": "Thumbnails",
-    "reference": "Modules/Settings/SettingsContent.qml:1455, Modules/Settings/SettingsAboutPage.qml:32",
+    "reference": "Modules/Settings/SettingsContent.qml:1494, Modules/Settings/SettingsAboutPage.qml:32",
     "comment": "capability row on the about page"
   },
   {
     "term": "Thumbnails on network locations",
     "context": "Thumbnails on network locations",
-    "reference": "Modules/Settings/SettingsContent.qml:1479",
+    "reference": "Modules/Settings/SettingsContent.qml:1518",
     "comment": "network thumbnails toggle label"
-  },
-  {
-    "term": "Title bars",
-    "context": "Title bars",
-    "reference": "Modules/Settings/SettingsContent.qml:1285",
-    "comment": "window title bars toggle label"
   },
   {
     "term": "Today",
@@ -3374,25 +3398,25 @@
   {
     "term": "Toggle sidebar",
     "context": "Toggle sidebar",
-    "reference": "Common/Shortcuts.qml:238, Modules/MainWindow.qml:548, Modules/FilesTopbar.qml:289",
+    "reference": "Common/Shortcuts.qml:245, Modules/MainWindow.qml:642, Modules/FilesTopbar.qml:294, Modules/WindowSidebarHost.qml:227",
     "comment": "tooltip on the button showing or hiding the sidebar"
   },
   {
     "term": "Trash",
     "context": "Trash",
-    "reference": "Modules/BookmarksSection.qml:87, Modules/TrashView.qml:17, Modules/TabManager.qml:290, Modules/Settings/SettingsAboutPage.qml:28",
+    "reference": "Modules/BookmarksSection.qml:87, Modules/TrashView.qml:17, Modules/TabManager.qml:314, Modules/Settings/SettingsAboutPage.qml:28",
     "comment": "capability row on the about page | trash view header and sidebar entry"
   },
   {
     "term": "Trash is empty",
     "context": "Trash is empty",
-    "reference": "Modules/BookmarksSection.qml:95, Modules/TrashView.qml:19",
+    "reference": "Modules/BookmarksSection.qml:96, Modules/TrashView.qml:19",
     "comment": "trash view placeholder and sidebar tooltip when nothing is trashed"
   },
   {
     "term": "Trust and run",
     "context": "Trust and run",
-    "reference": "Modules/WindowDialogs.qml:241",
+    "reference": "Modules/WindowDialogs.qml:248",
     "comment": "untrusted desktop file dialog action"
   },
   {
@@ -3404,7 +3428,7 @@
   {
     "term": "Type",
     "context": "Type",
-    "reference": "Modules/PropertiesDialog.qml:79, Modules/Settings/SettingsContent.qml:166",
+    "reference": "Modules/PropertiesDialog.qml:79, Modules/Settings/SettingsContent.qml:171",
     "comment": "file browser sort criterion option | file list column header"
   },
   {
@@ -3416,20 +3440,26 @@
   {
     "term": "Typing in the file list",
     "context": "Typing in the file list",
-    "reference": "Modules/Settings/SettingsContent.qml:1029",
+    "reference": "Modules/Settings/SettingsContent.qml:1051",
     "comment": "setting label choosing what typed letters do in the file list"
   },
   {
     "term": "Typography",
     "context": "Typography",
-    "reference": "Modules/Settings/SettingsContent.qml:1211",
+    "reference": "Modules/Settings/SettingsContent.qml:1233",
     "comment": "appearance settings section label"
   },
   {
     "term": "Unavailable until its drive is mounted",
     "context": "Unavailable until its drive is mounted",
-    "reference": "Modules/GamesSection.qml:156",
+    "reference": "Modules/GamesSection.qml:158",
     "comment": "games sidebar row for a library on a drive that is not mounted"
+  },
+  {
+    "term": "Unavailable while compositor title bars are on",
+    "context": "Unavailable while compositor title bars are on",
+    "reference": "Modules/Settings/SettingsContent.qml:1309",
+    "comment": "window layout setting, disabled reason"
   },
   {
     "term": "Under 1 MB",
@@ -3440,7 +3470,7 @@
   {
     "term": "Undo",
     "context": "Undo",
-    "reference": "Common/Shortcuts.qml:479, Modules/FileOpenFlow.qml:205",
+    "reference": "Common/Shortcuts.qml:486, Modules/FileOpenFlow.qml:205",
     "comment": "toast action reversing the last operation"
   },
   {
@@ -3476,13 +3506,13 @@
   {
     "term": "Untitled document",
     "context": "Untitled document",
-    "reference": "Modules/NewDocumentMenu.qml:42",
+    "reference": "Modules/NewDocumentMenu.qml:43",
     "comment": "default name for a new empty file"
   },
   {
     "term": "Untitled folder",
     "context": "Untitled folder",
-    "reference": "Modules/PaneActions.qml:63, Modules/WindowActions.qml:461",
+    "reference": "Modules/PaneActions.qml:63, Modules/WindowActions.qml:467",
     "comment": "default name for a new folder"
   },
   {
@@ -3494,13 +3524,13 @@
   {
     "term": "Use %1 for open and save dialogs",
     "context": "Use %1 for open and save dialogs",
-    "reference": "Modules/Settings/SettingsContent.qml:830",
+    "reference": "Modules/Settings/SettingsContent.qml:852",
     "comment": "setting label for serving the desktop portal file chooser, %1 is the app name"
   },
   {
     "term": "Use a bundled color palette.",
     "context": "Use a bundled color palette.",
-    "reference": "Modules/Settings/SettingsContent.qml:1103",
+    "reference": "Modules/Settings/SettingsContent.qml:1125",
     "comment": "color source description for preset"
   },
   {
@@ -3518,7 +3548,7 @@
   {
     "term": "Use these settings for all folders",
     "context": "Use these settings for all folders",
-    "reference": "Modules/FilesTopbar.qml:87",
+    "reference": "Modules/FilesTopbar.qml:90",
     "comment": "view menu entry making this folder's sort and view the defaults"
   },
   {
@@ -3536,7 +3566,7 @@
   {
     "term": "Using %1 dynamic colors.",
     "context": "Using %1 dynamic colors.",
-    "reference": "Modules/Settings/SettingsContent.qml:1119",
+    "reference": "Modules/Settings/SettingsContent.qml:1141",
     "comment": "auto color source status when the shell is active, %1 is Dux Shell"
   },
   {
@@ -3560,7 +3590,7 @@
   {
     "term": "View",
     "context": "View",
-    "reference": "Common/Shortcuts.qml:583, Modules/FilesTopbar.qml:366, Modules/Settings/SettingsContent.qml:873",
+    "reference": "Common/Shortcuts.qml:590, Modules/FilesTopbar.qml:380, Modules/Settings/SettingsContent.qml:895",
     "comment": "keyboard shortcut group"
   },
   {
@@ -3578,25 +3608,31 @@
   {
     "term": "Weight",
     "context": "Weight",
-    "reference": "Modules/Settings/SettingsContent.qml:1256",
+    "reference": "Modules/Settings/SettingsContent.qml:1278",
     "comment": "font weight slider label"
   },
   {
     "term": "Where the launcher keeps the games.",
     "context": "Where the launcher keeps the games.",
-    "reference": "Modules/Settings/SettingsContent.qml:1620",
+    "reference": "Modules/Settings/SettingsContent.qml:1659",
     "comment": "games setting description for the games folders"
   },
   {
     "term": "Window",
     "context": "Window",
-    "reference": "Modules/Settings/SettingsContent.qml:736",
+    "reference": "Modules/Settings/SettingsContent.qml:752",
     "comment": "general settings section label"
+  },
+  {
+    "term": "Window layout",
+    "context": "Window layout",
+    "reference": "Modules/Settings/SettingsContent.qml:1307",
+    "comment": "setting label choosing how the window draws its title area"
   },
   {
     "term": "Windows",
     "context": "Windows",
-    "reference": "Modules/Settings/SettingsContent.qml:1282",
+    "reference": "Modules/Settings/SettingsContent.qml:1304",
     "comment": "appearance settings section label"
   },
   {
@@ -3620,43 +3656,43 @@
   {
     "term": "Your compositor does not support background blur.",
     "context": "Your compositor does not support background blur.",
-    "reference": "Modules/Settings/SettingsContent.qml:1332",
+    "reference": "Modules/Settings/SettingsContent.qml:1371",
     "comment": "hint shown instead of the background blur toggle"
   },
   {
     "term": "Zoom in",
     "context": "Zoom in",
-    "reference": "Modules/PreviewOverlay.qml:316, Modules/FilesTopbar.qml:550",
+    "reference": "Modules/PreviewOverlay.qml:316, Modules/FilesTopbar.qml:595",
     "comment": "menu entry making the file view bigger | tooltip on the button zooming the large preview in"
   },
   {
     "term": "Zoom out",
     "context": "Zoom out",
-    "reference": "Modules/PreviewOverlay.qml:301, Modules/FilesTopbar.qml:557",
+    "reference": "Modules/PreviewOverlay.qml:301, Modules/FilesTopbar.qml:602",
     "comment": "menu entry making the file view smaller | tooltip on the button zooming the large preview out"
   },
   {
     "term": "accessibility animation disable",
     "context": "accessibility animation disable",
-    "reference": "Modules/Settings/SettingsContent.qml:1370",
+    "reference": "Modules/Settings/SettingsContent.qml:1409",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "animation click feedback",
     "context": "animation click feedback",
-    "reference": "Modules/Settings/SettingsContent.qml:1363",
+    "reference": "Modules/Settings/SettingsContent.qml:1402",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "animation speed motion",
     "context": "animation speed motion",
-    "reference": "Modules/Settings/SettingsContent.qml:1341",
+    "reference": "Modules/Settings/SettingsContent.qml:1380",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "bounce animation motion",
     "context": "bounce animation motion",
-    "reference": "Modules/Settings/SettingsContent.qml:1351",
+    "reference": "Modules/Settings/SettingsContent.qml:1390",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
@@ -3668,31 +3704,31 @@
   {
     "term": "cards panes contrast glass",
     "context": "cards panes contrast glass",
-    "reference": "Modules/Settings/SettingsContent.qml:1305",
+    "reference": "Modules/Settings/SettingsContent.qml:1344",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "config folder launcher wine prefix",
     "context": "config folder launcher wine prefix",
-    "reference": "Modules/Settings/SettingsContent.qml:1603",
+    "reference": "Modules/Settings/SettingsContent.qml:1642",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "console emulator shell command line",
     "context": "console emulator shell command line",
-    "reference": "Modules/Settings/SettingsContent.qml:1420",
+    "reference": "Modules/Settings/SettingsContent.qml:1459",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "corners rounding shape square",
     "context": "corners rounding shape square",
-    "reference": "Modules/Settings/SettingsContent.qml:1186",
+    "reference": "Modules/Settings/SettingsContent.qml:1208",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "custom theme json file",
     "context": "custom theme json file",
-    "reference": "Modules/Settings/SettingsContent.qml:1164",
+    "reference": "Modules/Settings/SettingsContent.qml:1186",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
@@ -3722,43 +3758,43 @@
   {
     "term": "dark",
     "context": "dark",
-    "reference": "Modules/Settings/SettingsContent.qml:1076",
+    "reference": "Modules/Settings/SettingsContent.qml:1098",
     "comment": "current scheme name in theme mode description"
   },
   {
-    "term": "decorations csd window header",
-    "context": "decorations csd window header",
-    "reference": "Modules/Settings/SettingsContent.qml:1286",
+    "term": "decorations csd ssd window header",
+    "context": "decorations csd ssd window header",
+    "reference": "Modules/Settings/SettingsContent.qml:1323",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "default file manager dbus reveal",
     "context": "default file manager dbus reveal",
-    "reference": "Modules/Settings/SettingsContent.qml:781",
+    "reference": "Modules/Settings/SettingsContent.qml:803",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "default folder directory start open home",
     "context": "default folder directory start open home",
-    "reference": "Modules/Settings/SettingsContent.qml:666",
+    "reference": "Modules/Settings/SettingsContent.qml:682",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "delete confirmation prompt",
     "context": "delete confirmation prompt",
-    "reference": "Modules/Settings/SettingsContent.qml:1006",
+    "reference": "Modules/Settings/SettingsContent.qml:1028",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "density compact dense spacious comfortable spacing padding rows",
     "context": "density compact dense spacious comfortable spacing padding rows",
-    "reference": "Modules/Settings/SettingsContent.qml:1203",
+    "reference": "Modules/Settings/SettingsContent.qml:1225",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "directories first sort",
     "context": "directories first sort",
-    "reference": "Modules/Settings/SettingsContent.qml:932",
+    "reference": "Modules/Settings/SettingsContent.qml:954",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
@@ -3770,25 +3806,25 @@
   {
     "term": "dotfiles invisible",
     "context": "dotfiles invisible",
-    "reference": "Modules/Settings/SettingsContent.qml:899",
+    "reference": "Modules/Settings/SettingsContent.qml:921",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "dotfiles sort last bottom",
     "context": "dotfiles sort last bottom",
-    "reference": "Modules/Settings/SettingsContent.qml:938",
+    "reference": "Modules/Settings/SettingsContent.qml:960",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "drag drop copy move ask default action",
     "context": "drag drop copy move ask default action",
-    "reference": "Modules/Settings/SettingsContent.qml:1446",
+    "reference": "Modules/Settings/SettingsContent.qml:1485",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "drives usb volumes sidebar hide",
     "context": "drives usb volumes sidebar hide",
-    "reference": "Modules/Settings/SettingsContent.qml:1526",
+    "reference": "Modules/Settings/SettingsContent.qml:1565",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
@@ -3800,79 +3836,79 @@
   {
     "term": "focus ring width outline",
     "context": "focus ring width outline",
-    "reference": "Modules/Settings/SettingsContent.qml:1386",
+    "reference": "Modules/Settings/SettingsContent.qml:1425",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "folder memory per-folder remember",
     "context": "folder memory per-folder remember",
-    "reference": "Modules/Settings/SettingsContent.qml:944",
+    "reference": "Modules/Settings/SettingsContent.qml:966",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "font bold typography",
     "context": "font bold typography",
-    "reference": "Modules/Settings/SettingsContent.qml:1257",
+    "reference": "Modules/Settings/SettingsContent.qml:1279",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "font family typeface dms system qt",
     "context": "font family typeface dms system qt",
-    "reference": "Modules/Settings/SettingsContent.qml:1215",
+    "reference": "Modules/Settings/SettingsContent.qml:1237",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "font size text zoom typography",
     "context": "font size text zoom typography",
-    "reference": "Modules/Settings/SettingsContent.qml:1271",
+    "reference": "Modules/Settings/SettingsContent.qml:1293",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "font text names icons tiles rows",
     "context": "font text names icons tiles rows",
-    "reference": "Modules/Settings/SettingsContent.qml:912",
+    "reference": "Modules/Settings/SettingsContent.qml:934",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "font typeface",
     "context": "font typeface",
-    "reference": "Modules/Settings/SettingsContent.qml:1231",
+    "reference": "Modules/Settings/SettingsContent.qml:1253",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "font typeface code mono",
     "context": "font typeface code mono",
-    "reference": "Modules/Settings/SettingsContent.qml:1239",
+    "reference": "Modules/Settings/SettingsContent.qml:1261",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "font typeface headline title",
     "context": "font typeface headline title",
-    "reference": "Modules/Settings/SettingsContent.qml:1248",
+    "reference": "Modules/Settings/SettingsContent.qml:1270",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "frosted glass compositor",
     "context": "frosted glass compositor",
-    "reference": "Modules/Settings/SettingsContent.qml:1324",
+    "reference": "Modules/Settings/SettingsContent.qml:1363",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "fstab cifs nfs sshfs automount sidebar hide",
     "context": "fstab cifs nfs sshfs automount sidebar hide",
-    "reference": "Modules/Settings/SettingsContent.qml:1560",
+    "reference": "Modules/Settings/SettingsContent.qml:1599",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "games library steamapps common",
     "context": "games library steamapps common",
-    "reference": "Modules/Settings/SettingsContent.qml:1619",
+    "reference": "Modules/Settings/SettingsContent.qml:1658",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "gvfs smb sftp remote servers sidebar hide",
     "context": "gvfs smb sftp remote servers sidebar hide",
-    "reference": "Modules/Settings/SettingsContent.qml:1553",
+    "reference": "Modules/Settings/SettingsContent.qml:1592",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
@@ -3884,121 +3920,121 @@
   {
     "term": "h j k l move, / searches.",
     "context": "h j k l move, / searches.",
-    "reference": "Modules/Settings/SettingsContent.qml:1024",
+    "reference": "Modules/Settings/SettingsContent.qml:1046",
     "comment": "vim keys toggle description"
   },
   {
     "term": "heroic epic gog amazon",
     "context": "heroic epic gog amazon",
-    "reference": "Modules/Settings/SettingsContent.qml:1587",
+    "reference": "Modules/Settings/SettingsContent.qml:1626",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "history recently used opened sidebar",
     "context": "history recently used opened sidebar",
-    "reference": "Modules/Settings/SettingsContent.qml:1012",
+    "reference": "Modules/Settings/SettingsContent.qml:1034",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "hjkl keyboard navigation modal",
     "context": "hjkl keyboard navigation modal",
-    "reference": "Modules/Settings/SettingsContent.qml:1023",
+    "reference": "Modules/Settings/SettingsContent.qml:1045",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "internal drives udisks home boot",
     "context": "internal drives udisks home boot",
-    "reference": "Modules/Settings/SettingsContent.qml:1533",
+    "reference": "Modules/Settings/SettingsContent.qml:1572",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "keyboard outline accessibility",
     "context": "keyboard outline accessibility",
-    "reference": "Modules/Settings/SettingsContent.qml:1380",
+    "reference": "Modules/Settings/SettingsContent.qml:1419",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "keys bindings hotkeys F1",
     "context": "keys bindings hotkeys F1",
-    "reference": "Modules/Settings/SettingsContent.qml:1048",
+    "reference": "Modules/Settings/SettingsContent.qml:1070",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "light",
     "context": "light",
-    "reference": "Modules/Settings/SettingsContent.qml:1076",
+    "reference": "Modules/Settings/SettingsContent.qml:1098",
     "comment": "current scheme name in theme mode description"
   },
   {
     "term": "light dark mode system color scheme",
     "context": "light dark mode system color scheme",
-    "reference": "Modules/Settings/SettingsContent.qml:1068",
+    "reference": "Modules/Settings/SettingsContent.qml:1090",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "list grid columns icons tiles",
     "context": "list grid columns icons tiles",
-    "reference": "Modules/Settings/SettingsContent.qml:877",
+    "reference": "Modules/Settings/SettingsContent.qml:899",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "locale translation interface",
     "context": "locale translation interface",
-    "reference": "Modules/Settings/SettingsContent.qml:819",
+    "reference": "Modules/Settings/SettingsContent.qml:841",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "lutris wine prefix",
     "context": "lutris wine prefix",
-    "reference": "Modules/Settings/SettingsContent.qml:1595",
+    "reference": "Modules/Settings/SettingsContent.qml:1634",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "mount usb removable sidebar",
     "context": "mount usb removable sidebar",
-    "reference": "Modules/Settings/SettingsContent.qml:1541",
+    "reference": "Modules/Settings/SettingsContent.qml:1580",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "order direction ascending reverse",
     "context": "order direction ascending reverse",
-    "reference": "Modules/Settings/SettingsContent.qml:893",
+    "reference": "Modules/Settings/SettingsContent.qml:915",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "order name size modified type date",
     "context": "order name size modified type date",
-    "reference": "Modules/Settings/SettingsContent.qml:885",
+    "reference": "Modules/Settings/SettingsContent.qml:907",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "palette dms preset custom accent",
     "context": "palette dms preset custom accent",
-    "reference": "Modules/Settings/SettingsContent.qml:1099",
+    "reference": "Modules/Settings/SettingsContent.qml:1121",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "portal file chooser picker xdg",
     "context": "portal file chooser picker xdg",
-    "reference": "Modules/Settings/SettingsContent.qml:831",
+    "reference": "Modules/Settings/SettingsContent.qml:853",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "preset palette swatch colors",
     "context": "preset palette swatch colors",
-    "reference": "Modules/Settings/SettingsContent.qml:1125",
+    "reference": "Modules/Settings/SettingsContent.qml:1147",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "previews images video pdf",
     "context": "previews images video pdf",
-    "reference": "Modules/Settings/SettingsContent.qml:1459",
+    "reference": "Modules/Settings/SettingsContent.qml:1498",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "quit exit hide daemon keep running",
     "context": "quit exit hide daemon keep running",
-    "reference": "Modules/Settings/SettingsContent.qml:741",
+    "reference": "Modules/Settings/SettingsContent.qml:757",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
@@ -4010,37 +4046,37 @@
   {
     "term": "remote sftp smb previews",
     "context": "remote sftp smb previews",
-    "reference": "Modules/Settings/SettingsContent.qml:1480",
+    "reference": "Modules/Settings/SettingsContent.qml:1519",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "reset clear per-folder memory",
     "context": "reset clear per-folder memory",
-    "reference": "Modules/Settings/SettingsContent.qml:954",
+    "reference": "Modules/Settings/SettingsContent.qml:976",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "search dotfiles recursive",
     "context": "search dotfiles recursive",
-    "reference": "Modules/Settings/SettingsContent.qml:1492",
+    "reference": "Modules/Settings/SettingsContent.qml:1531",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "search exclude ignore",
     "context": "search exclude ignore",
-    "reference": "Modules/Settings/SettingsContent.qml:1498",
+    "reference": "Modules/Settings/SettingsContent.qml:1537",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "single double click activate",
     "context": "single double click activate",
-    "reference": "Modules/Settings/SettingsContent.qml:989",
+    "reference": "Modules/Settings/SettingsContent.qml:1011",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "size column entries",
     "context": "size column entries",
-    "reference": "Modules/Settings/SettingsContent.qml:978",
+    "reference": "Modules/Settings/SettingsContent.qml:1000",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
@@ -4052,85 +4088,91 @@
   {
     "term": "steam heroic lutris proton games sidebar hide",
     "context": "steam heroic lutris proton games sidebar hide",
-    "reference": "Modules/Settings/SettingsContent.qml:1572",
+    "reference": "Modules/Settings/SettingsContent.qml:1611",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "steam proton valve",
     "context": "steam proton valve",
-    "reference": "Modules/Settings/SettingsContent.qml:1579",
+    "reference": "Modules/Settings/SettingsContent.qml:1618",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "suffix type filename",
     "context": "suffix type filename",
-    "reference": "Modules/Settings/SettingsContent.qml:906",
+    "reference": "Modules/Settings/SettingsContent.qml:928",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "tabs external open location",
     "context": "tabs external open location",
-    "reference": "Modules/Settings/SettingsContent.qml:790",
+    "reference": "Modules/Settings/SettingsContent.qml:812",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "thumbnail size limit cap megabytes",
     "context": "thumbnail size limit cap megabytes",
-    "reference": "Modules/Settings/SettingsContent.qml:1466",
+    "reference": "Modules/Settings/SettingsContent.qml:1505",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "time modified timestamp iso relative seconds",
     "context": "time modified timestamp iso relative seconds",
-    "reference": "Modules/Settings/SettingsContent.qml:923",
+    "reference": "Modules/Settings/SettingsContent.qml:945",
+    "comment": "settings search keywords, space separated, add synonyms in your language"
+  },
+  {
+    "term": "title bar header handle hidden buttons chrome",
+    "context": "title bar header handle hidden buttons chrome",
+    "reference": "Modules/Settings/SettingsContent.qml:1308",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "transparency translucent glass see-through",
     "context": "transparency translucent glass see-through",
-    "reference": "Modules/Settings/SettingsContent.qml:1293",
+    "reference": "Modules/Settings/SettingsContent.qml:1332",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "type-ahead jump filter search keyboard",
     "context": "type-ahead jump filter search keyboard",
-    "reference": "Modules/Settings/SettingsContent.qml:1030",
+    "reference": "Modules/Settings/SettingsContent.qml:1052",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "wine prefix proton compatdata",
     "context": "wine prefix proton compatdata",
-    "reference": "Modules/Settings/SettingsContent.qml:1611",
+    "reference": "Modules/Settings/SettingsContent.qml:1650",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "xdg-desktop-portal",
     "context": "xdg-desktop-portal",
-    "reference": "Modules/Settings/SettingsContent.qml:866",
+    "reference": "Modules/Settings/SettingsContent.qml:888",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "xdg-open handlr mimeo opener default application launch",
     "context": "xdg-open handlr mimeo opener default application launch",
-    "reference": "Modules/Settings/SettingsContent.qml:1433",
+    "reference": "Modules/Settings/SettingsContent.qml:1472",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "zip tar unpack compressed extract browse",
     "context": "zip tar unpack compressed extract browse",
-    "reference": "Modules/Settings/SettingsContent.qml:797",
+    "reference": "Modules/Settings/SettingsContent.qml:819",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "zoom rows",
     "context": "zoom rows",
-    "reference": "Modules/Settings/SettingsContent.qml:970",
+    "reference": "Modules/Settings/SettingsContent.qml:992",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   },
   {
     "term": "zoom thumbnails tiles",
     "context": "zoom thumbnails tiles",
-    "reference": "Modules/Settings/SettingsContent.qml:961",
+    "reference": "Modules/Settings/SettingsContent.qml:983",
     "comment": "settings search keywords, space separated, add synonyms in your language"
   }
 ]
