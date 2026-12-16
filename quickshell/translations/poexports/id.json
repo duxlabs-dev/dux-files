@@ -18,7 +18,7 @@
     "%1 follows the handler on your %2.": "%1 mengikuti handler pada %2 Anda."
   },
   "%1 from %2": {
-    "%1 from %2": ""
+    "%1 from %2": "%1 dari %2"
   },
   "%1 h %2 min left": {
     "%1 h %2 min left": "%1 j %2 mnt lagi"
@@ -176,6 +176,9 @@
   "Appearance": {
     "Appearance": "Penampilan"
   },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": ""
+  },
   "Apply": {
     "Apply": "Terapkan"
   },
@@ -255,13 +258,13 @@
     "Bookmark this folder": "Bookmark folder ini"
   },
   "Browse it": {
-    "Browse it": ""
+    "Browse it": "Telusuri"
   },
   "Browsing %1 without extracting it": {
-    "Browsing %1 without extracting it": ""
+    "Browsing %1 without extracting it": "Telusuri %1 tanpa mengekstraknya"
   },
   "Browsing shows the contents like a folder without unpacking.": {
-    "Browsing shows the contents like a folder without unpacking.": ""
+    "Browsing shows the contents like a folder without unpacking.": "Menelusuri dengan melihat isi seperti folder tanpa membongkarnya."
   },
   "Cancel": {
     "Cancel": "Batal"
@@ -285,10 +288,10 @@
     "Choose a badge image": "Pilih gambar lambang"
   },
   "Choose a folder": {
-    "Choose a folder": ""
+    "Choose a folder": "Pilih folder"
   },
   "Choose a folder icon": {
-    "Choose a folder icon": ""
+    "Choose a folder icon": "Pilih ikon folder"
   },
   "Choose folder…": {
     "Choose folder…": "Pilih folder..."
@@ -311,6 +314,9 @@
   "Close": {
     "Close": "Tutup"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Perilaku saat ditutup"
   },
@@ -322,6 +328,9 @@
   },
   "Close tabs to the right": {
     "Close tabs to the right": "Tutup tab ke kanan"
+  },
+  "Close window": {
+    "Close window": ""
   },
   "Color source": {
     "Color source": "Sumber warna"
@@ -336,10 +345,13 @@
     "Comfortable": "Nyaman"
   },
   "Community": {
-    "Community": ""
+    "Community": "Komunitas"
   },
   "Compact": {
     "Compact": "Padat"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Compress": {
     "Compress": "Kompres"
@@ -579,25 +591,25 @@
     "Execute": "Eksekusi"
   },
   "Extract": {
-    "Extract": ""
+    "Extract": "Ekstrak"
   },
   "Extract all": {
-    "Extract all": ""
+    "Extract all": "Ekstrak semua"
   },
   "Extract all…": {
-    "Extract all…": ""
+    "Extract all…": "Ekstrak semua…"
   },
   "Extract beside it": {
-    "Extract beside it": ""
+    "Extract beside it": "Ekstrak di sebelahnya"
   },
   "Extract here": {
     "Extract here": "Ekstrak di sini"
   },
   "Extract into a new folder": {
-    "Extract into a new folder": ""
+    "Extract into a new folder": "Ekstrak ke dalam folder baru"
   },
   "Extract selected": {
-    "Extract selected": ""
+    "Extract selected": "Ekstrak yang sdh dipilih"
   },
   "Extract to": {
     "Extract to": "Ekstrak ke"
@@ -612,7 +624,7 @@
     "Extracting": "Mengekstrak"
   },
   "Extract…": {
-    "Extract…": ""
+    "Extract…": "Ekstrak…"
   },
   "Family": {
     "Family": "Famili"
@@ -869,6 +881,9 @@
   "MIT License": {
     "MIT License": "Lisensi MIT"
   },
+  "Maximize": {
+    "Maximize": ""
+  },
   "Medium": {
     "Medium": "Sedang"
   },
@@ -879,7 +894,7 @@
     "Merge": "Gabung"
   },
   "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
-    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": ""
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": "Pilihan Gabung akan menyimpan isi yang sudah ada di dalam folder. Pilihan Ganti akan menghapus folder dan semua yang ada di dalamnya terlebih dulu."
   },
   "Modified": {
     "Modified": "Diubah"
@@ -954,7 +969,7 @@
     "Name the host terminal to launch.": "Namai terminal host untuk menjalankannya."
   },
   "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
-    "Named after the archive. Turn off to put the contents straight into the chosen folder.": ""
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": "Dinamai setelah diarsip. Matikan untuk mengambil isinya langsung ke dalam folder yang dipilih."
   },
   "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
     "Names or paths, comma separated. Build and cache folders are skipped anyway.": "Nama atau path, dipisahkan dengan koma. Folder build dan cache akan dilewati."
@@ -963,7 +978,7 @@
     "Network": "Jaringan"
   },
   "Network entries in %1 that are not mounted.": {
-    "Network entries in %1 that are not mounted.": ""
+    "Network entries in %1 that are not mounted.": "Entri jaringan di %1 yang belum di-mount."
   },
   "Network in the sidebar": {
     "Network in the sidebar": "Jaringan di sidebar"
@@ -1016,6 +1031,9 @@
   "No theme file selected": {
     "No theme file selected": "Tidak ada file tema yang dipilih"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "Not available": {
     "Not available": "Tidak tersedia"
   },
@@ -1036,9 +1054,6 @@
   },
   "Off": {
     "Off": "Mati"
-  },
-  "Off leaves decorations to the compositor. Applies to new windows.": {
-    "Off leaves decorations to the compositor. Applies to new windows.": "Kalau mati akan memakai dekorasi window dari kompositor. Diterapkan ke window baru."
   },
   "Off only mounts.": {
     "Off only mounts.": "Kalau Mati hanya di-mount saja."
@@ -1080,7 +1095,7 @@
     "Open in editor": "Buka di editor"
   },
   "Open in its application": {
-    "Open in its application": ""
+    "Open in its application": "Buka dengan aplikasinya"
   },
   "Open in new tab": {
     "Open in new tab": "Buka di tab baru"
@@ -1088,11 +1103,11 @@
   "Open in new window": {
     "Open in new window": "Buka di window baru"
   },
+  "Open in split view": {
+    "Open in split view": ""
+  },
   "Open in terminal": {
     "Open in terminal": "Buka di terminal"
-  },
-  "Open in the other pane": {
-    "Open in the other pane": "Buka di panel lain"
   },
   "Open items with": {
     "Open items with": "Buka item dengan"
@@ -1119,10 +1134,10 @@
     "Open with": "Buka dengan"
   },
   "Opening an archive": {
-    "Opening an archive": ""
+    "Opening an archive": "Membuka arsip"
   },
   "Opens on any system. Can be protected with a password.": {
-    "Opens on any system. Can be protected with a password.": ""
+    "Opens on any system. Can be protected with a password.": "Bisa dibuka di sistem apa saja. Bisa dilindungi dengan kata sandi."
   },
   "Orange": {
     "Orange": "Oranye"
@@ -1227,7 +1242,7 @@
     "Purple": "Ungu"
   },
   "Quick to make and to open. Keeps permissions and links.": {
-    "Quick to make and to open. Keeps permissions and links.": ""
+    "Quick to make and to open. Keeps permissions and links.": "Cepat untuk dibikin dan dibuka. Bisa menyimpan perizinan akses dan link."
   },
   "Quit": {
     "Quit": "Keluar"
@@ -1452,7 +1467,7 @@
     "Selection": "Seleksi"
   },
   "Set as wallpaper": {
-    "Set as wallpaper": ""
+    "Set as wallpaper": "Setel sebagai wallpaper"
   },
   "Settings": {
     "Settings": "Setelan"
@@ -1506,7 +1521,7 @@
     "Show thumbnails": "Tampilkan thumbnail"
   },
   "Show unmounted network mounts": {
-    "Show unmounted network mounts": ""
+    "Show unmounted network mounts": "Tampilkan jaringan yang tidak di-mount"
   },
   "Showing the first %1 results": {
     "Showing the first %1 results": "Menampilkan hasil %1 pertama"
@@ -1533,7 +1548,7 @@
     "Skip images larger than": "Lewati gambar yang lebih gede dari"
   },
   "Small files, slow to make. Keeps permissions and links.": {
-    "Small files, slow to make. Keeps permissions and links.": ""
+    "Small files, slow to make. Keeps permissions and links.": "FIle berukuran kecil, lama untuk dibikin. Bisa menyimpan perizinan akses dan link."
   },
   "Smaller icons": {
     "Smaller icons": "Ikon lebih kecil"
@@ -1614,7 +1629,7 @@
     "The files themselves stay where they are.": "File-nya sendiri tetap berada di tempatnya."
   },
   "The location stopped responding": {
-    "The location stopped responding": ""
+    "The location stopped responding": "Jaringan tempat sana tidak lagi menanggapi"
   },
   "The portal list is managed by the system.": {
     "The portal list is managed by the system.": "Daftar portal diatur oleh sistem."
@@ -1629,7 +1644,7 @@
     "The system application chooser opens instead": "Pemilih aplikasi bawaan sistem yang bakal dibuka"
   },
   "The usual choice on Linux. Keeps permissions and links.": {
-    "The usual choice on Linux. Keeps permissions and links.": ""
+    "The usual choice on Linux. Keeps permissions and links.": "Pilihan yang biasa dipakai di Linux. Bisa menyimpan perizinan akses dan link."
   },
   "Theme": {
     "Theme": "Tema"
@@ -1679,9 +1694,6 @@
   "Thumbnails on network locations": {
     "Thumbnails on network locations": "Thumbnail pada lokasi jaringan"
   },
-  "Title bars": {
-    "Title bars": "Title bar"
-  },
   "Today": {
     "Today": "Hari ini"
   },
@@ -1715,6 +1727,9 @@
   "Unavailable until its drive is mounted": {
     "Unavailable until its drive is mounted": "Tidak tersedia sampai drive-nya di-mount"
   },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": ""
+  },
   "Under 1 MB": {
     "Under 1 MB": "Kurang dari 1 MB"
   },
@@ -1731,7 +1746,7 @@
     "Unlock": "Buka kunci"
   },
   "Unlocking": {
-    "Unlocking": ""
+    "Unlocking": "Membuka kunci"
   },
   "Unmount": {
     "Unmount": "Lepas"
@@ -1796,6 +1811,9 @@
   "Window": {
     "Window": "Window"
   },
+  "Window layout": {
+    "Window layout": ""
+  },
   "Windows": {
     "Windows": "Window"
   },
@@ -1839,7 +1857,7 @@
     "config folder launcher wine prefix": "config folder launcher wine prefix konfigurasi prefiks"
   },
   "console emulator shell command line": {
-    "console emulator shell command line": "console emulator shell command line konsol kontol baris perintah"
+    "console emulator shell command line": "console emulator shell command line konsol baris perintah"
   },
   "corners rounding shape square": {
     "corners rounding shape square": "corners rounding shape square pojokan tepian ngebulat bentuk kotak"
@@ -1862,8 +1880,8 @@
   "dark": {
     "dark": "gelap"
   },
-  "decorations csd window header": {
-    "decorations csd window header": "decorations csd window header dekorasi jendela"
+  "decorations csd ssd window header": {
+    "decorations csd ssd window header": ""
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "default file manager dbus reveal bawaan pengelola manajer tampilkan"
@@ -1929,7 +1947,7 @@
     "frosted glass compositor": "frosted glass compositor kompositor kaca embun beku"
   },
   "fstab cifs nfs sshfs automount sidebar hide": {
-    "fstab cifs nfs sshfs automount sidebar hide": ""
+    "fstab cifs nfs sshfs automount sidebar hide": "fstab cifs nfs sshfs automount sidebar hide mount otomatis sembunyi"
   },
   "games library steamapps common": {
     "games library steamapps common": "games library steamapps common permainan pustaka umum"
@@ -2001,7 +2019,7 @@
     "quit exit hide daemon keep running": "quit exit hide daemon keep running tutup keluar tetap berjalan"
   },
   "reddit subreddit forum": {
-    "reddit subreddit forum": ""
+    "reddit subreddit forum": "reddit subreddit forum"
   },
   "remote sftp smb previews": {
     "remote sftp smb previews": "remote sftp smb previews pratinjau"
@@ -2042,6 +2060,9 @@
   "time modified timestamp iso relative seconds": {
     "time modified timestamp iso relative seconds": "time modified timestamp iso relative seconds waktu dimodifikasi detik relatif"
   },
+  "title bar header handle hidden buttons chrome": {
+    "title bar header handle hidden buttons chrome": ""
+  },
   "transparency translucent glass see-through": {
     "transparency translucent glass see-through": "transparency translucent glass see-through transparansi kaca tembus pandang"
   },
@@ -2058,7 +2079,7 @@
     "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo opener default application launch pembuka aplikasi bawaan"
   },
   "zip tar unpack compressed extract browse": {
-    "zip tar unpack compressed extract browse": ""
+    "zip tar unpack compressed extract browse": "zip tar unpack compressed extract browse bongkar dikompres ekstrak buka telusuri"
   },
   "zoom rows": {
     "zoom rows": "zoom rows besaran ukuran baris"

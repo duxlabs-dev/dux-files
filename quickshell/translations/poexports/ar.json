@@ -176,6 +176,9 @@
   "Appearance": {
     "Appearance": "المظهر"
   },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": ""
+  },
   "Apply": {
     "Apply": "تطبيق"
   },
@@ -311,6 +314,9 @@
   "Close": {
     "Close": "إغلاق"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "سلوك الإغلاق"
   },
@@ -322,6 +328,9 @@
   },
   "Close tabs to the right": {
     "Close tabs to the right": "إغلاق التبويبات التالية"
+  },
+  "Close window": {
+    "Close window": ""
   },
   "Color source": {
     "Color source": "مصدر الألوان"
@@ -340,6 +349,9 @@
   },
   "Compact": {
     "Compact": "مضغوط"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Compress": {
     "Compress": "ضغط"
@@ -869,6 +881,9 @@
   "MIT License": {
     "MIT License": "رخصة MIT"
   },
+  "Maximize": {
+    "Maximize": ""
+  },
   "Medium": {
     "Medium": "متوسط"
   },
@@ -1016,6 +1031,9 @@
   "No theme file selected": {
     "No theme file selected": "لم يتم اختيار ملف سمة"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "Not available": {
     "Not available": "غير متاح"
   },
@@ -1036,9 +1054,6 @@
   },
   "Off": {
     "Off": "إيقاف"
-  },
-  "Off leaves decorations to the compositor. Applies to new windows.": {
-    "Off leaves decorations to the compositor. Applies to new windows.": "الإيقاف يترك الزخارف لمدير النوافذ. ينطبق على النوافذ الجديدة."
   },
   "Off only mounts.": {
     "Off only mounts.": "الإيقاف يعني التركيب فقط."
@@ -1088,11 +1103,11 @@
   "Open in new window": {
     "Open in new window": "فتح في نافذة جديدة"
   },
+  "Open in split view": {
+    "Open in split view": ""
+  },
   "Open in terminal": {
     "Open in terminal": "فتح في الطرفية"
-  },
-  "Open in the other pane": {
-    "Open in the other pane": "فتح في اللوحة الأخرى"
   },
   "Open items with": {
     "Open items with": "فتح العناصر بـ"
@@ -1679,9 +1694,6 @@
   "Thumbnails on network locations": {
     "Thumbnails on network locations": "الصور المصغّرة في مواقع الشبكة"
   },
-  "Title bars": {
-    "Title bars": "أشرطة العنوان"
-  },
   "Today": {
     "Today": "اليوم"
   },
@@ -1714,6 +1726,9 @@
   },
   "Unavailable until its drive is mounted": {
     "Unavailable until its drive is mounted": "غير متاح حتى يتم تركيب قرصها"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": ""
   },
   "Under 1 MB": {
     "Under 1 MB": "أقل من 1 MB"
@@ -1796,6 +1811,9 @@
   "Window": {
     "Window": "النافذة"
   },
+  "Window layout": {
+    "Window layout": ""
+  },
   "Windows": {
     "Windows": "النوافذ"
   },
@@ -1862,8 +1880,8 @@
   "dark": {
     "dark": "داكن"
   },
-  "decorations csd window header": {
-    "decorations csd window header": "زخارف csd النافذة شريط العنوان"
+  "decorations csd ssd window header": {
+    "decorations csd ssd window header": ""
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "مدير الملفات الافتراضي dbus إظهار"
@@ -2041,6 +2059,9 @@
   },
   "time modified timestamp iso relative seconds": {
     "time modified timestamp iso relative seconds": "وقت تعديل طابع زمني iso نسبي ثوان"
+  },
+  "title bar header handle hidden buttons chrome": {
+    "title bar header handle hidden buttons chrome": ""
   },
   "transparency translucent glass see-through": {
     "transparency translucent glass see-through": "شفافية نصف شفاف زجاج"

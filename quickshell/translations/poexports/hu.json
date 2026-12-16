@@ -176,6 +176,9 @@
   "Appearance": {
     "Appearance": "Megjelenés"
   },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": ""
+  },
   "Apply": {
     "Apply": "Alkalmazás"
   },
@@ -311,6 +314,9 @@
   "Close": {
     "Close": "Bezárás"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "Bezárási viselkedés"
   },
@@ -322,6 +328,9 @@
   },
   "Close tabs to the right": {
     "Close tabs to the right": "Jobbra lévő lapok bezárása"
+  },
+  "Close window": {
+    "Close window": ""
   },
   "Color source": {
     "Color source": "Színforrás"
@@ -340,6 +349,9 @@
   },
   "Compact": {
     "Compact": "Kompakt"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Compress": {
     "Compress": "Tömörítés"
@@ -869,6 +881,9 @@
   "MIT License": {
     "MIT License": "MIT licenc"
   },
+  "Maximize": {
+    "Maximize": ""
+  },
   "Medium": {
     "Medium": ""
   },
@@ -1016,6 +1031,9 @@
   "No theme file selected": {
     "No theme file selected": "Nincs témakészletfájl kiválasztva"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "Not available": {
     "Not available": "Nem érhető el"
   },
@@ -1036,9 +1054,6 @@
   },
   "Off": {
     "Off": "Ki"
-  },
-  "Off leaves decorations to the compositor. Applies to new windows.": {
-    "Off leaves decorations to the compositor. Applies to new windows.": "A kikapcsolt állapot a kompozitorra bízza a díszítéseket. Az új ablakokra érvényes."
   },
   "Off only mounts.": {
     "Off only mounts.": "Kikapcsolva csak csatol."
@@ -1088,11 +1103,11 @@
   "Open in new window": {
     "Open in new window": "Megnyitás új ablakban"
   },
+  "Open in split view": {
+    "Open in split view": ""
+  },
   "Open in terminal": {
     "Open in terminal": "Megnyitás terminálban"
-  },
-  "Open in the other pane": {
-    "Open in the other pane": "Megnyitás a másik ablaktáblán"
   },
   "Open items with": {
     "Open items with": "Elemek megnyitása ezzel"
@@ -1679,9 +1694,6 @@
   "Thumbnails on network locations": {
     "Thumbnails on network locations": "Előnézetek hálózati helyeken"
   },
-  "Title bars": {
-    "Title bars": "Címsorok"
-  },
   "Today": {
     "Today": "Ma"
   },
@@ -1714,6 +1726,9 @@
   },
   "Unavailable until its drive is mounted": {
     "Unavailable until its drive is mounted": "Nem érhető el, amíg a meghajtója nincs csatolva"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": ""
   },
   "Under 1 MB": {
     "Under 1 MB": "1 MB alatt"
@@ -1796,6 +1811,9 @@
   "Window": {
     "Window": "Ablak"
   },
+  "Window layout": {
+    "Window layout": ""
+  },
   "Windows": {
     "Windows": "Ablakok"
   },
@@ -1862,8 +1880,8 @@
   "dark": {
     "dark": "sötét"
   },
-  "decorations csd window header": {
-    "decorations csd window header": "dekorációk csd ablak fejléc"
+  "decorations csd ssd window header": {
+    "decorations csd ssd window header": ""
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "alapértelmezett fájlkezelő dbus felfedés"
@@ -2041,6 +2059,9 @@
   },
   "time modified timestamp iso relative seconds": {
     "time modified timestamp iso relative seconds": "idő módosítva időbélyeg iso relatív másodpercek"
+  },
+  "title bar header handle hidden buttons chrome": {
+    "title bar header handle hidden buttons chrome": ""
   },
   "transparency translucent glass see-through": {
     "transparency translucent glass see-through": "átlátszóság áttetsző üveg átlátszó"
