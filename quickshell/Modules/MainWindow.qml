@@ -8,6 +8,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
+import qs.Modules.Settings
 import "../DCommon/Common/WindowFit.js" as WindowFit
 import "../DCommon/Common/WindowLayout.js" as WindowLayout
 
@@ -58,7 +59,7 @@ FloatingWindow {
     readonly property bool textEditing: surface.focusItem instanceof TextInput || surface.focusItem instanceof TextEdit
     readonly property bool sidebarFocused: sidebarHost.focused
     readonly property bool tabRowFocused: ItemTree.isInside(surface.focusItem, tabRow)
-    readonly property bool shortcutsEnabled: !dialogOpen && !textEditing && !overviewOpen && !(preview?.open ?? false)
+    readonly property bool shortcutsEnabled: !dialogOpen && !textEditing && !overviewOpen && !(preview?.open ?? false) && !dialogs.inlineSettingsOpen
     readonly property bool lastActive: WindowService.lastActiveId === windowId
     readonly property var previewTarget: {
         const entries = selectedEntries();
@@ -175,6 +176,7 @@ FloatingWindow {
     }
 
     function openLocations(locations, fresh) {
+        dialogs.closeInlineSettings();
         locations.forEach((location, index) => openLocation(location, index > 0 || (!fresh && SettingsData.openLocationIn === "tab")));
     }
 
@@ -522,6 +524,7 @@ FloatingWindow {
         id: surface
 
         anchors.fill: parent
+        visible: !window.dialogs.inlineSettingsOpen
         readonly property bool isFloatingWindowSurface: true
         readonly property color surfaceColor: window.color
         readonly property bool windowActive: Window.active
@@ -532,6 +535,10 @@ FloatingWindow {
 
         FocusFallback {
             onTriggered: {
+                if (window.dialogs.inlineSettingsOpen) {
+                    inlineSettingsLoader.item?.focusStart();
+                    return;
+                }
                 if (!window.overviewOpen)
                     window.activePane.focusBody();
             }
@@ -1002,6 +1009,28 @@ FloatingWindow {
         }
     }
 
+    Loader {
+        id: inlineSettingsLoader
+
+        anchors.fill: parent
+        active: window.dialogs.inlineSettingsOpen
+        onLoaded: item.focusStart()
+        onActiveChanged: {
+            if (!active)
+                window.activePane.focusBody();
+        }
+
+        sourceComponent: SettingsView {
+            hostWindow: window
+            windowControls: window.windowControls
+            chromeLayout: window.chromeLayout
+            topInset: handleLoader.height
+            inline: true
+            onCloseRequested: window.dialogs.closeInlineSettings()
+            onWindowCloseRequested: window.requestClose()
+        }
+    }
+
     // After the surface, so the resize edges win over the tab band.
     FloatingWindowControls {
         id: windowControls
@@ -1065,7 +1094,7 @@ FloatingWindow {
         Shortcut {
             required property var modelData
 
-            enabled: !window.dialogOpen
+            enabled: !window.dialogOpen && (!window.dialogs.inlineSettingsOpen || modelData.id === "settings")
             sequences: modelData.keys
             onActivated: window.actions.runAction(modelData.id)
         }

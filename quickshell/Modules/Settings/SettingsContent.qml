@@ -15,6 +15,7 @@ Item {
     property var hostWindow: null
     property real windowButtonsReserve: 0
     property FloatingWindowControls windowDragControls: null
+    property bool showBack: false
     property string searchQuery: ""
     property var results: []
     property var matchCounts: []
@@ -31,6 +32,7 @@ Item {
     readonly property var pageLabels: [I18n.tr("General", "settings sidebar tab label"), I18n.tr("Appearance", "settings sidebar tab label"), I18n.tr("Behaviour", "settings sidebar tab label"), I18n.tr("Devices", "sidebar section listing drives and volumes"), I18n.tr("About", "settings sidebar tab label")]
 
     signal resultPicked(int page, var row)
+    signal backRequested
     property var terminals: []
     property var fileManagerStatus: ({})
     property var portalStatus: ({})
@@ -552,9 +554,22 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         height: Math.max(SettingsMetrics.pageHeaderHeight, pageHeading.implicitHeight + Theme.spacingM * 2)
 
+        DActionButton {
+            id: backButton
+
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.showBack
+            buttonSize: Theme.buttonHeightS
+            iconName: "arrow_back"
+            tooltipText: I18n.tr("Close Settings", "tooltip on the button leaving settings")
+            onClicked: root.backRequested()
+        }
+
         StyledText {
             id: pageHeading
-            anchors.left: parent.left
+            anchors.left: backButton.visible ? backButton.right : parent.left
+            anchors.leftMargin: backButton.visible ? Theme.spacingS : 0
             anchors.right: parent.right
             anchors.rightMargin: Math.max(0, root.windowButtonsReserve - SettingsMetrics.panePadding - (root.width - pageHeader.width) / 2)
             anchors.verticalCenter: parent.verticalCenter
@@ -752,6 +767,12 @@ Item {
                     ]
                     current: SettingsData.closeBehavior
                     onPicked: value => SettingsData.closeBehavior = value
+                }
+
+                DSettings.SettingsWindowModeRow {
+                    size: "small"
+                    value: SettingsData.settingsWindow
+                    onValueSelected: value => SettingsData.settingsWindow = value
                 }
 
                 FolderOptionRow {

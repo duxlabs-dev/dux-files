@@ -6,8 +6,10 @@ import Quickshell
 import qs.Common
 import qs.Services
 import qs.Modules
+import qs.Modules.Settings
 import qs.DCommon.Common as DC
 import qs.DCommon.FileBrowser
+import qs.DCommon.Settings as DSettings
 
 ShellRoot {
     id: root
@@ -368,6 +370,35 @@ ShellRoot {
             tryCompare(sidebarJobs, "visible", true);
             check(topbarJobs.visible, false);
             FileOpsService.jobs = [];
+
+            const dialogs = win.dialogs;
+            check(SettingsData.settingsWindow, "window");
+            dialogs.openSettings();
+            check([dialogs.settingsOpen, dialogs.inlineSettingsOpen, surface.visible, findIn(win.contentItem, SettingsView) === null], [true, false, true, true]);
+            SettingsData.settingsWindow = "inline";
+            check([dialogs.settingsOpen, dialogs.inlineSettingsOpen, surface.visible], [true, true, false]);
+            const modeRow = findIn(findIn(win.contentItem, SettingsView), DSettings.SettingsWindowModeRow);
+            verify(modeRow !== null);
+            check(modeRow.currentIndex, 0);
+            modeRow.valueSelected("window");
+            check([SettingsData.settingsWindow, dialogs.settingsOpen, dialogs.inlineSettingsOpen, surface.visible], ["window", true, false, true]);
+            SettingsData.settingsWindow = "inline";
+            const inlineView = findIn(win.contentItem, SettingsView);
+            verify(inlineView !== null);
+            check(win.shortcutsEnabled, false);
+            inlineView.closeRequested();
+            check([dialogs.settingsOpen, surface.visible, findIn(win.contentItem, SettingsView) === null], [false, true, true]);
+            dialogs.openSettings();
+            dialogs.openSettings();
+            check(dialogs.settingsOpen, false);
+            dialogs.openSettings();
+            win.openLocations([{
+                    kind: "folder",
+                    path: "/tmp",
+                    select: []
+                }], true);
+            check([dialogs.settingsOpen, pane.path], [false, "/tmp"]);
+            SettingsData.settingsWindow = "window";
             root.log.info("FIXTURE PASS");
         }
     }
