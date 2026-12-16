@@ -69,8 +69,8 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 
 	rowOffset, rowLimit := normalizeTableWindow(opts)
 	var rows [][]string
-	var totalRows int
-	var hasMore, scanCapped bool
+	var totalRows, pageBytes int
+	var hasMore, pageFull, scanCapped bool
 
 	for {
 		if ctx.Err() != nil {
@@ -114,12 +114,12 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 				}
 			}
 		}
-		if totalRows >= rowOffset && len(rows) < rowLimit {
+		if totalRows >= rowOffset && !pageFull && len(rows) < rowLimit {
 			norm := make([]string, len(cols))
 			for i, v := range rec {
 				norm[i] = clipCell(v)
 			}
-			rows = append(rows, norm)
+			appendTableRow(&rows, &pageBytes, &pageFull, &hasMore, totalRows, rowOffset, rowLimit, norm)
 		} else if totalRows >= rowOffset {
 			hasMore = true
 		}
@@ -163,6 +163,32 @@ func clipCell(v string) string {
 		cut--
 	}
 	return v[:cut] + "…"
+}
+
+func rowByteSize(vals []string) int {
+	n := 0
+	for _, v := range vals {
+		n += len(v)
+	}
+	return n
+}
+
+func appendTableRow(rows *[][]string, pageBytes *int, pageFull *bool, hasMore *bool, totalRows, rowOffset, rowLimit int, norm []string) {
+	if totalRows < rowOffset {
+		return
+	}
+	if *pageFull || len(*rows) >= rowLimit {
+		*hasMore = true
+		return
+	}
+	rb := rowByteSize(norm)
+	if len(*rows) > 0 && *pageBytes+rb > maxTablePageBytes {
+		*pageFull = true
+		*hasMore = true
+		return
+	}
+	*rows = append(*rows, norm)
+	*pageBytes += rb
 }
 
 func detectCSVDelim(p string, br *bufio.Reader) rune {
@@ -327,7 +353,7 @@ func parseXLSXSharedStrings(sz *safeZip) []string {
 				depth--
 			}
 		}
-		out = append(out, sb.String())
+		out = append(out, clipCell(sb.String()))
 	}
 	return out
 }
@@ -335,7 +361,8 @@ func parseXLSXSharedStrings(sz *safeZip) []string {
 func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, shared []string, rowOffset, rowLimit int) (
 	cols []ColumnInfo, rows [][]string, totalRows int, hasMore, colCapped, scanCapped bool, err error,
 ) {
-	var headerSet bool
+	var headerSet, pageFull bool
+	var pageBytes int
 	var numHits, nonEmpty []int
 	ensureCols := func(n int) {
 		if n > maxTableCols {
@@ -368,7 +395,14 @@ func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, shared []string, rowO
 		if !ok || se.Name.Local != "row" {
 			continue
 		}
-		vals, nCols, rCap := parseXLSXRow(dec, shared)
+		vals, nCols, rCap, rowErr := parseXLSXRow(dec, shared)
+		if errors.Is(rowErr, errZipBudget) {
+			scanCapped = true
+			break
+		}
+		if rowErr != nil {
+			return nil, nil, 0, false, false, false, rowErr
+		}
 		if rCap {
 			colCapped = true
 		}
@@ -379,7 +413,7 @@ func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, shared []string, rowO
 		if !headerSet {
 			headerSet = true
 			for i := 0; i < len(vals) && i < len(cols); i++ {
-				if lbl := strings.TrimSpace(vals[i]); lbl != "" {
+				if lbl := strings.TrimSpace(clipCell(vals[i])); lbl != "" {
 					cols[i].Name = lbl
 				}
 			}
@@ -396,10 +430,10 @@ func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, shared []string, rowO
 				}
 			}
 		}
-		if totalRows >= rowOffset && len(rows) < rowLimit {
+		if totalRows >= rowOffset && !pageFull && len(rows) < rowLimit {
 			norm := make([]string, len(cols))
 			copy(norm, vals)
-			rows = append(rows, norm)
+			appendTableRow(&rows, &pageBytes, &pageFull, &hasMore, totalRows, rowOffset, rowLimit, norm)
 		} else if totalRows >= rowOffset {
 			hasMore = true
 		}
@@ -413,14 +447,17 @@ func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, shared []string, rowO
 	return cols, rows, totalRows, hasMore, colCapped, scanCapped, nil
 }
 
-func parseXLSXRow(dec *xml.Decoder, shared []string) ([]string, int, bool) {
+func parseXLSXRow(dec *xml.Decoder, shared []string) ([]string, int, bool, error) {
 	var vals []string
 	var capped bool
 	nextCol, depth := 0, 1
 	for depth > 0 {
 		tok, err := dec.Token()
-		if err != nil {
+		if errors.Is(err, io.EOF) {
 			break
+		}
+		if err != nil {
+			return nil, 0, false, err
 		}
 		switch v := tok.(type) {
 		case xml.StartElement:
@@ -431,7 +468,11 @@ func parseXLSXRow(dec *xml.Decoder, shared []string) ([]string, int, bool) {
 					colIdx = parsed
 				}
 				nextCol = colIdx + 1
-				val := parseXLSXCell(dec, xmlAttr(v, "t"), shared)
+				rawVal, cellErr := parseXLSXCell(dec, xmlAttr(v, "t"), shared)
+				if cellErr != nil {
+					return nil, 0, false, cellErr
+				}
+				val := clipCell(rawVal)
 				depth--
 				if colIdx < 0 {
 					continue
@@ -454,21 +495,26 @@ func parseXLSXRow(dec *xml.Decoder, shared []string) ([]string, int, bool) {
 	for len(vals) > 0 && vals[len(vals)-1] == "" {
 		vals = vals[:len(vals)-1]
 	}
-	return vals, len(vals), capped
+	return vals, len(vals), capped, nil
 }
 
-func parseXLSXCell(dec *xml.Decoder, cellType string, shared []string) string {
+func parseXLSXCell(dec *xml.Decoder, cellType string, shared []string) (string, error) {
 	var valBuf, inlBuf strings.Builder
 	inV, inT, depth := false, false, 1
 	for depth > 0 {
 		tok, err := dec.Token()
-		if err != nil {
+		if errors.Is(err, io.EOF) {
 			break
+		}
+		if err != nil {
+			return "", err
 		}
 		switch v := tok.(type) {
 		case xml.StartElement:
 			if v.Name.Local == "rPh" {
-				_ = skipElement(dec)
+				if err := skipElement(dec); err != nil {
+					return "", err
+				}
 				continue
 			}
 			depth++
@@ -496,19 +542,19 @@ func parseXLSXCell(dec *xml.Decoder, cellType string, shared []string) string {
 	}
 	switch cellType {
 	case "inlineStr":
-		return inlBuf.String()
+		return inlBuf.String(), nil
 	case "s":
 		if idx, err := strconv.Atoi(strings.TrimSpace(valBuf.String())); err == nil && idx >= 0 && idx < len(shared) {
-			return shared[idx]
+			return shared[idx], nil
 		}
-		return ""
+		return "", nil
 	case "b":
 		if strings.TrimSpace(valBuf.String()) == "1" {
-			return "TRUE"
+			return "TRUE", nil
 		}
-		return "FALSE"
+		return "FALSE", nil
 	default:
-		return valBuf.String()
+		return valBuf.String(), nil
 	}
 }
 
@@ -541,7 +587,7 @@ func inspectODS(ctx context.Context, p string, opts Options) (Result, error) {
 	active := max(opts.Sheet, 0)
 	rowOffset, rowLimit := normalizeTableWindow(opts)
 	names, cols, rows, totalRows, hasMore, colCapped, scanCapped, err := streamODS(ctx, sz, active, rowOffset, rowLimit)
-	if err == nil && active >= len(names) && len(names) > 0 {
+	if err == nil && !scanCapped && active >= len(names) && len(names) > 0 {
 		active = 0
 		names, cols, rows, totalRows, hasMore, colCapped, scanCapped, err = streamODS(ctx, sz, active, rowOffset, rowLimit)
 	}
@@ -592,8 +638,15 @@ func streamODS(ctx context.Context, sz *safeZip, targetIdx, rowOffset, rowLimit 
 			return nil, nil, nil, 0, false, false, false, ctx.Err()
 		}
 		tok, tokErr := dec.Token()
-		if tokErr != nil {
+		if errors.Is(tokErr, io.EOF) {
 			break
+		}
+		if errors.Is(tokErr, errZipBudget) {
+			scanCapped = true
+			break
+		}
+		if tokErr != nil {
+			return nil, nil, nil, 0, false, false, false, tokErr
 		}
 		se, ok := tok.(xml.StartElement)
 		if !ok || se.Name.Local != "table" {
@@ -601,14 +654,22 @@ func streamODS(ctx context.Context, sz *safeZip, targetIdx, rowOffset, rowLimit 
 		}
 		names = append(names, xmlAttr(se, "name"))
 		if len(names)-1 != targetIdx {
-			if skipElement(dec) != nil {
-				break
+			if skipErr := skipElement(dec); skipErr != nil {
+				if errors.Is(skipErr, errZipBudget) {
+					scanCapped = true
+					break
+				}
+				return nil, nil, nil, 0, false, false, false, skipErr
 			}
 			continue
 		}
-		cols, rows, totalRows, hasMore, colCapped, scanCapped, err = parseODSTable(ctx, dec, rowOffset, rowLimit)
+		var tableCapped bool
+		cols, rows, totalRows, hasMore, colCapped, tableCapped, err = parseODSTable(ctx, dec, rowOffset, rowLimit)
 		if err != nil {
 			return nil, nil, nil, 0, false, false, false, err
+		}
+		if tableCapped {
+			scanCapped = true
 		}
 	}
 	return names, cols, rows, totalRows, hasMore, colCapped, scanCapped, nil
@@ -617,7 +678,8 @@ func streamODS(ctx context.Context, sz *safeZip, targetIdx, rowOffset, rowLimit 
 func parseODSTable(ctx context.Context, dec *xml.Decoder, rowOffset, rowLimit int) (
 	cols []ColumnInfo, rows [][]string, totalRows int, hasMore, colCapped, scanCapped bool, err error,
 ) {
-	var headerSet bool
+	var headerSet, pageFull bool
+	var pageBytes int
 	var numHits, nonEmpty []int
 	ensureCols := func(n int) {
 		if n > maxTableCols {
@@ -636,9 +698,16 @@ func parseODSTable(ctx context.Context, dec *xml.Decoder, rowOffset, rowLimit in
 		if ctx.Err() != nil {
 			return nil, nil, 0, false, false, false, ctx.Err()
 		}
-		tok, err := dec.Token()
-		if err != nil {
+		tok, tokErr := dec.Token()
+		if errors.Is(tokErr, io.EOF) {
 			break
+		}
+		if errors.Is(tokErr, errZipBudget) {
+			scanCapped = true
+			break
+		}
+		if tokErr != nil {
+			return nil, nil, 0, false, false, false, tokErr
 		}
 		switch v := tok.(type) {
 		case xml.StartElement:
@@ -648,7 +717,14 @@ func parseODSTable(ctx context.Context, dec *xml.Decoder, rowOffset, rowLimit in
 				if rep <= 0 {
 					rep = 1
 				}
-				vals, rCap := parseODSRow(dec)
+				vals, rCap, rowErr := parseODSRow(dec)
+				if errors.Is(rowErr, errZipBudget) {
+					scanCapped = true
+					break
+				}
+				if rowErr != nil {
+					return nil, nil, 0, false, false, false, rowErr
+				}
 				depth--
 				if rCap {
 					colCapped = true
@@ -664,7 +740,7 @@ func parseODSTable(ctx context.Context, dec *xml.Decoder, rowOffset, rowLimit in
 					if !headerSet {
 						headerSet = true
 						for i := 0; i < len(vals) && i < len(cols); i++ {
-							if lbl := strings.TrimSpace(vals[i]); lbl != "" {
+							if lbl := strings.TrimSpace(clipCell(vals[i])); lbl != "" {
 								cols[i].Name = lbl
 							}
 						}
@@ -681,10 +757,10 @@ func parseODSTable(ctx context.Context, dec *xml.Decoder, rowOffset, rowLimit in
 							}
 						}
 					}
-					if totalRows >= rowOffset && len(rows) < rowLimit {
+					if totalRows >= rowOffset && !pageFull && len(rows) < rowLimit {
 						norm := make([]string, len(cols))
 						copy(norm, vals)
-						rows = append(rows, norm)
+						appendTableRow(&rows, &pageBytes, &pageFull, &hasMore, totalRows, rowOffset, rowLimit, norm)
 					} else if totalRows >= rowOffset {
 						hasMore = true
 					}
@@ -700,9 +776,16 @@ func parseODSTable(ctx context.Context, dec *xml.Decoder, rowOffset, rowLimit in
 		}
 	}
 	for depth > 0 {
-		tok, err := dec.Token()
-		if err != nil {
+		tok, tokErr := dec.Token()
+		if errors.Is(tokErr, io.EOF) {
 			break
+		}
+		if errors.Is(tokErr, errZipBudget) {
+			scanCapped = true
+			break
+		}
+		if tokErr != nil {
+			return nil, nil, 0, false, false, false, tokErr
 		}
 		switch tok.(type) {
 		case xml.StartElement:
@@ -715,14 +798,17 @@ func parseODSTable(ctx context.Context, dec *xml.Decoder, rowOffset, rowLimit in
 	return cols, rows, totalRows, hasMore, colCapped, scanCapped, nil
 }
 
-func parseODSRow(dec *xml.Decoder) ([]string, bool) {
+func parseODSRow(dec *xml.Decoder) ([]string, bool, error) {
 	var vals []string
 	var capped bool
 	depth := 1
 	for depth > 0 {
 		tok, err := dec.Token()
-		if err != nil {
+		if errors.Is(err, io.EOF) {
 			break
+		}
+		if err != nil {
+			return nil, false, err
 		}
 		switch v := tok.(type) {
 		case xml.StartElement:
@@ -732,7 +818,11 @@ func parseODSRow(dec *xml.Decoder) ([]string, bool) {
 				if rep <= 0 {
 					rep = 1
 				}
-				txt := parseODSCell(dec)
+				rawTxt, cellErr := parseODSCell(dec)
+				if cellErr != nil {
+					return nil, false, cellErr
+				}
+				txt := clipCell(rawTxt)
 				depth--
 				if txt == "" && rep > maxTableCols {
 					continue
@@ -752,23 +842,28 @@ func parseODSRow(dec *xml.Decoder) ([]string, bool) {
 	for len(vals) > 0 && vals[len(vals)-1] == "" {
 		vals = vals[:len(vals)-1]
 	}
-	return vals, capped
+	return vals, capped, nil
 }
 
-func parseODSCell(dec *xml.Decoder) string {
+func parseODSCell(dec *xml.Decoder) (string, error) {
 	var parts []string
 	var cur strings.Builder
 	depth := 1
 	for depth > 0 {
 		tok, err := dec.Token()
-		if err != nil {
+		if errors.Is(err, io.EOF) {
 			break
+		}
+		if err != nil {
+			return "", err
 		}
 		switch v := tok.(type) {
 		case xml.StartElement:
 			switch v.Name.Local {
 			case "annotation", "note":
-				_ = skipElement(dec)
+				if err := skipElement(dec); err != nil {
+					return "", err
+				}
 			default:
 				depth++
 			}
@@ -787,7 +882,7 @@ func parseODSCell(dec *xml.Decoder) string {
 	if s := strings.TrimSpace(cur.String()); s != "" {
 		parts = append(parts, s)
 	}
-	return strings.Join(parts, "\n")
+	return strings.Join(parts, "\n"), nil
 }
 
 func normalizeTableWindow(opts Options) (int, int) {

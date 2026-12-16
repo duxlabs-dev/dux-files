@@ -554,3 +554,126 @@ func TestWarningsCarryCount(t *testing.T) {
 	assert.Equal(t, "remote_image_blocked", res.Warnings[0].Code)
 	assert.Equal(t, 2, res.Warnings[0].Count)
 }
+
+func TestXLSXClipsCellsHeadersAndCapsPageBytes(t *testing.T) {
+	const ns = `xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"`
+	big := strings.Repeat("a", maxCellBytes*4)
+	var cells strings.Builder
+	for c := 0; c < maxTableCols; c++ {
+		cells.WriteString(`<c t="s"><v>0</v></c>`)
+	}
+	var rowsXML strings.Builder
+	for r := 1; r <= 12; r++ {
+		rowsXML.WriteString(`<row>`)
+		rowsXML.WriteString(cells.String())
+		rowsXML.WriteString(`</row>`)
+	}
+	entries := map[string][]byte{
+		"xl/workbook.xml": []byte(`<?xml version="1.0"?><workbook ` + ns +
+			` xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+			`<sheets><sheet name="Big" sheetId="1" r:id="rId1"/></sheets></workbook>`),
+		"xl/_rels/workbook.xml.rels": []byte(`<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+			`<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`),
+		"xl/sharedStrings.xml":     []byte(`<?xml version="1.0"?><sst ` + ns + `><si><t>` + big + `</t></si></sst>`),
+		"xl/worksheets/sheet1.xml": []byte(`<?xml version="1.0"?><worksheet ` + ns + `><sheetData>` + rowsXML.String() + `</sheetData></worksheet>`),
+	}
+	p := writeZip(t, "bomb.xlsx", entries)
+	res, err := Inspect(context.Background(), p, "", Options{})
+	require.NoError(t, err)
+	require.NotNil(t, res.Table)
+	assert.True(t, res.Truncated)
+	assert.True(t, res.Table.HasMore)
+	assert.Equal(t, 11, res.Table.TotalRows)
+	assert.Greater(t, len(res.Table.Rows), 0)
+	assert.Less(t, len(res.Table.Rows), 11)
+	for _, col := range res.Table.Columns {
+		assert.LessOrEqual(t, len(col.Name), maxCellBytes+len("…"))
+	}
+	totalBytes := 0
+	for _, row := range res.Table.Rows {
+		for _, cell := range row {
+			assert.LessOrEqual(t, len(cell), maxCellBytes+len("…"))
+			totalBytes += len(cell)
+		}
+	}
+	assert.LessOrEqual(t, totalBytes, maxTablePageBytes)
+
+	next, err := Inspect(context.Background(), p, "", Options{Offset: len(res.Table.Rows)})
+	require.NoError(t, err)
+	assert.Equal(t, len(res.Table.Rows), next.Table.RowOffset)
+	assert.NotEmpty(t, next.Table.Rows)
+}
+
+func TestODSClipsCellsHeadersAndCapsPageBytes(t *testing.T) {
+	big := strings.Repeat("b", maxCellBytes*4)
+	content := `<?xml version="1.0"?><office:document-content ` +
+		`xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" ` +
+		`xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" ` +
+		`xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"><office:body><office:spreadsheet>` +
+		`<table:table table:name="Big">` +
+		`<table:table-row table:number-rows-repeated="12"><table:table-cell table:number-columns-repeated="256"><text:p>` + big + `</text:p></table:table-cell></table:table-row>` +
+		`</table:table></office:spreadsheet></office:body></office:document-content>`
+	p := writeZip(t, "bomb.ods", map[string][]byte{"content.xml": []byte(content)})
+	res, err := Inspect(context.Background(), p, "", Options{})
+	require.NoError(t, err)
+	require.NotNil(t, res.Table)
+	assert.True(t, res.Truncated)
+	assert.True(t, res.Table.HasMore)
+	assert.Equal(t, 11, res.Table.TotalRows)
+	assert.Greater(t, len(res.Table.Rows), 0)
+	assert.Less(t, len(res.Table.Rows), 11)
+	for _, col := range res.Table.Columns {
+		assert.LessOrEqual(t, len(col.Name), maxCellBytes+len("…"))
+	}
+	totalBytes := 0
+	for _, row := range res.Table.Rows {
+		for _, cell := range row {
+			assert.LessOrEqual(t, len(cell), maxCellBytes+len("…"))
+			totalBytes += len(cell)
+		}
+	}
+	assert.LessOrEqual(t, totalBytes, maxTablePageBytes)
+}
+
+func TestODSZipBudgetSetsScanCappedAndPropagatesErrors(t *testing.T) {
+	const ns = `xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" ` +
+		`xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" ` +
+		`xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"`
+	row := `<table:table-row><table:table-cell><text:p>value-0123456789</text:p></table:table-cell></table:table-row>`
+	content := `<?xml version="1.0"?><office:document-content ` + ns + `><office:body><office:spreadsheet>` +
+		`<table:table table:name="First">` + strings.Repeat(row, 40) + `</table:table>` +
+		`<table:table table:name="Second">` + row + `</table:table>` +
+		`</office:spreadsheet></office:body></office:document-content>`
+	p := writeZip(t, "budget.ods", map[string][]byte{"content.xml": []byte(content)})
+
+	sz, err := openSafeZip(p, 1024)
+	require.NoError(t, err)
+	defer sz.Close()
+	names, _, _, _, _, _, scanCapped, err := streamODS(context.Background(), sz, 0, 0, 500)
+	require.NoError(t, err)
+	assert.True(t, scanCapped)
+	assert.Equal(t, []string{"First"}, names)
+
+	szSkip, err := openSafeZip(p, 1024)
+	require.NoError(t, err)
+	defer szSkip.Close()
+	_, _, _, _, _, _, skipCapped, err := streamODS(context.Background(), szSkip, 1, 0, 500)
+	require.NoError(t, err)
+	assert.True(t, skipCapped)
+
+	dtd := `<?xml version="1.0"?><!DOCTYPE foo [<!ENTITY x "y">]><office:document-content ` + ns + `><office:body><office:spreadsheet>` +
+		`<table:table table:name="First">` + row + `</table:table></office:spreadsheet></office:body></office:document-content>`
+	pDTD := writeZip(t, "dtd.ods", map[string][]byte{"content.xml": []byte(dtd)})
+	_, err = Inspect(context.Background(), pDTD, "", Options{})
+	assert.Error(t, err)
+}
+
+func TestRTFSurrogatePairsAndLoneSurrogates(t *testing.T) {
+	p := filepath.Join(t.TempDir(), "emoji.rtf")
+	rtf := `{\rtf1\ansi Hi \u-10179?\u-8704? and \u-10179?x and \u-8704? {\u-10179?} end}`
+	require.NoError(t, os.WriteFile(p, []byte(rtf), 0o644))
+	res, err := Inspect(context.Background(), p, "application/rtf", Options{})
+	require.NoError(t, err)
+	require.Len(t, res.Blocks, 1)
+	assert.Equal(t, "Hi 😀 and \uFFFDx and \uFFFD \uFFFD end", runsPlainText(res.Blocks[0].Runs))
+}
