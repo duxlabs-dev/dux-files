@@ -6,6 +6,7 @@ import { source } from "./qml-script.mjs";
 const ctx = vm.createContext({});
 vm.runInContext(source("../Common/PreviewView.js").replace(/^\.pragma.*$/gm, ""), ctx);
 const view = vm.runInContext("({kindFor, clampZoom, steppedZoom, normalizeAngle, panLimit, clampPan, clock, localMarkdown})", ctx);
+const zw = "​";
 
 test("each file type picks its viewer", () => {
     assert.equal(view.kindFor("application/pdf", false), "pdf");
@@ -68,19 +69,30 @@ test("remote images fall back to their alt text", () => {
     assert.equal(view.localMarkdown("![angle](<https://x.test/e e.png>)"), "angle");
 });
 
-test("only a matching fence hides html from the rewrite", () => {
+test("nested or malformed images never become remote images", () => {
+    assert.equal(view.localMarkdown("![![](https://x.test/a.png)](https://x.test/b.png)"), `!${zw}[](https://x.test/b.png)`);
+    assert.equal(view.localMarkdown("![a [b](pic.png) c](https://x.test/p.png)"), `!${zw}[a [b](pic.png) c](https://x.test/p.png)`);
+    assert.equal(view.localMarkdown('![a](pic.png "open)\n\n[a]: https://x.test/p.png'), `!${zw}[a](pic.png "open)\n\n[a]: https://x.test/p.png`);
+});
+
+test("only a matching fence after any line ending keeps html as written", () => {
     assert.equal(view.localMarkdown('```\n~~~\n```\n<img src="https://x.test/a.png" alt="after">'), '```\n~~~\n```\n\nafter\n');
     assert.equal(view.localMarkdown('    ```\n<img src="https://x.test/a.png" alt="indented">'), "    ```\n\nindented\n");
     assert.equal(view.localMarkdown('```js`\n<img src="https://x.test/a.png" alt="inline">'), "```js`\n\ninline\n");
+    assert.equal(view.localMarkdown('```\r\ncode\r\n```\r\n<img src="https://x.test/a.png" alt="crlf">'), "```\ncode\n```\n\ncrlf\n");
+    assert.equal(view.localMarkdown('~~~\rcode\r~~~\r<img src="https://x.test/a.png" alt="cr">'), "~~~\ncode\n~~~\n\ncr\n");
 });
 
 test("html cannot pull in remote backgrounds or stylesheets", () => {
-    assert.equal(view.localMarkdown('<table background="https://x.test/t.png"><tr><td style="background-image: url(https://x.test/c.png)">cell</td></tr></table>'), '<table><tr><td style="background-image: none">cell</td></tr></table>');
+    assert.equal(view.localMarkdown('<table background="https://x.test/t.png"><tr><td style="background-image: url(https://x.test/c.png)">cell</td></tr></table>'), `<table ${zw}background="https://x.test/t.png"><tr><td style="background-image: u${zw}rl(https://x.test/c.png)">cell</td></tr></table>`);
     assert.equal(view.localMarkdown("<style>\n@import url(https://x.test/s.css);\n</style>\nAfter"), "\n\n\nAfter");
     assert.equal(view.localMarkdown('<link rel="stylesheet" href="https://x.test/s.css">'), "");
 });
 
-test("code blocks keep their html", () => {
-    const fence = '```html\n<img src="a.png">\n```';
-    assert.equal(view.localMarkdown(fence), fence);
+test("code blocks look the same but cannot load anything", () => {
+    const fence = '```html\n<img src="https://x.test/a.png" style="background: url(a.png)">\n![b](https://x.test/b.png) ![c](c.png)\n```';
+    const defused = view.localMarkdown(fence);
+    assert.equal(defused.replaceAll(zw, ""), fence);
+    assert.equal(defused, '```html\n<' + zw + 'img src="https://x.test/a.png" style="background: u' + zw + 'rl(a.png)">\n!' + zw + '[b](https://x.test/b.png) ![c](c.png)\n```');
+    assert.equal(view.localMarkdown('<table>\n```\n<img src="https://x.test/a.png">\n```'), '<table>\n```\n<' + zw + 'img src="https://x.test/a.png">\n```');
 });

@@ -72,13 +72,16 @@ function attribute(tag, name) {
     return match ? match[1] ?? match[2] ?? match[3] : "";
 }
 
+const zeroWidthSpace = "\u200B";
+const localImage = /\[[^[\]\\`<|\r\n]*\]\([ \t]*(?:<([^<>\\|\r\n]*)>|([^\s()<>\\|]*))(?:[ \t]+(?:"[^"\\|\r\n]*"|'[^'\\|\r\n]*'|\([^()\\|\r\n]*\)))?[ \t]*\)/y;
+
 function isRemote(src) {
     const url = src.trim();
-    return /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url) && !/^(file|data):/i.test(url);
+    return url.includes("&") || (/^([a-z][a-z0-9+.-]*:|\/\/)/i.test(url) && !/^(file|data):/i.test(url));
 }
 
 function imageMarkdown(alt, src) {
-    return src === "" || isRemote(src) ? alt : `![${alt}](<${src}>)`;
+    return src === "" || isRemote(src) ? alt : `![${alt.replace(/[[\]\\`<|\r\n]/g, "")}](<${src}>)`;
 }
 
 function htmlImage(tag) {
@@ -86,16 +89,24 @@ function htmlImage(tag) {
 }
 
 function rewriteImages(text) {
-    return text.replace(/^[ \t]*(<img\b[^>]*>)[ \t]*$/gim, (whole, tag) => `\n${htmlImage(tag)}\n`).replace(/<img\b[^>]*>/gi, htmlImage).replace(/!\[([^\]]*)\]\(\s*<?\s*([^\s)>]*)[^)]*\)/g, (whole, alt, src) => isRemote(src) ? alt : whole).replace(/!\[([^\]]*)\](\[[^\]]*\])?(?!\()/g, "$1");
-}
-
-function stripBackgrounds(text) {
-    return text.replace(/<[a-z][^>]*>/gi, tag => tag.replace(/\sbackground\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "").replace(/url\([^)]*\)/gi, "none"));
+    return text.replace(/^[ \t]*(<img\b[^<>]*>)[ \t]*$/gim, (whole, tag) => `\n${htmlImage(tag)}\n`).replace(/<img\b[^<>]*>/gi, htmlImage).replace(/!\[([^[\]]*)\]\(\s*<?\s*([^\s()<>[\]]*)[^()[\]]*\)/g, (whole, alt, src) => isRemote(src) ? alt : whole).replace(/!\[([^[\]]*)\](\[[^[\]]*\])?(?!\()/g, "$1");
 }
 
 function localProse(text) {
     const unstyled = text.replace(/<style\b[\s\S]*?(<\/style>|$)/gi, block => block.replace(/[^\n]/g, ""));
-    return rewriteImages(stripBackgrounds(unstyled.replace(/^[ \t]*<\/?(div|p|center|span|picture|source|br|link)\b[^>]*>[ \t]*$/gim, "")));
+    return rewriteImages(unstyled.replace(/^[ \t]*<\/?(div|p|center|span|picture|source|br|link)\b[^<>]*>[ \t]*$/gim, ""));
+}
+
+function defuseImages(text) {
+    return text.replace(/!\[/g, (marker, offset) => {
+        localImage.lastIndex = offset + 1;
+        const image = localImage.exec(text);
+        return image && !isRemote(image[1] ?? image[2]) ? marker : `!${zeroWidthSpace}[`;
+    });
+}
+
+function defuse(text) {
+    return defuseImages(text).replace(/<img\b|url\(|\sbackground\s*=/gi, found => found[0] + zeroWidthSpace + found.slice(1));
 }
 
 function fenceOpening(line) {
@@ -109,7 +120,7 @@ function fenceClosing(fence) {
 function localMarkdown(text) {
     const chunks = [];
     let closing = null;
-    for (const line of text.split("\n")) {
+    for (const line of text.split(/\r\n?|\n/)) {
         const fence = closing ? "" : fenceOpening(line);
         const code = closing !== null || fence !== "";
         if (chunks[chunks.length - 1]?.code !== code)
@@ -120,5 +131,5 @@ function localMarkdown(text) {
         else if (closing?.test(line))
             closing = null;
     }
-    return chunks.map(chunk => chunk.code ? chunk.lines.join("\n") : localProse(chunk.lines.join("\n"))).join("\n");
+    return defuse(chunks.map(chunk => chunk.code ? chunk.lines.join("\n") : localProse(chunk.lines.join("\n"))).join("\n"));
 }
