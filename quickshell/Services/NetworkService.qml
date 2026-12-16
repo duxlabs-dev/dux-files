@@ -27,8 +27,10 @@ Singleton {
                 continue;
             if (path === mount.path)
                 return mount.uri;
-            if (path.startsWith(mount.path + "/"))
-                return mount.uri.replace(/\/$/, "") + path.slice(mount.path.length);
+            if (path.startsWith(mount.path + "/")) {
+                const suffix = path.slice(mount.path.length);
+                return mount.uri.replace(/\/$/, "") + suffix.split("/").map(encodeURIComponent).join("/");
+            }
         }
         return "";
     }
