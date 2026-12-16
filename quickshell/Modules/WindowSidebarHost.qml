@@ -187,14 +187,17 @@ Item {
     Rectangle {
         id: sidebarOverlay
 
+        readonly property real inset: FilesMetrics.sidebarPadding
+
         anchors.top: parent.top
         anchors.bottom: parent.bottom
+        anchors.margins: inset
         width: Math.max(FilesMetrics.sidebarMinWidth, Math.min(host.width - FilesMetrics.contentMarginH * 2, sidebarSplitter.preferredWidth))
         visible: x > -width
-        x: host.overlayOpen ? 0 : -width
-        color: Theme.foregroundColor(Theme.surfaceContainerLow, true)
-        topRightRadius: Theme.windowRadius
-        bottomRightRadius: Theme.windowRadius
+        x: host.overlayOpen ? inset : -width - inset
+        // the compositor blur cannot reach the listing under the drawer
+        color: Theme.blendAlpha(Theme.surfaceContainerLow, Math.max(Theme.floatingWindowForegroundAlpha, Theme.drawerMinAlpha))
+        radius: Theme.windowRadius
 
         DC.ElevationShadow {
             anchors.fill: parent
@@ -214,11 +217,22 @@ Item {
             }
         }
 
+        FlatButton {
+            id: overlayToggle
+
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.margins: FilesMetrics.sidebarPadding
+            iconName: "menu_open"
+            tooltipText: I18n.tr("Toggle sidebar", "tooltip on the button showing or hiding the sidebar")
+            onClicked: host.overlayOpen = false
+        }
+
         WindowSidebar {
             id: overlaySidebar
 
             anchors.fill: parent
-            anchors.topMargin: FilesMetrics.sidebarPadding
+            anchors.topMargin: overlayToggle.y + overlayToggle.height + FilesMetrics.sidebarPadding
         }
     }
 }
