@@ -25,12 +25,12 @@ SHELL_DIR=quickshell
 ASSETS_DIR=assets
 DESKTOP_ID=dev.duxlabs.files
 
-# Embed the dux-qt-base runtime when none is installed, so a plain `make` always starts.
-# QTBASE=0 or QTBASE=1 forces either way.
-QTBASE ?= $(if $(shell /sbin/ldconfig -p 2>/dev/null | grep -F libdux-qt-base.so.0),0,1)
-export QTBASE
+# Embed dux-qt-runtime when none is installed, so a plain `make` always starts.
+# QTRUNTIME=0 or QTRUNTIME=1 forces either way.
+QTRUNTIME ?= $(or $(QTBASE),$(if $(shell /sbin/ldconfig -p 2>/dev/null | grep -E 'libdux-qt-(runtime|base)\.so\.0'),0,1))
+export QTRUNTIME
 
-.PHONY: all build dev run clean test fmt vet lint-qml test-qml flatpak-build flatpak-run flatpak-lint flatpak-modules update-common update-qtbase i18n-extract i18n-local i18n-test i18n-push i18n-sync i18n-check install install-bin install-icon install-desktop install-metainfo install-polkit install-dbus install-portal install-systemd uninstall uninstall-bin uninstall-icon uninstall-desktop uninstall-metainfo uninstall-polkit uninstall-dbus uninstall-portal uninstall-systemd help
+.PHONY: all build dev run clean test fmt vet lint-qml test-qml flatpak-build flatpak-run flatpak-lint flatpak-modules update-common update-qtruntime i18n-extract i18n-local i18n-test i18n-push i18n-sync i18n-check install install-bin install-icon install-desktop install-metainfo install-polkit install-dbus install-portal install-systemd uninstall uninstall-bin uninstall-icon uninstall-desktop uninstall-metainfo uninstall-polkit uninstall-dbus uninstall-portal uninstall-systemd help
 
 FLATPAK_MANIFEST=distro/flatpak/$(DESKTOP_ID).yml
 
@@ -88,9 +88,9 @@ update-common:
 	git submodule update --remote --merge dux-qml-common
 	nix --extra-experimental-features 'nix-command flakes' flake update dank-qml-common
 
-update-qtbase:
-	git submodule update --remote --merge dux-qt-base
-	nix --extra-experimental-features 'nix-command flakes' flake update dux-qt-base
+update-qtruntime:
+	git submodule update --remote --merge dux-qt-runtime
+	nix --extra-experimental-features 'nix-command flakes' flake update dux-qt-runtime
 
 DUX_GO_MODULES ?= dux-go
 
@@ -204,14 +204,14 @@ uninstall: uninstall-desktop uninstall-metainfo uninstall-icon uninstall-bin uni
 help:
 	@echo "Build:"
 	@echo "  build              - Build the dfiles binary (release flags, UI embedded)"
-	@echo "                       embeds the dux-qt-base runtime when none is installed (QTBASE=0/1 to force)"
+	@echo "                       embeds dux-qt-runtime when none is installed (QTRUNTIME=0/1 to force)"
 	@echo "  dev                - Fast development build"
 	@echo "  run                - Build and run against the in-repo quickshell config"
 	@echo "  clean / test / fmt / vet"
 	@echo "  lint-qml           - qmllint shell.qml through the Quickshell tooling VFS (writes quickshell/.qmlls.ini with `dfiles qs tooling`)"
 	@echo "  test-qml           - Run the shell logic tests and the offscreen QML fixtures"
 	@echo "  update-common      - Bump the dux-qml-common submodule + flake input"
-	@echo "  update-qtbase      - Bump the dux-qt-base submodule + flake input"
+	@echo "  update-qtruntime   - Bump the dux-qt-runtime submodule + flake input"
 	@echo "  update-go          - Bump dux-go to master (DUX_GO_MODULES=... to pick)"
 	@echo "  i18n-extract       - Regenerate translations/en.json from I18n.tr() calls"
 	@echo "  i18n-local         - Re-extract and show added/removed terms (no POEditor)"

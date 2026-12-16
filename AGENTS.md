@@ -4,7 +4,7 @@ Dux Files is an open-source, MIT-licensed standalone file manager for linux. It 
 
 ## Repo Structure
 
-Two apps that operate together, plus a `dux-qml-common` submodule holding the shared QML widget library used across the Dux suite (symlinked in as `quickshell/DCommon`), and a `dux-qt-base` submodule, the quickshell runtime fork.
+Two apps that operate together, plus a `dux-qml-common` submodule holding the shared QML widget library used across the Dux suite (symlinked in as `quickshell/DCommon`), and a `dux-qt-runtime` submodule, the quickshell runtime fork.
 
 ### 1- core
 
@@ -14,7 +14,7 @@ Go backend, daemon, and CLI (`cmd/dfiles`). Runs the unix socket server the UI t
 - internal/ipc/ - unix socket handlers the UI calls, plus the method registry that drives `dfiles ipc list` and shell completion
 - internal/desktopsettings/ - desktop portal settings watcher (color scheme, icon theme)
 - internal/shellembed/ - the QML tree embedded into the binary at build time (`make sync-shell`)
-- internal/qtbaseembed/ - libdux-qt-base.so embedded with `QTBASE=1` (withqtbase tag). By default `dfiles qs` dlopens an installed libdux-qt-base.so.0, next to `dfiles` or in the system library dirs, and fails without one.
+- internal/qtruntimeembed/ - libdux-qt-runtime.so embedded with `QTRUNTIME=1` (withqtruntime tag). By default `dfiles qs` dlopens an installed libdux-qt-runtime.so.0, next to `dfiles` or in the system library dirs, and fails without one.
 
 ### 2- quickshell
 

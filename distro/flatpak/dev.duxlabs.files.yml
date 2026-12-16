@@ -29,7 +29,7 @@ cleanup:
   - /lib/cmake
   - /lib/pkgconfig
   - /lib/libSPIRV-Tools*
-  - /lib/dfiles/libdux-qt-base.so
+  - /lib/dfiles/libdux-qt-runtime.so
   - /lib/dfiles/pkgconfig
   - /bin/spirv-*
 
@@ -71,7 +71,7 @@ modules:
         dest: external/spirv-headers
 
   # dfiles looks for the runtime in ../lib/dfiles next to /app/bin/dfiles
-  - name: dux-qt-base
+  - name: dux-qt-runtime
     buildsystem: cmake-ninja
     builddir: true
     config-opts:
@@ -99,10 +99,11 @@ modules:
       - -DBLUETOOTH=OFF
       - -DNETWORK=OFF
       - -DCRASH_HANDLER=OFF
+      - -DDUX_QT_BASE_COMPAT=OFF
     sources:
       - type: git
-        url: https://github.com/duxlabs-dev/dux-qt-base.git
-        commit: c0b79cde2f8b451cf1cf538c5a4c7d03167c90d6
+        url: https://github.com/duxlabs-dev/dux-qt-runtime.git
+        commit: 1e4dee0527af4718b30093e6d2d5c5992ed857b3
         disable-submodules: true
 
   - name: qtpdf
