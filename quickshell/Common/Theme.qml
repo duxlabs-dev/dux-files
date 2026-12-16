@@ -483,6 +483,7 @@ Singleton {
         }
     }
     readonly property real scrimAlpha: 0.55
+    readonly property real drawerMinAlpha: 0.92
     readonly property color scrimColor: currentThemeData.scrim || "#000000"
     // A light scrim has to end up below the dim host, so it starts one host step under it
     readonly property color backdropColor: lightSurfaces ? Tonal.dropTone(surfaceLadder.host, Tonal.LIGHT_HOST_DROP) : scrimColor
