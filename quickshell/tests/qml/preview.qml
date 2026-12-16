@@ -78,6 +78,15 @@ ShellRoot {
         }
     }
 
+    Component {
+        id: textComponent
+
+        PreviewText {
+            width: 400
+            height: 120
+        }
+    }
+
     Component.onCompleted: {
         DC.Style.theme = Theme;
         DC.I18n.backend = I18n;
@@ -506,6 +515,52 @@ ShellRoot {
             verify(outline !== null);
             compare(outline.items.map(i => i.title), ["1. Intro", "Slide 2"]);
             deck.destroy();
+        }
+
+        function test_text_refresh_keeps_scroll_and_match() {
+            let lineTotal = 60;
+            const fakeFiles = {
+                "previewPage": (path, lineOffset, lineLimit, maxBytes, callback) => {
+                    const lines = [];
+                    for (let i = 0; i < lineTotal; i++)
+                        lines.push(`${path} hit line ${i}`);
+                    callback({
+                        "binary": false,
+                        "text": lines.join("\n"),
+                        "lineOffset": lineOffset,
+                        "lines": lineTotal,
+                        "totalLines": lineTotal,
+                        "hasMore": false,
+                        "scanCapped": false
+                    });
+                }
+            };
+            const viewer = textComponent.createObject(host, {
+                "files": fakeFiles
+            });
+            const flick = fixture.findItem(viewer, item => item && item.hasOwnProperty("contentY") && item.hasOwnProperty("contentHeight"));
+            verify(flick !== null);
+
+            viewer.path = "/tmp/app.log";
+            tryVerify(() => flick.contentHeight > flick.height + 200);
+            compare(flick.contentY, 0);
+
+            viewer.searchQuery = "hit";
+            viewer.stepMatch(1);
+            viewer.stepMatch(1);
+            compare(viewer.currentMatch, 2);
+            flick.contentY = 180;
+            compare(flick.contentY, 180);
+
+            lineTotal = 65;
+            viewer.revision = 1;
+            compare(flick.contentY, 180);
+            compare(viewer.currentMatch, 2);
+
+            viewer.path = "/tmp/other.log";
+            compare(viewer.currentMatch, 0);
+            compare(flick.contentY, 0);
+            viewer.destroy();
         }
 
         function cleanupTestCase() {

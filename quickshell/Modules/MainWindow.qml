@@ -108,7 +108,6 @@ FloatingWindow {
     onActivePaneChanged: pushSelection()
 
     Component.onCompleted: {
-        PreviewHooks.register();
         keepOwnBrowsing();
         splitRatio = SessionData.splitRatio;
         splitStacked = SessionData.splitStacked;

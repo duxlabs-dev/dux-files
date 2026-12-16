@@ -13,6 +13,7 @@ Item {
     property int revision: 0
     property string fileName: ""
     property string searchQuery: ""
+    property var files: DirectoryService
 
     property string contentText: ""
     property bool binary: false
@@ -24,6 +25,8 @@ Item {
     property bool hasMore: false
     property bool scanCapped: false
     property int requestId: 0
+    property string loadedPath: ""
+    property int loadedOffset: -1
     property var matches: []
     property int currentMatch: -1
 
@@ -34,6 +37,8 @@ Item {
     readonly property bool hasNextPage: hasMore
 
     function clearFile() {
+        loadedPath = "";
+        loadedOffset = -1;
         contentText = "";
         binary = false;
         lineOffset = 0;
@@ -45,9 +50,11 @@ Item {
         currentMatch = -1;
     }
 
-    function loadPage(offset) {
+    function loadPage(offset, keepScroll) {
         const req = ++requestId;
-        if (path === "") {
+        const targetPath = path;
+        const targetOffset = Math.max(0, offset);
+        if (targetPath === "") {
             loading = false;
             errorText = "";
             clearFile();
@@ -56,7 +63,7 @@ Item {
         loading = true;
         errorText = "";
         SyntaxService.ensureProbed();
-        DirectoryService.previewPage(path, Math.max(0, offset), pageLines, pageMaxBytes, result => {
+        files.previewPage(targetPath, targetOffset, pageLines, pageMaxBytes, result => {
             if (!root || req !== root.requestId)
                 return;
             root.loading = false;
@@ -65,6 +72,11 @@ Item {
                 root.clearFile();
                 return;
             }
+            const sameView = keepScroll === true && root.loadedPath === targetPath && root.loadedOffset === targetOffset;
+            const prevY = flick.contentY;
+            const prevMatch = root.currentMatch;
+            root.loadedPath = targetPath;
+            root.loadedOffset = targetOffset;
             root.binary = result.binary === true;
             root.contentText = result.text ?? "";
             root.lineOffset = result.lineOffset ?? 0;
@@ -72,22 +84,27 @@ Item {
             root.totalLines = result.totalLines ?? root.lineCount;
             root.hasMore = result.hasMore === true;
             root.scanCapped = result.scanCapped === true;
-            flick.contentY = 0;
-            root.recomputeMatches();
+            if (sameView) {
+                root.recomputeMatches(true, prevMatch);
+                flick.contentY = Math.max(0, Math.min(Math.max(0, flick.contentHeight - flick.height), prevY));
+            } else {
+                flick.contentY = 0;
+                root.recomputeMatches(false, -1);
+            }
         });
     }
 
     function prevPage() {
         if (hasPrevPage)
-            loadPage(Math.max(0, lineOffset - pageLines));
+            loadPage(Math.max(0, lineOffset - pageLines), false);
     }
 
     function nextPage() {
         if (hasNextPage)
-            loadPage(lineOffset + Math.max(1, lineCount));
+            loadPage(lineOffset + Math.max(1, lineCount), false);
     }
 
-    function recomputeMatches() {
+    function recomputeMatches(keepPosition, previousMatch) {
         const q = searchQuery.trim().toLowerCase();
         if (q === "" || contentText === "") {
             matches = [];
@@ -108,6 +125,10 @@ Item {
             pos = idx + q.length;
         }
         matches = found;
+        if (keepPosition === true) {
+            currentMatch = found.length > 0 ? Math.min(Math.max(0, previousMatch), found.length - 1) : -1;
+            return;
+        }
         currentMatch = found.length > 0 ? 0 : -1;
         revealMatch();
     }
@@ -133,9 +154,9 @@ Item {
         flick.contentY = Math.max(0, Math.min(Math.max(0, flick.contentHeight - flick.height), flick.contentY + direction * flick.height * 0.85));
     }
 
-    onPathChanged: loadPage(0)
-    onRevisionChanged: loadPage(lineOffset)
-    onSearchQueryChanged: recomputeMatches()
+    onPathChanged: loadPage(0, false)
+    onRevisionChanged: loadPage(loadedPath === path ? lineOffset : 0, true)
+    onSearchQueryChanged: recomputeMatches(false, -1)
 
     Loader {
         id: highlighterLoader
