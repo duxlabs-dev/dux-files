@@ -12,7 +12,9 @@ var DEFAULTS = {
     floatingWindowForegroundTransparency: [1.0, 1.0, 1.0, 1.0],
     motionDuration: [2, 2, 2, 2],
     focusRingWidth: [1.5, 1.5, 1.5, 1.5],
-    thumbnailSizeLimitMb: [64, 64, 64, 64]
+    thumbnailSizeLimitMb: [64, 64, 64, 64],
+    windowLayout: ["integrated", "integrated", "integrated", "integrated"],
+    windowTitleBars: [true, true, true, true]
 };
 
 var MOTION_STEP_MS = [250, 375, 500, 750, 1000];

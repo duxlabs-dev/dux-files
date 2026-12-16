@@ -17,9 +17,11 @@ Item {
 
     readonly property bool compact: width < FilesMetrics.sidebarOverlayBreakpoint
     readonly property bool docked: !compact
-    readonly property bool rail: docked && SettingsData.sidebarCollapsed
+    readonly property bool dockedOpen: docked && !SettingsData.sidebarCollapsed
     readonly property bool focused: ItemTree.isInside(focusItem, dockedSidebar) || ItemTree.isInside(focusItem, overlaySidebar)
     readonly property alias dockedWidth: sidebarSlot.width
+    readonly property alias dockedFullWidth: sidebarSlot.expandedWidth
+    readonly property alias sliding: slideAnimation.running
 
     onCompactChanged: {
         if (!compact)
@@ -61,7 +63,7 @@ Item {
     }
 
     function dockedScrollerAt(item, x, y) {
-        if (!docked)
+        if (!dockedOpen)
             return null;
         const point = sidebarSlot.mapFromItem(item, x, y);
         const inside = point.x >= 0 && point.x <= sidebarSlot.width && point.y >= 0;
@@ -103,22 +105,19 @@ Item {
 
         readonly property real maximumWidth: Math.max(FilesMetrics.sidebarMinWidth, host.width - host.contentMinWidth)
         readonly property real expandedWidth: Math.max(FilesMetrics.sidebarMinWidth, Math.min(maximumWidth, FilesMetrics.sidebarWidth))
-        readonly property real layoutWidth: width > FilesMetrics.sidebarRailWidth ? expandedWidth : width
 
         anchors.top: parent.top
         anchors.topMargin: host.dockedTop
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        width: {
-            if (!host.docked)
-                return 0;
-            return host.rail ? FilesMetrics.sidebarRailWidth : expandedWidth;
-        }
+        width: host.dockedOpen ? expandedWidth : 0
         clip: true
 
         Behavior on width {
             enabled: Theme.animationsEnabled
             NumberAnimation {
+                id: slideAnimation
+
                 duration: Theme.expressiveDurations.expressiveSlowEffects
                 easing.type: Easing.BezierSpline
                 easing.bezierCurve: Theme.expressiveCurves.expressiveSlowEffects
@@ -132,7 +131,7 @@ Item {
             anchors.bottom: dockedJobs.top
             anchors.left: parent.left
             anchors.bottomMargin: dockedJobs.visible ? FilesMetrics.sidebarSectionSpacing : 0
-            width: Math.max(0, parent.layoutWidth - FilesMetrics.sidebarPadding * 2)
+            width: Math.max(0, parent.expandedWidth - FilesMetrics.sidebarPadding * 2)
             visible: parent.width > 0
         }
 

@@ -46,6 +46,13 @@ ShellRoot {
         onActivePaneRequested: index => fixture.activePaneIndex = index
     }
 
+    function tabIds() {
+        const ids = [];
+        for (let i = 0; i < manager.tabModel.count; i++)
+            ids.push(manager.tabModel.get(i).tabId);
+        return ids;
+    }
+
     function setupTabs(paths, current) {
         extraPane = null;
         activePaneIndex = 0;
@@ -142,6 +149,19 @@ ShellRoot {
         manager.applyTab(1);
         manager.closeMounts(["/mnt/usb"]);
         check("split pane tab stays open even when active pane is inside mount", [manager.tabs.length, primaryPane.path, splitSecond.path], [2, "/home/user", home]);
+
+        extraPane = null;
+        setupTabs(["/home/user", "/tmp", "/srv"], 0);
+        const [first, second, third] = tabIds();
+        manager.closeTab(1);
+        check("closing a tab removes only its strip row", tabIds(), [first, third]);
+        manager.moveTab(0, 1);
+        check("moving a tab moves its strip row", tabIds(), [third, first]);
+        manager.reopenTab();
+        const reopened = tabIds();
+        check("reopened tab gets a fresh row at its old place", [reopened.length, reopened[0], reopened[2], [first, second, third].includes(reopened[1])], [3, third, first, false]);
+        manager.duplicateTab(0);
+        check("duplicate gets its own row beside the original", [tabIds().length, tabIds()[0], new Set(tabIds()).size], [4, third, 4]);
 
         if (failures === 0)
             log.info("FIXTURE PASS");

@@ -88,6 +88,9 @@ QtObject {
         case "newTab":
             mainWindow.tabManager.newTab("", false);
             return;
+        case "closeWindow":
+            mainWindow.requestClose();
+            return;
         case "newWindow":
             if (SettingsData.newWindowFolder === "current")
                 newWindowAt(currentPath);

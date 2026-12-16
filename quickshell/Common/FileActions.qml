@@ -245,6 +245,11 @@ Singleton {
                 "icon": "settings",
                 "label": I18n.tr("Settings", "settings window header title"),
                 "contexts": everywhere
+            },
+            "closeWindow": {
+                "icon": "close",
+                "label": I18n.tr("Close window", "menu entry and keyboard shortcut closing this file manager window"),
+                "contexts": everywhere
             }
         })
 

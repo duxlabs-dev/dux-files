@@ -5,6 +5,8 @@ import qs.Modules
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
 import qs.DCommon.Common as DC
+import qs.DCommon.Settings as DSettings
+import "../../DCommon/Common/WindowLayout.js" as WindowLayout
 
 Item {
     id: root
@@ -18,6 +20,7 @@ Item {
     property var matchCounts: []
 
     readonly property bool searching: searchQuery.trim() !== ""
+    readonly property real pageHeaderHeight: pageHeader.height
     readonly property Item scroller: {
         if (searching)
             return resultsPage;
@@ -518,13 +521,11 @@ Item {
         onConfirmed: FolderViews.clear()
     }
 
-    MouseArea {
+    DWindowDragArea {
         x: -SettingsMetrics.panePadding
         width: parent.width + SettingsMetrics.panePadding * 2
         height: pageHeader.height
-        enabled: root.windowDragControls !== null
-        onPressed: root.windowDragControls.tryStartMove()
-        onDoubleClicked: root.windowDragControls.tryToggleMaximize()
+        controls: root.windowDragControls
     }
 
     // The page scrolls away behind its header
@@ -1281,11 +1282,28 @@ Item {
             SettingsCard {
                 title: I18n.tr("Windows", "appearance settings section label")
 
-                SettingsToggleRow {
-                    text: I18n.tr("Title bars", "window title bars toggle label")
-                    keywords: I18n.tr("decorations csd window header", "settings search keywords, space separated, add synonyms in your language")
-                    description: I18n.tr("Off leaves decorations to the compositor. Applies to new windows.", "window title bars toggle description")
+                SettingsRow {
+                    title: I18n.tr("Window layout", "setting label choosing how the window draws its title area")
+                    keywords: I18n.tr("title bar header handle hidden buttons chrome", "settings search keywords, space separated, add synonyms in your language")
+                    subtitle: SettingsData.windowTitleBars ? "" : I18n.tr("Unavailable while compositor title bars are on", "window layout setting, disabled reason")
+                    settingKey: "windowLayout"
+                    enabled: SettingsData.windowTitleBars
+
+                    body: DSettings.SettingsWindowLayoutPicker {
+                        value: WindowLayout.normalize(SettingsData.windowLayout)
+                        hiddenDescription: I18n.tr("No title area, close with Ctrl+Q", "window layout description; Ctrl+Q closes the window")
+                        onChosen: value => SettingsData.windowLayout = value
+                    }
+                }
+
+                // Unlike the local wrapper, this toggle is inverted against its key.
+                DSettings.SettingsToggleRow {
+                    text: I18n.tr("Compositor title bars", "toggle: the compositor decorates the window instead of the app")
+                    keywords: I18n.tr("decorations csd ssd window header", "settings search keywords, space separated, add synonyms in your language")
+                    description: I18n.tr("Applies once the window is reopened", "compositor title bars toggle description")
                     settingKey: "windowTitleBars"
+                    checked: !SettingsData.windowTitleBars
+                    onToggled: checked => SettingsData.windowTitleBars = !checked
                 }
 
                 SettingsSliderRow {

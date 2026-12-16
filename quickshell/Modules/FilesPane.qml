@@ -33,6 +33,7 @@ FocusScope {
     property bool internalPreview: true
     property Item pathBarHost: null
     property int connectRequest: 0
+    property point gridResize: Qt.point(0, 0)
 
     readonly property alias path: browser.path
     readonly property alias canGoBack: browser.canGoBack
@@ -574,6 +575,7 @@ FocusScope {
         sortDescending: pane.sortDescending
         viewMode: pane.viewMode
         gridZoom: SessionData.gridZoom
+        gridResize: pane.gridResize
         listZoom: SessionData.listZoom
         columnZoom: SessionData.columnZoom
         columnPaneWidth: SessionData.columnPaneWidth

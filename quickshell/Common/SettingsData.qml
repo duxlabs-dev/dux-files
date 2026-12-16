@@ -41,6 +41,7 @@ Singleton {
     property alias focusRingWidth: adapter.focusRingWidth
     property alias focusRingColor: adapter.focusRingColor
     property alias windowTitleBars: adapter.windowTitleBars
+    property alias windowLayout: adapter.windowLayout
     property alias floatingWindowTransparency: adapter.floatingWindowTransparency
     property alias floatingWindowForegroundLayers: adapter.floatingWindowForegroundLayers
     property alias floatingWindowForegroundTransparency: adapter.floatingWindowForegroundTransparency
@@ -177,6 +178,7 @@ Singleton {
             property real focusRingWidth: 1.5
             property string focusRingColor: "primary"
             property bool windowTitleBars: true
+            property string windowLayout: "integrated"
             property real floatingWindowTransparency: 1.0
             property bool floatingWindowForegroundLayers: true
             property real floatingWindowForegroundTransparency: 1.0

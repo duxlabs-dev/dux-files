@@ -30,6 +30,7 @@ Item {
     property bool folderRemembered: false
     property bool folderHasSettings: false
     property bool showSidebarToggle: true
+    property bool sidebarShown: false
     property bool showNewFolder: false
     property bool showSplit: true
     property bool showOverflow: true
@@ -204,6 +205,7 @@ Item {
     signal reloadRequested
     signal terminalRequested
     signal settingsRequested
+    signal closeWindowRequested
     signal shortcutsRequested
     signal filterChanged(string text)
     signal searchRequested(string query)
@@ -287,7 +289,7 @@ Item {
         FlatButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: topbar.showSidebarToggle
-            iconName: "menu"
+            iconName: topbar.sidebarShown ? "menu_open" : "menu"
             tooltipText: I18n.tr("Toggle sidebar", "tooltip on the button showing or hiding the sidebar")
             onClicked: topbar.sidebarToggled()
         }
@@ -700,6 +702,13 @@ Item {
                 text: FileActions.label("settings")
                 iconName: FileActions.icon("settings")
                 onClicked: menu.pick(() => topbar.settingsRequested())
+            }
+
+            DMenuItem {
+                visible: menu.moreRows
+                text: FileActions.label("closeWindow")
+                iconName: FileActions.icon("closeWindow")
+                onClicked: menu.pick(() => topbar.closeWindowRequested())
             }
         }
     }

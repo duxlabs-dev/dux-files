@@ -1,9 +1,12 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell
 import qs.Common
 import qs.Modules
 import qs.DCommon.Widgets
 import "../../DCommon/Common/WindowFit.js" as WindowFit
+import "../../DCommon/Common/WindowLayout.js" as WindowLayout
 
 FloatingWindow {
     id: settingsModal
@@ -12,6 +15,7 @@ FloatingWindow {
     property bool isCompactMode: width < SettingsMetrics.compactBreakpoint
     property bool menuVisible: false
     readonly property bool compactSearch: isCompactMode && menuVisible && content.searching
+    readonly property string chromeLayout: WindowLayout.effective(SettingsData.windowLayout, SettingsData.windowTitleBars)
 
     function show() {
         visible = true;
@@ -92,7 +96,7 @@ FloatingWindow {
 
         Column {
             anchors.fill: parent
-            topPadding: header.integrated ? 0 : header.height
+            topPadding: header.integrated ? handleLoader.height : header.height
             spacing: 0
 
             Item {
@@ -156,7 +160,7 @@ FloatingWindow {
                         currentIndex: settingsModal.currentTabIndex
                         hostWindow: settingsModal
                         windowButtonsReserve: header.ownsPageHeader ? header.buttonsReserve : 0
-                        windowDragControls: header.ownsPageHeader ? windowControls : null
+                        windowDragControls: header.integrated && !header.compositorDecorated ? windowControls : null
                         searchQuery: sidebar.query
                         onResultPicked: (page, row) => settingsModal.reveal(page, row)
                     }
@@ -168,10 +172,12 @@ FloatingWindow {
             id: header
 
             readonly property bool integrated: !settingsModal.isCompactMode
-            readonly property bool ownsPageHeader: integrated && !compositorDecorated
+            readonly property bool ownsPageHeader: integrated && !compositorDecorated && settingsModal.chromeLayout === "integrated"
 
             anchors.right: parent.right
             width: integrated ? buttonsReserve : parent.width
+            height: integrated ? content.pageHeaderHeight : implicitHeight
+            buttonsOnly: integrated
             visible: !integrated || ownsPageHeader
             controls: windowControls
             title: integrated ? "" : I18n.tr("Settings", "settings window header title")
@@ -187,9 +193,30 @@ FloatingWindow {
         }
     }
 
+    DWindowDragArea {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        height: handleLoader.height
+        controls: windowControls
+    }
+
     FloatingWindowControls {
         id: windowControls
         targetWindow: settingsModal
+    }
+
+    // Declared after the resize edges so the grip wins over the top edge.
+    Loader {
+        id: handleLoader
+
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        active: header.integrated && settingsModal.chromeLayout === "handle"
+        height: active ? implicitHeight : 0
+        sourceComponent: DWindowHandle {
+            controls: windowControls
+            onCloseRequested: settingsModal.hide()
+        }
     }
 
     Toast {

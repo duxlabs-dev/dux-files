@@ -126,6 +126,11 @@ Item {
         tabMenu.present(index, source, pointX, pointY);
     }
 
+    function presentWindowMenu(source, pointX, pointY) {
+        const point = source.mapToItem(menus.anchorItem, pointX, pointY);
+        windowMenu.openAt(point.x, point.y);
+    }
+
     FileContextMenu {
         id: itemMenu
 
@@ -233,6 +238,33 @@ Item {
             onClicked: {
                 tabMenu.close();
                 menus.mainWindow.tabManager.closeTabsToRight(tabMenu.index);
+            }
+        }
+    }
+
+    DMenu {
+        id: windowMenu
+
+        readonly property var controls: menus.mainWindow.windowControls
+
+        anchorItem: menus.anchorItem
+
+        DMenuItem {
+            visible: windowMenu.controls.canMaximize
+            text: menus.mainWindow.maximized ? I18n.tr("Restore", "window menu entry returning a maximized window to its size") : I18n.tr("Maximize", "window menu entry filling the screen with the window")
+            iconName: menus.mainWindow.maximized ? "fullscreen_exit" : "fullscreen"
+            onClicked: {
+                windowMenu.close();
+                windowMenu.controls.tryToggleMaximize();
+            }
+        }
+
+        DMenuItem {
+            text: FileActions.label("closeWindow")
+            iconName: FileActions.icon("closeWindow")
+            onClicked: {
+                windowMenu.close();
+                menus.mainWindow.requestClose();
             }
         }
     }
