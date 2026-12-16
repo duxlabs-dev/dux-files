@@ -36,21 +36,22 @@ var (
 )
 
 const (
-	maxDocBytes      = 2 << 20
-	maxBlocks        = 5000
-	maxTableCols     = 256
-	defaultTableRows = 500
-	maxTableRows     = 2000
-	maxZipFileBytes  = 64 << 20
-	maxZipUncomp     = 64 << 20
-	maxZipEntry      = 16 << 20
-	maxZipImageBytes = 64 << 20
-	maxZipEntries    = 4096
-	maxEmbeddedImgs  = 32
-	maxSlideImgs     = 200
-	maxImageBytes    = 8 << 20
-	maxCSVScanBytes  = 16 << 20
-	maxCellBytes     = 4096
+	maxDocBytes       = 2 << 20
+	maxBlocks         = 5000
+	maxTableCols      = 256
+	defaultTableRows  = 500
+	maxTableRows      = 2000
+	maxZipFileBytes   = 64 << 20
+	maxZipUncomp      = 64 << 20
+	maxZipEntry       = 16 << 20
+	maxZipImageBytes  = 64 << 20
+	maxZipEntries     = 4096
+	maxEmbeddedImgs   = 32
+	maxSlideImgs      = 200
+	maxImageBytes     = 8 << 20
+	maxCSVScanBytes   = 16 << 20
+	maxCellBytes      = 4096
+	maxTablePageBytes = 4 << 20
 )
 
 func openRegular(p string) (*os.File, os.FileInfo, error) {

@@ -8,6 +8,8 @@ import (
 	"io"
 	"strconv"
 	"strings"
+	"unicode/utf16"
+	"unicode/utf8"
 )
 
 type relEntry struct {
@@ -789,7 +791,10 @@ func parseODTTable(dec *xml.Decoder) *Block {
 		case xml.StartElement:
 			depth++
 			if v.Name.Local == "table-row" {
-				row, _ := parseODSRow(dec)
+				row, _, err := parseODSRow(dec)
+				if err != nil {
+					break
+				}
 				depth--
 				if len(row) > 0 {
 					all = append(all, row)
@@ -844,8 +849,16 @@ func inspectRTF(path string) (Result, error) {
 	var curRuns []Run
 	var buf strings.Builder
 	pageNum, skipChars := 1, 0
+	var pendingHi rune
 	capped := false
+	flushPendingHi := func() {
+		if pendingHi != 0 {
+			buf.WriteRune(utf8.RuneError)
+			pendingHi = 0
+		}
+	}
 	flushRun := func() {
+		flushPendingHi()
 		if buf.Len() == 0 {
 			return
 		}
@@ -894,6 +907,7 @@ func inspectRTF(path string) (Result, error) {
 					if skipChars > 0 {
 						skipChars--
 					} else {
+						flushPendingHi()
 						buf.WriteByte(nx)
 					}
 				}
@@ -907,10 +921,13 @@ func inspectRTF(path string) (Result, error) {
 					if v, err := strconv.ParseUint(hexStr, 16, 8); err == nil && !cur().skip {
 						if skipChars > 0 {
 							skipChars--
-						} else if v >= 0x80 && v <= 0x9F {
-							buf.WriteRune(cp1252[v-0x80])
 						} else {
-							buf.WriteRune(rune(v))
+							flushPendingHi()
+							if v >= 0x80 && v <= 0x9F {
+								buf.WriteRune(cp1252[v-0x80])
+							} else {
+								buf.WriteRune(rune(v))
+							}
 						}
 					}
 				} else {
@@ -960,8 +977,10 @@ func inspectRTF(path string) (Result, error) {
 							capped = true
 						}
 					case "line":
+						flushPendingHi()
 						buf.WriteByte('\n')
 					case "tab", "cell":
+						flushPendingHi()
 						buf.WriteByte('\t')
 					case "row":
 						flushPara()
@@ -993,7 +1012,21 @@ func inspectRTF(path string) (Result, error) {
 							if cp < 0 {
 								cp += 65536
 							}
-							buf.WriteRune(rune(cp))
+							switch {
+							case cp >= 0xD800 && cp <= 0xDBFF:
+								flushPendingHi()
+								pendingHi = rune(cp)
+							case cp >= 0xDC00 && cp <= 0xDFFF:
+								if pendingHi != 0 {
+									buf.WriteRune(utf16.DecodeRune(pendingHi, rune(cp)))
+									pendingHi = 0
+								} else {
+									buf.WriteRune(utf8.RuneError)
+								}
+							default:
+								flushPendingHi()
+								buf.WriteRune(rune(cp))
+							}
 							skipChars = cur().uc
 						}
 					}
@@ -1006,6 +1039,7 @@ func inspectRTF(path string) (Result, error) {
 				if skipChars > 0 {
 					skipChars--
 				} else {
+					flushPendingHi()
 					buf.WriteByte(ch)
 				}
 			}
