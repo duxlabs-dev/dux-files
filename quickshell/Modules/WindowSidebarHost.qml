@@ -4,6 +4,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.DCommon.Common as DC
+import qs.DCommon.Widgets
 
 Item {
     id: host
@@ -104,16 +105,18 @@ Item {
         id: sidebarSlot
 
         readonly property real maximumWidth: Math.max(FilesMetrics.sidebarMinWidth, host.width - host.contentMinWidth)
-        readonly property real expandedWidth: Math.max(FilesMetrics.sidebarMinWidth, Math.min(maximumWidth, FilesMetrics.sidebarWidth))
+        readonly property real expandedWidth: sidebarSplitter.sidebarWidth
 
         anchors.top: parent.top
         anchors.topMargin: host.dockedTop
         anchors.bottom: parent.bottom
         anchors.left: parent.left
-        width: host.dockedOpen ? expandedWidth : 0
+        property real openness: host.dockedOpen ? 1 : 0
+
+        width: expandedWidth * openness
         clip: true
 
-        Behavior on width {
+        Behavior on openness {
             enabled: Theme.animationsEnabled
             NumberAnimation {
                 id: slideAnimation
@@ -146,6 +149,20 @@ Item {
         }
     }
 
+    DSidebarSplitter {
+        id: sidebarSplitter
+
+        anchors.top: sidebarSlot.top
+        anchors.bottom: sidebarSlot.bottom
+        anchors.left: sidebarSlot.right
+        anchors.leftMargin: -width / 2
+        visible: host.dockedOpen && !slideAnimation.running
+        cacheKey: "files"
+        defaultWidth: FilesMetrics.sidebarWidth
+        minimumWidth: FilesMetrics.sidebarMinWidth
+        maximumWidth: sidebarSlot.maximumWidth
+    }
+
     Rectangle {
         anchors.fill: parent
         visible: opacity > 0
@@ -172,7 +189,7 @@ Item {
 
         anchors.top: parent.top
         anchors.bottom: parent.bottom
-        width: Math.max(FilesMetrics.sidebarMinWidth, Math.min(host.width - FilesMetrics.contentMarginH * 2, FilesMetrics.sidebarWidth))
+        width: Math.max(FilesMetrics.sidebarMinWidth, Math.min(host.width - FilesMetrics.contentMarginH * 2, sidebarSplitter.preferredWidth))
         visible: x > -width
         x: host.overlayOpen ? 0 : -width
         color: Theme.foregroundColor(Theme.surfaceContainerLow, true)

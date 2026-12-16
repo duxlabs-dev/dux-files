@@ -455,12 +455,16 @@ FloatingWindow {
             anchors.top: header.bottom
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            width: window.sidebarDocked ? Math.max(FilesMetrics.sidebarMinWidth, Math.min(FilesMetrics.sidebarWidth, surface.width - Math.max(FilesMetrics.windowMinWidth, content.minimumWidth + FilesMetrics.contentMarginH))) : 0
+            property real openness: window.sidebarDocked ? 1 : 0
+
+            width: sidebarSplitter.sidebarWidth * openness
             clip: true
 
-            Behavior on width {
+            Behavior on openness {
                 enabled: Theme.animationsEnabled
                 NumberAnimation {
+                    id: sidebarSlide
+
                     duration: Theme.expressiveDurations.expressiveSlowEffects
                     easing.type: Easing.BezierSpline
                     easing.bezierCurve: Theme.expressiveCurves.expressiveSlowEffects
@@ -817,6 +821,20 @@ FloatingWindow {
                 onResized: width => pane.setPreviewWidth(width)
                 onFocusRequested: pane.focusBody()
             }
+        }
+
+        DSidebarSplitter {
+            id: sidebarSplitter
+
+            anchors.top: sidebarSlot.top
+            anchors.bottom: sidebarSlot.bottom
+            anchors.left: sidebarSlot.right
+            anchors.leftMargin: -width / 2
+            visible: window.sidebarDocked && !sidebarSlide.running
+            cacheKey: "filePicker"
+            defaultWidth: FilesMetrics.sidebarWidth
+            minimumWidth: FilesMetrics.sidebarMinWidth
+            maximumWidth: surface.width - Math.max(FilesMetrics.windowMinWidth, content.minimumWidth + FilesMetrics.contentMarginH)
         }
 
         Item {

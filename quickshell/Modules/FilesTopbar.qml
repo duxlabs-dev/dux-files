@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Shapes
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
@@ -462,17 +463,48 @@ Item {
                 tooltipText: I18n.tr("Show all tabs", "tooltip on the button opening the tab overview")
                 onClicked: topbar.overviewToggled()
 
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: Theme.iconSizeMedium
-                    height: Theme.iconSizeMedium
-                    radius: Theme.cornerRadiusXS
-                    color: "transparent"
-                    border.width: Theme.outlineWidthFocused
-                    border.color: overviewButton.contentColor
+                // On whole device pixels with coverage antialiasing: a feathered or off-grid outline smears at fractional scales.
+                Shape {
+                    id: tabCountBox
+
+                    readonly property real dpr: Window.window?.devicePixelRatio ?? 1
+                    readonly property real stroke: Math.max(1, Math.round(Theme.outlineWidthFocused * dpr)) / dpr
+                    readonly property point scene: {
+                        topbar.width;
+                        topbar.height;
+                        overviewButton.x;
+                        return overviewButton.mapToItem(null, 0, 0);
+                    }
+
+                    function snap(value) {
+                        return Math.round(value * dpr) / dpr;
+                    }
+
+                    x: snap(scene.x + (overviewButton.width - width) / 2) - scene.x
+                    y: snap(scene.y + (overviewButton.height - height) / 2) - scene.y
+                    width: snap(Math.max(height, tabCountText.implicitWidth + Theme.spacingXS))
+                    height: snap(Theme.iconSizeMedium - Theme.spacingXS)
+                    preferredRendererType: Shape.CurveRenderer
+
+                    ShapePath {
+                        strokeWidth: tabCountBox.stroke
+                        strokeColor: overviewButton.contentColor
+                        fillColor: "transparent"
+
+                        PathRectangle {
+                            x: tabCountBox.stroke / 2
+                            y: tabCountBox.stroke / 2
+                            width: tabCountBox.width - tabCountBox.stroke
+                            height: tabCountBox.height - tabCountBox.stroke
+                            radius: Theme.cornerRadiusXS
+                        }
+                    }
 
                     StyledText {
-                        anchors.centerIn: parent
+                        id: tabCountText
+
+                        x: parent.snap((parent.width - implicitWidth) / 2)
+                        y: parent.snap((parent.height - implicitHeight) / 2)
                         text: String(Math.min(topbar.tabCount, FilesMetrics.tabCountCap))
                         color: overviewButton.contentColor
                         font.pixelSize: Theme.fontSizeSmall

@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import qs.DCommon.Common
 import qs.Services
+import qs.Common as App
 
 Singleton {
     id: root
@@ -269,6 +270,7 @@ Singleton {
     }
 
     function quit() {
+        App.CacheData.flush();
         if (connected) {
             sendRequest("ui.quit", null, null);
             return;

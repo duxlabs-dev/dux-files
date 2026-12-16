@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Wayland
 import qs.Common
 import qs.Services
+import qs.DCommon.Common as DC
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
 import qs.Modules.Settings
@@ -609,15 +610,13 @@ FloatingWindow {
         Item {
             id: tabBand
 
-            // The header's reserve ends in its title gap; the strip stops spacingXS short of the divider.
-            readonly property real trailingReserve: header.ownButtons ? header.buttonsReserve - header.titleGap + Theme.spacingXS : FilesMetrics.contentMarginH
+            readonly property real trailingReserve: header.ownButtons ? header.rowReserve : FilesMetrics.contentMarginH
 
             anchors.top: parent.top
             anchors.topMargin: handleLoader.height
             anchors.left: parent.left
             anchors.right: parent.right
-            // spacingS centers the tabs where the window buttons sit windowInset from the top.
-            height: tabRow.height + (handleLoader.active ? 0 : header.compositorDecorated ? Theme.spacingM : Theme.spacingS)
+            height: handleLoader.active ? tabRow.height : Math.max(tabRow.height, DC.Style.windowChromeHeight)
             enabled: !window.preview.open
 
             DWindowDragArea {
@@ -628,13 +627,29 @@ FloatingWindow {
                 onMenuRequested: at => window.menus.presentWindowMenu(tabBand, at.x, at.y)
             }
 
+            DActionButton {
+                id: sidebarToggle
+
+                anchors.left: parent.left
+                anchors.leftMargin: DC.Style.windowChromeColumn - width / 2
+                y: tabRow.y + tabRow.contentCenter - height / 2
+                z: 1
+                focusPolicy: Qt.TabFocus
+                buttonSize: DC.Style.windowButtonSize
+                iconName: sidebarHost.dockedOpen ? "menu_open" : "menu"
+                iconSize: Theme.iconSizeMedium
+                iconColor: Theme.onSurfaceVariant
+                tooltipText: I18n.tr("Toggle sidebar", "tooltip on the button showing or hiding the sidebar")
+                onClicked: sidebarHost.toggle()
+            }
+
             DTabStrip {
                 id: tabRow
 
-                anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                anchors.leftMargin: FilesMetrics.contentMarginH
+                anchors.left: sidebarToggle.right
+                anchors.leftMargin: tabRow.buttonMargin
                 anchors.rightMargin: tabBand.trailingReserve
                 height: implicitHeight
                 tabMinWidth: FilesMetrics.tabMinWidth
@@ -645,9 +660,9 @@ FloatingWindow {
                 model: window.tabManager.tabModel
                 currentIndex: window.tabManager.currentTab
                 tabInfo: index => ({
-                        "title": window.tabManager.tabLabel(window.tabManager.tabs[index]),
-                        "icon": "folder"
-                    })
+                            "title": window.tabManager.tabLabel(window.tabManager.tabs[index]),
+                            "icon": "folder"
+                        })
                 onActivated: index => window.tabManager.selectTab(index)
                 // closeTab keeps the last tab, which covers a middle click on it.
                 onCloseRequested: index => window.tabManager.closeTab(index)
@@ -663,9 +678,9 @@ FloatingWindow {
 
                 readonly property bool ownButtons: visible && !compositorDecorated
 
-                anchors.top: tabRow.top
+                anchors.top: parent.top
                 anchors.right: parent.right
-                height: tabRow.height
+                height: parent.height
                 visible: window.chromeLayout === "integrated"
                 buttonsOnly: true
                 buttonsDivider: true
@@ -691,9 +706,8 @@ FloatingWindow {
                 anchors.verticalCenter: parent.verticalCenter
                 anchors.left: parent.left
                 anchors.right: parent.right
-                // Lines the sidebar toggle up with the first tab.
-                anchors.leftMargin: FilesMetrics.contentMarginH + tabRow.filletSize
-                anchors.rightMargin: FilesMetrics.contentMarginH + tabRow.filletSize
+                anchors.leftMargin: DC.Style.windowChromeColumn - FilesMetrics.topbarControlSize / 2
+                anchors.rightMargin: DC.Style.windowChromeColumn - FilesMetrics.topbarControlSize / 2
                 splitView: window.splitView
                 backEnabled: window.activePane.canGoBack
                 forwardEnabled: window.activePane.canGoForward
@@ -704,6 +718,7 @@ FloatingWindow {
                 compact: sidebarHost.compact
                 sidebarShown: sidebarHost.dockedOpen
                 showViewControls: false
+                showSidebarToggle: false
                 flatNavigation: true
                 hostsPath: true
                 pathEditing: window.activePane.editingPath
@@ -777,7 +792,7 @@ FloatingWindow {
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
-            anchors.topMargin: Theme.spacingS
+            anchors.topMargin: FilesMetrics.contentMarginV
             anchors.bottomMargin: FilesMetrics.contentMarginV
             anchors.leftMargin: Math.max(FilesMetrics.contentMarginH, sidebarHost.dockedWidth)
             anchors.rightMargin: FilesMetrics.contentMarginH
