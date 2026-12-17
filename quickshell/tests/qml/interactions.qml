@@ -241,8 +241,11 @@ ShellRoot {
             const visual = tile.hitTargets[0];
             mouseClick(visual, visual.width / 2, visual.height / 2);
             check(pane.selection.paths, ["/tmp/document0"]);
+            tryCompare(findIn(surface, SelectionToolbar) ?? {}, "countText", "1");
+            pane.selection.clear();
             tryVerify(() => findIn(surface, SelectionToolbar) === null);
             check(view.bottomMargin, 0);
+            mouseClick(visual, visual.width / 2, visual.height / 2);
             mousePress(visual, visual.width / 2, visual.height / 2);
             mouseMove(visual, visual.width / 2 + 40, visual.height / 2);
             mouseRelease(visual, visual.width / 2 + 40, visual.height / 2);

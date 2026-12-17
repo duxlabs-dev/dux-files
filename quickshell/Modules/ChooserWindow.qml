@@ -619,7 +619,7 @@ FloatingWindow {
                 Loader {
                     id: selectionBar
 
-                    readonly property bool wanted: !pane.editingPath && pane.selection.count > 1
+                    readonly property bool wanted: !pane.editingPath && pane.selection.count > 0
                     property real fade: 0
 
                     anchors.horizontalCenter: parent.horizontalCenter

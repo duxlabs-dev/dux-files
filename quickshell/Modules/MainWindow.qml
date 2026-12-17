@@ -56,7 +56,7 @@ FloatingWindow {
     readonly property string chromeLayout: WindowLayout.effective(SettingsData.windowLayout, SettingsData.windowTitleBars)
     readonly property var activePane: splitView && activePaneIndex === 1 && secondPane ? secondPane : primaryPane
     readonly property string currentPath: activePane.path
-    readonly property bool selectionBarShown: !overviewOpen && !activePane.editingPath && activePane.selection.count > 1
+    readonly property bool selectionBarShown: !overviewOpen && !activePane.editingPath && activePane.selection.count > 0
     readonly property bool dialogOpen: dialogs.anyOpen
     readonly property bool textEditing: surface.focusItem instanceof TextInput || surface.focusItem instanceof TextEdit
     readonly property bool sidebarFocused: sidebarHost.focused
