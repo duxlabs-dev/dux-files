@@ -337,6 +337,7 @@ QtObject {
             return runPrefixedVimKey(event.key, shift);
         const body = activePane.body;
         const columns = body.view?.columnsPerRow ?? 1;
+        const sideways = body.viewMode === "grid" && !shift;
         switch (event.key) {
         case Qt.Key_J:
             body.moveCursor(columns, event.modifiers);
@@ -345,12 +346,20 @@ QtObject {
             body.moveCursor(-columns, event.modifiers);
             return true;
         case Qt.Key_H:
+            if (sideways) {
+                body.moveCursor(-1, event.modifiers);
+                return true;
+            }
             if (shift)
                 activePane.back();
             else
                 activePane.up();
             return true;
         case Qt.Key_L:
+            if (sideways) {
+                body.moveCursor(1, event.modifiers);
+                return true;
+            }
             if (shift)
                 activePane.forward();
             else
