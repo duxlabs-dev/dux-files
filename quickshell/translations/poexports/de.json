@@ -177,7 +177,7 @@
     "Appearance": "Erscheinungsbild"
   },
   "Applies once the window is reopened": {
-    "Applies once the window is reopened": ""
+    "Applies once the window is reopened": "Wird angewendet, wenn das Fenster neu geöffnet wird"
   },
   "Apply": {
     "Apply": "Anwenden"
@@ -198,7 +198,7 @@
     "Ask": "Fragen"
   },
   "Ask every time": {
-    "Ask every time": "Jedes mal fragen"
+    "Ask every time": "Jedes Mal fragen"
   },
   "Audio": {
     "Audio": "Audio"
@@ -231,7 +231,7 @@
     "Backend: served by this instance": "Backend: Bedient von dieser Instanz"
   },
   "Backend: started on demand through %1": {
-    "Backend: started on demand through %1": "Backend: Gestartet bei Abruf über %1"
+    "Backend: started on demand through %1": "Backend: Gestartet auf Abruf durch %1"
   },
   "Background blur": {
     "Background blur": "Hintergrundunschärfe"
@@ -315,7 +315,7 @@
     "Close": "Schließen"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "Einstellungen schließen"
   },
   "Close behavior": {
     "Close behavior": "Schließverhalten"
@@ -330,7 +330,7 @@
     "Close tabs to the right": "Tabs zur rechten schließen"
   },
   "Close window": {
-    "Close window": ""
+    "Close window": "Fenster schließen"
   },
   "Color source": {
     "Color source": "Farbquelle"
@@ -351,7 +351,7 @@
     "Compact": "Kompakt"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "Compositor-Titelleisten"
   },
   "Compress": {
     "Compress": "Komprimieren"
@@ -882,7 +882,7 @@
     "MIT License": "MIT Lizenz"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "Maximieren"
   },
   "Medium": {
     "Medium": "Mittel"
@@ -960,7 +960,7 @@
     "Moving": "Verschieben"
   },
   "Moving to trash": {
-    "Moving to trash": "In den Papierkorb verschieben"
+    "Moving to trash": "In Papierkorb verschieben"
   },
   "Name": {
     "Name": "Name"
@@ -1032,7 +1032,7 @@
     "No theme file selected": "Keine Theme-Datei ausgewählt"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "Kein Titelbereich, schließen mit Strg+Q"
   },
   "Not available": {
     "Not available": "Nicht verfügbar"
@@ -1104,7 +1104,7 @@
     "Open in new window": "In neuem Fenster öffnen"
   },
   "Open in split view": {
-    "Open in split view": ""
+    "Open in split view": "In geteilter Ansicht öffnen"
   },
   "Open in terminal": {
     "Open in terminal": "In Terminal öffnen"
@@ -1728,7 +1728,7 @@
     "Unavailable until its drive is mounted": "Nicht verfügbar, bis das Laufwerk eingehängt ist"
   },
   "Unavailable while compositor title bars are on": {
-    "Unavailable while compositor title bars are on": ""
+    "Unavailable while compositor title bars are on": "Nicht verfügbar, während die Titelleisten des Compositors eingeschaltet sind"
   },
   "Under 1 MB": {
     "Under 1 MB": "Unter 1 MB"
@@ -1812,7 +1812,7 @@
     "Window": "Fenster"
   },
   "Window layout": {
-    "Window layout": ""
+    "Window layout": "Fensterlayout"
   },
   "Windows": {
     "Windows": "Fenster"
@@ -1881,7 +1881,7 @@
     "dark": "Dunkel"
   },
   "decorations csd ssd window header": {
-    "decorations csd ssd window header": ""
+    "decorations csd ssd window header": "Dekorationen csd ssd Fenster Kopfzeile"
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "Vorgegebener Dateimanager D-Bus reveal"
@@ -2061,10 +2061,10 @@
     "time modified timestamp iso relative seconds": "Zeit geändert Zeitstempel ISO relativ Sekunden"
   },
   "title bar header handle hidden buttons chrome": {
-    "title bar header handle hidden buttons chrome": ""
+    "title bar header handle hidden buttons chrome": "Titelleiste Kopfzeile Handle ausgeblendet Schaltflächen Chrome"
   },
   "transparency translucent glass see-through": {
-    "transparency translucent glass see-through": "Transparenz durchscheinend Glas durchsichtig"
+    "transparency translucent glass see-through": "Transparenz transluzent Glas durchsichtig"
   },
   "type-ahead jump filter search keyboard": {
     "type-ahead jump filter search keyboard": "Tastaturpuffer springen Filter Suche Tastatur"

@@ -177,7 +177,7 @@
     "Appearance": "Penampilan"
   },
   "Applies once the window is reopened": {
-    "Applies once the window is reopened": ""
+    "Applies once the window is reopened": "Berlaku setelah window-nya dibuka lagi"
   },
   "Apply": {
     "Apply": "Terapkan"
@@ -315,7 +315,7 @@
     "Close": "Tutup"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "Tutup Setelan"
   },
   "Close behavior": {
     "Close behavior": "Perilaku saat ditutup"
@@ -330,7 +330,7 @@
     "Close tabs to the right": "Tutup tab ke kanan"
   },
   "Close window": {
-    "Close window": ""
+    "Close window": "Tutup window"
   },
   "Color source": {
     "Color source": "Sumber warna"
@@ -351,7 +351,7 @@
     "Compact": "Padat"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "Title bar bawaan kompositor"
   },
   "Compress": {
     "Compress": "Kompres"
@@ -882,7 +882,7 @@
     "MIT License": "Lisensi MIT"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "Maximize"
   },
   "Medium": {
     "Medium": "Sedang"
@@ -1032,7 +1032,7 @@
     "No theme file selected": "Tidak ada file tema yang dipilih"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "Tanpa area judul, tutup dengan Ctrl+Q"
   },
   "Not available": {
     "Not available": "Tidak tersedia"
@@ -1104,7 +1104,7 @@
     "Open in new window": "Buka di window baru"
   },
   "Open in split view": {
-    "Open in split view": ""
+    "Open in split view": "Buka dalam tampilan belah"
   },
   "Open in terminal": {
     "Open in terminal": "Buka di terminal"
@@ -1728,7 +1728,7 @@
     "Unavailable until its drive is mounted": "Tidak tersedia sampai drive-nya di-mount"
   },
   "Unavailable while compositor title bars are on": {
-    "Unavailable while compositor title bars are on": ""
+    "Unavailable while compositor title bars are on": "Tidak tersedia saat title bar bawaan kompositor dinyalakan"
   },
   "Under 1 MB": {
     "Under 1 MB": "Kurang dari 1 MB"
@@ -1812,7 +1812,7 @@
     "Window": "Window"
   },
   "Window layout": {
-    "Window layout": ""
+    "Window layout": "Tata letak window"
   },
   "Windows": {
     "Windows": "Window"
@@ -1881,7 +1881,7 @@
     "dark": "gelap"
   },
   "decorations csd ssd window header": {
-    "decorations csd ssd window header": ""
+    "decorations csd ssd window header": "decorations csd ssd window header dekorasi kepala"
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "default file manager dbus reveal bawaan pengelola manajer tampilkan"
@@ -2061,7 +2061,7 @@
     "time modified timestamp iso relative seconds": "time modified timestamp iso relative seconds waktu dimodifikasi detik relatif"
   },
   "title bar header handle hidden buttons chrome": {
-    "title bar header handle hidden buttons chrome": ""
+    "title bar header handle hidden buttons chrome": "title bar header handle hidden buttons chrome kepala handel tersembunyi tombol"
   },
   "transparency translucent glass see-through": {
     "transparency translucent glass see-through": "transparency translucent glass see-through transparansi kaca tembus pandang"
