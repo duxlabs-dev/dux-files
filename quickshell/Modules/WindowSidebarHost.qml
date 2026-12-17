@@ -188,13 +188,15 @@ Item {
         id: sidebarOverlay
 
         readonly property real inset: FilesMetrics.sidebarPadding
+        property real openness: host.overlayOpen ? 1 : 0
 
         anchors.top: parent.top
         anchors.bottom: parent.bottom
         anchors.margins: inset
         width: Math.max(FilesMetrics.sidebarMinWidth, Math.min(host.width - FilesMetrics.contentMarginH * 2, sidebarSplitter.preferredWidth))
-        visible: x > -width
-        x: host.overlayOpen ? inset : -width - inset
+        visible: openness > 0
+        // animate openness, not x, so resizing the docked sidebar never slides the closed drawer in
+        x: inset - (width + inset * 2) * (1 - openness)
         // the compositor blur cannot reach the listing under the drawer
         color: Theme.blendAlpha(Theme.surfaceContainerLow, Math.max(Theme.floatingWindowForegroundAlpha, Theme.drawerMinAlpha))
         radius: Theme.windowRadius
@@ -208,7 +210,7 @@ Item {
             shadowEnabled: Theme.elevationEnabled
         }
 
-        Behavior on x {
+        Behavior on openness {
             enabled: Theme.animationsEnabled
             NumberAnimation {
                 duration: Theme.expressiveDurations.expressiveDefaultSpatial

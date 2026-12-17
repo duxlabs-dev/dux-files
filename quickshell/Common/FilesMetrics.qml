@@ -48,6 +48,13 @@ Singleton {
     readonly property real splitterHandleHeight: FileBrowserMetrics.splitterHandleHeight
     readonly property real minimumPaneFraction: 0.2
 
+    readonly property real selectionBarButtonSize: Theme.buttonHeightS + Theme.spacingS
+    readonly property real selectionBarHeight: selectionBarButtonSize + Theme.spacingL
+    readonly property real selectionBarMargin: Theme.spacingL
+    readonly property real selectionBarRoom: selectionBarHeight + selectionBarMargin * 2
+    readonly property real selectionBarRise: Theme.spacingL
+    readonly property real selectionBarEnterScale: 0.95
+
     readonly property int tabShortcutCount: 9
     readonly property int closedTabHistory: 10
     readonly property int defaultGridZoom: FileBrowserMetrics.defaultGridZoom

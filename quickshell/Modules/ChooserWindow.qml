@@ -528,9 +528,6 @@ FloatingWindow {
                 hostsPath: true
                 pathEditing: pane.editingPath
                 placeTitle: pane.placeTitle
-                selectionCount: pane.editingPath ? 0 : pane.selection.count
-                selectionBytes: pane.body.selectedBytes()
-                selectionActions: false
                 hiddenShown: window.showHidden
                 compact: window.compact
                 backEnabled: pane.canGoBack
@@ -559,7 +556,6 @@ FloatingWindow {
                     pane.focusBody();
                     pane.body.jumpTo(0, Qt.NoModifier);
                 }
-                onSelectionCleared: pane.selection.clear()
                 onSidebarToggled: window.setSidebarShown(!window.sidebarShown)
                 onHiddenToggled: window.setShowHidden(!window.showHidden)
                 onBackRequested: pane.back()
@@ -586,6 +582,7 @@ FloatingWindow {
                     framed: false
                     internalPreview: false
                     pathBarHost: topbar.pathSlot
+                    bottomInset: selectionBar.wanted ? FilesMetrics.selectionBarRoom : 0
                     folderViews: false
                     showHidden: window.showHidden
                     sortKey: window.sortKey
@@ -616,6 +613,26 @@ FloatingWindow {
                         window.errorText = "";
                         if (path !== "")
                             FolderHistory.visit(path);
+                    }
+                }
+
+                Loader {
+                    id: selectionBar
+
+                    readonly property bool wanted: !pane.editingPath && pane.selection.count > 1
+                    property real fade: 0
+
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: FilesMetrics.selectionBarMargin
+                    active: wanted || fade > 0
+                    sourceComponent: SelectionToolbar {
+                        shown: selectionBar.wanted
+                        count: pane.selection.count
+                        bytes: pane.body.selectedBytes()
+                        actionsShown: false
+                        onFadeChanged: selectionBar.fade = fade
+                        onCleared: pane.selection.clear()
                     }
                 }
             }

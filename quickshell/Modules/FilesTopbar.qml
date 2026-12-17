@@ -42,9 +42,6 @@ Item {
     property bool flatNavigation: false
     property bool hostsPath: false
     property string placeTitle: ""
-    property int selectionCount: 0
-    property real selectionBytes: -1
-    property bool selectionActions: true
     property bool showTabOverview: false
     property bool overviewOpen: false
     property int tabCount: 1
@@ -56,13 +53,9 @@ Item {
     readonly property real uncollapsedCenterWidth: width - leftActions.width - rightActions.fixedWidth - FilesMetrics.topbarSpacing * 2
     readonly property real searchShareWidth: Math.max(FilesMetrics.searchMinWidth, Math.min(FilesMetrics.searchMaxWidth, centerWidth * FilesMetrics.searchShare))
     readonly property bool searchNarrow: hostsPath && uncollapsedCenterWidth < FilesMetrics.searchCollapseBelow
-    readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchFocused || searchForced || search.text !== ""))
+    readonly property bool searchEngaged: searchFocused || searchForced || recentPopup.visible
+    readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchEngaged || search.text !== ""))
     readonly property bool searchCollapsed: searchNarrow && !searchTakesAll
-    readonly property bool selectionShown: hostsPath && selectionCount > 1
-    readonly property string selectionText: {
-        const items = I18n.tr("%1 selected", "count of selected items").arg(selectionCount);
-        return selectionBytes < 0 ? items : `${items} · ${FileFormat.size(selectionBytes)}`;
-    }
 
     readonly property bool virtualActive: trashActive || recentActive
     readonly property bool creationBlocked: virtualActive || readOnly
@@ -213,8 +206,6 @@ Item {
     signal searchCleared
     signal locationRequested(var location)
     signal resultsRequested
-    signal selectionCleared
-    signal selectionActionRequested(string action)
     signal overviewToggled
     signal overviewDropHovered
 
@@ -755,7 +746,7 @@ Item {
         width: {
             if (topbar.searchTakesAll)
                 return topbar.centerWidth;
-            if (topbar.searchFocused || topbar.searchForced)
+            if (topbar.searchEngaged)
                 return Math.min(topbar.centerWidth, Math.max(topbar.searchShareWidth, FileBrowserMetrics.suggestionMinWidth));
             if (topbar.pathEditing && topbar.hostsPath)
                 return Math.min(topbar.searchShareWidth, Math.max(0, topbar.centerWidth - FileBrowserMetrics.suggestionMinWidth - FilesMetrics.topbarSpacing));
@@ -808,7 +799,6 @@ Item {
             id: pathSlot
 
             anchors.fill: parent
-            visible: !topbar.selectionShown
         }
 
         StyledText {
@@ -816,66 +806,13 @@ Item {
             anchors.right: parent.right
             anchors.leftMargin: Theme.spacingM
             anchors.verticalCenter: parent.verticalCenter
-            visible: !topbar.selectionShown && topbar.placeTitle !== ""
+            visible: topbar.placeTitle !== ""
             text: topbar.placeTitle
             color: Theme.surfaceText
             font.pixelSize: Theme.fontSizeMedium
             font.weight: Theme.fontWeightMedium
             horizontalAlignment: Text.AlignLeft
             elide: Text.ElideMiddle
-        }
-
-        Item {
-            anchors.fill: parent
-            visible: topbar.selectionShown
-
-            FlatButton {
-                id: clearSelection
-
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                iconName: "close"
-                tooltipText: I18n.tr("Clear the selection", "tooltip on the button clearing the file selection")
-                onClicked: topbar.selectionCleared()
-            }
-
-            StyledText {
-                anchors.left: clearSelection.right
-                anchors.right: selectionButtons.visible ? selectionButtons.left : parent.right
-                anchors.leftMargin: Theme.spacingS
-                anchors.rightMargin: Theme.spacingS
-                anchors.verticalCenter: parent.verticalCenter
-                text: topbar.selectionText
-                color: Theme.surfaceText
-                font.pixelSize: Theme.fontSizeMedium
-                font.weight: Theme.fontWeightMedium
-                horizontalAlignment: Text.AlignLeft
-                wrapMode: Text.NoWrap
-                elide: Text.ElideRight
-            }
-
-            Row {
-                id: selectionButtons
-
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: FilesMetrics.topbarSpacing
-                visible: topbar.selectionActions
-
-                Repeater {
-                    model: ["copy", "cut", "trash"]
-
-                    FlatButton {
-                        required property string modelData
-
-                        iconName: FileActions.icon(modelData)
-                        iconColor: modelData === "trash" ? Theme.error : Theme.surfaceText
-                        backgroundColor: Theme.chipLayer
-                        tooltipText: FileActions.label(modelData)
-                        onClicked: topbar.selectionActionRequested(modelData)
-                    }
-                }
-            }
         }
     }
 
@@ -908,7 +845,8 @@ Item {
         id: recentPopup
 
         anchorItem: search
-        width: search.width
+        width: Math.min(topbar.width, Math.max(search.width, FileBrowserMetrics.suggestionMinWidth))
+        x: Math.max(-search.x, Math.min(I18n.isRtl ? search.width - width : 0, topbar.width - search.x - width))
         rows: topbar.recentSuggestions
         visible: topbar.recentSuggestions.length > 0
         onChosen: row => topbar.openRecent(row.path)

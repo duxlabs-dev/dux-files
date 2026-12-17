@@ -56,6 +56,7 @@ FloatingWindow {
     readonly property string chromeLayout: WindowLayout.effective(SettingsData.windowLayout, SettingsData.windowTitleBars)
     readonly property var activePane: splitView && activePaneIndex === 1 && secondPane ? secondPane : primaryPane
     readonly property string currentPath: activePane.path
+    readonly property bool selectionBarShown: !overviewOpen && !activePane.editingPath && activePane.selection.count > 1
     readonly property bool dialogOpen: dialogs.anyOpen
     readonly property bool textEditing: surface.focusItem instanceof TextInput || surface.focusItem instanceof TextEdit
     readonly property bool sidebarFocused: sidebarHost.focused
@@ -477,6 +478,7 @@ FloatingWindow {
         showHidden: window.showHidden
         previewOpen: window.previewOpen
         showActiveOutline: window.splitView
+        bottomInset: active && window.selectionBarShown ? FilesMetrics.selectionBarRoom : 0
         gridResize: {
             if (!sidebarHost.sliding || pane.viewMode !== "grid")
                 return Qt.point(0, 0);
@@ -723,9 +725,6 @@ FloatingWindow {
                 hostsPath: true
                 pathEditing: window.activePane.editingPath
                 placeTitle: window.splitView ? window.title : window.activePane.placeTitle
-                selectionCount: window.activePane.editingPath ? 0 : window.selectedPaths().length
-                selectionBytes: window.activePane.body.selectedBytes()
-                selectionActions: !window.activePane.virtualActive && !window.activePane.archiveActive
                 showTabOverview: true
                 overviewOpen: window.overviewOpen
                 tabCount: window.tabManager.tabs.length
@@ -754,8 +753,6 @@ FloatingWindow {
                     window.activePane.focusBody();
                     window.activePane.body.jumpTo(0, Qt.NoModifier);
                 }
-                onSelectionCleared: window.activePane.selection.clear()
-                onSelectionActionRequested: action => window.actions.runAction(action)
                 onOverviewToggled: window.toggleOverview()
                 onOverviewDropHovered: window.overviewOpen = true
                 onSettingsRequested: window.dialogs.openSettings()
@@ -875,6 +872,27 @@ FloatingWindow {
                                 "path": primaryPane.path
                             });
                             window.tabManager.leaveMissingFolder(item);
+                        }
+                    }
+
+                    Loader {
+                        id: selectionBar
+
+                        readonly property real paneCenter: window.activePane === primaryPane ? primaryPane.x + primaryPane.width / 2 : splitLoader.x + splitLoader.width / 2
+                        property real fade: 0
+
+                        // Centered on the active pane but kept inside the row, so a narrow split pane cannot clip it.
+                        x: Math.max(0, Math.min(panesRow.width - width, paneCenter - width / 2))
+                        y: panesRow.height - height - FilesMetrics.selectionBarMargin
+                        active: window.selectionBarShown || fade > 0
+                        sourceComponent: SelectionToolbar {
+                            shown: window.selectionBarShown
+                            count: window.activePane.selection.count
+                            bytes: window.activePane.body.selectedBytes()
+                            actionsShown: !window.activePane.virtualActive && !window.activePane.archiveActive
+                            onFadeChanged: selectionBar.fade = fade
+                            onCleared: window.activePane.selection.clear()
+                            onActionRequested: action => window.actions.runAction(action)
                         }
                     }
                 }

@@ -9,6 +9,7 @@ import qs.Modules
 import qs.Modules.Settings
 import qs.DCommon.Common as DC
 import qs.DCommon.FileBrowser
+import qs.DCommon.Widgets
 import qs.DCommon.Settings as DSettings
 
 ShellRoot {
@@ -234,9 +235,14 @@ ShellRoot {
             mouseRelease(view, view.cellWidth * 2 - 2, view.cellHeight - 2);
             check(dragSpy.count, 0);
             check(pane.selection.paths.length, 2);
+            check(win.topbar.pathSlot.visible, true);
+            check(findIn(surface, SelectionToolbar)?.countText, "2");
+            check(view.bottomMargin, FilesMetrics.selectionBarRoom);
             const visual = tile.hitTargets[0];
             mouseClick(visual, visual.width / 2, visual.height / 2);
             check(pane.selection.paths, ["/tmp/document0"]);
+            tryVerify(() => findIn(surface, SelectionToolbar) === null);
+            check(view.bottomMargin, 0);
             mousePress(visual, visual.width / 2, visual.height / 2);
             mouseMove(visual, visual.width / 2 + 40, visual.height / 2);
             mouseRelease(visual, visual.width / 2 + 40, visual.height / 2);
@@ -370,6 +376,27 @@ ShellRoot {
             tryCompare(sidebarJobs, "visible", true);
             check(topbarJobs.visible, false);
             FileOpsService.jobs = [];
+
+            const host = win.sidebar;
+            const splitter = findIn(host, DSidebarSplitter);
+            function sidebarsIn(item) {
+                return (item instanceof Sidebar ? [item] : []).concat(...item.children.map(sidebarsIn));
+            }
+            const drawer = sidebarsIn(host).find(item => item !== sidebar);
+            check([host.docked, splitter.visible, drawer.visible], [true, true, false]);
+            SettingsData.motionDuration = 2;
+            const grip = splitter.mapToItem(host, splitter.width / 2, splitter.height / 2);
+            const startWidth = host.dockedWidth;
+            mousePress(host, grip.x, grip.y);
+            for (let step = 1; step <= 4; step++) {
+                mouseMove(host, grip.x + step * Theme.spacingXL, grip.y);
+                check(drawer.visible, false);
+            }
+            mouseRelease(host, grip.x + 4 * Theme.spacingXL, grip.y);
+            check([host.dockedWidth, drawer.visible], [startWidth + 4 * Theme.spacingXL, false]);
+            splitter.reset();
+            SettingsData.motionDuration = -1;
+            check(host.dockedWidth, startWidth);
 
             const dialogs = win.dialogs;
             check(SettingsData.settingsWindow, "window");
