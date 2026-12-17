@@ -32,7 +32,7 @@ type dbusPortalTransfer struct {
 func (c dbusPortalTransfer) StartTransfer(ctx context.Context) (string, error) {
 	opts := map[string]dbus.Variant{
 		"writable": dbus.MakeVariant(false),
-		"autostop": dbus.MakeVariant(true),
+		"autostop": dbus.MakeVariant(false),
 	}
 	var key string
 	err := c.obj.CallWithContext(ctx, portalTransferIface+".StartTransfer", 0, opts).Store(&key)
