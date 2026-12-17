@@ -15,10 +15,10 @@
     "%1 folders could not be read": "%1 mappa nem olvasható"
   },
   "%1 follows the handler on your %2.": {
-    "%1 follows the handler on your %2.": ""
+    "%1 follows the handler on your %2.": "A(z) %1 a(z) %2 eszközön található kezelőt követi."
   },
   "%1 from %2": {
-    "%1 from %2": ""
+    "%1 from %2": "%1 ennyiből: %2"
   },
   "%1 h %2 min left": {
     "%1 h %2 min left": "%1 ó %2 p van hátra"
@@ -45,7 +45,7 @@
     "%1 items cut": "%1 elem kivágva"
   },
   "%1 keys": {
-    "%1 keys": ""
+    "%1 keys": "%1 kulcs"
   },
   "%1 levels deep": {
     "%1 levels deep": "%1 szint mélyen"
@@ -57,10 +57,10 @@
     "%1 min left": "%1 perc van hátra"
   },
   "%1 not detected, using %2.": {
-    "%1 not detected, using %2.": ""
+    "%1 not detected, using %2.": "A(z) %1 nem észlelhető, a(z) %2 használata folyamatban."
   },
   "%1 not detected, using the %2 preset.": {
-    "%1 not detected, using the %2 preset.": ""
+    "%1 not detected, using the %2 preset.": "A(z) %1 nem észlelhető, a(z) %2 előbeállítás használata folyamatban."
   },
   "%1 px": {
     "%1 px": "%1 képpont"
@@ -72,7 +72,7 @@
     "%1 s left": "%1 mp van hátra"
   },
   "%1 selected": {
-    "%1 selected": ""
+    "%1 selected": "%1 kiválasztva"
   },
   "%1 used · %2 free · %3 total": {
     "%1 used · %2 free · %3 total": "%1 felhasznált · %2 szabad · %3 összesen"
@@ -84,7 +84,7 @@
     "%1 will be moved to the trash.": "A(z) %1 a kukába kerül."
   },
   "%1 with seconds": {
-    "%1 with seconds": ""
+    "%1 with seconds": "%1 másodpercekkel"
   },
   "%1 · %2": {
     "%1 · %2": "%1 · %2"
@@ -108,7 +108,7 @@
     "1 item cut": "1 elem kivágva"
   },
   "50 is the %1 default.": {
-    "50 is the %1 default.": ""
+    "50 is the %1 default.": "A(z) %1 alapértelmezett értéke 50."
   },
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "? vagy F1 a főablakban."
@@ -138,10 +138,10 @@
     "Administrator access is not available": "Rendszergazdai hozzáférés nem érhető el"
   },
   "Administrator access is not available because %1 is not installed": {
-    "Administrator access is not available because %1 is not installed": ""
+    "Administrator access is not available because %1 is not installed": "A rendszergazdai hozzáférés nem érhető el, mert a(z) %1 nincs telepítve"
   },
   "Administrator access is not available because the %1 policy is not installed": {
-    "Administrator access is not available because the %1 policy is not installed": ""
+    "Administrator access is not available because the %1 policy is not installed": "A rendszergazdai hozzáférés nem érhető el, mert a(z) %1 házirend nincs telepítve"
   },
   "Administrator access is not available inside the sandbox": {
     "Administrator access is not available inside the sandbox": "Rendszergazdai hozzáférés nem érhető el a homokozón belül"
@@ -177,7 +177,7 @@
     "Appearance": "Megjelenés"
   },
   "Applies once the window is reopened": {
-    "Applies once the window is reopened": ""
+    "Applies once the window is reopened": "Az ablak újranyitásakor lép érvénybe"
   },
   "Apply": {
     "Apply": "Alkalmazás"
@@ -210,7 +210,7 @@
     "Automatic": "Automatikus"
   },
   "Automatic uses %1.": {
-    "Automatic uses %1.": ""
+    "Automatic uses %1.": "Az automatikus mód a(z) %1 beállítást használja."
   },
   "Available": {
     "Available": "Elérhető"
@@ -258,13 +258,13 @@
     "Bookmark this folder": "Mappa felvétele a könyvjelzők közé"
   },
   "Browse it": {
-    "Browse it": ""
+    "Browse it": "Böngészés"
   },
   "Browsing %1 without extracting it": {
-    "Browsing %1 without extracting it": ""
+    "Browsing %1 without extracting it": "A(z) %1 böngészése kibontás nélkül"
   },
   "Browsing shows the contents like a folder without unpacking.": {
-    "Browsing shows the contents like a folder without unpacking.": ""
+    "Browsing shows the contents like a folder without unpacking.": "A böngészés kibontás nélkül, mappaként jeleníti meg a tartalmat."
   },
   "Cancel": {
     "Cancel": "Mégse"
@@ -288,10 +288,10 @@
     "Choose a badge image": "Válassz jelvényképet"
   },
   "Choose a folder": {
-    "Choose a folder": ""
+    "Choose a folder": "Mappa kiválasztása"
   },
   "Choose a folder icon": {
-    "Choose a folder icon": ""
+    "Choose a folder icon": "Mappaikon kiválasztása"
   },
   "Choose folder…": {
     "Choose folder…": "Mappa kiválasztása…"
@@ -315,7 +315,7 @@
     "Close": "Bezárás"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "Beállítások bezárása"
   },
   "Close behavior": {
     "Close behavior": "Bezárási viselkedés"
@@ -330,7 +330,7 @@
     "Close tabs to the right": "Jobbra lévő lapok bezárása"
   },
   "Close window": {
-    "Close window": ""
+    "Close window": "Ablak bezárása"
   },
   "Color source": {
     "Color source": "Színforrás"
@@ -345,13 +345,13 @@
     "Comfortable": "Kényelmes"
   },
   "Community": {
-    "Community": ""
+    "Community": "Közösség"
   },
   "Compact": {
     "Compact": "Kompakt"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "Kompozitor címsorok"
   },
   "Compress": {
     "Compress": "Tömörítés"
@@ -384,7 +384,7 @@
     "Connected": "Kapcsolódva"
   },
   "Connected, but the share has no local folder. The %1 service may not be running.": {
-    "Connected, but the share has no local folder. The %1 service may not be running.": ""
+    "Connected, but the share has no local folder. The %1 service may not be running.": "Csatlakoztatva, de a megosztásnak nincs helyi mappája. Lehet, hogy a(z) %1 szolgáltatás nem fut."
   },
   "Contents": {
     "Contents": "Tartalom"
@@ -528,13 +528,13 @@
     "Drives and mounting": "Meghajtók és csatolás"
   },
   "Drives are unavailable because %1 is not running": {
-    "Drives are unavailable because %1 is not running": ""
+    "Drives are unavailable because %1 is not running": "A meghajtók nem érhetők el, mert a(z) %1 nem fut"
   },
   "Drives are unavailable because the sandbox cannot reach %1": {
-    "Drives are unavailable because the sandbox cannot reach %1": ""
+    "Drives are unavailable because the sandbox cannot reach %1": "A meghajtók nem érhetők el, mert a homokozó nem éri el a(z) %1 elemet"
   },
   "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": ""
+    "Drop on a tab to move files there": "Húzd egy lapra a fájlok áthelyezéséhez"
   },
   "Dropping without a modifier": {
     "Dropping without a modifier": "Eldobás módosítóbillentyű nélkül"
@@ -591,25 +591,25 @@
     "Execute": "Végrehajtás"
   },
   "Extract": {
-    "Extract": ""
+    "Extract": "Kibontás"
   },
   "Extract all": {
-    "Extract all": ""
+    "Extract all": "Összes kibontása"
   },
   "Extract all…": {
-    "Extract all…": ""
+    "Extract all…": "Összes kibontása…"
   },
   "Extract beside it": {
-    "Extract beside it": ""
+    "Extract beside it": "Kibontás mellé"
   },
   "Extract here": {
     "Extract here": "Kibontás ide"
   },
   "Extract into a new folder": {
-    "Extract into a new folder": ""
+    "Extract into a new folder": "Kibontás új mappába"
   },
   "Extract selected": {
-    "Extract selected": ""
+    "Extract selected": "Kijelöltek kibontása"
   },
   "Extract to": {
     "Extract to": "Kibontás ide…"
@@ -624,13 +624,13 @@
     "Extracting": "Kibontás"
   },
   "Extract…": {
-    "Extract…": ""
+    "Extract…": "Kibontás…"
   },
   "Family": {
     "Family": "Család"
   },
   "File name size": {
-    "File name size": ""
+    "File name size": "Fájlnév mérete"
   },
   "File operations": {
     "File operations": "Fájlműveletek"
@@ -675,7 +675,7 @@
     "Folders to skip": "Kihagyandó mappák"
   },
   "Follow %1 colors, falling back to a preset.": {
-    "Follow %1 colors, falling back to a preset.": ""
+    "Follow %1 colors, falling back to a preset.": "A(z) %1 színeinek követése, visszatérés egy előbeállításhoz."
   },
   "Following the system color scheme (currently %1).": {
     "Following the system color scheme (currently %1).": "A rendszer színsémájának követése (jelenleg: %1)."
@@ -708,7 +708,7 @@
     "Games": "Játékok"
   },
   "Games and prefixes %1 installed.": {
-    "Games and prefixes %1 installed.": ""
+    "Games and prefixes %1 installed.": "Játékok és környezetek, amelyeket a(z) %1 telepített."
   },
   "Games folder": {
     "Games folder": "Játékok mappa"
@@ -771,7 +771,7 @@
     "Import": "Importálás"
   },
   "Import your %1 bookmarks?": {
-    "Import your %1 bookmarks?": ""
+    "Import your %1 bookmarks?": "Importálod a(z) %1 könyvjelzőit?"
   },
   "Include hidden files": {
     "Include hidden files": "Rejtett fájlok megjelenítése"
@@ -837,10 +837,10 @@
     "Lets the desktop show through the window. Text and controls stay solid.": "Láthatóvá teszi az asztalt az ablakon keresztül. A szöveg és a vezérlők nem lesznek átlátszók."
   },
   "Libraries and %1 prefixes.": {
-    "Libraries and %1 prefixes.": ""
+    "Libraries and %1 prefixes.": "Könyvtárak és %1 környezet."
   },
   "Library": {
-    "Library": ""
+    "Library": "Könyvtár"
   },
   "Library · %1": {
     "Library · %1": "Könyvtár · %1"
@@ -873,19 +873,19 @@
     "Lock": "Zárolás"
   },
   "Long": {
-    "Long": ""
+    "Long": "Hosszú"
   },
   "Longer": {
-    "Longer": ""
+    "Longer": "Hosszabb"
   },
   "MIT License": {
     "MIT License": "MIT licenc"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "Teljes méret"
   },
   "Medium": {
-    "Medium": ""
+    "Medium": "Közepes"
   },
   "Menu": {
     "Menu": "Menü"
@@ -894,7 +894,7 @@
     "Merge": "Egyesítés"
   },
   "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
-    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": ""
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": "Az egyesítés megtartja a mappában lévő elemeket. A csere először törli a mappát és a teljes tartalmát."
   },
   "Modified": {
     "Modified": "Módosítva"
@@ -969,7 +969,7 @@
     "Name the host terminal to launch.": "Add meg az indítandó gazdaterminál nevét."
   },
   "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
-    "Named after the archive. Turn off to put the contents straight into the chosen folder.": ""
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": "Az archívumról elnevezve. Kapcsold ki, ha a tartalmat közvetlenül a kiválasztott mappába szeretnéd helyezni."
   },
   "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
     "Names or paths, comma separated. Build and cache folders are skipped anyway.": "Nevek vagy elérési utak vesszővel elválasztva. Az összeállítási és gyorsítótármappák mindenképp kimaradnak."
@@ -978,16 +978,16 @@
     "Network": "Hálózat"
   },
   "Network entries in %1 that are not mounted.": {
-    "Network entries in %1 that are not mounted.": ""
+    "Network entries in %1 that are not mounted.": "Hálózati bejegyzések itt: %1, amelyek nincsenek csatolva."
   },
   "Network in the sidebar": {
     "Network in the sidebar": "Hálózat az oldalsávban"
   },
   "Network locations are unavailable because %1 is not running": {
-    "Network locations are unavailable because %1 is not running": ""
+    "Network locations are unavailable because %1 is not running": "A hálózati helyek nem érhetők el, mert a(z) %1 nem fut"
   },
   "Network locations are unavailable because the sandbox cannot reach %1": {
-    "Network locations are unavailable because the sandbox cannot reach %1": ""
+    "Network locations are unavailable because the sandbox cannot reach %1": "A hálózati helyek nem érhetők el, mert a homokozó nem éri el a(z) %1 elemet"
   },
   "Never": {
     "Never": "Soha"
@@ -1032,7 +1032,7 @@
     "No theme file selected": "Nincs témakészletfájl kiválasztva"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "Nincs címsor terület, bezárás: Ctrl+Q"
   },
   "Not available": {
     "Not available": "Nem érhető el"
@@ -1095,7 +1095,7 @@
     "Open in editor": "Megnyitás szerkesztőben"
   },
   "Open in its application": {
-    "Open in its application": ""
+    "Open in its application": "Megnyitás a hozzárendelt alkalmazásban"
   },
   "Open in new tab": {
     "Open in new tab": "Megnyitás új lapon"
@@ -1104,7 +1104,7 @@
     "Open in new window": "Megnyitás új ablakban"
   },
   "Open in split view": {
-    "Open in split view": ""
+    "Open in split view": "Megnyitás osztott nézetben"
   },
   "Open in terminal": {
     "Open in terminal": "Megnyitás terminálban"
@@ -1134,10 +1134,10 @@
     "Open with": "Megnyitás ezzel"
   },
   "Opening an archive": {
-    "Opening an archive": ""
+    "Opening an archive": "Archívum megnyitása"
   },
   "Opens on any system. Can be protected with a password.": {
-    "Opens on any system. Can be protected with a password.": ""
+    "Opens on any system. Can be protected with a password.": "Bármely rendszeren megnyitható. Jelszóval védhető."
   },
   "Orange": {
     "Orange": "Narancssárga"
@@ -1155,7 +1155,7 @@
     "Owner": "Tulajdonos"
   },
   "PDF preview is not available. Install %1 support to view this file.": {
-    "PDF preview is not available. Install %1 support to view this file.": ""
+    "PDF preview is not available. Install %1 support to view this file.": "A PDF-előnézet nem érhető el. Telepítsd a(z) %1-támogatást a fájl megtekintéséhez."
   },
   "Palette: %1": {
     "Palette: %1": "Paletta: %1"
@@ -1206,16 +1206,16 @@
     "Preference: %1 is used": "Beállítás: a(z) %1 van használatban"
   },
   "Preference: %2 names %1": {
-    "Preference: %2 names %1": ""
+    "Preference: %2 names %1": "Beállítás: %2 elnevezése %1"
   },
   "Preference: no file chooser backend configured": {
     "Preference: no file chooser backend configured": "Beállítás: nincs beállítva fájlválasztó háttérrendszer"
   },
   "Prefix · %1": {
-    "Prefix · %1": "Prefix · %1"
+    "Prefix · %1": "Környezet · %1"
   },
   "Prefixes": {
-    "Prefixes": "Prefixek"
+    "Prefixes": "Környezetek"
   },
   "Preset": {
     "Preset": "Előbeállítás"
@@ -1242,13 +1242,13 @@
     "Purple": "Lila"
   },
   "Quick to make and to open. Keeps permissions and links.": {
-    "Quick to make and to open. Keeps permissions and links.": ""
+    "Quick to make and to open. Keeps permissions and links.": "Gyorsan létrehozható és megnyitható. Megőrzi a jogosultságokat és a hivatkozásokat."
   },
   "Quit": {
     "Quit": "Kilépés"
   },
   "Quit while file operations are running?": {
-    "Quit while file operations are running?": "Kilépés, miközben fájlműveletek futnak?"
+    "Quit while file operations are running?": "Fájlműveletek futnak, biztosan kilépsz?"
   },
   "Radius strength": {
     "Radius strength": "Sugár erőssége"
@@ -1278,7 +1278,7 @@
     "Reduce motion": "Mozgás csökkentése"
   },
   "Regex": {
-    "Regex": ""
+    "Regex": "Regex"
   },
   "Register as the session file manager": {
     "Register as the session file manager": "Regisztrálás munkamenet-fájlkezelőként"
@@ -1371,7 +1371,7 @@
     "Reverse the sort order": "Rendezési sorrend megfordítása"
   },
   "Revision": {
-    "Revision": ""
+    "Revision": "Revízió"
   },
   "Ripple effects": {
     "Ripple effects": "Hullám effektusok"
@@ -1395,7 +1395,7 @@
     "Run this file?": "Futtatod ezt a fájlt?"
   },
   "Runtime": {
-    "Runtime": ""
+    "Runtime": "Futtatókörnyezet"
   },
   "Sandbox": {
     "Sandbox": "Homokozó"
@@ -1446,7 +1446,7 @@
     "Search the disk": "Keresés a lemezen"
   },
   "Search with the %1 index": {
-    "Search with the %1 index": ""
+    "Search with the %1 index": "Keresés a(z) %1 indexszel"
   },
   "Search your home folder": {
     "Search your home folder": "Keresés a saját mappában"
@@ -1467,7 +1467,7 @@
     "Selection": "Kijelölés"
   },
   "Set as wallpaper": {
-    "Set as wallpaper": ""
+    "Set as wallpaper": "Beállítás háttérképként"
   },
   "Settings": {
     "Settings": "Beállítások"
@@ -1488,16 +1488,16 @@
     "Shares on %1": "Megosztások itt: %1"
   },
   "Short": {
-    "Short": ""
+    "Short": "Rövid"
   },
   "Shorter": {
-    "Shorter": ""
+    "Shorter": "Rövidebb"
   },
   "Show": {
     "Show": "Megjelenítés"
   },
   "Show all tabs": {
-    "Show all tabs": ""
+    "Show all tabs": "Összes lap megjelenítése"
   },
   "Show devices": {
     "Show devices": "Eszközök megjelenítése"
@@ -1521,7 +1521,7 @@
     "Show thumbnails": "Előnézetek megjelenítése"
   },
   "Show unmounted network mounts": {
-    "Show unmounted network mounts": ""
+    "Show unmounted network mounts": "Nem csatolt hálózati meghajtók megjelenítése"
   },
   "Showing the first %1 results": {
     "Showing the first %1 results": "Az első %1 találat megjelenítése"
@@ -1548,7 +1548,7 @@
     "Skip images larger than": "A megadott méretnél nagyobb képek kihagyása:"
   },
   "Small files, slow to make. Keeps permissions and links.": {
-    "Small files, slow to make. Keeps permissions and links.": ""
+    "Small files, slow to make. Keeps permissions and links.": "Kis fájlok, lassú létrehozás. Megőrzi a jogosultságokat és a hivatkozásokat."
   },
   "Smaller icons": {
     "Smaller icons": "Kisebb ikonok"
@@ -1593,10 +1593,10 @@
     "Stop measuring": "Mérés leállítása"
   },
   "Such as a separate %1.": {
-    "Such as a separate %1.": ""
+    "Such as a separate %1.": "Mint például egy különálló %1."
   },
   "Support %1": {
-    "Support %1": ""
+    "Support %1": "A(z) %1 támogatása"
   },
   "Switch pane": {
     "Switch pane": "Ablaktábla váltása"
@@ -1620,16 +1620,16 @@
     "Terminal, drag and thumbnails": "Terminál, húzás és előnézetek"
   },
   "The %1 prefix of each game.": {
-    "The %1 prefix of each game.": ""
+    "The %1 prefix of each game.": "Minden játék %1 környezete."
   },
   "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": {
-    "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": ""
+    "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": "A módosítás a(z) %1 újraindítása után lép érvénybe. A többi alkalmazás nyitott megnyitási és mentési párbeszédablaka bezárul."
   },
   "The files themselves stay where they are.": {
     "The files themselves stay where they are.": "Maguk a fájlok a helyükön maradnak."
   },
   "The location stopped responding": {
-    "The location stopped responding": ""
+    "The location stopped responding": "A hely nem válaszol"
   },
   "The portal list is managed by the system.": {
     "The portal list is managed by the system.": "A portállistát a rendszer kezeli."
@@ -1644,7 +1644,7 @@
     "The system application chooser opens instead": "Ehelyett a rendszer alkalmazásválasztója nyílik meg"
   },
   "The usual choice on Linux. Keeps permissions and links.": {
-    "The usual choice on Linux. Keeps permissions and links.": ""
+    "The usual choice on Linux. Keeps permissions and links.": "A megszokott választás Linuxon. Megőrzi a jogosultságokat és a hivatkozásokat."
   },
   "Theme": {
     "Theme": "Téma"
@@ -1668,7 +1668,7 @@
     "This instance cannot reach the session bus.": "Ez a példány nem éri el a munkamenetbuszt."
   },
   "This is not a valid regular expression": {
-    "This is not a valid regular expression": ""
+    "This is not a valid regular expression": "Ez nem érvényes reguláris kifejezés"
   },
   "This item already exists": {
     "This item already exists": "Ez az elem már létezik"
@@ -1728,7 +1728,7 @@
     "Unavailable until its drive is mounted": "Nem érhető el, amíg a meghajtója nincs csatolva"
   },
   "Unavailable while compositor title bars are on": {
-    "Unavailable while compositor title bars are on": ""
+    "Unavailable while compositor title bars are on": "Nem érhető el, amíg a kompozitor címsorok be vannak kapcsolva"
   },
   "Under 1 MB": {
     "Under 1 MB": "1 MB alatt"
@@ -1746,7 +1746,7 @@
     "Unlock": "Feloldás"
   },
   "Unlocking": {
-    "Unlocking": ""
+    "Unlocking": "Feloldás"
   },
   "Unmount": {
     "Unmount": "Leválasztás"
@@ -1761,7 +1761,7 @@
     "Use": "Használat"
   },
   "Use %1 for open and save dialogs": {
-    "Use %1 for open and save dialogs": ""
+    "Use %1 for open and save dialogs": "A(z) %1 használata a megnyitási és mentési párbeszédpanelekhez"
   },
   "Use a bundled color palette.": {
     "Use a bundled color palette.": "Beépített színpaletta használata."
@@ -1782,7 +1782,7 @@
     "Username": "Felhasználónév"
   },
   "Using %1 dynamic colors.": {
-    "Using %1 dynamic colors.": ""
+    "Using %1 dynamic colors.": "A(z) %1 dinamikus színek használata."
   },
   "Version": {
     "Version": "Verzió"
@@ -1812,7 +1812,7 @@
     "Window": "Ablak"
   },
   "Window layout": {
-    "Window layout": ""
+    "Window layout": "Ablak elrendezése"
   },
   "Windows": {
     "Windows": "Ablakok"
@@ -1854,7 +1854,7 @@
     "cards panes contrast glass": "kártyák panelek kontraszt üveg"
   },
   "config folder launcher wine prefix": {
-    "config folder launcher wine prefix": "konfigurációs mappa indító wine prefix"
+    "config folder launcher wine prefix": "konfigurációs mappa indító wine prefix környezet"
   },
   "console emulator shell command line": {
     "console emulator shell command line": "konzol emulátor parancssor héj"
@@ -1881,7 +1881,7 @@
     "dark": "sötét"
   },
   "decorations csd ssd window header": {
-    "decorations csd ssd window header": ""
+    "decorations csd ssd window header": "díszítések csd ssd ablak fejléc"
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "alapértelmezett fájlkezelő dbus felfedés"
@@ -1932,7 +1932,7 @@
     "font size text zoom typography": "betűméret szöveg nagyítás tipográfia"
   },
   "font text names icons tiles rows": {
-    "font text names icons tiles rows": ""
+    "font text names icons tiles rows": "betűtípus szöveg nevek ikonok csempék sorok"
   },
   "font typeface": {
     "font typeface": "betűtípus betűkészlet"
@@ -1947,7 +1947,7 @@
     "frosted glass compositor": "matt üveg kompozitor"
   },
   "fstab cifs nfs sshfs automount sidebar hide": {
-    "fstab cifs nfs sshfs automount sidebar hide": ""
+    "fstab cifs nfs sshfs automount sidebar hide": "fstab cifs nfs sshfs automatikus csatolás oldalsáv elrejtés"
   },
   "games library steamapps common": {
     "games library steamapps common": "játékok könyvtár steamapps common"
@@ -1992,7 +1992,7 @@
     "locale translation interface": "területi beállítás fordítás felület"
   },
   "lutris wine prefix": {
-    "lutris wine prefix": "lutris wine prefix"
+    "lutris wine prefix": "lutris wine prefix környezet"
   },
   "mount usb removable sidebar": {
     "mount usb removable sidebar": "csatolás usb cserélhető oldalsáv"
@@ -2019,7 +2019,7 @@
     "quit exit hide daemon keep running": "kilépés bezárás elrejtés démon futtatás folytatása"
   },
   "reddit subreddit forum": {
-    "reddit subreddit forum": ""
+    "reddit subreddit forum": "reddit subreddit fórum"
   },
   "remote sftp smb previews": {
     "remote sftp smb previews": "távoli sftp smb előnézetek"
@@ -2061,7 +2061,7 @@
     "time modified timestamp iso relative seconds": "idő módosítva időbélyeg iso relatív másodpercek"
   },
   "title bar header handle hidden buttons chrome": {
-    "title bar header handle hidden buttons chrome": ""
+    "title bar header handle hidden buttons chrome": "címsor fejléc fogantyú rejtett gombok felület"
   },
   "transparency translucent glass see-through": {
     "transparency translucent glass see-through": "átlátszóság áttetsző üveg átlátszó"
@@ -2070,7 +2070,7 @@
     "type-ahead jump filter search keyboard": "gépelés közbeni ugrás szűrő keresés billentyűzet"
   },
   "wine prefix proton compatdata": {
-    "wine prefix proton compatdata": "wine prefix proton compatdata"
+    "wine prefix proton compatdata": "wine prefix proton compatdata környezet"
   },
   "xdg-desktop-portal": {
     "xdg-desktop-portal": "xdg-desktop-portal"
@@ -2079,7 +2079,7 @@
     "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo opener alapértelmezett alkalmazás indítás"
   },
   "zip tar unpack compressed extract browse": {
-    "zip tar unpack compressed extract browse": ""
+    "zip tar unpack compressed extract browse": "zip tar kicsomagolás tömörített kibontás böngészés"
   },
   "zoom rows": {
     "zoom rows": "sorok nagyítása"
