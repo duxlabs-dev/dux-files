@@ -754,7 +754,7 @@ Item {
         }
         fieldHeight: FilesMetrics.topbarControlSize
         leftIconSize: Theme.iconSizeMedium
-        backgroundColor: Theme.surfaceContainerLowest
+        backgroundColor: Theme.toolbarFieldSurface
         bottomLeftRadius: radius * (1 - recentPopup.attachment)
         bottomRightRadius: bottomLeftRadius
         color: Theme.blend(Theme.foregroundColor(backgroundColor, !usePopupTransparency), recentPopup.containerColor, recentPopup.attachment)

@@ -768,7 +768,7 @@ FloatingWindow {
                         visible: window.saving
                         fieldHeight: FilesMetrics.topbarControlSize
                         cornerRadius: Theme.fullRadius(width, height)
-                        backgroundColor: Theme.surfaceContainerLowest
+                        backgroundColor: Theme.toolbarFieldSurface
                         borderWidth: 0
                         focusedBorderWidth: Math.max(Theme.outlineWidthFocused, Theme.focusRingWidth)
                         placeholderText: I18n.tr("Enter filename...", "file browser save filename input placeholder")

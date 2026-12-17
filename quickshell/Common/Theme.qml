@@ -228,6 +228,8 @@ Singleton {
     readonly property color chipSurfaceNested: surfaceLadder.nested
     // A hovered light chip lands on the dim host tone, so a chip straight on the host takes the card tone there
     readonly property color hostChipSurface: lightSurfaces ? cardSurface : chipSurface
+    // Path and search fields: set off from the light toolbar, recessed into the dark one
+    readonly property color toolbarFieldSurface: lightSurfaces ? chipSurface : surfaceContainerLowest
     // A region of the host set back from the rest, like a sidebar. Dark lifts the neighboring pane instead; a light pane cannot rise under white cards.
     readonly property color hostRecessSurface: lightSurfaces ? Tonal.dropTone(hostSurface, Tonal.LIGHT_RECESS_DROP) : hostSurface
     readonly property color tooltipSurface: inverseSurface

@@ -620,7 +620,7 @@ FocusScope {
         }
         pathBarTrailing: pane.framed ? paneStatus : null
         pathBarHost: pane.pathBarHost
-        pathBarColor: Theme.surfaceContainerLowest
+        pathBarColor: Theme.toolbarFieldSurface
         emptyText: {
             if (pane.virtualActive)
                 return "";
