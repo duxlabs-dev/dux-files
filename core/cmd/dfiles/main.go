@@ -4,9 +4,9 @@ import (
 	"os"
 
 	"github.com/duxlabs-dev/dux-files/core/internal/helper"
-	"github.com/duxlabs-dev/dux-files/core/internal/qtbaseembed"
+	"github.com/duxlabs-dev/dux-files/core/internal/qtruntimeembed"
 	"github.com/duxlabs-dev/dux-go/log"
-	"github.com/duxlabs-dev/dux-go/qtbase"
+	"github.com/duxlabs-dev/dux-go/qtruntime"
 )
 
 var (
@@ -18,7 +18,7 @@ var (
 func main() {
 	helper.UnderPkexec()
 	log.SetEnvPrefix("DFILES")
-	qtbase.MaybeRunAndExit(qtbaseembed.Extract)
+	qtruntime.MaybeRunAndExit(qtruntimeembed.Extract)
 	if err := rootCmd.Execute(); err != nil {
 		log.Errorf("%v", err)
 		os.Exit(1)

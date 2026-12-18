@@ -420,6 +420,13 @@
     "comment": ""
   },
   {
+    "term": "Applies once the window is reopened",
+    "translation": "",
+    "context": "compositor title bars toggle description",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Apply",
     "translation": "",
     "context": "button applying the edited permissions",
@@ -742,6 +749,13 @@
     "comment": ""
   },
   {
+    "term": "Close Settings",
+    "translation": "",
+    "context": "tooltip on the button leaving settings",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Close behavior",
     "translation": "",
     "context": "close behavior setting label",
@@ -773,6 +787,13 @@
     "term": "Close tabs to the right",
     "translation": "",
     "context": "tab context menu entry closing the tabs after this one",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Close window",
+    "translation": "",
+    "context": "menu entry and keyboard shortcut closing this file manager window",
     "reference": "",
     "comment": ""
   },
@@ -822,6 +843,13 @@
     "term": "Compact",
     "translation": "",
     "context": "interface density option fitting the most items on screen",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Compositor title bars",
+    "translation": "",
+    "context": "toggle: the compositor decorates the window instead of the app",
     "reference": "",
     "comment": ""
   },
@@ -1738,7 +1766,7 @@
   {
     "term": "Go to the parent folder",
     "translation": "",
-    "context": "keyboard shortcut",
+    "context": "keyboard shortcut | tooltip on the button going up to the parent folder",
     "reference": "",
     "comment": ""
   },
@@ -2117,6 +2145,13 @@
     "term": "MIT License",
     "translation": "",
     "context": "about page license footer link",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Maximize",
+    "translation": "",
+    "context": "window menu entry filling the screen with the window",
     "reference": "",
     "comment": ""
   },
@@ -2534,6 +2569,13 @@
     "comment": ""
   },
   {
+    "term": "No title area, close with Ctrl+Q",
+    "translation": "",
+    "context": "window layout description; Ctrl+Q closes the window",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Not available",
     "translation": "",
     "context": "explanation for a feature the environment does not permit",
@@ -2579,13 +2621,6 @@
     "term": "Off",
     "translation": "",
     "context": "animation duration option",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Off leaves decorations to the compositor. Applies to new windows.",
-    "translation": "",
-    "context": "window title bars toggle description",
     "reference": "",
     "comment": ""
   },
@@ -2709,16 +2744,16 @@
     "comment": ""
   },
   {
-    "term": "Open in terminal",
+    "term": "Open in split view",
     "translation": "",
-    "context": "context menu entry opening a terminal",
+    "context": "context menu entry opening a folder in the pane beside the current one, turning split view on if needed",
     "reference": "",
     "comment": ""
   },
   {
-    "term": "Open in the other pane",
+    "term": "Open in terminal",
     "translation": "",
-    "context": "context menu entry opening a folder beside the current one",
+    "context": "context menu entry opening a terminal",
     "reference": "",
     "comment": ""
   },
@@ -3376,7 +3411,7 @@
   {
     "term": "Restore",
     "translation": "",
-    "context": "trash action returning items to where they were deleted from",
+    "context": "trash action returning items to where they were deleted from | window menu entry returning a maximized window to its size",
     "reference": "",
     "comment": ""
   },
@@ -4263,13 +4298,6 @@
     "comment": ""
   },
   {
-    "term": "Title bars",
-    "translation": "",
-    "context": "window title bars toggle label",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Today",
     "translation": "",
     "context": "search filter chip for files changed today",
@@ -4357,6 +4385,13 @@
     "term": "Unavailable until its drive is mounted",
     "translation": "",
     "context": "games sidebar row for a library on a drive that is not mounted",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Unavailable while compositor title bars are on",
+    "translation": "",
+    "context": "window layout setting, disabled reason",
     "reference": "",
     "comment": ""
   },
@@ -4557,6 +4592,13 @@
     "comment": ""
   },
   {
+    "term": "Window layout",
+    "translation": "",
+    "context": "setting label choosing how the window draws its title area",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Windows",
     "translation": "",
     "context": "appearance settings section label",
@@ -4711,7 +4753,7 @@
     "comment": ""
   },
   {
-    "term": "decorations csd window header",
+    "term": "decorations csd ssd window header",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
     "reference": "",
@@ -5125,6 +5167,13 @@
   },
   {
     "term": "time modified timestamp iso relative seconds",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "title bar header handle hidden buttons chrome",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
     "reference": "",

@@ -158,6 +158,13 @@ Singleton {
             "label": FileActions.label("newWindow")
         },
         {
+            "id": "closeWindow",
+            "keys": ["Ctrl+Q", "Ctrl+Shift+W"],
+            "group": "navigation",
+            "scope": "window",
+            "label": FileActions.label("closeWindow")
+        },
+        {
             "id": "newTab",
             "keys": ["Ctrl+T"],
             "group": "navigation",

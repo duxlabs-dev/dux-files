@@ -4,8 +4,9 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.DCommon.FileBrowser
+import qs.DCommon.Widgets
 
-FileMenu {
+DMenu {
     id: menu
 
     required property string folder
@@ -43,7 +44,7 @@ FileMenu {
         FileOpsService.newFile(folder, name, template?.path ?? "", opScope, true);
     }
 
-    FileMenuItem {
+    DMenuItem {
         text: I18n.tr("Empty file", "new document menu entry creating a blank file")
         iconName: "draft"
         onClicked: {
@@ -55,7 +56,7 @@ FileMenu {
     Repeater {
         model: menu.templates
 
-        FileMenuItem {
+        DMenuItem {
             required property var modelData
 
             text: modelData.displayName !== "" ? modelData.displayName : modelData.name

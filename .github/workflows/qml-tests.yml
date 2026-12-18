@@ -5,7 +5,7 @@ on:
     paths:
       - "quickshell/**"
       - "dux-qml-common"
-      - "dux-qt-base"
+      - "dux-qt-runtime"
       - "Makefile"
       - "core/Makefile"
       - "flake.nix"
@@ -17,7 +17,7 @@ on:
     paths:
       - "quickshell/**"
       - "dux-qml-common"
-      - "dux-qt-base"
+      - "dux-qt-runtime"
       - "Makefile"
       - "core/Makefile"
       - "flake.nix"
@@ -60,24 +60,24 @@ jobs:
           submodules: recursive
           persist-credentials: false
 
-      - name: Key the dux-qt-base build
-        id: qtbase-key
-        run: echo "key=$(git rev-parse HEAD:dux-qt-base)-qt$(pacman -Q qt6-base | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
+      - name: Key the dux-qt-runtime build
+        id: qtruntime-key
+        run: echo "key=$(git rev-parse HEAD:dux-qt-runtime)-qt$(pacman -Q qt6-base | cut -d' ' -f2)" >> "$GITHUB_OUTPUT"
 
-      - name: Cache dux-qt-base
-        id: qtbase
+      - name: Cache dux-qt-runtime
+        id: qtruntime
         uses: actions/cache@v6
         with:
-          path: core/internal/qtbaseembed/lib
-          key: dux-qt-base-${{ steps.qtbase-key.outputs.key }}
+          path: core/internal/qtruntimeembed/lib
+          key: dux-qt-runtime-${{ steps.qtruntime-key.outputs.key }}
 
-      - name: Build dux-qt-base
-        if: steps.qtbase.outputs.cache-hit != 'true'
-        run: make -C core qtbase
+      - name: Build dux-qt-runtime
+        if: steps.qtruntime.outputs.cache-hit != 'true'
+        run: make -C core qtruntime
 
       - name: Install dfiles
         run: |
-          install -Dm755 core/internal/qtbaseembed/lib/libdux-qt-base.so.0 /usr/lib/libdux-qt-base.so.0
+          install -Dm755 core/internal/qtruntimeembed/lib/libdux-qt-runtime.so.0 /usr/lib/libdux-qt-runtime.so.0
           make -C core dev
           install -Dm755 core/bin/dfiles /usr/local/bin/dfiles
 

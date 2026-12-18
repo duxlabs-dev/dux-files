@@ -88,6 +88,9 @@ QtObject {
         case "newTab":
             mainWindow.tabManager.newTab("", false);
             return;
+        case "closeWindow":
+            mainWindow.requestClose();
+            return;
         case "newWindow":
             if (SettingsData.newWindowFolder === "current")
                 newWindowAt(currentPath);
@@ -151,6 +154,9 @@ QtObject {
             return;
         case "forward":
             activePane.forward();
+            return;
+        case "up":
+            activePane.up();
             return;
         case "editPath":
             activePane.editPath();
@@ -331,6 +337,7 @@ QtObject {
             return runPrefixedVimKey(event.key, shift);
         const body = activePane.body;
         const columns = body.view?.columnsPerRow ?? 1;
+        const sideways = body.viewMode === "grid" && !shift;
         switch (event.key) {
         case Qt.Key_J:
             body.moveCursor(columns, event.modifiers);
@@ -339,12 +346,20 @@ QtObject {
             body.moveCursor(-columns, event.modifiers);
             return true;
         case Qt.Key_H:
+            if (sideways) {
+                body.moveCursor(-1, event.modifiers);
+                return true;
+            }
             if (shift)
                 activePane.back();
             else
                 activePane.up();
             return true;
         case Qt.Key_L:
+            if (sideways) {
+                body.moveCursor(1, event.modifiers);
+                return true;
+            }
             if (shift)
                 activePane.forward();
             else

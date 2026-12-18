@@ -12,6 +12,9 @@ QtObject {
     required property bool primary
 
     property var tabs: []
+    // ListModel rows let the tab strip animate inserts, removals and moves.
+    readonly property ListModel tabModel: ListModel {}
+    property int nextTabId: 0
     property int currentTab: 0
     property var closedTabs: []
     property bool applyingTab: false
@@ -21,6 +24,21 @@ QtObject {
 
     signal activePaneRequested(int index)
     signal dropRequested(var paths, string dest, string action)
+
+    // Structural edits sync tabModel first, so this only rebuilds on a wholesale assignment.
+    onTabsChanged: {
+        if (tabModel.count === tabs.length)
+            return;
+        tabModel.clear();
+        for (let i = 0; i < tabs.length; i++)
+            tabModel.append(modelRow());
+    }
+
+    function modelRow() {
+        return {
+            "tabId": nextTabId++
+        };
+    }
 
     function tabState(index) {
         return tabs[index] ?? null;
@@ -82,6 +100,7 @@ QtObject {
                 null],
             "active": 0
         });
+        tabModel.append(modelRow());
         tabs = next;
         if (background) {
             persistTabs();
@@ -114,6 +133,7 @@ QtObject {
         const next = tabs.slice();
         const index = Math.min(closed.index, next.length);
         next.splice(index, 0, closed.state);
+        tabModel.insert(index, modelRow());
         tabs = next;
         currentTab = index;
         applyTab(index);
@@ -128,6 +148,7 @@ QtObject {
         const next = tabs.slice();
         const moved = next.splice(from, 1)[0];
         next.splice(to, 0, moved);
+        tabModel.move(from, to, 1);
         tabs = next;
         currentTab = next.indexOf(current);
         persistTabs();
@@ -143,6 +164,8 @@ QtObject {
                     "index": index,
                     "state": tabs[index]
                 }))).slice(-FilesMetrics.closedTabHistory);
+        for (const index of closing.slice().sort((a, b) => b - a))
+            tabModel.remove(index);
         const kept = tabs.filter((_, index) => !closing.includes(index));
         tabs = kept;
         const index = kept.indexOf(current);
@@ -260,6 +283,7 @@ QtObject {
         captureTabs();
         const next = tabs.slice();
         next.splice(index + 1, 0, Object.assign({}, tabs[index]));
+        tabModel.insert(index + 1, modelRow());
         tabs = next;
         currentTab = index + 1;
         applyTab(currentTab);

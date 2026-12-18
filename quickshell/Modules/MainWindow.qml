@@ -6,9 +6,12 @@ import Quickshell
 import Quickshell.Wayland
 import qs.Common
 import qs.Services
+import qs.DCommon.Common as DC
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
+import qs.Modules.Settings
 import "../DCommon/Common/WindowFit.js" as WindowFit
+import "../DCommon/Common/WindowLayout.js" as WindowLayout
 
 FloatingWindow {
     id: window
@@ -49,13 +52,16 @@ FloatingWindow {
     readonly property WindowSidebarHost sidebar: sidebarHost
     readonly property FilesTopbar topbar: topbar
     readonly property PreviewOverlay preview: previewOverlay
+    readonly property FloatingWindowControls windowControls: windowControls
+    readonly property string chromeLayout: WindowLayout.effective(SettingsData.windowLayout, SettingsData.windowTitleBars)
     readonly property var activePane: splitView && activePaneIndex === 1 && secondPane ? secondPane : primaryPane
     readonly property string currentPath: activePane.path
+    readonly property bool selectionBarShown: !overviewOpen && !activePane.editingPath && activePane.selection.count > 0
     readonly property bool dialogOpen: dialogs.anyOpen
     readonly property bool textEditing: surface.focusItem instanceof TextInput || surface.focusItem instanceof TextEdit
     readonly property bool sidebarFocused: sidebarHost.focused
     readonly property bool tabRowFocused: ItemTree.isInside(surface.focusItem, tabRow)
-    readonly property bool shortcutsEnabled: !dialogOpen && !textEditing && !overviewOpen && !(preview?.open ?? false)
+    readonly property bool shortcutsEnabled: !dialogOpen && !textEditing && !overviewOpen && !(preview?.open ?? false) && !dialogs.inlineSettingsOpen
     readonly property bool lastActive: WindowService.lastActiveId === windowId
     readonly property var previewTarget: {
         const entries = selectedEntries();
@@ -104,6 +110,8 @@ FloatingWindow {
         keepOwnBrowsing();
         const initial = WindowService.takePendingLocations(windowId);
         if (primary) {
+            if (SettingsData.folderFor(SettingsData.startupFolder, "") !== "")
+                SessionData.splitView = false;
             splitView = SessionData.splitView;
             splitRatio = SessionData.splitRatio;
             tabManager.restoreSession();
@@ -170,6 +178,7 @@ FloatingWindow {
     }
 
     function openLocations(locations, fresh) {
+        dialogs.closeInlineSettings();
         locations.forEach((location, index) => openLocation(location, index > 0 || (!fresh && SettingsData.openLocationIn === "tab")));
     }
 
@@ -470,12 +479,6 @@ FloatingWindow {
         onDropRequested: (paths, dest, action) => window.drag.applyDrop(paths, dest, action)
     }
 
-    FloatingWindowControls {
-        id: windowControls
-
-        targetWindow: window
-    }
-
     component WindowPane: FilesPane {
         id: pane
 
@@ -487,6 +490,15 @@ FloatingWindow {
         showHidden: window.showHidden
         previewOpen: window.previewOpen
         showActiveOutline: window.splitView
+        bottomInset: active && window.selectionBarShown ? FilesMetrics.selectionBarRoom : 0
+        gridResize: {
+            if (!sidebarHost.sliding || pane.viewMode !== "grid")
+                return Qt.point(0, 0);
+            const share = !window.splitView ? 1 : pane.paneIndex === 0 ? window.splitRatio : 1 - window.splitRatio;
+            const narrow = card.widthDelta(sidebarHost.dockedFullWidth) * share;
+            const wide = card.widthDelta(FilesMetrics.contentMarginH) * share;
+            return sidebarHost.dockedOpen ? Qt.point(wide, narrow) : Qt.point(narrow, wide);
+        }
         cutSet: window.cutSet
         onActivateRequested: entry => window.openFlow.activate(entry)
         onOpenRequested: entries => window.openFlow.openEntries(entries)
@@ -533,6 +545,7 @@ FloatingWindow {
         id: surface
 
         anchors.fill: parent
+        visible: !window.dialogs.inlineSettingsOpen
         readonly property bool isFloatingWindowSurface: true
         readonly property color surfaceColor: window.color
         readonly property var backingWindow: Window.window
@@ -544,6 +557,10 @@ FloatingWindow {
 
         FocusFallback {
             onTriggered: {
+                if (window.dialogs.inlineSettingsOpen) {
+                    inlineSettingsLoader.item?.focusStart();
+                    return;
+                }
                 if (!window.overviewOpen)
                     window.activePane.focusBody();
             }
@@ -611,61 +628,187 @@ FloatingWindow {
             event.accepted = true;
         }
 
-        DWindowHeader {
-            id: header
-
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            controls: windowControls
-            onCloseRequested: window.requestClose()
-        }
-
         Item {
             id: tabBand
 
+            readonly property real trailingReserve: header.ownButtons ? header.rowReserve : FilesMetrics.contentMarginH
+
+            anchors.top: parent.top
+            anchors.topMargin: handleLoader.height
             anchors.left: parent.left
             anchors.right: parent.right
-            height: header.collapsed ? FilesMetrics.tabBandHeight : header.implicitHeight
+            height: handleLoader.active ? tabRow.height : Math.max(tabRow.height, DC.Style.windowChromeHeight)
             enabled: !window.preview.open
 
-            FlatButton {
+            DWindowDragArea {
+                anchors.fill: parent
+                // Also the margin beside a handle, which only grabs its middle.
+                anchors.topMargin: -tabBand.anchors.topMargin
+                controls: header.compositorDecorated ? null : windowControls
+                onMenuRequested: at => window.menus.presentWindowMenu(tabBand, at.x, at.y)
+            }
+
+            DActionButton {
+                id: sidebarToggle
+
                 anchors.left: parent.left
-                anchors.leftMargin: (FilesMetrics.sidebarRailWidth - width) / 2
-                anchors.verticalCenter: parent.verticalCenter
-                visible: sidebarHost.docked
-                iconName: sidebarHost.rail ? "menu" : "menu_open"
+                anchors.leftMargin: DC.Style.windowChromeColumn - width / 2
+                y: tabRow.y + tabRow.contentCenter - height / 2
+                z: 1
+                focusPolicy: Qt.TabFocus
+                buttonSize: DC.Style.windowButtonSize
+                iconName: sidebarHost.dockedOpen ? "menu_open" : "menu"
+                iconSize: Theme.iconSizeMedium
+                iconColor: Theme.onSurfaceVariant
                 tooltipText: I18n.tr("Toggle sidebar", "tooltip on the button showing or hiding the sidebar")
                 onClicked: sidebarHost.toggle()
             }
 
-            TabRow {
+            DTabStrip {
                 id: tabRow
 
+                anchors.right: parent.right
+                anchors.bottom: parent.bottom
+                anchors.left: sidebarToggle.right
+                anchors.leftMargin: tabRow.buttonMargin
+                anchors.rightMargin: tabBand.trailingReserve
+                height: implicitHeight
+                tabMinWidth: FilesMetrics.tabMinWidth
+                tabMaxWidth: FilesMetrics.tabMaxWidth
+                addTooltip: I18n.tr("New tab", "tooltip on the button opening a new tab")
+                dropEnabled: true
+                dropHoverDelay: FilesMetrics.tabHoverDelay
+                model: window.tabManager.tabModel
+                currentIndex: window.tabManager.currentTab
+                tabInfo: index => ({
+                            "title": window.tabManager.tabLabel(window.tabManager.tabs[index]),
+                            "icon": "folder"
+                        })
+                onActivated: index => window.tabManager.selectTab(index)
+                // closeTab keeps the last tab, which covers a middle click on it.
+                onCloseRequested: index => window.tabManager.closeTab(index)
+                onAddRequested: window.tabManager.newTab("", false)
+                onDropHovered: index => window.tabManager.selectTab(index)
+                onDropped: (index, drop) => window.tabManager.dropOnTab(index, drop)
+                onMoveRequested: (from, to) => window.tabManager.moveTab(from, to)
+                onContextMenuRequested: (index, item, at) => window.menus.presentTabMenu(index, item, at.x, at.y)
+            }
+
+            DWindowHeader {
+                id: header
+
+                readonly property bool ownButtons: visible && !compositorDecorated
+
+                anchors.top: parent.top
+                anchors.right: parent.right
+                height: parent.height
+                visible: window.chromeLayout === "integrated"
+                buttonsOnly: true
+                buttonsDivider: true
+                controls: windowControls
+                onCloseRequested: window.requestClose()
+            }
+        }
+
+        Rectangle {
+            id: topbarBand
+
+            anchors.top: tabBand.bottom
+            anchors.left: parent.left
+            anchors.right: parent.right
+            height: topbar.height + FilesMetrics.cardPadding * 2
+            // The connected tabs' fill, so the current tab runs into the band without a seam.
+            color: Theme.foregroundColor(Theme.cardSurface, true)
+            enabled: !window.preview.open
+
+            FilesTopbar {
+                id: topbar
+
+                anchors.verticalCenter: parent.verticalCenter
                 anchors.left: parent.left
                 anchors.right: parent.right
-                anchors.leftMargin: content.anchors.leftMargin
-                anchors.rightMargin: header.collapsed ? FilesMetrics.contentMarginH : header.buttonsReserve
-                anchors.verticalCenter: parent.verticalCenter
-                tabs: window.tabManager.tabs.map(state => window.tabManager.tabLabel(state))
-                currentIndex: window.tabManager.currentTab
-                onTabSelected: index => window.tabManager.selectTab(index)
-                onTabClosed: index => window.tabManager.closeTab(index)
-                onTabAdded: window.tabManager.newTab("", false)
-                onTabDropHovered: index => window.tabManager.selectTab(index)
-                onTabDropped: (index, drop) => window.tabManager.dropOnTab(index, drop)
-                onTabMoved: (from, to) => window.tabManager.moveTab(from, to)
-                onTabMenuRequested: (index, pointX, pointY) => window.menus.presentTabMenu(index, tabRow, pointX, pointY)
+                anchors.leftMargin: DC.Style.windowChromeColumn - FilesMetrics.topbarControlSize / 2
+                anchors.rightMargin: DC.Style.windowChromeColumn - FilesMetrics.topbarControlSize / 2
+                splitView: window.splitView
+                backEnabled: window.activePane.canGoBack
+                forwardEnabled: window.activePane.canGoForward
+                upEnabled: window.activePane.canGoUp
+                sortKey: window.activePane.effectiveSortKey
+                sortDescending: window.activePane.effectiveSortDescending
+                resultsActive: window.activePane.resultsActive
+                compact: sidebarHost.compact
+                sidebarShown: sidebarHost.dockedOpen
+                showViewControls: false
+                showSidebarToggle: false
+                flatNavigation: true
+                hostsPath: true
+                pathEditing: window.activePane.editingPath
+                placeTitle: window.splitView ? window.title : window.activePane.placeTitle
+                showTabOverview: true
+                overviewOpen: window.overviewOpen
+                tabCount: window.tabManager.tabs.length
+                showJobs: !sidebarHost.dockedOpen
+                viewMode: window.activePane.viewMode
+                folderRemembered: window.activePane.folderRemembered
+                folderHasSettings: window.activePane.hasFolderSettings
+                previewOpen: window.previewOpen
+                previewExpandable: window.previewExpandable
+                trashActive: window.activePane.trashActive
+                recentActive: window.activePane.recentActive
+                readOnly: window.activePane.archiveActive
+                filterText: window.activePane.nameFilter
+                currentPath: window.currentPath
+                onFilterChanged: text => window.activePane.nameFilter = text
+                onSearchRequested: query => window.activePane.startSearch(query, null)
+                onSearchCleared: {
+                    window.activePane.closeSearch();
+                    window.activePane.focusBody();
+                }
+                onLocationRequested: location => {
+                    window.openLocation(location, false);
+                    window.activePane.focusBody();
+                }
+                onResultsRequested: {
+                    window.activePane.focusBody();
+                    window.activePane.body.jumpTo(0, Qt.NoModifier);
+                }
+                onOverviewToggled: window.toggleOverview()
+                onOverviewDropHovered: window.overviewOpen = true
+                onSettingsRequested: window.dialogs.openSettings()
+                onShortcutsRequested: window.actions.runAction("shortcuts")
+                onSidebarToggled: sidebarHost.toggle()
+                onBackRequested: window.activePane.back()
+                onForwardRequested: window.activePane.forward()
+                onUpRequested: window.activePane.up()
+                onSplitToggled: window.toggleSplit()
+                onSortKeySelected: key => window.activePane.sortBy(key)
+                onSortDirectionToggled: window.activePane.flipSort()
+                onViewModeSelected: mode => window.activePane.setViewMode(mode)
+                onPreviewToggled: window.actions.runAction("togglePreview")
+                onCopyPathRequested: window.paneActions.copyText(window.currentPath)
+                onNewFolderRequested: window.actions.runAction("newFolder")
+                onNewDocumentRequested: (parentMenu, row) => window.menus.showNewDocumentSubmenu(parentMenu, row)
+                onColumnsMenuRequested: (parentMenu, row) => window.menus.showColumnsSubmenu(parentMenu, row)
+                onZoomRequested: step => window.activePane.body.zoomBy(step)
+                onUseForAllFoldersRequested: window.useForAllFolders()
+                onResetFolderRequested: window.activePane.resetFolder()
+                onPreviewExpandRequested: window.actions.runAction("previewExpand")
+                onReloadRequested: window.actions.runAction("reload")
+                onTerminalRequested: window.actions.runAction("openTerminal")
+                onPropertiesRequested: window.actions.runAction("properties")
+                onNewWindowRequested: window.actions.runAction("newWindow")
+                onCloseWindowRequested: window.requestClose()
             }
         }
 
         Item {
             id: content
 
-            anchors.top: tabBand.bottom
+            anchors.top: topbarBand.bottom
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
+            anchors.topMargin: FilesMetrics.contentMarginV
             anchors.bottomMargin: FilesMetrics.contentMarginV
             anchors.leftMargin: Math.max(FilesMetrics.contentMarginH, sidebarHost.dockedWidth)
             anchors.rightMargin: FilesMetrics.contentMarginH
@@ -674,8 +817,14 @@ FloatingWindow {
             Item {
                 id: card
 
-                readonly property color surfaceColor: topSegment.color
+                readonly property color surfaceColor: bodySegment.color
                 readonly property real minimumWidth: topbar.minimumWidth + FilesMetrics.cardPadding * 2
+
+                function widthDelta(sidebarWidth) {
+                    const available = content.width + content.anchors.leftMargin - sidebarWidth;
+                    const drawer = previewDrawer.open ? previewDrawer.widthFor(available) : 0;
+                    return available - drawer - width;
+                }
 
                 anchors.top: parent.top
                 anchors.bottom: footer.top
@@ -684,104 +833,18 @@ FloatingWindow {
                 anchors.right: previewDrawer.left
 
                 CardSegment {
-                    id: topSegment
+                    id: bodySegment
 
                     first: true
                     anchors.top: parent.top
-                    height: topbar.height + FilesMetrics.cardPadding * 2
-                }
-
-                CardSegment {
-                    anchors.top: topSegment.bottom
                     anchors.bottom: parent.bottom
-                    anchors.topMargin: Theme.groupedListGap
-                }
-
-                FilesTopbar {
-                    id: topbar
-
-                    anchors.top: parent.top
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.margins: FilesMetrics.cardPadding
-                    splitView: window.splitView
-                    backEnabled: window.activePane.canGoBack
-                    forwardEnabled: window.activePane.canGoForward
-                    sortKey: window.activePane.effectiveSortKey
-                    sortDescending: window.activePane.effectiveSortDescending
-                    resultsActive: window.activePane.resultsActive
-                    compact: sidebarHost.compact
-                    showSidebarToggle: sidebarHost.compact
-                    showViewControls: false
-                    flatNavigation: true
-                    hostsPath: true
-                    pathEditing: window.activePane.editingPath
-                    placeTitle: window.splitView ? window.title : window.activePane.placeTitle
-                    selectionCount: window.activePane.editingPath ? 0 : window.selectedPaths().length
-                    selectionBytes: window.activePane.body.selectedBytes()
-                    selectionActions: !window.activePane.virtualActive && !window.activePane.archiveActive
-                    showTabOverview: true
-                    overviewOpen: window.overviewOpen
-                    tabCount: window.tabManager.tabs.length
-                    showJobs: sidebarHost.compact
-                    viewMode: window.activePane.viewMode
-                    folderRemembered: window.activePane.folderRemembered
-                    folderHasSettings: window.activePane.hasFolderSettings
-                    previewOpen: window.previewOpen
-                    previewExpandable: window.previewExpandable
-                    trashActive: window.activePane.trashActive
-                    recentActive: window.activePane.recentActive
-                    readOnly: window.activePane.archiveActive
-                    filterText: window.activePane.nameFilter
-                    currentPath: window.currentPath
-                    onFilterChanged: text => window.activePane.nameFilter = text
-                    onSearchRequested: query => window.activePane.startSearch(query, null)
-                    onSearchCleared: {
-                        window.activePane.closeSearch();
-                        window.activePane.focusBody();
-                    }
-                    onLocationRequested: location => {
-                        window.openLocation(location, false);
-                        window.activePane.focusBody();
-                    }
-                    onResultsRequested: {
-                        window.activePane.focusBody();
-                        window.activePane.body.jumpTo(0, Qt.NoModifier);
-                    }
-                    onSelectionCleared: window.activePane.selection.clear()
-                    onSelectionActionRequested: action => window.actions.runAction(action)
-                    onOverviewToggled: window.toggleOverview()
-                    onOverviewDropHovered: window.overviewOpen = true
-                    onSettingsRequested: window.dialogs.openSettings()
-                    onShortcutsRequested: window.actions.runAction("shortcuts")
-                    onSidebarToggled: sidebarHost.toggle()
-                    onBackRequested: window.activePane.back()
-                    onForwardRequested: window.activePane.forward()
-                    onSplitToggled: window.toggleSplit()
-                    onSortKeySelected: key => window.activePane.sortBy(key)
-                    onSortDirectionToggled: window.activePane.flipSort()
-                    onViewModeSelected: mode => window.activePane.setViewMode(mode)
-                    onPreviewToggled: window.actions.runAction("togglePreview")
-                    onCopyPathRequested: window.paneActions.copyText(window.currentPath)
-                    onNewFolderRequested: window.actions.runAction("newFolder")
-                    onNewDocumentRequested: (parentMenu, row) => window.menus.showNewDocumentSubmenu(parentMenu, row)
-                    onColumnsMenuRequested: (parentMenu, row) => window.menus.showColumnsSubmenu(parentMenu, row)
-                    onZoomRequested: step => window.activePane.body.zoomBy(step)
-                    onUseForAllFoldersRequested: window.useForAllFolders()
-                    onResetFolderRequested: window.activePane.resetFolder()
-                    onPreviewExpandRequested: window.actions.runAction("previewExpand")
-                    onReloadRequested: window.actions.runAction("reload")
-                    onTerminalRequested: window.actions.runAction("openTerminal")
-                    onPropertiesRequested: window.actions.runAction("properties")
-                    onNewWindowRequested: window.actions.runAction("newWindow")
                 }
 
                 Item {
                     id: panesRow
 
-                    anchors.top: topSegment.bottom
+                    anchors.top: parent.top
                     anchors.bottom: parent.bottom
-                    anchors.topMargin: Theme.groupedListGap
                     anchors.left: parent.left
                     anchors.right: parent.right
                     visible: !window.overviewOpen
@@ -828,6 +891,27 @@ FloatingWindow {
                                 "path": primaryPane.path
                             });
                             window.tabManager.leaveMissingFolder(item);
+                        }
+                    }
+
+                    Loader {
+                        id: selectionBar
+
+                        readonly property real paneCenter: window.activePane === primaryPane ? primaryPane.x + primaryPane.width / 2 : splitLoader.x + splitLoader.width / 2
+                        property real fade: 0
+
+                        // Centered on the active pane but kept inside the row, so a narrow split pane cannot clip it.
+                        x: Math.max(0, Math.min(panesRow.width - width, paneCenter - width / 2))
+                        y: panesRow.height - height - FilesMetrics.selectionBarMargin
+                        active: window.selectionBarShown || fade > 0
+                        sourceComponent: SelectionToolbar {
+                            shown: window.selectionBarShown
+                            count: window.activePane.selection.count
+                            bytes: window.activePane.body.selectedBytes()
+                            actionsShown: !window.activePane.virtualActive && !window.activePane.archiveActive
+                            onFadeChanged: selectionBar.fade = fade
+                            onCleared: window.activePane.selection.clear()
+                            onActionRequested: action => window.actions.runAction(action)
                         }
                     }
                 }
@@ -917,7 +1001,7 @@ FloatingWindow {
 
             contentMinWidth: Math.max(FilesMetrics.windowMinWidth, card.minimumWidth + FilesMetrics.contentMarginH + (previewDrawer.open ? FilesMetrics.previewMinWidth : 0))
             anchors.fill: parent
-            dockedTop: tabBand.y + tabBand.height
+            dockedTop: content.y
             mainWindow: window
             focusItem: surface.focusItem
             enabled: !window.preview.open
@@ -1004,6 +1088,49 @@ FloatingWindow {
         }
     }
 
+    Loader {
+        id: inlineSettingsLoader
+
+        anchors.fill: parent
+        active: window.dialogs.inlineSettingsOpen
+        onLoaded: item.focusStart()
+        onActiveChanged: {
+            if (!active)
+                window.activePane.focusBody();
+        }
+
+        sourceComponent: SettingsView {
+            hostWindow: window
+            windowControls: window.windowControls
+            chromeLayout: window.chromeLayout
+            topInset: handleLoader.height
+            inline: true
+            onCloseRequested: window.dialogs.closeInlineSettings()
+            onWindowCloseRequested: window.requestClose()
+        }
+    }
+
+    // After the surface, so the resize edges win over the tab band.
+    FloatingWindowControls {
+        id: windowControls
+
+        targetWindow: window
+    }
+
+    // After the resize edges, so the top edge under the grip moves the window instead.
+    Loader {
+        id: handleLoader
+
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        active: window.chromeLayout === "handle"
+        height: active ? implicitHeight : 0
+        sourceComponent: DWindowHandle {
+            controls: windowControls
+            onCloseRequested: window.requestClose()
+        }
+    }
+
     Instantiator {
         model: Shortcuts.bound("window")
 
@@ -1046,7 +1173,7 @@ FloatingWindow {
         Shortcut {
             required property var modelData
 
-            enabled: !window.dialogOpen
+            enabled: !window.dialogOpen && (!window.dialogs.inlineSettingsOpen || modelData.id === "settings")
             sequences: modelData.keys
             onActivated: window.actions.runAction(modelData.id)
         }

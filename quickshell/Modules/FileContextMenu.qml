@@ -3,9 +3,11 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import qs.Common
 import qs.Services
+import qs.DCommon.Common
 import qs.DCommon.FileBrowser
+import qs.DCommon.Widgets
 
-FileMenu {
+DMenu {
     id: menu
 
     property int selectionCount: 0
@@ -147,13 +149,13 @@ FileMenu {
             readonly property bool separator: modelData.id === "separator"
 
             width: parent?.width ?? 0
-            height: separator ? FileBrowserMetrics.menuDividerHeight : menuItem.implicitHeight
+            height: separator ? Style.menuDividerHeight : menuItem.implicitHeight
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: slot.separator
             }
 
-            FileMenuItem {
+            DMenuItem {
                 id: menuItem
 
                 anchors.fill: parent

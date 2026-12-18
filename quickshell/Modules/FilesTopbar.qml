@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Shapes
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
@@ -13,6 +14,7 @@ Item {
     property bool splitView: false
     property bool backEnabled: false
     property bool forwardEnabled: false
+    property bool upEnabled: false
     property bool compact: false
     property bool showJobs: false
     property string viewMode: "list"
@@ -29,6 +31,7 @@ Item {
     property bool folderRemembered: false
     property bool folderHasSettings: false
     property bool showSidebarToggle: true
+    property bool sidebarShown: false
     property bool showNewFolder: false
     property bool showSplit: true
     property bool showOverflow: true
@@ -39,9 +42,6 @@ Item {
     property bool flatNavigation: false
     property bool hostsPath: false
     property string placeTitle: ""
-    property int selectionCount: 0
-    property real selectionBytes: -1
-    property bool selectionActions: true
     property bool showTabOverview: false
     property bool overviewOpen: false
     property int tabCount: 1
@@ -53,13 +53,9 @@ Item {
     readonly property real uncollapsedCenterWidth: width - leftActions.width - rightActions.fixedWidth - FilesMetrics.topbarSpacing * 2
     readonly property real searchShareWidth: Math.max(FilesMetrics.searchMinWidth, Math.min(FilesMetrics.searchMaxWidth, centerWidth * FilesMetrics.searchShare))
     readonly property bool searchNarrow: hostsPath && uncollapsedCenterWidth < FilesMetrics.searchCollapseBelow
-    readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchFocused || searchForced || search.text !== ""))
+    readonly property bool searchEngaged: searchFocused || searchForced || recentPopup.visible
+    readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchEngaged || search.text !== ""))
     readonly property bool searchCollapsed: searchNarrow && !searchTakesAll
-    readonly property bool selectionShown: hostsPath && selectionCount > 1
-    readonly property string selectionText: {
-        const items = I18n.tr("%1 selected", "count of selected items").arg(selectionCount);
-        return selectionBytes < 0 ? items : `${items} · ${FileFormat.size(selectionBytes)}`;
-    }
 
     readonly property bool virtualActive: trashActive || recentActive
     readonly property bool creationBlocked: virtualActive || readOnly
@@ -184,6 +180,7 @@ Item {
     signal hiddenToggled
     signal backRequested
     signal forwardRequested
+    signal upRequested
     signal splitToggled
     signal viewModeSelected(string mode)
     signal zoomRequested(int step)
@@ -202,14 +199,13 @@ Item {
     signal reloadRequested
     signal terminalRequested
     signal settingsRequested
+    signal closeWindowRequested
     signal shortcutsRequested
     signal filterChanged(string text)
     signal searchRequested(string query)
     signal searchCleared
     signal locationRequested(var location)
     signal resultsRequested
-    signal selectionCleared
-    signal selectionActionRequested(string action)
     signal overviewToggled
     signal overviewDropHovered
 
@@ -285,7 +281,7 @@ Item {
         FlatButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: topbar.showSidebarToggle
-            iconName: "menu"
+            iconName: topbar.sidebarShown ? "menu_open" : "menu"
             tooltipText: I18n.tr("Toggle sidebar", "tooltip on the button showing or hiding the sidebar")
             onClicked: topbar.sidebarToggled()
         }
@@ -315,6 +311,15 @@ Item {
             forwardEnabled: topbar.forwardEnabled
             onBackRequested: topbar.backRequested()
             onForwardRequested: topbar.forwardRequested()
+        }
+
+        FlatButton {
+            anchors.verticalCenter: parent.verticalCenter
+            enabled: topbar.upEnabled
+            iconName: "arrow_upward"
+            backgroundColor: topbar.flatNavigation ? "transparent" : Theme.chipLayer
+            tooltipText: I18n.tr("Go to the parent folder", "tooltip on the button going up to the parent folder")
+            onClicked: topbar.upRequested()
         }
 
         FlatButton {
@@ -449,17 +454,48 @@ Item {
                 tooltipText: I18n.tr("Show all tabs", "tooltip on the button opening the tab overview")
                 onClicked: topbar.overviewToggled()
 
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: Theme.iconSizeMedium
-                    height: Theme.iconSizeMedium
-                    radius: Theme.cornerRadiusXS
-                    color: "transparent"
-                    border.width: Theme.outlineWidthFocused
-                    border.color: overviewButton.contentColor
+                // On whole device pixels with coverage antialiasing: a feathered or off-grid outline smears at fractional scales.
+                Shape {
+                    id: tabCountBox
+
+                    readonly property real dpr: Window.window?.devicePixelRatio ?? 1
+                    readonly property real stroke: Math.max(1, Math.round(Theme.outlineWidthFocused * dpr)) / dpr
+                    readonly property point scene: {
+                        topbar.width;
+                        topbar.height;
+                        overviewButton.x;
+                        return overviewButton.mapToItem(null, 0, 0);
+                    }
+
+                    function snap(value) {
+                        return Math.round(value * dpr) / dpr;
+                    }
+
+                    x: snap(scene.x + (overviewButton.width - width) / 2) - scene.x
+                    y: snap(scene.y + (overviewButton.height - height) / 2) - scene.y
+                    width: snap(Math.max(height, tabCountText.implicitWidth + Theme.spacingXS))
+                    height: snap(Theme.iconSizeMedium - Theme.spacingXS)
+                    preferredRendererType: Shape.CurveRenderer
+
+                    ShapePath {
+                        strokeWidth: tabCountBox.stroke
+                        strokeColor: overviewButton.contentColor
+                        fillColor: "transparent"
+
+                        PathRectangle {
+                            x: tabCountBox.stroke / 2
+                            y: tabCountBox.stroke / 2
+                            width: tabCountBox.width - tabCountBox.stroke
+                            height: tabCountBox.height - tabCountBox.stroke
+                            radius: Theme.cornerRadiusXS
+                        }
+                    }
 
                     StyledText {
-                        anchors.centerIn: parent
+                        id: tabCountText
+
+                        x: parent.snap((parent.width - implicitWidth) / 2)
+                        y: parent.snap((parent.height - implicitHeight) / 2)
                         text: String(Math.min(topbar.tabCount, FilesMetrics.tabCountCap))
                         color: overviewButton.contentColor
                         font.pixelSize: Theme.fontSizeSmall
@@ -496,7 +532,7 @@ Item {
             }
         }
 
-        FileMenu {
+        DMenu {
             id: menu
 
             property Item anchor: overflowButton
@@ -530,7 +566,7 @@ Item {
             Repeater {
                 model: topbar.viewModes
 
-                FileMenuItem {
+                DMenuItem {
                     required property var modelData
 
                     visible: menu.modeRows
@@ -541,29 +577,29 @@ Item {
                 }
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: menu.viewOnly
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.viewRows
                 text: I18n.tr("Zoom in", "menu entry making the file view bigger")
                 iconName: "zoom_in"
                 onClicked: topbar.zoomRequested(1)
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.viewRows
                 text: I18n.tr("Zoom out", "menu entry making the file view smaller")
                 iconName: "zoom_out"
                 onClicked: topbar.zoomRequested(-1)
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: menu.viewOnly
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.modeRows
                 text: topbar.previewLabel
                 iconName: "view_sidebar"
@@ -571,14 +607,14 @@ Item {
                 onClicked: menu.pick(() => topbar.previewToggled())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.viewRows && topbar.previewExpandable
                 text: topbar.previewExpandLabel
                 iconName: "open_in_full"
                 onClicked: menu.pick(() => topbar.previewExpandRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.foldedView && topbar.showSplit
                 text: I18n.tr("Split view", "tooltip on the button showing a second pane")
                 iconName: "splitscreen_vertical_add"
@@ -586,7 +622,7 @@ Item {
                 onClicked: menu.pick(() => topbar.splitToggled())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 id: columnsRow
 
                 visible: menu.viewRows && topbar.allowColumns && topbar.viewMode === "list" && !topbar.virtualActive && !topbar.resultsActive
@@ -596,18 +632,18 @@ Item {
                 onClicked: topbar.columnsMenuRequested(menu, columnsRow)
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: menu.viewOnly && topbar.folderRemembered
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.folderRows
                 text: topbar.useForAllLabel
                 iconName: "done_all"
                 onClicked: menu.pick(() => topbar.useForAllFoldersRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.folderRows
                 enabled: topbar.folderHasSettings
                 text: topbar.resetFolderLabel
@@ -615,18 +651,18 @@ Item {
                 onClicked: menu.pick(() => topbar.resetFolderRequested())
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: menu.foldedView
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows && !topbar.creationBlocked
                 text: FileActions.label("newFolder")
                 iconName: FileActions.icon("newFolder")
                 onClicked: menu.pick(() => topbar.newFolderRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 id: newDocumentRow
 
                 visible: menu.moreRows && !topbar.creationBlocked
@@ -636,25 +672,25 @@ Item {
                 onClicked: topbar.newDocumentRequested(menu, newDocumentRow)
             }
 
-            FileMenuDivider {
+            DMenuDivider {
                 visible: menu.moreRows && !topbar.creationBlocked
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows
                 text: FileActions.label("newWindow")
                 iconName: FileActions.icon("newWindow")
                 onClicked: menu.pick(() => topbar.newWindowRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows && !topbar.creationBlocked
                 text: FileActions.label("properties")
                 iconName: FileActions.icon("properties")
                 onClicked: menu.pick(() => topbar.propertiesRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows
                 enabled: !topbar.virtualActive
                 text: FileActions.label("copyPath")
@@ -662,14 +698,14 @@ Item {
                 onClicked: menu.pick(() => topbar.copyPathRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows
                 text: FileActions.label("reload")
                 iconName: FileActions.icon("reload")
                 onClicked: menu.pick(() => topbar.reloadRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows && SandboxService.available("terminal")
                 enabled: !topbar.creationBlocked
                 text: FileActions.label("openTerminal")
@@ -677,18 +713,25 @@ Item {
                 onClicked: menu.pick(() => topbar.terminalRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows
                 text: FileActions.label("shortcuts")
                 iconName: FileActions.icon("shortcuts")
                 onClicked: menu.pick(() => topbar.shortcutsRequested())
             }
 
-            FileMenuItem {
+            DMenuItem {
                 visible: menu.moreRows
                 text: FileActions.label("settings")
                 iconName: FileActions.icon("settings")
                 onClicked: menu.pick(() => topbar.settingsRequested())
+            }
+
+            DMenuItem {
+                visible: menu.moreRows
+                text: FileActions.label("closeWindow")
+                iconName: FileActions.icon("closeWindow")
+                onClicked: menu.pick(() => topbar.closeWindowRequested())
             }
         }
     }
@@ -703,7 +746,7 @@ Item {
         width: {
             if (topbar.searchTakesAll)
                 return topbar.centerWidth;
-            if (topbar.searchFocused || topbar.searchForced)
+            if (topbar.searchEngaged)
                 return Math.min(topbar.centerWidth, Math.max(topbar.searchShareWidth, FileBrowserMetrics.suggestionMinWidth));
             if (topbar.pathEditing && topbar.hostsPath)
                 return Math.min(topbar.searchShareWidth, Math.max(0, topbar.centerWidth - FileBrowserMetrics.suggestionMinWidth - FilesMetrics.topbarSpacing));
@@ -711,7 +754,7 @@ Item {
         }
         fieldHeight: FilesMetrics.topbarControlSize
         leftIconSize: Theme.iconSizeMedium
-        backgroundColor: Theme.surfaceContainerLowest
+        backgroundColor: Theme.toolbarFieldSurface
         bottomLeftRadius: radius * (1 - recentPopup.attachment)
         bottomRightRadius: bottomLeftRadius
         color: Theme.blend(Theme.foregroundColor(backgroundColor, !usePopupTransparency), recentPopup.containerColor, recentPopup.attachment)
@@ -756,7 +799,6 @@ Item {
             id: pathSlot
 
             anchors.fill: parent
-            visible: !topbar.selectionShown
         }
 
         StyledText {
@@ -764,66 +806,13 @@ Item {
             anchors.right: parent.right
             anchors.leftMargin: Theme.spacingM
             anchors.verticalCenter: parent.verticalCenter
-            visible: !topbar.selectionShown && topbar.placeTitle !== ""
+            visible: topbar.placeTitle !== ""
             text: topbar.placeTitle
             color: Theme.surfaceText
             font.pixelSize: Theme.fontSizeMedium
             font.weight: Theme.fontWeightMedium
             horizontalAlignment: Text.AlignLeft
             elide: Text.ElideMiddle
-        }
-
-        Item {
-            anchors.fill: parent
-            visible: topbar.selectionShown
-
-            FlatButton {
-                id: clearSelection
-
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                iconName: "close"
-                tooltipText: I18n.tr("Clear the selection", "tooltip on the button clearing the file selection")
-                onClicked: topbar.selectionCleared()
-            }
-
-            StyledText {
-                anchors.left: clearSelection.right
-                anchors.right: selectionButtons.visible ? selectionButtons.left : parent.right
-                anchors.leftMargin: Theme.spacingS
-                anchors.rightMargin: Theme.spacingS
-                anchors.verticalCenter: parent.verticalCenter
-                text: topbar.selectionText
-                color: Theme.surfaceText
-                font.pixelSize: Theme.fontSizeMedium
-                font.weight: Theme.fontWeightMedium
-                horizontalAlignment: Text.AlignLeft
-                wrapMode: Text.NoWrap
-                elide: Text.ElideRight
-            }
-
-            Row {
-                id: selectionButtons
-
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: FilesMetrics.topbarSpacing
-                visible: topbar.selectionActions
-
-                Repeater {
-                    model: ["copy", "cut", "trash"]
-
-                    FlatButton {
-                        required property string modelData
-
-                        iconName: FileActions.icon(modelData)
-                        iconColor: modelData === "trash" ? Theme.error : Theme.surfaceText
-                        backgroundColor: Theme.chipLayer
-                        tooltipText: FileActions.label(modelData)
-                        onClicked: topbar.selectionActionRequested(modelData)
-                    }
-                }
-            }
         }
     }
 
@@ -856,7 +845,8 @@ Item {
         id: recentPopup
 
         anchorItem: search
-        width: search.width
+        width: Math.min(topbar.width, Math.max(search.width, FileBrowserMetrics.suggestionMinWidth))
+        x: Math.max(-search.x, Math.min(I18n.isRtl ? search.width - width : 0, topbar.width - search.x - width))
         rows: topbar.recentSuggestions
         visible: topbar.recentSuggestions.length > 0
         onChosen: row => topbar.openRecent(row.path)

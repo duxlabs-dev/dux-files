@@ -11,6 +11,9 @@ Item {
     required property var mainWindow
 
     property int propertiesRequest: 0
+    property bool settingsOpen: false
+    readonly property bool settingsInline: SettingsData.settingsWindow === "inline"
+    readonly property bool inlineSettingsOpen: settingsOpen && settingsInline
 
     readonly property bool anyOpen: conflictDialog.visible || errorDialog.visible || archivePasswordDialog.visible || mainWindow.paneActions.trashDialogOpen || confirmLoader.open || openConfirmLoader.open || openWithLoader.open || executableLoader.open || trustLoader.open || unlockLoader.open || connectLoader.open || credentialLoader.open || propertiesLoader.open || appearanceLoader.open || shortcutsLoader.open || compressLoader.open || extractLoader.open || renameBookmarkLoader.open || emptyTrashLoader.open || clearRecentLoader.open || quitLoader.open || (extractPickerLoader.item?.visible ?? false) || (transferPickerLoader.item?.visible ?? false) || (badgePickerLoader.item?.visible ?? false)
 
@@ -20,8 +23,12 @@ Item {
     }
 
     function openSettings() {
-        settingsLoader.active = true;
-        settingsLoader.item.show();
+        settingsOpen = !inlineSettingsOpen;
+    }
+
+    function closeInlineSettings() {
+        if (inlineSettingsOpen)
+            settingsOpen = false;
     }
 
     function toggleShortcuts() {
@@ -344,11 +351,14 @@ Item {
     }
 
     Loader {
-        id: settingsLoader
-
-        active: false
+        active: dialogs.settingsOpen && !dialogs.settingsInline
+        onLoaded: item.show()
         sourceComponent: SettingsModal {
             parentWindow: dialogs.mainWindow
+            onCloseRequested: {
+                if (!dialogs.settingsInline)
+                    dialogs.settingsOpen = false;
+            }
         }
     }
 

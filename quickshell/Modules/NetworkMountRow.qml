@@ -13,6 +13,7 @@ FilePlaceRow {
 
     label: modelData.name
     iconName: modelData.iconName
+    preferGlyph: true
     tooltipText: modelData.kernel ? [modelData.path, modelData.source].filter(text => text).join("\n") : ""
     actionIcon: modelData.mounted ? "eject" : "play_arrow"
     actionTooltip: FilesFormat.mountAction(modelData)

@@ -40,7 +40,7 @@ def quickshell():
     command = shlex.split(os.environ.get("QS", "dfiles qs"))
     executable = shutil.which(command[0])
     if not executable:
-        raise SystemExit("dfiles is required to run dux-qt-base; set QS to a command that runs it")
+        raise SystemExit("dfiles is required to run dux-qt-runtime; set QS to a command that runs it")
     return [executable, *command[1:]]
 
 

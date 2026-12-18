@@ -2,6 +2,7 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.DCommon.FileBrowser
+import qs.DCommon.Widgets
 
 Item {
     id: controller
@@ -111,21 +112,23 @@ Item {
         y: -height * 2
     }
 
-    FileMenu {
+    DMenu {
         id: dropMenu
 
         property var pending: []
         property string dest: ""
 
         anchorItem: controller.anchorItem
+        x: controller.anchorItem.width / 2 - width / 2
+        y: controller.anchorItem.height / 2 - height / 2
 
         function present(paths, target) {
             pending = paths;
             dest = target;
-            openAt(controller.anchorItem.width / 2 - width / 2, controller.anchorItem.height / 2 - height / 2);
+            open();
         }
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Copy", "context menu entry copying the selection")
             iconName: "content_copy"
             onClicked: {
@@ -134,7 +137,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Move", "drag label for moving files")
             iconName: "drive_file_move"
             onClicked: {
@@ -143,7 +146,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Link", "drag label for creating a symlink")
             iconName: "add_link"
             onClicked: {
@@ -152,7 +155,7 @@ Item {
             }
         }
 
-        FileMenuItem {
+        DMenuItem {
             text: I18n.tr("Cancel", "dialog button to cancel")
             iconName: "close"
             onClicked: dropMenu.close()

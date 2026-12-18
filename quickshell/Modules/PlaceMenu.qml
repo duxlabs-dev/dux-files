@@ -2,8 +2,9 @@ import QtQuick
 import qs.Common
 import qs.Services
 import qs.DCommon.FileBrowser
+import qs.DCommon.Widgets
 
-FileMenu {
+DMenu {
     id: menu
 
     property string path: ""
@@ -18,6 +19,7 @@ FileMenu {
 
     signal tabRequested(string path)
     signal windowRequested(string path)
+    signal paneRequested(string path)
     signal renameRequested(string path)
     signal removeRequested(string path)
     signal copyPathRequested(string path)
@@ -38,7 +40,7 @@ FileMenu {
         present("mount", target.path, source, pointX, pointY, target);
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: !menu.unmounted
         text: FileActions.label("openInNewTab")
         iconName: FileActions.icon("openInNewTab")
@@ -48,7 +50,7 @@ FileMenu {
         }
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: !menu.unmounted
         text: FileActions.label("openInNewWindow")
         iconName: FileActions.icon("openInNewWindow")
@@ -58,7 +60,17 @@ FileMenu {
         }
     }
 
-    FileMenuItem {
+    DMenuItem {
+        visible: !menu.unmounted
+        text: FileActions.label("openInPane")
+        iconName: FileActions.icon("openInPane")
+        onClicked: {
+            menu.close();
+            menu.paneRequested(menu.path);
+        }
+    }
+
+    DMenuItem {
         visible: menu.bookmark
         text: FileActions.label("rename")
         iconName: FileActions.icon("rename")
@@ -68,7 +80,7 @@ FileMenu {
         }
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: menu.bookmark
         text: FileActions.label("removeBookmark")
         iconName: FileActions.icon("removeBookmark")
@@ -78,11 +90,11 @@ FileMenu {
         }
     }
 
-    FileMenuDivider {
+    DMenuDivider {
         visible: !menu.bookmark && !menu.unmounted
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: menu.mount !== null
         text: menu.mount ? FilesFormat.mountAction(menu.mount) : ""
         iconName: menu.unmounted ? "play_arrow" : "eject"
@@ -92,7 +104,7 @@ FileMenu {
         }
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: menu.folder
         text: FileActions.label("copyPath")
         iconName: FileActions.icon("copyPath")
@@ -102,7 +114,7 @@ FileMenu {
         }
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: menu.folder
         text: FileActions.label("properties")
         iconName: FileActions.icon("properties")
@@ -112,7 +124,7 @@ FileMenu {
         }
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: menu.trash
         text: FileActions.label("emptyTrash")
         iconName: FileActions.icon("emptyTrash")
@@ -124,7 +136,7 @@ FileMenu {
         }
     }
 
-    FileMenuItem {
+    DMenuItem {
         visible: menu.recent
         text: FileActions.label("clearRecent")
         iconName: FileActions.icon("clearRecent")
