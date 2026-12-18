@@ -389,11 +389,17 @@
   "Contents": {
     "Contents": "Isi/konten"
   },
+  "Context menu": {
+    "Context menu": ""
+  },
   "Copied": {
     "Copied": "Disalin"
   },
   "Copy": {
     "Copy": "Salin"
+  },
+  "Copy URI": {
+    "Copy URI": ""
   },
   "Copy location path": {
     "Copy location path": "Salin path lokasi"
@@ -563,6 +569,9 @@
   "Empty Trash": {
     "Empty Trash": "Kosongkan Sampah"
   },
+  "Empty area menu": {
+    "Empty area menu": ""
+  },
   "Empty file": {
     "Empty file": "File kosong"
   },
@@ -628,6 +637,9 @@
   },
   "Family": {
     "Family": "Famili"
+  },
+  "File and folder menu": {
+    "File and folder menu": ""
   },
   "File name size": {
     "File name size": "Ukuran nama file"
@@ -748,6 +760,9 @@
   },
   "Hidden files after other files": {
     "Hidden files after other files": "File tersembunyi setelah file lainnya"
+  },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": ""
   },
   "Home": {
     "Home": "Beranda"
@@ -1858,6 +1873,9 @@
   },
   "console emulator shell command line": {
     "console emulator shell command line": "console emulator shell command line konsol baris perintah"
+  },
+  "context menu hide show right click": {
+    "context menu hide show right click": ""
   },
   "corners rounding shape square": {
     "corners rounding shape square": "corners rounding shape square pojokan tepian ngebulat bentuk kotak"

@@ -644,25 +644,25 @@
   {
     "term": "Close other tabs",
     "context": "Close other tabs",
-    "reference": "Modules/WindowMenus.qml:225",
+    "reference": "Modules/WindowMenus.qml:226",
     "comment": "tab context menu entry closing every tab but this one"
   },
   {
     "term": "Close tab",
     "context": "Close tab",
-    "reference": "Common/Shortcuts.qml:180, Modules/WindowMenus.qml:215, Modules/TabOverview.qml:233",
+    "reference": "Common/Shortcuts.qml:180, Modules/WindowMenus.qml:216, Modules/TabOverview.qml:233",
     "comment": "tooltip on the button closing a tab"
   },
   {
     "term": "Close tabs to the right",
     "context": "Close tabs to the right",
-    "reference": "Modules/WindowMenus.qml:235",
+    "reference": "Modules/WindowMenus.qml:236",
     "comment": "tab context menu entry closing the tabs after this one"
   },
   {
     "term": "Close window",
     "context": "Close window",
-    "reference": "Common/FileActions.qml:251",
+    "reference": "Common/FileActions.qml:256",
     "comment": "menu entry and keyboard shortcut closing this file manager window"
   },
   {
@@ -798,6 +798,12 @@
     "comment": "context menu entry copying the selection"
   },
   {
+    "term": "Copy URI",
+    "context": "Copy URI",
+    "reference": "Common/FileActions.qml:221",
+    "comment": "menu entry copying the network URI of the location to the clipboard"
+  },
+  {
     "term": "Copy location path",
     "context": "Copy location path",
     "reference": "Common/FileActions.qml:216",
@@ -806,7 +812,7 @@
   {
     "term": "Copy name",
     "context": "Copy name",
-    "reference": "Common/FileActions.qml:221",
+    "reference": "Common/FileActions.qml:226",
     "comment": "context menu entry copying the selected item names to the clipboard"
   },
   {
@@ -1094,7 +1100,7 @@
   {
     "term": "Duplicate tab",
     "context": "Duplicate tab",
-    "reference": "Modules/WindowMenus.qml:194",
+    "reference": "Modules/WindowMenus.qml:195",
     "comment": "tab context menu entry opening a copy of this tab beside it"
   },
   {
@@ -1334,7 +1340,7 @@
   {
     "term": "Folder appearance",
     "context": "Folder appearance",
-    "reference": "Common/FileActions.qml:226, Modules/FolderAppearanceDialog.qml:35",
+    "reference": "Common/FileActions.qml:231, Modules/FolderAppearanceDialog.qml:35",
     "comment": "context menu entry opening the folder appearance dialog | folder appearance dialog title"
   },
   {
@@ -1664,7 +1670,7 @@
   {
     "term": "Keyboard shortcuts",
     "context": "Keyboard shortcuts",
-    "reference": "Common/FileActions.qml:241, Modules/ShortcutsOverlay.qml:12, Modules/Settings/SettingsContent.qml:1081",
+    "reference": "Common/FileActions.qml:246, Modules/ShortcutsOverlay.qml:12, Modules/Settings/SettingsContent.qml:1081",
     "comment": "overlay listing every keyboard shortcut"
   },
   {
@@ -1790,7 +1796,7 @@
   {
     "term": "Maximize",
     "context": "Maximize",
-    "reference": "Modules/WindowMenus.qml:254",
+    "reference": "Modules/WindowMenus.qml:255",
     "comment": "window menu entry filling the screen with the window"
   },
   {
@@ -2042,7 +2048,7 @@
   {
     "term": "New window",
     "context": "New window",
-    "reference": "Common/FileActions.qml:236",
+    "reference": "Common/FileActions.qml:241",
     "comment": "menu entry opening another file manager window"
   },
   {
@@ -2318,7 +2324,7 @@
   {
     "term": "Other application…",
     "context": "Other application…",
-    "reference": "Modules/WindowMenus.qml:339",
+    "reference": "Modules/WindowMenus.qml:340",
     "comment": "open with menu entry opening the full application picker"
   },
   {
@@ -2486,7 +2492,7 @@
   {
     "term": "Properties",
     "context": "Properties",
-    "reference": "Common/FileActions.qml:231",
+    "reference": "Common/FileActions.qml:236",
     "comment": "menu entry showing details about the current folder"
   },
   {
@@ -2666,7 +2672,7 @@
   {
     "term": "Reopen the closed tab",
     "context": "Reopen the closed tab",
-    "reference": "Common/Shortcuts.qml:187, Modules/WindowMenus.qml:203",
+    "reference": "Common/Shortcuts.qml:187, Modules/WindowMenus.qml:204",
     "comment": "keyboard shortcut"
   },
   {
@@ -2720,7 +2726,7 @@
   {
     "term": "Restore",
     "context": "Restore",
-    "reference": "Common/FileActions.qml:180, Modules/TrashView.qml:31, Modules/FileOpenFlow.qml:244, Modules/WindowMenus.qml:254",
+    "reference": "Common/FileActions.qml:180, Modules/TrashView.qml:31, Modules/FileOpenFlow.qml:244, Modules/WindowMenus.qml:255",
     "comment": "trash action returning items to where they were deleted from | window menu entry returning a maximized window to its size"
   },
   {
@@ -2966,7 +2972,7 @@
   {
     "term": "Settings",
     "context": "Settings",
-    "reference": "Common/FileActions.qml:246, Modules/Settings/SettingsView.qml:167",
+    "reference": "Common/FileActions.qml:251, Modules/Settings/SettingsView.qml:167",
     "comment": "settings window header title"
   },
   {
@@ -3536,7 +3542,7 @@
   {
     "term": "Untitled folder",
     "context": "Untitled folder",
-    "reference": "Modules/PaneActions.qml:63, Modules/WindowActions.qml:476",
+    "reference": "Modules/PaneActions.qml:63, Modules/WindowActions.qml:482",
     "comment": "default name for a new folder"
   },
   {
