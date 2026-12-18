@@ -931,6 +931,13 @@
     "comment": ""
   },
   {
+    "term": "Copy URI",
+    "translation": "",
+    "context": "menu entry copying the network URI of the location to the clipboard",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Copy location path",
     "translation": "",
     "context": "menu entry copying the current path to the clipboard",

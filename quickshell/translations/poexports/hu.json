@@ -389,11 +389,17 @@
   "Contents": {
     "Contents": "Tartalom"
   },
+  "Context menu": {
+    "Context menu": ""
+  },
   "Copied": {
     "Copied": "Másolva"
   },
   "Copy": {
     "Copy": "Másolás"
+  },
+  "Copy URI": {
+    "Copy URI": ""
   },
   "Copy location path": {
     "Copy location path": "Hely elérési útjának másolása"
@@ -563,6 +569,9 @@
   "Empty Trash": {
     "Empty Trash": "Kuka ürítése"
   },
+  "Empty area menu": {
+    "Empty area menu": ""
+  },
   "Empty file": {
     "Empty file": "Üres fájl"
   },
@@ -628,6 +637,9 @@
   },
   "Family": {
     "Family": "Család"
+  },
+  "File and folder menu": {
+    "File and folder menu": ""
   },
   "File name size": {
     "File name size": "Fájlnév mérete"
@@ -748,6 +760,9 @@
   },
   "Hidden files after other files": {
     "Hidden files after other files": "Rejtett fájlok a többi fájl után"
+  },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": ""
   },
   "Home": {
     "Home": "Kezdőlap"
@@ -1858,6 +1873,9 @@
   },
   "console emulator shell command line": {
     "console emulator shell command line": "konzol emulátor parancssor héj"
+  },
+  "context menu hide show right click": {
+    "context menu hide show right click": ""
   },
   "corners rounding shape square": {
     "corners rounding shape square": "sarkok lekerekítés forma négyzet"

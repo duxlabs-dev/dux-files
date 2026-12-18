@@ -389,11 +389,17 @@
   "Contents": {
     "Contents": "内容"
   },
+  "Context menu": {
+    "Context menu": ""
+  },
   "Copied": {
     "Copied": "已复制"
   },
   "Copy": {
     "Copy": "复制"
+  },
+  "Copy URI": {
+    "Copy URI": ""
   },
   "Copy location path": {
     "Copy location path": "复制位置路径"
@@ -563,6 +569,9 @@
   "Empty Trash": {
     "Empty Trash": "清空回收站"
   },
+  "Empty area menu": {
+    "Empty area menu": ""
+  },
   "Empty file": {
     "Empty file": "空文件"
   },
@@ -628,6 +637,9 @@
   },
   "Family": {
     "Family": ""
+  },
+  "File and folder menu": {
+    "File and folder menu": ""
   },
   "File name size": {
     "File name size": ""
@@ -748,6 +760,9 @@
   },
   "Hidden files after other files": {
     "Hidden files after other files": "普通文件优先于隐藏文件"
+  },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": ""
   },
   "Home": {
     "Home": "主文件夹"
@@ -1858,6 +1873,9 @@
   },
   "console emulator shell command line": {
     "console emulator shell command line": "控制台 终端 命令 命令行"
+  },
+  "context menu hide show right click": {
+    "context menu hide show right click": ""
   },
   "corners rounding shape square": {
     "corners rounding shape square": "圆角 形状 直角"

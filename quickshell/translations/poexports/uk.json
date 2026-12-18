@@ -389,11 +389,17 @@
   "Contents": {
     "Contents": "Вміст"
   },
+  "Context menu": {
+    "Context menu": ""
+  },
   "Copied": {
     "Copied": "Скопійовано"
   },
   "Copy": {
     "Copy": "Копіювати"
+  },
+  "Copy URI": {
+    "Copy URI": ""
   },
   "Copy location path": {
     "Copy location path": "Копіювати шлях до розташування"
@@ -563,6 +569,9 @@
   "Empty Trash": {
     "Empty Trash": "Очистити кошик"
   },
+  "Empty area menu": {
+    "Empty area menu": ""
+  },
   "Empty file": {
     "Empty file": "Порожній файл"
   },
@@ -628,6 +637,9 @@
   },
   "Family": {
     "Family": "Сімейство"
+  },
+  "File and folder menu": {
+    "File and folder menu": ""
   },
   "File name size": {
     "File name size": "Розмір імені файлу"
@@ -748,6 +760,9 @@
   },
   "Hidden files after other files": {
     "Hidden files after other files": "Приховані файли після інших файлів"
+  },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": ""
   },
   "Home": {
     "Home": "Дім"
@@ -1858,6 +1873,9 @@
   },
   "console emulator shell command line": {
     "console emulator shell command line": "командний рядок оболонки емулятора консолі"
+  },
+  "context menu hide show right click": {
+    "context menu hide show right click": ""
   },
   "corners rounding shape square": {
     "corners rounding shape square": "заокруглення кутів квадрату"
