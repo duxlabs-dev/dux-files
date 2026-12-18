@@ -25,6 +25,7 @@ DMenu {
     property bool inArchive: false
     property int trashCount: 0
     property int recentCount: 0
+    property bool copyUriAvailable: false
 
     signal actionTriggered(string id)
 
@@ -105,6 +106,9 @@ DMenu {
             "enabled": selectionCount > 0
         }), separator, FileActions.row("copyPath", {
             "enabled": selectionCount > 0
+        }), FileActions.row("copyUri", {
+            "enabled": selectionCount > 0,
+            "visible": copyUriAvailable
         }), FileActions.row("copyName", {
             "enabled": selectionCount > 0
         }), FileActions.row("customizeFolder", {

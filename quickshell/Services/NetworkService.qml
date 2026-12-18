@@ -20,6 +20,20 @@ Singleton {
     property var busyIds: []
 
     readonly property var networkMounts: mounts.filter(mount => mount.kind === "network")
+
+    function uriForPath(path) {
+        for (const mount of networkMounts) {
+            if (!mount.path || !mount.uri)
+                continue;
+            if (path === mount.path)
+                return mount.uri;
+            if (path.startsWith(mount.path + "/")) {
+                const suffix = path.slice(mount.path.length);
+                return mount.uri.replace(/\/$/, "") + suffix.split("/").map(encodeURIComponent).join("/");
+            }
+        }
+        return "";
+    }
     readonly property var deviceMounts: mounts.filter(mount => mount.kind === "device")
 
     signal askRequested(var ask)

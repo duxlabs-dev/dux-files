@@ -216,6 +216,11 @@ Singleton {
                 "label": I18n.tr("Copy location path", "menu entry copying the current path to the clipboard"),
                 "contexts": readable
             },
+            "copyUri": {
+                "icon": "public",
+                "label": I18n.tr("Copy URI", "menu entry copying the network URI of the location to the clipboard"),
+                "contexts": readable
+            },
             "copyName": {
                 "icon": "text_fields",
                 "label": I18n.tr("Copy name", "context menu entry copying the selected item names to the clipboard"),
