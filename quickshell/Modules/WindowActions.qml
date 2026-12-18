@@ -43,6 +43,7 @@ QtObject {
         case "pasteInto":
             return selected === 1 ? id : "";
         case "copyPath":
+        case "copyUri":
         case "properties":
             return selected > 0 ? id : "";
         default:
@@ -295,6 +296,11 @@ QtObject {
         case "copyPath":
             mainWindow.paneActions.copyText((mainWindow.selectedPaths().length > 0 ? mainWindow.selectedPaths() : [currentPath]).join("\n"));
             return;
+        case "copyUri": {
+            const uris = mainWindow.selectedPaths().map(p => NetworkService.uriForPath(p)).filter(u => u !== "");
+            mainWindow.paneActions.copyText(uris.join("\n"));
+            return;
+        }
         case "copyName":
             mainWindow.paneActions.copyText(mainWindow.selectedEntries().map(entry => entry.name).join("\n"));
             return;
