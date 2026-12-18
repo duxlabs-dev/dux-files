@@ -241,7 +241,7 @@ FocusScope {
     }
 
     function refreshOnActivate() {
-        if (recentActive)
+        if (recentActive || resultsActive)
             return;
         refresh();
     }
