@@ -42,7 +42,14 @@ DMenu {
             return "archive";
         return inResults ? "results" : "folder";
     }
-    readonly property var entries: collapse((forFolder ? backgroundRows : itemRows).filter(row => row.visible !== false && (row.id === "separator" || FileActions.available(row.id, context))))
+    readonly property bool trashHidden: hiddenById("trash")
+    readonly property bool deletePermanentlyHidden: hiddenById("deletePermanently")
+    readonly property string filterScope: context === "picker" || context === "trash" ? "" : forFolder ? (context === "recent" ? "" : "background") : "item"
+    readonly property var entries: collapse((forFolder ? backgroundRows : itemRows).filter(row => row.visible !== false && (row.id === "separator" || (FileActions.available(row.id, context) && !hiddenById(row.id)))))
+
+    function hiddenById(id) {
+        return filterScope !== "" && SettingsData.hiddenContextMenuItems.includes(filterScope + ":" + id);
+    }
 
     readonly property var separator: ({
             "id": "separator"
@@ -101,9 +108,10 @@ DMenu {
             "enabled": selectionCount > 0
         }), separator, FileActions.row("trash", {
             "enabled": selectionCount > 0,
-            "visible": !inTrash && trashAvailable
+            "visible": !inTrash && trashAvailable && !trashHidden
         }), FileActions.row("deletePermanently", {
-            "enabled": selectionCount > 0
+            "enabled": selectionCount > 0,
+            "visible": !deletePermanentlyHidden
         }), separator, FileActions.row("copyPath", {
             "enabled": selectionCount > 0
         }), FileActions.row("copyUri", {
