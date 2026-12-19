@@ -2,13 +2,13 @@
   {
     "term": "%1 already exist in this folder. Do you want to overwrite them?",
     "context": "%1 already exist in this folder. Do you want to overwrite them?",
-    "reference": "Modules/ChooserWindow.qml:909",
+    "reference": "Modules/ChooserWindow.qml:911",
     "comment": "file chooser overwrite dialog message, %1 lists the file names"
   },
   {
     "term": "%1 already exists in this folder.",
     "context": "%1 already exists in this folder.",
-    "reference": "Modules/ConflictDialog.qml:19, Modules/ChooserWindow.qml:909",
+    "reference": "Modules/ConflictDialog.qml:19, Modules/ChooserWindow.qml:911",
     "comment": "file conflict dialog explanation"
   },
   {
@@ -176,8 +176,14 @@
   {
     "term": "%1 · %2",
     "context": "%1 · %2",
-    "reference": "Common/FilesFormat.qml:78, Modules/PropertiesDialog.qml:106, Modules/PaneStatus.qml:25, Modules/GamesSection.qml:79",
+    "reference": "Common/FilesFormat.qml:78, Modules/PaneStatus.qml:25, Modules/PropertiesDialog.qml:106, Modules/GamesSection.qml:79",
     "comment": "folder status: item count then hidden count | games sidebar row for the proton prefixes of a steam library, %1 is Proton, %2 is the library | properties size row: bytes then item count | transfer speed then time left"
+  },
+  {
+    "term": "%1 × %2",
+    "context": "%1 × %2",
+    "reference": "Modules/PreviewInline.qml:92",
+    "comment": "image width and height in pixels"
   },
   {
     "term": "%1 …",
@@ -498,6 +504,12 @@
     "comment": "file conflict dialog label for the incoming item"
   },
   {
+    "term": "Binary file",
+    "context": "Binary file",
+    "reference": "Modules/PreviewText.qml:213",
+    "comment": "preview note when a file has no readable text"
+  },
+  {
     "term": "Blue",
     "context": "Blue",
     "reference": "Common/Theme.qml:84",
@@ -536,7 +548,7 @@
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "Modules/DragController.qml:159, Modules/JobRow.qml:83, Modules/ChooserWindow.qml:810, Modules/OverlayDialog.qml:11",
+    "reference": "Modules/JobRow.qml:83, Modules/OverlayDialog.qml:11, Modules/ChooserWindow.qml:812, Modules/DragController.qml:159",
     "comment": "dialog button to cancel"
   },
   {
@@ -602,7 +614,7 @@
   {
     "term": "Clear Recent",
     "context": "Clear Recent",
-    "reference": "Common/FileActions.qml:196, Modules/WindowDialogs.qml:382, Modules/RecentView.qml:40",
+    "reference": "Common/FileActions.qml:196, Modules/RecentView.qml:40, Modules/WindowDialogs.qml:382",
     "comment": "action emptying the recently used list without touching the files"
   },
   {
@@ -626,7 +638,7 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modules/PropertiesDialog.qml:262, Modules/FolderAppearanceDialog.qml:353, Modules/ShortcutsOverlay.qml:109, Modules/PreviewOverlay.qml:191, Modules/SearchResults.qml:74",
+    "reference": "Modules/FolderAppearanceDialog.qml:353, Modules/PropertiesDialog.qml:262, Modules/SearchResults.qml:74, Modules/ShortcutsOverlay.qml:109, Modules/PreviewOverlay.qml:458",
     "comment": "dialog button closing the dialog | dialog button dismissing a dialog | dialog button to close | tooltip on the button closing the large preview"
   },
   {
@@ -642,6 +654,12 @@
     "comment": "close behavior setting label"
   },
   {
+    "term": "Close find",
+    "context": "Close find",
+    "reference": "Modules/PreviewFindBar.qml:105",
+    "comment": "tooltip on button closing the preview search bar"
+  },
+  {
     "term": "Close other tabs",
     "context": "Close other tabs",
     "reference": "Modules/WindowMenus.qml:226",
@@ -650,7 +668,7 @@
   {
     "term": "Close tab",
     "context": "Close tab",
-    "reference": "Common/Shortcuts.qml:180, Modules/WindowMenus.qml:216, Modules/TabOverview.qml:233",
+    "reference": "Common/Shortcuts.qml:180, Modules/TabOverview.qml:233, Modules/WindowMenus.qml:216",
     "comment": "tooltip on the button closing a tab"
   },
   {
@@ -670,6 +688,12 @@
     "context": "Color source",
     "reference": "Modules/Settings/SettingsContent.qml:1132",
     "comment": "color source setting label"
+  },
+  {
+    "term": "Column %1",
+    "context": "Column %1",
+    "reference": "Modules/PreviewTable.qml:288",
+    "comment": "table header when the column has no name, %1 is its position"
   },
   {
     "term": "Column view",
@@ -794,7 +818,7 @@
   {
     "term": "Copy",
     "context": "Copy",
-    "reference": "Common/FileActions.qml:93, Modules/DragController.qml:132, Modules/DragActionChip.qml:30, Modules/Settings/SettingsContent.qml:182",
+    "reference": "Common/FileActions.qml:93, Modules/DragActionChip.qml:30, Modules/DragController.qml:132, Modules/Settings/SettingsContent.qml:182",
     "comment": "context menu entry copying the selection"
   },
   {
@@ -956,7 +980,7 @@
   {
     "term": "Delete",
     "context": "Delete",
-    "reference": "Modules/PaneActions.qml:99, Modules/ConfirmDialog.qml:10",
+    "reference": "Modules/ConfirmDialog.qml:10, Modules/PaneActions.qml:99",
     "comment": "confirm dialog default confirm button"
   },
   {
@@ -998,7 +1022,7 @@
   {
     "term": "Devices",
     "context": "Devices",
-    "reference": "Modules/DevicesSection.qml:92, Modules/Settings/SettingsContent.qml:32, Modules/Settings/SettingsAboutPage.qml:36, Modules/Settings/SettingsSidebar.qml:81",
+    "reference": "Modules/DevicesSection.qml:92, Modules/Settings/SettingsAboutPage.qml:36, Modules/Settings/SettingsContent.qml:32, Modules/Settings/SettingsSidebar.qml:81",
     "comment": "sidebar section listing drives and volumes"
   },
   {
@@ -1006,6 +1030,12 @@
     "context": "Devices in the sidebar",
     "reference": "Modules/Settings/SettingsContent.qml:1573",
     "comment": "devices settings section label"
+  },
+  {
+    "term": "Dimensions",
+    "context": "Dimensions",
+    "reference": "Modules/PreviewInline.qml:91",
+    "comment": "preview row label for the width and height of an image"
   },
   {
     "term": "Disconnect",
@@ -1118,8 +1148,8 @@
   {
     "term": "Duration",
     "context": "Duration",
-    "reference": "Modules/Settings/SettingsContent.qml:1391",
-    "comment": "animation duration setting label"
+    "reference": "Modules/PreviewInline.qml:103, Modules/Settings/SettingsContent.qml:1391",
+    "comment": "animation duration setting label | preview row label for media length"
   },
   {
     "term": "Each launcher's own configuration folder.",
@@ -1136,7 +1166,7 @@
   {
     "term": "Empty Trash",
     "context": "Empty Trash",
-    "reference": "Common/FileActions.qml:185, Modules/WindowDialogs.qml:371, Modules/TrashView.qml:42",
+    "reference": "Common/FileActions.qml:185, Modules/TrashView.qml:42, Modules/WindowDialogs.qml:371",
     "comment": "action deleting everything in the trash"
   },
   {
@@ -1166,7 +1196,7 @@
   {
     "term": "Enter filename...",
     "context": "Enter filename...",
-    "reference": "Modules/ChooserWindow.qml:774",
+    "reference": "Modules/ChooserWindow.qml:776",
     "comment": "file browser save filename input placeholder"
   },
   {
@@ -1244,7 +1274,7 @@
   {
     "term": "Extract to",
     "context": "Extract to",
-    "reference": "Modules/WindowDialogs.qml:319, Modules/ExtractDialog.qml:58",
+    "reference": "Modules/ExtractDialog.qml:58, Modules/WindowDialogs.qml:319",
     "comment": "folder picker title for unpacking archives"
   },
   {
@@ -1292,7 +1322,7 @@
   {
     "term": "File operations",
     "context": "File operations",
-    "reference": "Modules/JobsPopover.qml:45, Modules/JobsButton.qml:16, Modules/SidebarJobs.qml:14",
+    "reference": "Modules/JobsButton.qml:16, Modules/JobsPopover.qml:45, Modules/SidebarJobs.qml:14",
     "comment": "jobs popover header"
   },
   {
@@ -1304,7 +1334,7 @@
   {
     "term": "Files",
     "context": "Files",
-    "reference": "Common/Shortcuts.qml:598, Modules/TabManager.qml:312, Modules/Settings/SettingsContent.qml:1019, Modules/Settings/SettingsAboutPage.qml:97",
+    "reference": "Common/Shortcuts.qml:598, Modules/TabManager.qml:312, Modules/Settings/SettingsAboutPage.qml:97, Modules/Settings/SettingsContent.qml:1019",
     "comment": "keyboard shortcut group | main window title"
   },
   {
@@ -1320,10 +1350,28 @@
     "comment": "typing in the file list option"
   },
   {
+    "term": "Find in preview",
+    "context": "Find in preview",
+    "reference": "Modules/PreviewInline.qml:360, Modules/PreviewOverlay.qml:440",
+    "comment": "tooltip on button opening the preview search bar"
+  },
+  {
     "term": "Finished",
     "context": "Finished",
     "reference": "Modules/JobRow.qml:39",
     "comment": "file operation completed"
+  },
+  {
+    "term": "First page",
+    "context": "First page",
+    "reference": "Modules/PreviewOverlay.qml:615",
+    "comment": "tooltip on first page button in PDF preview"
+  },
+  {
+    "term": "First slide",
+    "context": "First slide",
+    "reference": "Modules/PreviewSlides.qml:263",
+    "comment": "tooltip on button jumping to first slide"
   },
   {
     "term": "Focus ring",
@@ -1566,6 +1614,12 @@
     "comment": "search filter chip for pictures"
   },
   {
+    "term": "Images outside the document folder skipped: %1",
+    "context": "Images outside the document folder skipped: %1",
+    "reference": "Modules/PreviewDocument.qml:68",
+    "comment": "preview warning, %1 is how many images point outside the folder of the document"
+  },
+  {
     "term": "Import",
     "context": "Import",
     "reference": "Modules/MainWindow.qml:144",
@@ -1686,6 +1740,18 @@
     "comment": "keyboard shortcut"
   },
   {
+    "term": "Last page",
+    "context": "Last page",
+    "reference": "Modules/PreviewOverlay.qml:648",
+    "comment": "tooltip on last page button in PDF preview"
+  },
+  {
+    "term": "Last slide",
+    "context": "Last slide",
+    "reference": "Modules/PreviewSlides.qml:305",
+    "comment": "tooltip on button jumping to last slide"
+  },
+  {
     "term": "Last used",
     "context": "Last used",
     "reference": "Modules/Settings/SettingsContent.qml:796",
@@ -1728,9 +1794,21 @@
     "comment": "theme mode button group option"
   },
   {
+    "term": "Lines %1–%2 of %3",
+    "context": "Lines %1–%2 of %3",
+    "reference": "Modules/PreviewText.qml:238",
+    "comment": "status indicator for paged text preview"
+  },
+  {
+    "term": "Lines %1–%2 of %3+",
+    "context": "Lines %1–%2 of %3+",
+    "reference": "Modules/PreviewText.qml:237",
+    "comment": "status indicator for paged text preview when the file is longer than the preview reads, %3 is the number of lines read"
+  },
+  {
     "term": "Link",
     "context": "Link",
-    "reference": "Modules/DragController.qml:150, Modules/DragActionChip.qml:32",
+    "reference": "Modules/DragActionChip.qml:32, Modules/DragController.qml:150",
     "comment": "drag label for creating a symlink"
   },
   {
@@ -1798,6 +1876,12 @@
     "context": "Maximize",
     "reference": "Modules/WindowMenus.qml:255",
     "comment": "window menu entry filling the screen with the window"
+  },
+  {
+    "term": "Media preview is not available. Install %1 support to view this file.",
+    "context": "Media preview is not available. Install %1 support to view this file.",
+    "reference": "Modules/PreviewInline.qml:133, Modules/PreviewOverlay.qml:70",
+    "comment": "large preview warning when an optional module is missing, %1 is Qt Multimedia"
   },
   {
     "term": "Medium",
@@ -1874,7 +1958,7 @@
   {
     "term": "Move",
     "context": "Move",
-    "reference": "Modules/DragController.qml:141, Modules/DragActionChip.qml:38, Modules/Settings/SettingsContent.qml:186",
+    "reference": "Modules/DragActionChip.qml:38, Modules/DragController.qml:141, Modules/Settings/SettingsContent.qml:186",
     "comment": "drag label for moving files"
   },
   {
@@ -1956,9 +2040,15 @@
     "comment": "file operation in progress"
   },
   {
+    "term": "Mute",
+    "context": "Mute",
+    "reference": "Modules/PreviewMedia.qml:186",
+    "comment": "tooltip on the preview media mute button"
+  },
+  {
     "term": "Name",
     "context": "Name",
-    "reference": "Modules/PropertiesDialog.qml:190, Modules/NameDialog.qml:33, Modules/CompressDialog.qml:73, Modules/Settings/SettingsContent.qml:159",
+    "reference": "Modules/CompressDialog.qml:73, Modules/NameDialog.qml:33, Modules/PropertiesDialog.qml:190, Modules/Settings/SettingsContent.qml:159",
     "comment": "file browser sort criterion option | label for a file name input"
   },
   {
@@ -2036,7 +2126,7 @@
   {
     "term": "New tab",
     "context": "New tab",
-    "reference": "Common/Shortcuts.qml:172, Modules/MainWindow.qml:659, Modules/TabOverview.qml:324",
+    "reference": "Common/Shortcuts.qml:172, Modules/TabOverview.qml:324, Modules/MainWindow.qml:678",
     "comment": "context menu entry opening a folder in a new tab | tooltip on the button opening a new tab"
   },
   {
@@ -2058,6 +2148,48 @@
     "comment": "setting label for the folder a new window opens in"
   },
   {
+    "term": "Next file",
+    "context": "Next file",
+    "reference": "Modules/PreviewOverlay.qml:408",
+    "comment": "tooltip on button previewing the next file"
+  },
+  {
+    "term": "Next lines",
+    "context": "Next lines",
+    "reference": "Modules/PreviewText.qml:247",
+    "comment": "tooltip on button loading next lines of a large text file"
+  },
+  {
+    "term": "Next match",
+    "context": "Next match",
+    "reference": "Modules/PreviewFindBar.qml:98",
+    "comment": "tooltip on next search match button"
+  },
+  {
+    "term": "Next page",
+    "context": "Next page",
+    "reference": "Modules/PreviewInline.qml:312, Modules/PreviewOverlay.qml:640",
+    "comment": "tooltip on next page button in PDF preview"
+  },
+  {
+    "term": "Next rows",
+    "context": "Next rows",
+    "reference": "Modules/PreviewTable.qml:394",
+    "comment": "tooltip on button showing next rows in table preview"
+  },
+  {
+    "term": "Next section",
+    "context": "Next section",
+    "reference": "Modules/PreviewDocument.qml:555",
+    "comment": "tooltip on button loading next section of a long document"
+  },
+  {
+    "term": "Next slide",
+    "context": "Next slide",
+    "reference": "Modules/PreviewSlides.qml:297",
+    "comment": "tooltip on button going to next slide"
+  },
+  {
     "term": "Next tab",
     "context": "Next tab",
     "reference": "Common/Shortcuts.qml:194",
@@ -2070,15 +2202,21 @@
     "comment": "thumbnail size cap slider label at zero"
   },
   {
+    "term": "No matches",
+    "context": "No matches",
+    "reference": "Modules/PreviewFindBar.qml:81",
+    "comment": "preview search status when nothing matched"
+  },
+  {
     "term": "No recent files",
     "context": "No recent files",
-    "reference": "Modules/BookmarksSection.qml:94, Modules/RecentView.qml:18",
+    "reference": "Modules/RecentView.qml:18, Modules/BookmarksSection.qml:94",
     "comment": "recent files view placeholder when nothing was opened yet"
   },
   {
     "term": "No results",
     "context": "No results",
-    "reference": "Modules/FilesPane.qml:628, Modules/RecentView.qml:18, Modules/TrashView.qml:19, Modules/SearchResults.qml:42, Modules/Settings/SettingsContent.qml:640",
+    "reference": "Modules/RecentView.qml:18, Modules/SearchResults.qml:42, Modules/TrashView.qml:19, Modules/FilesPane.qml:628, Modules/Settings/SettingsContent.qml:640",
     "comment": "search results header when nothing matched"
   },
   {
@@ -2160,6 +2298,12 @@
     "comment": "games setting description"
   },
   {
+    "term": "Only the beginning of this document is shown",
+    "context": "Only the beginning of this document is shown",
+    "reference": "Modules/PreviewDocument.qml:62",
+    "comment": "preview warning when a document is too large to read whole"
+  },
+  {
     "term": "Only the window process serves the portal",
     "context": "Only the window process serves the portal",
     "reference": "Common/FilesFormat.qml:39",
@@ -2174,8 +2318,8 @@
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Common/FileActions.qml:21, Modules/OpenWithDialog.qml:160, Modules/WindowDialogs.qml:306, Modules/ChooserWindow.qml:59",
-    "comment": "context menu entry opening a file | file browser open button"
+    "reference": "Common/FileActions.qml:21, Modules/OpenWithDialog.qml:160, Modules/PreviewOverlay.qml:447, Modules/ChooserWindow.qml:59, Modules/WindowDialogs.qml:306",
+    "comment": "context menu entry opening a file | file browser open button | tooltip on button opening the previewed file in its default app"
   },
   {
     "term": "Open %1 items?",
@@ -2246,7 +2390,7 @@
   {
     "term": "Open in terminal",
     "context": "Open in terminal",
-    "reference": "Common/FileActions.qml:68, Modules/Settings/SettingsContent.qml:1467, Modules/Settings/SettingsAboutPage.qml:44",
+    "reference": "Common/FileActions.qml:68, Modules/Settings/SettingsAboutPage.qml:44, Modules/Settings/SettingsContent.qml:1467",
     "comment": "context menu entry opening a terminal"
   },
   {
@@ -2342,14 +2486,32 @@
   {
     "term": "PDF preview is not available. Install %1 support to view this file.",
     "context": "PDF preview is not available. Install %1 support to view this file.",
-    "reference": "Modules/PreviewOverlay.qml:29",
+    "reference": "Modules/PreviewInline.qml:131, Modules/PreviewOverlay.qml:68",
     "comment": "large preview warning when an optional module is missing, %1 is Qt PDF"
+  },
+  {
+    "term": "Page %1",
+    "context": "Page %1",
+    "reference": "Modules/PreviewDocument.qml:407",
+    "comment": "page break label inside document preview"
+  },
+  {
+    "term": "Pages",
+    "context": "Pages",
+    "reference": "Modules/PreviewInline.qml:97",
+    "comment": "preview row label for PDF page count"
   },
   {
     "term": "Palette: %1",
     "context": "Palette: %1",
     "reference": "Modules/Settings/SettingsContent.qml:1158",
     "comment": "selected preset palette name"
+  },
+  {
+    "term": "Part %1 of %2",
+    "context": "Part %1 of %2",
+    "reference": "Modules/PreviewDocument.qml:545",
+    "comment": "page indicator for very long documents in preview"
   },
   {
     "term": "Passphrase",
@@ -2400,6 +2562,12 @@
     "comment": "file operation in progress"
   },
   {
+    "term": "Pause",
+    "context": "Pause",
+    "reference": "Modules/PreviewMedia.qml:144",
+    "comment": "tooltip on the preview media play/pause button"
+  },
+  {
     "term": "Permissions",
     "context": "Permissions",
     "reference": "Modules/PropertiesDialog.qml:140",
@@ -2416,6 +2584,12 @@
     "context": "Places",
     "reference": "Modules/BookmarksSection.qml:63",
     "comment": "sidebar section listing the user's places and saved folders"
+  },
+  {
+    "term": "Play",
+    "context": "Play",
+    "reference": "Modules/PreviewMedia.qml:144",
+    "comment": "tooltip on the preview media play/pause button"
   },
   {
     "term": "Playful",
@@ -2478,10 +2652,58 @@
     "comment": "view menu entry and shortcut showing or hiding the preview drawer"
   },
   {
+    "term": "Preview stops at the block limit",
+    "context": "Preview stops at the block limit",
+    "reference": "Modules/PreviewDocument.qml:64",
+    "comment": "preview warning when a document has more paragraphs, headings or tables than the preview shows"
+  },
+  {
     "term": "Preview the next or previous selected item",
     "context": "Preview the next or previous selected item",
     "reference": "Common/Shortcuts.qml:345",
     "comment": "keyboard shortcut"
+  },
+  {
+    "term": "Previous file",
+    "context": "Previous file",
+    "reference": "Modules/PreviewOverlay.qml:401",
+    "comment": "tooltip on button previewing the previous file"
+  },
+  {
+    "term": "Previous lines",
+    "context": "Previous lines",
+    "reference": "Modules/PreviewText.qml:230",
+    "comment": "tooltip on button loading previous lines of a large text file"
+  },
+  {
+    "term": "Previous match",
+    "context": "Previous match",
+    "reference": "Modules/PreviewFindBar.qml:90",
+    "comment": "tooltip on previous search match button"
+  },
+  {
+    "term": "Previous page",
+    "context": "Previous page",
+    "reference": "Modules/PreviewInline.qml:294, Modules/PreviewOverlay.qml:623",
+    "comment": "tooltip on previous page button in PDF preview"
+  },
+  {
+    "term": "Previous rows",
+    "context": "Previous rows",
+    "reference": "Modules/PreviewTable.qml:373",
+    "comment": "tooltip on button showing previous rows in table preview"
+  },
+  {
+    "term": "Previous section",
+    "context": "Previous section",
+    "reference": "Modules/PreviewDocument.qml:539",
+    "comment": "tooltip on button loading previous section of a long document"
+  },
+  {
+    "term": "Previous slide",
+    "context": "Previous slide",
+    "reference": "Modules/PreviewSlides.qml:270",
+    "comment": "tooltip on button going to previous slide"
   },
   {
     "term": "Previous tab",
@@ -2546,7 +2768,7 @@
   {
     "term": "Recent",
     "context": "Recent",
-    "reference": "Modules/BookmarksSection.qml:87, Modules/ConnectServerDialog.qml:138, Modules/RecentView.qml:13, Modules/TabManager.qml:316",
+    "reference": "Modules/ConnectServerDialog.qml:138, Modules/RecentView.qml:13, Modules/BookmarksSection.qml:87, Modules/TabManager.qml:316",
     "comment": "header above previously used servers | recent files view header and sidebar entry"
   },
   {
@@ -2628,6 +2850,12 @@
     "comment": "setting label for per-folder sort and view memory"
   },
   {
+    "term": "Remote images blocked: %1",
+    "context": "Remote images blocked: %1",
+    "reference": "Modules/PreviewDocument.qml:66",
+    "comment": "preview warning, images on the web are not loaded to avoid network requests, %1 is how many"
+  },
+  {
     "term": "Remove bookmark",
     "context": "Remove bookmark",
     "reference": "Common/FileActions.qml:83",
@@ -2678,13 +2906,13 @@
   {
     "term": "Replace",
     "context": "Replace",
-    "reference": "Modules/ConflictDialog.qml:68, Modules/ChooserWindow.qml:910",
+    "reference": "Modules/ConflictDialog.qml:68, Modules/ChooserWindow.qml:912",
     "comment": "file conflict dialog button to overwrite the existing item"
   },
   {
     "term": "Reset the view",
     "context": "Reset the view",
-    "reference": "Modules/PreviewOverlay.qml:322",
+    "reference": "Modules/PreviewOverlay.qml:676",
     "comment": "tooltip on the button restoring zoom and rotation"
   },
   {
@@ -2726,7 +2954,7 @@
   {
     "term": "Restore",
     "context": "Restore",
-    "reference": "Common/FileActions.qml:180, Modules/TrashView.qml:31, Modules/FileOpenFlow.qml:244, Modules/WindowMenus.qml:255",
+    "reference": "Common/FileActions.qml:180, Modules/FileOpenFlow.qml:244, Modules/TrashView.qml:31, Modules/WindowMenus.qml:255",
     "comment": "trash action returning items to where they were deleted from | window menu entry returning a maximized window to its size"
   },
   {
@@ -2786,14 +3014,26 @@
   {
     "term": "Rotate left",
     "context": "Rotate left",
-    "reference": "Modules/PreviewOverlay.qml:328",
+    "reference": "Modules/PreviewOverlay.qml:682",
     "comment": "tooltip on the button turning the large preview left"
   },
   {
     "term": "Rotate right",
     "context": "Rotate right",
-    "reference": "Modules/PreviewOverlay.qml:334",
+    "reference": "Modules/PreviewOverlay.qml:688",
     "comment": "tooltip on the button turning the large preview right"
+  },
+  {
+    "term": "Rows",
+    "context": "Rows",
+    "reference": "Modules/PreviewInline.qml:115",
+    "comment": "preview row label for table row count"
+  },
+  {
+    "term": "Rows %1–%2 of %3 · %4 columns",
+    "context": "Rows %1–%2 of %3 · %4 columns",
+    "reference": "Modules/PreviewTable.qml:379",
+    "comment": "table preview status line"
   },
   {
     "term": "Run",
@@ -2858,7 +3098,7 @@
   {
     "term": "Saving %1 into the chosen folder",
     "context": "Saving %1 into the chosen folder",
-    "reference": "Modules/ChooserWindow.qml:740",
+    "reference": "Modules/ChooserWindow.qml:742",
     "comment": "file chooser footer listing the names an app wants to save"
   },
   {
@@ -2866,6 +3106,12 @@
     "context": "Scale",
     "reference": "Modules/Settings/SettingsContent.qml:1304",
     "comment": "font scale slider label"
+  },
+  {
+    "term": "Scripts and embedded content omitted: %1",
+    "context": "Scripts and embedded content omitted: %1",
+    "reference": "Modules/PreviewDocument.qml:70",
+    "comment": "preview warning for html files, %1 is how many scripts, frames or embedded objects were left out"
   },
   {
     "term": "Scroll the preview",
@@ -3006,6 +3252,18 @@
     "comment": "header above the shares of a browsed server, %1 is the server"
   },
   {
+    "term": "Sheet %1",
+    "context": "Sheet %1",
+    "reference": "Modules/PreviewTable.qml:208",
+    "comment": "spreadsheet tab label when the sheet has no name, %1 is its position"
+  },
+  {
+    "term": "Sheets",
+    "context": "Sheets",
+    "reference": "Modules/PreviewInline.qml:121",
+    "comment": "preview row label for spreadsheet sheet count"
+  },
+  {
     "term": "Short",
     "context": "Short",
     "reference": "Modules/Settings/SettingsContent.qml:152",
@@ -3058,6 +3316,18 @@
     "context": "Show network",
     "reference": "Modules/Settings/SettingsContent.qml:1603",
     "comment": "network setting label"
+  },
+  {
+    "term": "Show rendered view",
+    "context": "Show rendered view",
+    "reference": "Modules/PreviewInline.qml:351, Modules/PreviewOverlay.qml:432",
+    "comment": "tooltip on button switching from source back to rendered preview"
+  },
+  {
+    "term": "Show source",
+    "context": "Show source",
+    "reference": "Modules/PreviewInline.qml:352, Modules/PreviewOverlay.qml:433",
+    "comment": "tooltip on button switching preview to raw source view"
   },
   {
     "term": "Show system partitions",
@@ -3116,7 +3386,7 @@
   {
     "term": "Skip",
     "context": "Skip",
-    "reference": "Modules/ConflictDialog.qml:62, Modules/ArchivePasswordDialog.qml:42, Modules/OperationErrorDialog.qml:53",
+    "reference": "Modules/ArchivePasswordDialog.qml:42, Modules/ConflictDialog.qml:62, Modules/OperationErrorDialog.qml:53",
     "comment": "file conflict dialog button to leave the item alone"
   },
   {
@@ -3124,6 +3394,24 @@
     "context": "Skip images larger than",
     "reference": "Modules/Settings/SettingsContent.qml:1516",
     "comment": "thumbnail size cap slider label"
+  },
+  {
+    "term": "Slide %1",
+    "context": "Slide %1",
+    "reference": "Modules/PreviewSlides.qml:98",
+    "comment": "slide outline entry when the slide has no title, %1 is its number"
+  },
+  {
+    "term": "Slide %1 of %2",
+    "context": "Slide %1 of %2",
+    "reference": "Modules/PreviewSlides.qml:279",
+    "comment": "slide counter in presentation preview"
+  },
+  {
+    "term": "Slides",
+    "context": "Slides",
+    "reference": "Modules/PreviewInline.qml:109",
+    "comment": "preview row label for presentation slide count"
   },
   {
     "term": "Small files, slow to make. Keeps permissions and links.",
@@ -3178,6 +3466,12 @@
     "context": "Spacious",
     "reference": "Modules/Settings/SettingsContent.qml:73",
     "comment": "interface density option with the most room between items"
+  },
+  {
+    "term": "Speaker notes",
+    "context": "Speaker notes",
+    "reference": "Modules/PreviewSlides.qml:223",
+    "comment": "label above slide speaker notes in preview"
   },
   {
     "term": "Split view",
@@ -3344,7 +3638,7 @@
   {
     "term": "This file could not be opened",
     "context": "This file could not be opened",
-    "reference": "Modules/PreviewOverlay.qml:31",
+    "reference": "Modules/PreviewInline.qml:137, Modules/PreviewOverlay.qml:75, Modules/PreviewSlides.qml:49, Modules/PreviewTable.qml:73",
     "comment": "large preview placeholder"
   },
   {
@@ -3374,7 +3668,7 @@
   {
     "term": "This item already exists",
     "context": "This item already exists",
-    "reference": "Modules/ConflictDialog.qml:15, Modules/ChooserWindow.qml:908",
+    "reference": "Modules/ConflictDialog.qml:15, Modules/ChooserWindow.qml:910",
     "comment": "file conflict dialog header"
   },
   {
@@ -3410,7 +3704,7 @@
   {
     "term": "Thumbnails",
     "context": "Thumbnails",
-    "reference": "Modules/Settings/SettingsContent.qml:1506, Modules/Settings/SettingsAboutPage.qml:32",
+    "reference": "Modules/Settings/SettingsAboutPage.qml:32, Modules/Settings/SettingsContent.qml:1506",
     "comment": "capability row on the about page"
   },
   {
@@ -3426,21 +3720,33 @@
     "comment": "search filter chip for files changed today"
   },
   {
+    "term": "Toggle outline",
+    "context": "Toggle outline",
+    "reference": "Modules/PreviewInline.qml:342, Modules/PreviewOverlay.qml:424",
+    "comment": "tooltip on button showing or hiding sections/outline"
+  },
+  {
     "term": "Toggle sidebar",
     "context": "Toggle sidebar",
-    "reference": "Common/Shortcuts.qml:245, Modules/MainWindow.qml:644, Modules/FilesTopbar.qml:285, Modules/WindowSidebarHost.qml:229",
+    "reference": "Common/Shortcuts.qml:245, Modules/FilesTopbar.qml:285, Modules/MainWindow.qml:663, Modules/WindowSidebarHost.qml:229",
     "comment": "tooltip on the button showing or hiding the sidebar"
+  },
+  {
+    "term": "Toggle speaker notes",
+    "context": "Toggle speaker notes",
+    "reference": "Modules/PreviewSlides.qml:290",
+    "comment": "tooltip on button toggling speaker notes"
   },
   {
     "term": "Trash",
     "context": "Trash",
-    "reference": "Modules/BookmarksSection.qml:87, Modules/TrashView.qml:17, Modules/TabManager.qml:314, Modules/Settings/SettingsAboutPage.qml:28",
+    "reference": "Modules/TrashView.qml:17, Modules/BookmarksSection.qml:87, Modules/TabManager.qml:314, Modules/Settings/SettingsAboutPage.qml:28",
     "comment": "capability row on the about page | trash view header and sidebar entry"
   },
   {
     "term": "Trash is empty",
     "context": "Trash is empty",
-    "reference": "Modules/BookmarksSection.qml:96, Modules/TrashView.qml:19",
+    "reference": "Modules/TrashView.qml:19, Modules/BookmarksSection.qml:96",
     "comment": "trash view placeholder and sidebar tooltip when nothing is trashed"
   },
   {
@@ -3518,7 +3824,7 @@
   {
     "term": "Unlock",
     "context": "Unlock",
-    "reference": "Modules/UnlockDialog.qml:39, Modules/UnlockDialog.qml:54, Modules/ArchivePasswordDialog.qml:47, Modules/DevicesSection.qml:78",
+    "reference": "Modules/ArchivePasswordDialog.qml:47, Modules/UnlockDialog.qml:39, Modules/UnlockDialog.qml:54, Modules/DevicesSection.qml:78",
     "comment": "unlock dialog header for an encrypted device"
   },
   {
@@ -3532,6 +3838,12 @@
     "context": "Unmount",
     "reference": "Common/FilesFormat.qml:56, Modules/DevicesSection.qml:86",
     "comment": "device action"
+  },
+  {
+    "term": "Unmute",
+    "context": "Unmute",
+    "reference": "Modules/PreviewMedia.qml:186",
+    "comment": "tooltip on the preview media mute button"
   },
   {
     "term": "Untitled document",
@@ -3692,13 +4004,13 @@
   {
     "term": "Zoom in",
     "context": "Zoom in",
-    "reference": "Modules/PreviewOverlay.qml:316, Modules/FilesTopbar.qml:586",
+    "reference": "Modules/PreviewInline.qml:330, Modules/PreviewOverlay.qml:670, Modules/FilesTopbar.qml:586",
     "comment": "menu entry making the file view bigger | tooltip on the button zooming the large preview in"
   },
   {
     "term": "Zoom out",
     "context": "Zoom out",
-    "reference": "Modules/PreviewOverlay.qml:301, Modules/FilesTopbar.qml:593",
+    "reference": "Modules/PreviewInline.qml:321, Modules/PreviewOverlay.qml:655, Modules/FilesTopbar.qml:593",
     "comment": "menu entry making the file view smaller | tooltip on the button zooming the large preview out"
   },
   {

@@ -5,14 +5,62 @@ import { source } from "./qml-script.mjs";
 
 const ctx = vm.createContext({});
 vm.runInContext(source("../Common/PreviewView.js").replace(/^\.pragma.*$/gm, ""), ctx);
-const view = vm.runInContext("({kindFor, clampZoom, steppedZoom, normalizeAngle, panLimit, clampPan})", ctx);
+const view = vm.runInContext("({kindFor, isAnimatedImage, inlineSupports, clampZoom, steppedZoom, canZoom, normalizeAngle, panLimit, clampPan, formatTime, runsToRichText})", ctx);
 
-test("only pdfs and images get a large view", () => {
+test("kindFor classifies media, documents, tables, slides, code and unsupported binaries", () => {
     assert.equal(view.kindFor("application/pdf"), "pdf");
     assert.equal(view.kindFor("image/png"), "image");
-    assert.equal(view.kindFor("text/plain"), "");
+    assert.equal(view.kindFor("video/mp4"), "video");
+    assert.equal(view.kindFor("audio/flac"), "audio");
+    assert.equal(view.kindFor("text/markdown", "README.md"), "document");
+    assert.equal(view.kindFor("text/html", "index.html"), "document");
+    assert.equal(view.kindFor("application/vnd.openxmlformats-officedocument.wordprocessingml.document", "a.docx"), "document");
+    assert.equal(view.kindFor("text/csv", "data.csv"), "table");
+    assert.equal(view.kindFor("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "book.xlsx"), "table");
+    assert.equal(view.kindFor("application/vnd.openxmlformats-officedocument.presentationml.presentation", "deck.pptx"), "slides");
+    assert.equal(view.kindFor("text/plain", "notes.txt"), "text");
+    assert.equal(view.kindFor("application/json", "config.json"), "text");
+    assert.equal(view.kindFor("application/octet-stream", "blob.bin"), "");
     assert.equal(view.kindFor(""), "");
     assert.equal(view.kindFor(null), "");
+});
+
+test("animated images are distinguished from static ones", () => {
+    assert.equal(view.isAnimatedImage("image/gif", "a.gif"), true);
+    assert.equal(view.isAnimatedImage("image/webp", "a.webp"), true);
+    assert.equal(view.isAnimatedImage("image/png", "a.png"), false);
+});
+
+test("inlineSupports falls back to thumbnails without a backend or past the image limit", () => {
+    const entry = (name, mime, size = 1000) => ({ name, mime, size, isDir: false });
+    const all = () => true;
+    const none = () => false;
+    assert.equal(view.inlineSupports(null, -1, all), false);
+    assert.equal(view.inlineSupports({ name: "dir", isDir: true }, -1, all), false);
+    assert.equal(view.inlineSupports(entry("a.bin", "application/octet-stream"), -1, all), false);
+    assert.equal(view.inlineSupports(entry("a.png", "image/png"), -1, all), false);
+    assert.equal(view.inlineSupports(entry("a.gif", "image/gif", 500), 1000, all), true);
+    assert.equal(view.inlineSupports(entry("a.webp", "image/webp", 2000), 1000, all), false);
+    assert.equal(view.inlineSupports(entry("a.webp", "image/webp", 2000), -1, all), true);
+    assert.equal(view.inlineSupports(entry("a.mp4", "video/mp4"), -1, all), true);
+    assert.equal(view.inlineSupports(entry("a.mp4", "video/mp4"), -1, none), false);
+    assert.equal(view.inlineSupports(entry("a.pdf", "application/pdf"), -1, kind => kind === "pdf"), true);
+    assert.equal(view.inlineSupports(entry("a.flac", "audio/flac"), -1, kind => kind === "pdf"), false);
+    assert.equal(view.inlineSupports(entry("a.md", "text/markdown"), -1, none), true);
+});
+
+test("formatTime renders mm:ss and h:mm:ss", () => {
+    assert.equal(view.formatTime(0), "0:00");
+    assert.equal(view.formatTime(65000), "1:05");
+    assert.equal(view.formatTime(3661000), "1:01:01");
+});
+
+test("runsToRichText escapes HTML and preserves safe formatting", () => {
+    const html = view.runsToRichText([
+        { text: "<script>", bold: true },
+        { text: " link", href: "https://example.org" }
+    ], "#3399ff");
+    assert.equal(html, '<b>&lt;script&gt;</b><a href="https://example.org" style="color:#3399ff"> link</a>');
 });
 
 test("stepping up and down is symmetric and clamped", () => {
@@ -34,4 +82,11 @@ test("a quarter turn swaps the axis that can pan", () => {
     assert.equal(view.panLimit(1000, 500, 2, 90), 0);
     assert.equal(view.panLimit(1000, 500, 1, 90), 0);
     assert.equal(view.panLimit(1000, 500, 1, 180), 0);
+});
+
+test("canZoom is false at the zoom limits", () => {
+    assert.equal(view.canZoom(8, 1), false);
+    assert.equal(view.canZoom(8, -1), true);
+    assert.equal(view.canZoom(0.25, -1), false);
+    assert.equal(view.canZoom(1, 1), true);
 });

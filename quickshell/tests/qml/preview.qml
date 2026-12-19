@@ -8,6 +8,7 @@ import qs.Services
 import qs.Modules
 import qs.DCommon.Common as DC
 import qs.DCommon.FileBrowser
+import "Common/PreviewView.js" as PreviewView
 
 ShellRoot {
     id: fixture
@@ -50,6 +51,42 @@ ShellRoot {
         }
     }
 
+    Component {
+        id: paneComponent
+
+        FilePreviewPane {
+            width: 360
+            height: 600
+        }
+    }
+
+    Component {
+        id: docComponent
+
+        PreviewDocument {
+            width: 280
+            height: 400
+        }
+    }
+
+    Component {
+        id: slidesComponent
+
+        PreviewSlides {
+            width: 1200
+            height: 700
+        }
+    }
+
+    Component {
+        id: textComponent
+
+        PreviewText {
+            width: 400
+            height: 120
+        }
+    }
+
     Component.onCompleted: {
         DC.Style.theme = Theme;
         DC.I18n.backend = I18n;
@@ -59,9 +96,9 @@ ShellRoot {
         fixture.view = view;
 
         view.present({
-            "path": "/nonexistent/photo.png",
-            "name": "photo.png",
-            "mime": "text/plain"
+            "path": "/nonexistent/blob.bin",
+            "name": "blob.bin",
+            "mime": "application/octet-stream"
         });
         check("an unsupported format does not open it", view.open, false);
 
@@ -134,6 +171,22 @@ ShellRoot {
                 verify(view.pageView !== null);
                 tryCompare(view.pageView, "ready", true);
                 compare(view.errorMessage, "");
+
+                view.present({
+                    "path": FilePaths.fromUrl(Qt.resolvedUrl("outline.pdf")),
+                    "name": "outline.pdf",
+                    "mime": "application/pdf"
+                });
+                tryCompare(view.pageView, "ready", true);
+                tryVerify(() => view.pageView.hasOutline);
+                compare(view.pageView.outlineItems.map(item => [item.title, item.level, item.page]), [["Chapter 1", 0, 0], ["Section 1.1", 1, 1], ["Section 1.2", 1, 2], ["Deep 1.2.1", 2, 2], ["Chapter 2", 0, 3]]);
+                view.outlineOpen = true;
+                const outline = fixture.findItem(view, item => item.baseLevel !== undefined && item.isCurrent !== undefined);
+                verify(outline !== null);
+                compare(outline.visible, true);
+                outline.activated(4, outline.items[4]);
+                tryCompare(view.pageView, "currentPage", 3);
+                view.outlineOpen = false;
                 view.zoom = 2;
                 compare(view.pageView.zoom, 2);
                 view.angle = 90;
@@ -171,7 +224,343 @@ ShellRoot {
             verify(image !== null);
             tryCompare(image, "status", Image.Ready);
             compare(view.errorMessage, "");
+
+            // Verify all new preview viewers instantiate cleanly via Loader
+            view.present({
+                "path": "/nonexistent/code.go",
+                "name": "code.go",
+                "mime": "text/plain"
+            });
+            compare(view.kind, "text");
+            tryVerify(() => view.textView !== null);
+            view.openFind();
+            const findBar = fixture.findItem(view, item => typeof item.focusField === "function");
+            verify(findBar !== null);
+            compare(findBar.visible, true);
+            verify(findBar.height > 0);
+            const findField = fixture.findItem(findBar, item => item.cursorPosition !== undefined && item.echoMode !== undefined);
+            verify(findField !== null);
+            compare(findField.clip, true);
+            view.closeFind();
+
+            view.present({
+                "path": "/nonexistent/readme.md",
+                "name": "readme.md",
+                "mime": "text/markdown"
+            });
+            compare(view.kind, "document");
+            tryVerify(() => view.docView !== null);
+
+            view.present({
+                "path": "/nonexistent/data.csv",
+                "name": "data.csv",
+                "mime": "text/csv"
+            });
+            compare(view.kind, "table");
+            tryVerify(() => view.tableView !== null);
+
+            view.present({
+                "path": "/nonexistent/deck.pptx",
+                "name": "deck.pptx",
+                "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+            });
+            compare(view.kind, "slides");
+            tryVerify(() => view.slidesView !== null);
+
+            view.present({
+                "path": "/nonexistent/song.mp3",
+                "name": "song.mp3",
+                "mime": "audio/mpeg"
+            });
+            compare(view.kind, "audio");
+            if (MediaService.available)
+                tryVerify(() => view.mediaView !== null);
+
+            view.dismiss();
+            compare(FileBrowserMetrics.previewOverlayOpen, false);
+
+            // Verify integrated FilePreviewPane loads PreviewInline for rich files
+            let expandedEntry = null;
+            FileBrowserMetrics.richPreviewViewer = Qt.resolvedUrl("Modules/PreviewInline.qml");
+            FileBrowserMetrics.richPreviewSupports = entry => PreviewView.inlineSupports(entry, -1, () => true);
+            FileBrowserMetrics.previewExpandSupports = entry => Boolean(entry && !entry.isDir && PreviewView.kindFor(entry.mime ?? "", entry.name ?? "") !== "");
+            FileBrowserMetrics.previewExpandAction = entry => {
+                expandedEntry = entry;
+            };
+
+            const pane = paneComponent.createObject(host);
+            verify(pane !== null);
+
+            // Static PNG uses native FilePreviewImage but can still expand
+            pane.entries = [{
+                "path": FilePaths.fromUrl(Qt.resolvedUrl("preview.png")),
+                "name": "preview.png",
+                "extension": "png",
+                "mime": "image/png",
+                "isDir": false,
+                "size": 128,
+                "mtimeMs": 0,
+                "ctimeMs": 0,
+                "owner": "",
+                "mode": ""
+            }];
+            pane.settleNow();
+            compare(pane.viewer, "image");
+            compare(pane.canExpand, true);
+            compare(pane.compactInfo, false);
+
+            // PDF renders inline via PreviewInline with compact info
+            pane.entries = [{
+                "path": FilePaths.fromUrl(Qt.resolvedUrl("preview.pdf")),
+                "name": "preview.pdf",
+                "extension": "pdf",
+                "mime": "application/pdf",
+                "isDir": false,
+                "size": 1024,
+                "mtimeMs": 0,
+                "ctimeMs": 0,
+                "owner": "",
+                "mode": ""
+            }];
+            pane.settleNow();
+            compare(pane.viewer, "rich");
+            compare(pane.compactInfo, true);
+            tryVerify(() => pane.viewerItem !== null);
+            compare(pane.viewerItem.kind, "pdf");
+            if (PdfService.available)
+                tryVerify(() => pane.viewerItem.pageView !== null);
+
+            // Markdown renders inline via PreviewDocument
+            pane.entries = [{
+                "path": "/nonexistent/readme.md",
+                "name": "readme.md",
+                "extension": "md",
+                "mime": "text/markdown",
+                "isDir": false,
+                "size": 512,
+                "mtimeMs": 0,
+                "ctimeMs": 0,
+                "owner": "",
+                "mode": ""
+            }];
+            pane.settleNow();
+            compare(pane.viewer, "rich");
+            compare(pane.viewerItem.kind, "document");
+            tryVerify(() => pane.viewerItem.docView !== null);
+
+            // CSV renders inline via PreviewTable
+            pane.entries = [{
+                "path": "/nonexistent/data.csv",
+                "name": "data.csv",
+                "extension": "csv",
+                "mime": "text/csv",
+                "isDir": false,
+                "size": 256,
+                "mtimeMs": 0,
+                "ctimeMs": 0,
+                "owner": "",
+                "mode": ""
+            }];
+            pane.settleNow();
+            compare(pane.viewerItem.kind, "table");
+            tryVerify(() => pane.viewerItem.tableView !== null);
+
+            // PPTX renders inline via PreviewSlides
+            pane.entries = [{
+                "path": "/nonexistent/deck.pptx",
+                "name": "deck.pptx",
+                "extension": "pptx",
+                "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                "isDir": false,
+                "size": 4096,
+                "mtimeMs": 0,
+                "ctimeMs": 0,
+                "owner": "",
+                "mode": ""
+            }];
+            pane.settleNow();
+            compare(pane.viewerItem.kind, "slides");
+            tryVerify(() => pane.viewerItem.slidesView !== null);
+
+            // Expand action wires back cleanly
+            FileBrowserMetrics.previewExpandAction(pane.entry);
+            compare(expandedEntry.name, "deck.pptx");
+
+            pane.destroy();
+            FileBrowserMetrics.richPreviewViewer = "";
+            FileBrowserMetrics.richPreviewSupports = null;
+            FileBrowserMetrics.previewExpandSupports = null;
+            FileBrowserMetrics.previewExpandAction = null;
+
             fixture.pdfChecked = true;
+        }
+
+        function test_document_table_narrow_overflow() {
+            const doc = docComponent.createObject(host);
+            doc.blocks = [{
+                "type": "table",
+                "headers": ["Unit", "Activity", "Hours", "Start", "Due"],
+                "rows": [["1", "1.1 Intro", "1.3", "12/10/2026", "13/10/2026"]]
+            }];
+            let tblBox = null;
+            tryVerify(() => {
+                tblBox = fixture.findItem(doc, item => item && item.hasOwnProperty("needsHScroll"));
+                return tblBox !== null;
+            });
+            compare(tblBox.clip, true);
+            verify(tblBox.width <= doc.width);
+            compare(tblBox.needsHScroll, true);
+
+            const tblFlick = fixture.findItem(tblBox, item => item && item.hasOwnProperty("contentWidth") && item.horizontal === true);
+            verify(tblFlick !== null);
+            verify(tblFlick.contentWidth > tblFlick.width);
+
+            doc.width = 760;
+            tryCompare(tblBox, "needsHScroll", false);
+            compare(tblFlick.contentWidth, tblFlick.width);
+            doc.destroy();
+        }
+
+        function test_document_lists_and_warnings() {
+            const doc = docComponent.createObject(host);
+            doc.warnings = [{
+                    "code": "remote_image_blocked",
+                    "count": 2,
+                    "message": "Blocked 2 remote image(s) to avoid network requests."
+                }, {
+                    "code": "future_code",
+                    "message": "Fallback text"
+                }];
+            doc.blocks = [{
+                    "type": "list",
+                    "ordered": true,
+                    "items": [{
+                            "ordered": true,
+                            "number": 3,
+                            "runs": [{
+                                    "text": "a"
+                                }]
+                        }, {
+                            "depth": 1,
+                            "runs": [{
+                                    "text": "x"
+                                }]
+                        }, {
+                            "depth": 1,
+                            "runs": [{
+                                    "text": "y"
+                                }]
+                        }, {
+                            "ordered": true,
+                            "number": 4,
+                            "runs": [{
+                                    "text": "b"
+                                }]
+                        }]
+                }];
+            const markers = [];
+            const collect = item => {
+                for (const child of item.children ?? []) {
+                    if (["3.", "4.", "•", "1.", "2."].includes(child.text))
+                        markers.push(child.text);
+                    collect(child);
+                }
+            };
+            tryVerify(() => {
+                markers.length = 0;
+                collect(doc);
+                return markers.length === 4;
+            });
+            compare(markers, ["3.", "•", "•", "4."]);
+            const banner = fixture.findItem(doc, item => typeof item.text === "string" && item.text.indexOf("Fallback text") >= 0);
+            verify(banner !== null);
+            compare(banner.text, "Remote images blocked: 2 · Fallback text");
+            doc.destroy();
+        }
+
+        function test_slides_single_image_fills_canvas() {
+            const deck = slidesComponent.createObject(host);
+            deck.slides = [{
+                "index": 0,
+                "title": "Slide 1",
+                "blocks": [{
+                    "type": "image",
+                    "src": "/nonexistent/slide1.png"
+                }],
+                "notes": ""
+            }];
+            deck.currentSlide = 0;
+            compare(deck.singleImageSlide, true);
+            const hero = fixture.findItem(deck, item => item && item.visible && item.fillMode === Image.PreserveAspectFit && item.width > 1000);
+            verify(hero !== null);
+            verify(hero.height > 500);
+            deck.destroy();
+        }
+
+        function test_slides_untitled_outline_is_translated() {
+            const deck = slidesComponent.createObject(host);
+            deck.slides = [{
+                "index": 0,
+                "title": "Intro",
+                "blocks": [],
+                "notes": ""
+            }, {
+                "index": 1,
+                "title": "",
+                "blocks": [],
+                "notes": ""
+            }];
+            deck.outlineOpen = true;
+            const outline = fixture.findItem(deck, item => item && Array.isArray(item.items) && item.items.length === 2);
+            verify(outline !== null);
+            compare(outline.items.map(i => i.title), ["1. Intro", "Slide 2"]);
+            deck.destroy();
+        }
+
+        function test_text_refresh_keeps_scroll_and_match() {
+            let lineTotal = 60;
+            const fakeFiles = {
+                "previewPage": (path, lineOffset, lineLimit, maxBytes, callback) => {
+                    const lines = [];
+                    for (let i = 0; i < lineTotal; i++)
+                        lines.push(`${path} hit line ${i}`);
+                    callback({
+                        "binary": false,
+                        "text": lines.join("\n"),
+                        "lineOffset": lineOffset,
+                        "lines": lineTotal,
+                        "totalLines": lineTotal,
+                        "hasMore": false,
+                        "scanCapped": false
+                    });
+                }
+            };
+            const viewer = textComponent.createObject(host, {
+                "files": fakeFiles
+            });
+            const flick = fixture.findItem(viewer, item => item && item.hasOwnProperty("contentY") && item.hasOwnProperty("contentHeight"));
+            verify(flick !== null);
+
+            viewer.path = "/tmp/app.log";
+            tryVerify(() => flick.contentHeight > flick.height + 200);
+            compare(flick.contentY, 0);
+
+            viewer.searchQuery = "hit";
+            viewer.stepMatch(1);
+            viewer.stepMatch(1);
+            compare(viewer.currentMatch, 2);
+            flick.contentY = 180;
+            compare(flick.contentY, 180);
+
+            lineTotal = 65;
+            viewer.revision = 1;
+            compare(flick.contentY, 180);
+            compare(viewer.currentMatch, 2);
+
+            viewer.path = "/tmp/other.log";
+            compare(viewer.currentMatch, 0);
+            compare(flick.contentY, 0);
+            viewer.destroy();
         }
 
         function cleanupTestCase() {

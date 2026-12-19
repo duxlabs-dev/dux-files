@@ -19,6 +19,7 @@ ShellRoot {
 
     property var window: null
     property bool ready: false
+    property bool hooksReadyBeforeWindow: false
     property int mountRequests: 0
     property var mountReply: null
 
@@ -39,6 +40,12 @@ ShellRoot {
         DC.Host.session = SessionService;
         DC.Host.cache = CacheData;
         DC.Host.files = DirectoryService;
+        PreviewHooks.register();
+        hooksReadyBeforeWindow = typeof FileBrowserMetrics.richPreviewSupports === "function" && FileBrowserMetrics.richPreviewSupports({
+            "name": "notes.md",
+            "mime": "text/markdown",
+            "isDir": false
+        }) === true;
         window = mainWindow.createObject(root);
         ready = true;
     }
@@ -379,6 +386,37 @@ ShellRoot {
             tryCompare(sidebarJobs, "visible", true);
             check(topbarJobs.visible, false);
             FileOpsService.jobs = [];
+            pane.navigate("/tmp");
+            const directory = pane.body.directory;
+            entries(directory);
+            directory.entries.setProperty(0, "isDir", true);
+            directory.entries.setProperty(0, "mime", "inode/directory");
+            directory.entries.setProperty(3, "mime", "application/zip");
+            directory.entries.setProperty(3, "name", "archive.zip");
+            directory.entries.remove(4, directory.entries.count - 4);
+            const preview = win.preview;
+            pane.selection.select("/tmp/document1");
+            preview.present(win.previewTarget);
+            check(preview.entry?.path, "/tmp/document1");
+            preview.stepEntryRequested(-1);
+            check([preview.open, preview.entry?.path, pane.selection.paths], [true, "/tmp/document1", ["/tmp/document1"]]);
+            preview.stepEntryRequested(1);
+            check(preview.entry?.path, "/tmp/document2");
+            preview.zoom = 2;
+            preview.stepEntryRequested(1);
+            check([preview.open, preview.entry?.path, preview.zoom, pane.selection.paths], [true, "/tmp/document2", 2, ["/tmp/document2"]]);
+            preview.dismiss();
+            check(root.hooksReadyBeforeWindow, true);
+            const second = mainWindow.createObject(root, {
+                "windowId": 2
+            });
+            second.destroy();
+            wait(0);
+            check(FileBrowserMetrics.richPreviewSupports({
+                "name": "notes.md",
+                "mime": "text/markdown",
+                "isDir": false
+            }), true);
 
             const host = win.sidebar;
             const splitter = findIn(host, DSidebarSplitter);

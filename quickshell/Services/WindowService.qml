@@ -17,6 +17,7 @@ Singleton {
 
     signal openInWindow(int windowId, var locations)
     signal windowAdded(int windowId)
+    signal previewExpandRequested(var entry, var backingWindow)
 
     function indexOf(windowId) {
         for (let i = 0; i < windows.count; i++) {

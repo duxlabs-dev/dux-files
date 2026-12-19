@@ -417,6 +417,18 @@ FloatingWindow {
     }
 
     Connections {
+        target: WindowService
+
+        function onPreviewExpandRequested(entry, backingWindow) {
+            if (backingWindow && surface.backingWindow !== backingWindow)
+                return;
+            if (!backingWindow && !window.lastActive)
+                return;
+            window.preview.present(entry);
+        }
+    }
+
+    Connections {
         target: NetworkService
 
         function onMountsAdded(paths) {
@@ -505,7 +517,13 @@ FloatingWindow {
                 pane.focusBody();
         }
         onPreviewToggleRequested: window.actions.runAction("togglePreview")
-        onPreviewKeyRequested: (action, step) => previewDrawer.handleKey(action, step)
+        onPreviewKeyRequested: (action, step) => {
+            if (action === "scroll" && window.activePane.body.columnsMode) {
+                window.activePane.body.view?.scrollPreview?.(step);
+                return;
+            }
+            previewDrawer.handleKey(action, step);
+        }
         onServerDialogRequested: window.dialogs.askServer()
         onConnectFailed: (uri, result) => window.dialogs.presentServer(uri, result)
         onRestoreRequested: window.actions.runAction("restore")
@@ -530,6 +548,7 @@ FloatingWindow {
         visible: !window.dialogs.inlineSettingsOpen
         readonly property bool isFloatingWindowSurface: true
         readonly property color surfaceColor: window.color
+        readonly property var backingWindow: Window.window
         readonly property bool windowActive: Window.active
         readonly property Item focusItem: Window.activeFocusItem
 
@@ -1038,7 +1057,34 @@ FloatingWindow {
             id: previewOverlay
 
             anchors.fill: parent
+            canStepEntries: true
             onClosed: window.activePane.focusBody()
+            onOpenRequested: target => {
+                previewOverlay.dismiss();
+                window.openFlow.openEntries([target]);
+            }
+            onStepEntryRequested: delta => {
+                const body = window.activePane?.body;
+                if (!body)
+                    return;
+                // Skip unsupported entries; at the edge, stay on the current file.
+                const start = body.cursorIndex();
+                let previous = start;
+                for (let i = 0; i < 1000; i++) {
+                    body.moveCursor(delta, Qt.NoModifier);
+                    const index = body.cursorIndex();
+                    if (index === previous)
+                        break;
+                    const next = window.previewTarget;
+                    if (next && previewOverlay.supports(next)) {
+                        previewOverlay.present(next);
+                        return;
+                    }
+                    previous = index;
+                }
+                if (start >= 0 && body.cursorIndex() !== start)
+                    body.jumpTo(start, Qt.NoModifier);
+            }
         }
     }
 

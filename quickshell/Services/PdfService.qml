@@ -7,16 +7,16 @@ import Quickshell
 Singleton {
     id: root
 
-    readonly property var log: Log.scoped("PdfService")
-    readonly property bool available: _probe?.status === Component.Ready
-    readonly property bool unavailable: _probe?.status === Component.Error
-    property Component _probe: null
+    readonly property BackendProbe _probe: BackendProbe {
+        probeUrl: Qt.resolvedUrl("PdfProbe.qml")
+        name: "PdfService"
+        moduleName: "QtQuick.Pdf"
+    }
+
+    readonly property bool available: _probe.available
+    readonly property bool unavailable: _probe.unavailable
 
     function ensureProbed() {
-        if (_probe)
-            return;
-        _probe = Qt.createComponent(Qt.resolvedUrl("PdfProbe.qml"), Component.PreferSynchronous, root);
-        if (unavailable)
-            log.warn("QtQuick.Pdf not available");
+        _probe.ensureProbed();
     }
 }
