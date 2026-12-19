@@ -389,11 +389,17 @@
   "Contents": {
     "Contents": "Inhalt"
   },
+  "Context menu": {
+    "Context menu": ""
+  },
   "Copied": {
     "Copied": "Kopiert"
   },
   "Copy": {
     "Copy": "Kopieren"
+  },
+  "Copy URI": {
+    "Copy URI": ""
   },
   "Copy location path": {
     "Copy location path": "Speicherortpfad kopieren"
@@ -468,7 +474,7 @@
     "Default icon size": "Vorgegebene Icon-Größe"
   },
   "Default view": {
-    "Default view": "Vorgegebene Ansicht"
+    "Default view": "Vorgabeansicht"
   },
   "Delete": {
     "Delete": "Löschen"
@@ -563,6 +569,9 @@
   "Empty Trash": {
     "Empty Trash": "Papierkorb leeren"
   },
+  "Empty area menu": {
+    "Empty area menu": ""
+  },
   "Empty file": {
     "Empty file": "Leere Datei"
   },
@@ -628,6 +637,9 @@
   },
   "Family": {
     "Family": "Familie"
+  },
+  "File and folder menu": {
+    "File and folder menu": ""
   },
   "File name size": {
     "File name size": "Größe des Dateinamens"
@@ -748,6 +760,9 @@
   },
   "Hidden files after other files": {
     "Hidden files after other files": "Ausgeblendete Dateien nach anderen Dateien"
+  },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": ""
   },
   "Home": {
     "Home": "Home"
@@ -1239,7 +1254,7 @@
     "Protocol": "Protokoll"
   },
   "Purple": {
-    "Purple": "Lila"
+    "Purple": "Violett"
   },
   "Quick to make and to open. Keeps permissions and links.": {
     "Quick to make and to open. Keeps permissions and links.": "Schnell zu erstellen und zu öffnen. Behält Berechtigungen und Links bei."
@@ -1377,10 +1392,10 @@
     "Ripple effects": "Welleneffekte"
   },
   "Rotate left": {
-    "Rotate left": "Links drehen"
+    "Rotate left": "Linksdrehung"
   },
   "Rotate right": {
-    "Rotate right": "Rechts drehen"
+    "Rotate right": "Rechtsdrehung"
   },
   "Run": {
     "Run": "Ausführen"
@@ -1527,7 +1542,7 @@
     "Showing the first %1 results": "Die ersten %1 Ergebnisse werden angezeigt"
   },
   "Shown in the size column.": {
-    "Shown in the size column.": "Wird in der Spalte für die Größe angezeigt."
+    "Shown in the size column.": "Angezeigt in der Spalte für Größe."
   },
   "Sidebar": {
     "Sidebar": "Seitenleiste"
@@ -1611,7 +1626,7 @@
     "System locale": "Systemgebietsschema"
   },
   "System preference unavailable, using dark.": {
-    "System preference unavailable, using dark.": "Systempräferenz nicht verfügbar, verwendet wird dunkel."
+    "System preference unavailable, using dark.": "Systempräferenz nicht verfügbar, verwendet wird \"Dunkel\"."
   },
   "Terminal": {
     "Terminal": "Terminal"
@@ -1859,6 +1874,9 @@
   "console emulator shell command line": {
     "console emulator shell command line": "Konsolen-Emulator Shell-Befehlszeile"
   },
+  "context menu hide show right click": {
+    "context menu hide show right click": ""
+  },
   "corners rounding shape square": {
     "corners rounding shape square": "Ecken Abrundung Form quadratisch"
   },
@@ -1884,7 +1902,7 @@
     "decorations csd ssd window header": "Dekorationen csd ssd Fenster Kopfzeile"
   },
   "default file manager dbus reveal": {
-    "default file manager dbus reveal": "Vorgegebener Dateimanager D-Bus reveal"
+    "default file manager dbus reveal": "Vorgabe Dateimanager D-Bus aufzeigen"
   },
   "default folder directory start open home": {
     "default folder directory start open home": "Vorgabe Ordner Verzeichnis Start Öffnen Home"
@@ -1926,7 +1944,7 @@
     "font bold typography": "Schriftart fett Typografie"
   },
   "font family typeface dms system qt": {
-    "font family typeface dms system qt": "Schriftfamilie Schriftart dms System qt"
+    "font family typeface dms system qt": "Schriftfamilie Schrifttype dms System qt"
   },
   "font size text zoom typography": {
     "font size text zoom typography": "Schriftgröße Text Zoom Typografie"
@@ -1935,13 +1953,13 @@
     "font text names icons tiles rows": "Schriftart Text Namen Icons Kacheln Reihen"
   },
   "font typeface": {
-    "font typeface": "Schriftart Typeface"
+    "font typeface": "Schriftart Schrifttype"
   },
   "font typeface code mono": {
-    "font typeface code mono": "Schriftart Typeface Code Mono"
+    "font typeface code mono": "Schriftart Schrifttype Code Mono"
   },
   "font typeface headline title": {
-    "font typeface headline title": "Schriftart Typeface Überschrift Titel"
+    "font typeface headline title": "Schriftart Schrifttype Überschrift Titel"
   },
   "frosted glass compositor": {
     "frosted glass compositor": "Mattiertes Glas Compositor"
@@ -2022,10 +2040,10 @@
     "reddit subreddit forum": "reddit subreddit forum"
   },
   "remote sftp smb previews": {
-    "remote sftp smb previews": "Entfernt sftp smb Vorschauen"
+    "remote sftp smb previews": "Remote sftp smb Vorschauen"
   },
   "reset clear per-folder memory": {
-    "reset clear per-folder memory": "Zurücksetzen Speicher pro Ordner löschen"
+    "reset clear per-folder memory": "Zurücksetzen löschen Speicher pro Ordner"
   },
   "search dotfiles recursive": {
     "search dotfiles recursive": "Dotfiles rekursiv suchen"

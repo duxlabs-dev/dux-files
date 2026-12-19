@@ -18,7 +18,7 @@
     "%1 follows the handler on your %2.": "%1 volgt de handler in je %2."
   },
   "%1 from %2": {
-    "%1 from %2": ""
+    "%1 from %2": "%1 uit %2"
   },
   "%1 h %2 min left": {
     "%1 h %2 min left": "Nog %1 u %2 min"
@@ -177,7 +177,7 @@
     "Appearance": "Uiterlijk"
   },
   "Applies once the window is reopened": {
-    "Applies once the window is reopened": ""
+    "Applies once the window is reopened": "Wordt toegepast zodra het venster opnieuw wordt geopend"
   },
   "Apply": {
     "Apply": "Toepassen"
@@ -258,13 +258,13 @@
     "Bookmark this folder": "Bladwijzer voor deze map maken"
   },
   "Browse it": {
-    "Browse it": ""
+    "Browse it": "Erin bladeren"
   },
   "Browsing %1 without extracting it": {
-    "Browsing %1 without extracting it": ""
+    "Browsing %1 without extracting it": "Bladeren in %1 zonder uit te pakken"
   },
   "Browsing shows the contents like a folder without unpacking.": {
-    "Browsing shows the contents like a folder without unpacking.": ""
+    "Browsing shows the contents like a folder without unpacking.": "Bladeren toont de inhoud als een map, zonder uit te pakken."
   },
   "Cancel": {
     "Cancel": "Annuleren"
@@ -288,10 +288,10 @@
     "Choose a badge image": "Kies een emblemafbeelding"
   },
   "Choose a folder": {
-    "Choose a folder": ""
+    "Choose a folder": "Kies een map"
   },
   "Choose a folder icon": {
-    "Choose a folder icon": ""
+    "Choose a folder icon": "Kies een mappictogram"
   },
   "Choose folder…": {
     "Choose folder…": "Map kiezen…"
@@ -315,7 +315,7 @@
     "Close": "Sluiten"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "Instellingen sluiten"
   },
   "Close behavior": {
     "Close behavior": "Gedrag bij sluiten"
@@ -330,7 +330,7 @@
     "Close tabs to the right": "Tabbladen rechts sluiten"
   },
   "Close window": {
-    "Close window": ""
+    "Close window": "Venster sluiten"
   },
   "Color source": {
     "Color source": "Kleurbron"
@@ -345,13 +345,13 @@
     "Comfortable": "Comfortabel"
   },
   "Community": {
-    "Community": ""
+    "Community": "Gemeenschap"
   },
   "Compact": {
     "Compact": "Compact"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "Titelbalken van compositor"
   },
   "Compress": {
     "Compress": "Comprimeren"
@@ -389,11 +389,17 @@
   "Contents": {
     "Contents": "Inhoud"
   },
+  "Context menu": {
+    "Context menu": ""
+  },
   "Copied": {
     "Copied": "Gekopieerd"
   },
   "Copy": {
     "Copy": "Kopiëren"
+  },
+  "Copy URI": {
+    "Copy URI": ""
   },
   "Copy location path": {
     "Copy location path": "Locatiepad kopiëren"
@@ -563,6 +569,9 @@
   "Empty Trash": {
     "Empty Trash": "Prullenbak legen"
   },
+  "Empty area menu": {
+    "Empty area menu": ""
+  },
   "Empty file": {
     "Empty file": "Leeg bestand"
   },
@@ -591,25 +600,25 @@
     "Execute": "Uitvoeren"
   },
   "Extract": {
-    "Extract": ""
+    "Extract": "Uitpakken"
   },
   "Extract all": {
-    "Extract all": ""
+    "Extract all": "Alles uitpakken"
   },
   "Extract all…": {
-    "Extract all…": ""
+    "Extract all…": "Alles uitpakken…"
   },
   "Extract beside it": {
-    "Extract beside it": ""
+    "Extract beside it": "Ernaast uitpakken"
   },
   "Extract here": {
     "Extract here": "Hier uitpakken"
   },
   "Extract into a new folder": {
-    "Extract into a new folder": ""
+    "Extract into a new folder": "Uitpakken in een nieuwe map"
   },
   "Extract selected": {
-    "Extract selected": ""
+    "Extract selected": "Selectie uitpakken"
   },
   "Extract to": {
     "Extract to": "Uitpakken naar"
@@ -624,10 +633,13 @@
     "Extracting": "Uitpakken"
   },
   "Extract…": {
-    "Extract…": ""
+    "Extract…": "Uitpakken…"
   },
   "Family": {
     "Family": "Familie"
+  },
+  "File and folder menu": {
+    "File and folder menu": ""
   },
   "File name size": {
     "File name size": "Grootte van bestandsnamen"
@@ -748,6 +760,9 @@
   },
   "Hidden files after other files": {
     "Hidden files after other files": "Verborgen bestanden na andere bestanden"
+  },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": ""
   },
   "Home": {
     "Home": "Persoonlijke map"
@@ -882,7 +897,7 @@
     "MIT License": "MIT-licentie"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "Maximaliseren"
   },
   "Medium": {
     "Medium": "Gemiddeld"
@@ -894,7 +909,7 @@
     "Merge": "Samenvoegen"
   },
   "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
-    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": ""
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": "Samenvoegen behoudt wat al in de map staat. Vervangen verwijdert eerst de map en alles erin."
   },
   "Modified": {
     "Modified": "Gewijzigd"
@@ -969,7 +984,7 @@
     "Name the host terminal to launch.": "Geef de naam op van de terminal op het hostsysteem die moet worden gestart."
   },
   "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
-    "Named after the archive. Turn off to put the contents straight into the chosen folder.": ""
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": "Genoemd naar het archief. Schakel uit om de inhoud rechtstreeks in de gekozen map te plaatsen."
   },
   "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
     "Names or paths, comma separated. Build and cache folders are skipped anyway.": "Namen of paden, gescheiden door komma's. Build- en cachemappen worden sowieso overgeslagen."
@@ -978,7 +993,7 @@
     "Network": "Netwerk"
   },
   "Network entries in %1 that are not mounted.": {
-    "Network entries in %1 that are not mounted.": ""
+    "Network entries in %1 that are not mounted.": "Netwerkvermeldingen in %1 die niet zijn aangekoppeld."
   },
   "Network in the sidebar": {
     "Network in the sidebar": "Netwerk in de zijbalk"
@@ -1032,7 +1047,7 @@
     "No theme file selected": "Geen themabestand geselecteerd"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "Geen titelgebied, sluiten met Ctrl+Q"
   },
   "Not available": {
     "Not available": "Niet beschikbaar"
@@ -1095,7 +1110,7 @@
     "Open in editor": "Openen in editor"
   },
   "Open in its application": {
-    "Open in its application": ""
+    "Open in its application": "Openen in de bijbehorende toepassing"
   },
   "Open in new tab": {
     "Open in new tab": "Openen in nieuw tabblad"
@@ -1104,7 +1119,7 @@
     "Open in new window": "Openen in nieuw venster"
   },
   "Open in split view": {
-    "Open in split view": ""
+    "Open in split view": "Openen in gesplitste weergave"
   },
   "Open in terminal": {
     "Open in terminal": "Openen in terminal"
@@ -1134,10 +1149,10 @@
     "Open with": "Openen met"
   },
   "Opening an archive": {
-    "Opening an archive": ""
+    "Opening an archive": "Een archief openen"
   },
   "Opens on any system. Can be protected with a password.": {
-    "Opens on any system. Can be protected with a password.": ""
+    "Opens on any system. Can be protected with a password.": "Te openen op elk systeem. Kan met een wachtwoord worden beveiligd."
   },
   "Orange": {
     "Orange": "Oranje"
@@ -1242,7 +1257,7 @@
     "Purple": "Paars"
   },
   "Quick to make and to open. Keeps permissions and links.": {
-    "Quick to make and to open. Keeps permissions and links.": ""
+    "Quick to make and to open. Keeps permissions and links.": "Snel te maken en te openen. Behoudt rechten en koppelingen."
   },
   "Quit": {
     "Quit": "Afsluiten"
@@ -1467,7 +1482,7 @@
     "Selection": "Selectie"
   },
   "Set as wallpaper": {
-    "Set as wallpaper": ""
+    "Set as wallpaper": "Instellen als achtergrond"
   },
   "Settings": {
     "Settings": "Instellingen"
@@ -1521,7 +1536,7 @@
     "Show thumbnails": "Miniaturen tonen"
   },
   "Show unmounted network mounts": {
-    "Show unmounted network mounts": ""
+    "Show unmounted network mounts": "Niet-aangekoppelde netwerkkoppelpunten tonen"
   },
   "Showing the first %1 results": {
     "Showing the first %1 results": "De eerste %1 resultaten worden getoond"
@@ -1548,7 +1563,7 @@
     "Skip images larger than": "Afbeeldingen overslaan groter dan"
   },
   "Small files, slow to make. Keeps permissions and links.": {
-    "Small files, slow to make. Keeps permissions and links.": ""
+    "Small files, slow to make. Keeps permissions and links.": "Kleine bestanden, traag te maken. Behoudt rechten en koppelingen."
   },
   "Smaller icons": {
     "Smaller icons": "Kleinere pictogrammen"
@@ -1629,7 +1644,7 @@
     "The files themselves stay where they are.": "De bestanden zelf blijven waar ze zijn."
   },
   "The location stopped responding": {
-    "The location stopped responding": ""
+    "The location stopped responding": "De locatie reageert niet meer"
   },
   "The portal list is managed by the system.": {
     "The portal list is managed by the system.": "De portaallijst wordt door het systeem beheerd."
@@ -1644,7 +1659,7 @@
     "The system application chooser opens instead": "In plaats daarvan wordt de toepassingskiezer van het systeem geopend"
   },
   "The usual choice on Linux. Keeps permissions and links.": {
-    "The usual choice on Linux. Keeps permissions and links.": ""
+    "The usual choice on Linux. Keeps permissions and links.": "De gebruikelijke keuze op Linux. Behoudt rechten en koppelingen."
   },
   "Theme": {
     "Theme": "Thema"
@@ -1728,7 +1743,7 @@
     "Unavailable until its drive is mounted": "Niet beschikbaar totdat het station is aangekoppeld"
   },
   "Unavailable while compositor title bars are on": {
-    "Unavailable while compositor title bars are on": ""
+    "Unavailable while compositor title bars are on": "Niet beschikbaar zolang titelbalken van compositor aan staan"
   },
   "Under 1 MB": {
     "Under 1 MB": "Kleiner dan 1 MB"
@@ -1746,7 +1761,7 @@
     "Unlock": "Ontgrendelen"
   },
   "Unlocking": {
-    "Unlocking": ""
+    "Unlocking": "Ontgrendelen"
   },
   "Unmount": {
     "Unmount": "Afkoppelen"
@@ -1812,7 +1827,7 @@
     "Window": "Venster"
   },
   "Window layout": {
-    "Window layout": ""
+    "Window layout": "Vensterindeling"
   },
   "Windows": {
     "Windows": "Vensters"
@@ -1859,6 +1874,9 @@
   "console emulator shell command line": {
     "console emulator shell command line": "console terminal emulator shell opdrachtregel commandoregel command line"
   },
+  "context menu hide show right click": {
+    "context menu hide show right click": ""
+  },
   "corners rounding shape square": {
     "corners rounding shape square": "hoeken afronding vorm vierkant corners rounding shape square"
   },
@@ -1881,7 +1899,7 @@
     "dark": "donker"
   },
   "decorations csd ssd window header": {
-    "decorations csd ssd window header": ""
+    "decorations csd ssd window header": "decoraties csd ssd venster kop titelbalk vensterrand"
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "standaard bestandsbeheerder dbus tonen weergeven default file manager reveal"
@@ -1947,7 +1965,7 @@
     "frosted glass compositor": "frosted glass compositor matglas mat glas vervaging compositor"
   },
   "fstab cifs nfs sshfs automount sidebar hide": {
-    "fstab cifs nfs sshfs automount sidebar hide": ""
+    "fstab cifs nfs sshfs automount sidebar hide": "fstab cifs nfs sshfs automount automatisch aankoppelen koppelpunt netwerk zijbalk verbergen"
   },
   "games library steamapps common": {
     "games library steamapps common": "spellen games bibliotheek steamapps common library"
@@ -2019,7 +2037,7 @@
     "quit exit hide daemon keep running": "afsluiten stoppen verbergen daemon achtergrond actief blijven quit exit hide keep running"
   },
   "reddit subreddit forum": {
-    "reddit subreddit forum": ""
+    "reddit subreddit forum": "reddit subreddit forum gemeenschap"
   },
   "remote sftp smb previews": {
     "remote sftp smb previews": "extern op afstand sftp smb voorbeelden voorvertoning remote previews"
@@ -2061,7 +2079,7 @@
     "time modified timestamp iso relative seconds": "time modified timestamp iso relative seconds tijd gewijzigd wijzigingsdatum tijdstempel iso relatief seconden"
   },
   "title bar header handle hidden buttons chrome": {
-    "title bar header handle hidden buttons chrome": ""
+    "title bar header handle hidden buttons chrome": "titelbalk kopbalk koptekst greep handvat verborgen verbergen knoppen vensterknoppen vensterrand chrome"
   },
   "transparency translucent glass see-through": {
     "transparency translucent glass see-through": "transparency translucent glass see-through transparantie doorschijnend glas doorzichtig dekking"
@@ -2079,7 +2097,7 @@
     "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo opener default application launch openen standaardtoepassing standaardprogramma starten"
   },
   "zip tar unpack compressed extract browse": {
-    "zip tar unpack compressed extract browse": ""
+    "zip tar unpack compressed extract browse": "zip tar uitpakken gecomprimeerd ingepakt archief extraheren bladeren"
   },
   "zoom rows": {
     "zoom rows": "zoomen inzoomen rijen regels zoom rows"

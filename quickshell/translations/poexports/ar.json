@@ -389,11 +389,17 @@
   "Contents": {
     "Contents": "المحتويات"
   },
+  "Context menu": {
+    "Context menu": ""
+  },
   "Copied": {
     "Copied": "تم النسخ"
   },
   "Copy": {
     "Copy": "نسخ"
+  },
+  "Copy URI": {
+    "Copy URI": ""
   },
   "Copy location path": {
     "Copy location path": "نسخ مسار الموقع"
@@ -563,6 +569,9 @@
   "Empty Trash": {
     "Empty Trash": "إفراغ سلة المهملات"
   },
+  "Empty area menu": {
+    "Empty area menu": ""
+  },
   "Empty file": {
     "Empty file": "ملف فارغ"
   },
@@ -628,6 +637,9 @@
   },
   "Family": {
     "Family": "عائلة الخط"
+  },
+  "File and folder menu": {
+    "File and folder menu": ""
   },
   "File name size": {
     "File name size": "حجم اسم الملف"
@@ -748,6 +760,9 @@
   },
   "Hidden files after other files": {
     "Hidden files after other files": "الملفات المخفية بعد الملفات الأخرى"
+  },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": ""
   },
   "Home": {
     "Home": "الرئيسية"
@@ -1858,6 +1873,9 @@
   },
   "console emulator shell command line": {
     "console emulator shell command line": "طرفية محاكي صدفة سطر الأوامر"
+  },
+  "context menu hide show right click": {
+    "context menu hide show right click": ""
   },
   "corners rounding shape square": {
     "corners rounding shape square": "زوايا استدارة شكل مربع"
