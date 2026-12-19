@@ -29,7 +29,9 @@ OverlayDialog {
     }
 
     function submit(uri) {
-        const target = (uri || addressField.text).trim();
+        const target = (uri || (addressField.displayText ?? addressField.text)).trim();
+        if (addressField.composing)
+            Qt.inputMethod.commit();
         if (target === "")
             return;
         errorText = "";
