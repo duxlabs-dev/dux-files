@@ -16,7 +16,9 @@ OverlayDialog {
     }
 
     function submit() {
-        const trimmed = nameField.text.trim();
+        const trimmed = (nameField.displayText ?? nameField.text).trim();
+        if (nameField.composing)
+            Qt.inputMethod.commit();
         if (trimmed === "")
             return;
         submitted(trimmed);

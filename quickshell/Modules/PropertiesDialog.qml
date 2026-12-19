@@ -194,7 +194,9 @@ OverlayDialog {
                             select(0, FileFormat.stemLength(text, root.primary.isDir));
                     }
                     onAccepted: {
-                        const trimmed = text.trim();
+                        const trimmed = (displayText ?? text).trim();
+                        if (composing)
+                            Qt.inputMethod.commit();
                         if (trimmed === "" || trimmed === root.primary.name || trimmed.includes("/"))
                             return;
                         root.renameRequested(root.primary.path, trimmed);

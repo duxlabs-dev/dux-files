@@ -1128,7 +1128,7 @@ FloatingWindow {
             required property var modelData
 
             enabled: !window.dialogOpen && (!window.dialogs.inlineSettingsOpen || modelData.id === "settings")
-            sequences: modelData.keys
+            sequences: window.textEditing ? modelData.keys.filter(key => key.length > 1) : modelData.keys
             onActivated: window.actions.runAction(modelData.id)
         }
     }
