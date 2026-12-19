@@ -17,7 +17,8 @@ OverlayDialog {
     }
 
     function submit() {
-        const trimmed = nameField.text.trim();
+        const trimmed = nameField.displayText.trim();
+        nameField.commitInputMethod();
         if (trimmed === "" && !allowEmpty)
             return;
         submitted(trimmed);
