@@ -439,6 +439,44 @@ ShellRoot {
             SettingsData.motionDuration = -1;
             check(host.dockedWidth, startWidth);
 
+            win.previewOpen = true;
+            SessionData.columnPaneWidth = FileBrowserMetrics.columnMinPaneWidth;
+            pane.setViewMode("columns");
+            pane.selection.select("/tmp/document1");
+            const bar = findIn(surface, SelectionToolbar);
+            const details = findIn(pane.body.view, FilePreviewPane);
+            tryCompare(details, "visible", true);
+            details.detailsExpanded = true;
+            tryCompare(bar, "countText", "1");
+            const barInPreview = () => bar.mapToItem(details, 0, 0);
+            verify(barInPreview().x + bar.width <= 0);
+            SettingsData.language = "ar";
+            tryVerify(() => barInPreview().x >= details.width);
+            SettingsData.language = "en";
+
+            win.toggleSplit();
+            win.setSplitRatio(1 - FilesMetrics.minimumPaneFraction);
+            win.activePaneIndex = 1;
+            win.secondPane.setViewMode("list");
+            entries(win.secondPane.body.directory);
+            win.secondPane.selection.select("/tmp/document1");
+            tryCompare(details, "visible", true);
+            tryVerify(() => findIn(surface, SelectionToolbar)?.mapToItem(details, 0, 0).y >= details.height);
+            win.toggleSplit();
+
+            pane.navigate("/");
+            entries(pane.body.directory);
+            pane.selection.select("/tmp/document1");
+            const narrowBar = findIn(surface, SelectionToolbar);
+            tryCompare(details, "visible", true);
+            tryVerify(() => narrowBar.mapToItem(details, 0, 0).y >= details.height);
+            const reservedHeight = pane.body.height;
+            mouseClick(narrowBar, FilesMetrics.selectionBarButtonSize / 2, narrowBar.height / 2);
+            tryCompare(pane.selection, "count", 0);
+            tryVerify(() => pane.body.height > reservedHeight);
+            pane.setViewMode("list");
+            SessionData.columnPaneWidth = 0;
+
             const dialogs = win.dialogs;
             check(SettingsData.settingsWindow, "window");
             dialogs.openSettings();
