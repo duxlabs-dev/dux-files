@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.Common
+import qs.DCommon.Settings as DSettings
 import qs.DCommon.Widgets
 
 FocusScope {
@@ -15,7 +16,6 @@ FocusScope {
     property int currentTabIndex: 0
     property bool menuVisible: false
     readonly property bool isCompactMode: width < SettingsMetrics.compactBreakpoint
-    readonly property bool compactSearch: isCompactMode && menuVisible && content.searching
     readonly property bool isFloatingWindowSurface: true
     readonly property color surfaceColor: hostWindow.color
 
@@ -34,46 +34,30 @@ FocusScope {
         sidebar.clearSearch();
     }
 
-    function reveal(page, row) {
+    function showPage(page) {
         currentTabIndex = page;
-        sidebar.clearSearch();
-        if (isCompactMode)
-            menuVisible = false;
-        content.revealRow(row);
+        if (!isCompactMode)
+            return;
+        menuVisible = false;
+        contentScope.forceActiveFocus();
     }
 
     focus: true
     LayoutMirroring.enabled: I18n.isRtl
     LayoutMirroring.childrenInherit: true
-    onIsCompactModeChanged: menuVisible = false
+    onIsCompactModeChanged: {
+        menuVisible = false;
+        if (!isCompactMode && !contentScope.activeFocus)
+            sidebar.focusSearch();
+    }
+    onMenuVisibleChanged: {
+        if (menuVisible)
+            sidebar.focusSearch();
+    }
 
-    Keys.onPressed: event => {
-        if (event.key === Qt.Key_Escape) {
-            if (!sidebar.clearSearch() && !sidebar.clearHighlight())
-                root.closeRequested();
-            event.accepted = true;
-            return;
-        }
-        if (contentScope.activeFocus || !sidebar.visible)
-            return;
-        switch (event.key) {
-        case Qt.Key_Down:
-        case Qt.Key_J:
-            sidebar.moveHighlight(1);
-            break;
-        case Qt.Key_Up:
-        case Qt.Key_K:
-            sidebar.moveHighlight(-1);
-            break;
-        case Qt.Key_Return:
-        case Qt.Key_Enter:
-            if (!sidebar.selectHighlighted())
-                return;
-            break;
-        default:
-            return;
-        }
-        event.accepted = true;
+    Keys.onEscapePressed: {
+        if (!sidebar.clearSearch())
+            closeRequested();
     }
 
     Column {
@@ -92,32 +76,30 @@ FocusScope {
                 visible: sidebar.visible && color.a > 0
             }
 
-            SettingsSidebar {
+            DSettings.SettingsSidebar {
                 id: sidebar
                 anchors.left: parent.left
                 anchors.top: parent.top
-                anchors.bottom: root.compactSearch ? undefined : parent.bottom
-                height: root.compactSearch ? implicitHeight : undefined
+                anchors.bottom: parent.bottom
                 width: root.isCompactMode ? parent.width : implicitWidth
                 visible: root.isCompactMode ? root.menuVisible : true
-                fieldOnly: root.compactSearch
-                currentIndex: root.currentTabIndex
-                matchCounts: content.matchCounts
-                onTabSelected: index => {
-                    root.currentTabIndex = index;
-                    sidebar.clearSearch();
-                    if (root.isCompactMode)
-                        root.menuVisible = false;
+                vimKeys: true
+                groups: content.groups
+                currentPage: root.currentTabIndex
+                results: content.results
+                onPageRequested: page => root.showPage(page)
+                onResultRequested: (result, keyboard) => {
+                    root.showPage(result.page);
+                    content.showResult(result, keyboard);
                 }
-                onSearchAccepted: content.pickFirst()
             }
 
             FocusScope {
                 id: contentScope
 
-                anchors.left: root.isCompactMode ? (root.menuVisible && !root.compactSearch ? sidebar.right : parent.left) : sidebar.right
+                anchors.left: root.isCompactMode ? (root.menuVisible ? sidebar.right : parent.left) : sidebar.right
                 anchors.right: parent.right
-                anchors.top: root.compactSearch ? sidebar.bottom : parent.top
+                anchors.top: parent.top
                 anchors.bottom: parent.bottom
 
                 Rectangle {
@@ -145,7 +127,6 @@ FocusScope {
                     windowButtonsReserve: header.ownsPageHeader ? header.buttonsReserve : 0
                     windowDragControls: header.integrated && !header.compositorDecorated ? root.windowControls : null
                     searchQuery: sidebar.query
-                    onResultPicked: (page, row) => root.reveal(page, row)
                     onBackRequested: root.closeRequested()
                 }
             }
