@@ -39,6 +39,7 @@ ShellRoot {
         DC.Host.files = DirectoryService;
         DC.Host.appearance = FolderAppearances;
         DC.Host.ownWindowDecorations = Qt.binding(() => SettingsData.windowTitleBars);
+        PreviewHooks.register();
         if (Quickshell.env("DFILES_START_HIDDEN") !== "1")
             WindowService.create([]);
     }

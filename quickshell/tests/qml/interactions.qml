@@ -19,6 +19,7 @@ ShellRoot {
 
     property var window: null
     property bool ready: false
+    property bool hooksReadyBeforeWindow: false
     property int mountRequests: 0
     property var mountReply: null
 
@@ -39,6 +40,12 @@ ShellRoot {
         DC.Host.session = SessionService;
         DC.Host.cache = CacheData;
         DC.Host.files = DirectoryService;
+        PreviewHooks.register();
+        hooksReadyBeforeWindow = typeof FileBrowserMetrics.richPreviewSupports === "function" && FileBrowserMetrics.richPreviewSupports({
+            "name": "notes.md",
+            "mime": "text/markdown",
+            "isDir": false
+        }) === true;
         window = mainWindow.createObject(root);
         ready = true;
     }
@@ -379,6 +386,37 @@ ShellRoot {
             tryCompare(sidebarJobs, "visible", true);
             check(topbarJobs.visible, false);
             FileOpsService.jobs = [];
+            pane.navigate("/tmp");
+            const directory = pane.body.directory;
+            entries(directory);
+            directory.entries.setProperty(0, "isDir", true);
+            directory.entries.setProperty(0, "mime", "inode/directory");
+            directory.entries.setProperty(3, "mime", "application/zip");
+            directory.entries.setProperty(3, "name", "archive.zip");
+            directory.entries.remove(4, directory.entries.count - 4);
+            const preview = win.preview;
+            pane.selection.select("/tmp/document1");
+            preview.present(win.previewTarget);
+            check(preview.entry?.path, "/tmp/document1");
+            preview.stepEntryRequested(-1);
+            check([preview.open, preview.entry?.path, pane.selection.paths], [true, "/tmp/document1", ["/tmp/document1"]]);
+            preview.stepEntryRequested(1);
+            check(preview.entry?.path, "/tmp/document2");
+            preview.zoom = 2;
+            preview.stepEntryRequested(1);
+            check([preview.open, preview.entry?.path, preview.zoom, pane.selection.paths], [true, "/tmp/document2", 2, ["/tmp/document2"]]);
+            preview.dismiss();
+            check(root.hooksReadyBeforeWindow, true);
+            const second = mainWindow.createObject(root, {
+                "windowId": 2
+            });
+            second.destroy();
+            wait(0);
+            check(FileBrowserMetrics.richPreviewSupports({
+                "name": "notes.md",
+                "mime": "text/markdown",
+                "isDir": false
+            }), true);
 
             const host = win.sidebar;
             const splitter = findIn(host, DSidebarSplitter);
@@ -400,6 +438,44 @@ ShellRoot {
             splitter.reset();
             SettingsData.motionDuration = -1;
             check(host.dockedWidth, startWidth);
+
+            win.previewOpen = true;
+            SessionData.columnPaneWidth = FileBrowserMetrics.columnMinPaneWidth;
+            pane.setViewMode("columns");
+            pane.selection.select("/tmp/document1");
+            const bar = findIn(surface, SelectionToolbar);
+            const details = findIn(pane.body.view, FilePreviewPane);
+            tryCompare(details, "visible", true);
+            details.detailsExpanded = true;
+            tryCompare(bar, "countText", "1");
+            const barInPreview = () => bar.mapToItem(details, 0, 0);
+            verify(barInPreview().x + bar.width <= 0);
+            SettingsData.language = "ar";
+            tryVerify(() => barInPreview().x >= details.width);
+            SettingsData.language = "en";
+
+            win.toggleSplit();
+            win.setSplitRatio(1 - FilesMetrics.minimumPaneFraction);
+            win.activePaneIndex = 1;
+            win.secondPane.setViewMode("list");
+            entries(win.secondPane.body.directory);
+            win.secondPane.selection.select("/tmp/document1");
+            tryCompare(details, "visible", true);
+            tryVerify(() => findIn(surface, SelectionToolbar)?.mapToItem(details, 0, 0).y >= details.height);
+            win.toggleSplit();
+
+            pane.navigate("/");
+            entries(pane.body.directory);
+            pane.selection.select("/tmp/document1");
+            const narrowBar = findIn(surface, SelectionToolbar);
+            tryCompare(details, "visible", true);
+            tryVerify(() => narrowBar.mapToItem(details, 0, 0).y >= details.height);
+            const reservedHeight = pane.body.height;
+            mouseClick(narrowBar, FilesMetrics.selectionBarButtonSize / 2, narrowBar.height / 2);
+            tryCompare(pane.selection, "count", 0);
+            tryVerify(() => pane.body.height > reservedHeight);
+            pane.setViewMode("list");
+            SessionData.columnPaneWidth = 0;
 
             const dialogs = win.dialogs;
             check(SettingsData.settingsWindow, "window");
