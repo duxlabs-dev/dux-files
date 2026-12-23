@@ -1,11 +1,14 @@
 package netmount
 
 import (
+	"cmp"
 	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/duxlabs-dev/dux-files/core/internal/wire"
 
@@ -20,6 +23,7 @@ const (
 	coalesceDelay    = 150 * time.Millisecond
 	busIface         = "org.freedesktop.DBus"
 	nameOwnerChanged = busIface + ".NameOwnerChanged"
+	maxNameBytes     = 255
 )
 
 type Publisher interface {
@@ -246,9 +250,20 @@ func (s *Service) reload(conn *dbus.Conn) {
 }
 
 func (s *Service) Snapshot() Snapshot {
+	names := s.servers.customNames()
+
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	return Snapshot{Kind: "mounts", Available: s.available, Reason: s.reason, Schemes: availableSchemes(s.mountables), Mounts: slices.Concat(s.mounts, s.kernel)}
+	mounts := slices.Concat(s.mounts, s.kernel)
+	for i := range s.mounts {
+		mounts[i] = withCustomName(mounts[i], names)
+	}
+	return Snapshot{Kind: "mounts", Available: s.available, Reason: s.reason, Schemes: availableSchemes(s.mountables), Mounts: mounts}
+}
+
+func withCustomName(mount Mount, names map[string]string) Mount {
+	mount.Name = cmp.Or(names[mount.URI], mount.Name)
+	return mount
 }
 
 type Connected struct {
@@ -279,6 +294,7 @@ func (s *Service) Connect(uri, password string) (Connected, error) {
 	if err != nil {
 		return Connected{}, err
 	}
+	mount = withCustomName(mount, s.servers.customNames())
 	return Connected{Mount: &mount, Location: LocationIn(mount, URIOf(spec, s.mountableList()))}, nil
 }
 
@@ -403,6 +419,46 @@ func (s *Service) Disconnect(id string) error {
 	return nil
 }
 
+func (s *Service) Rename(id, name string) (Mount, error) {
+	mount, found := s.find(id)
+	switch {
+	case !found:
+		return Mount{}, wire.Fail(files.CodeNotFound, "unknown mount: %s", id)
+	case mount.Kernel:
+		return Mount{}, wire.Fail(files.CodeNotSupported, "kernel mounts take their name from /etc/fstab")
+	case mount.Kind != KindNetwork:
+		return Mount{}, wire.Fail(files.CodeNotSupported, "only network shares can be renamed")
+	}
+
+	name, err := cleanName(name)
+	if err != nil {
+		return Mount{}, err
+	}
+	if name == mount.Name {
+		name = ""
+	}
+	if err := s.servers.rename(Server{URI: mount.URI, Name: mount.Name, Scheme: mount.Scheme}, name); err != nil {
+		return Mount{}, &files.Error{Code: files.CodeIO, Err: err}
+	}
+
+	s.publishMounts()
+	mount.Name = cmp.Or(name, mount.Name)
+	return mount, nil
+}
+
+func cleanName(name string) (string, error) {
+	name = strings.TrimSpace(name)
+	switch {
+	case !utf8.ValidString(name):
+		return "", wire.Invalid("the name is not valid UTF-8")
+	case strings.ContainsFunc(name, unicode.IsControl):
+		return "", wire.Invalid("the name cannot contain control characters")
+	case len(name) > maxNameBytes:
+		return "", wire.Invalid("the name is too long")
+	}
+	return name, nil
+}
+
 func (s *Service) Answer(id string, answer Answer) error {
 	path, _, ok := cutLast(id, "/")
 	if !ok {
@@ -422,8 +478,12 @@ func (s *Service) Answer(id string, answer Answer) error {
 func (s *Service) Servers() []Server { return s.servers.list() }
 
 func (s *Service) Forget(uri string) {
+	_, named := s.servers.customNames()[uri]
 	if err := s.servers.forget(uri); err != nil {
 		log.Warnf("network: saving recent servers: %v", err)
+	}
+	if named {
+		s.publishMounts()
 	}
 }
 
@@ -505,8 +565,10 @@ func (s *Service) unavailable(reason string) {
 }
 
 func (s *Service) publishMounts() {
+	// Portables waits on D-Bus, so the snapshot comes after it: an older one could overwrite a newer publish.
+	portables := s.Portables()
 	snapshot := s.Snapshot()
-	snapshot.Portables = s.Portables()
+	snapshot.Portables = portables
 	s.publish(snapshot)
 }
 

@@ -150,6 +150,18 @@ func TestConnectReusesAMountGvfsAlreadyHolds(t *testing.T) {
 	assert.Equal(t, "/run/user/1000/gvfs/ftp:host=example/pub", connected.Location)
 }
 
+func TestConnectReturnsTheCustomName(t *testing.T) {
+	tracker := &fakeTracker{mounts: []wireMount{gvfsMount("ftp://example/", true)}}
+	svc := trackedService(t, tracker)
+	svc.reload(svc.conn)
+	_, err := svc.Rename("ftp://example/", "NAS")
+	require.NoError(t, err)
+
+	connected, err := svc.Connect("ftp://example/pub", "")
+	require.NoError(t, err)
+	assert.Equal(t, "NAS", connected.Mount.Name)
+}
+
 func TestConnectListsTheSharesOfABareSMBServer(t *testing.T) {
 	tracker := &fakeTracker{mounts: []wireMount{gvfsMount("smb://example/", false)}}
 	svc := trackedService(t, tracker)

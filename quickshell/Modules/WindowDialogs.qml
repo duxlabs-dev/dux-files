@@ -15,7 +15,7 @@ Item {
     readonly property bool settingsInline: SettingsData.settingsWindow === "inline"
     readonly property bool inlineSettingsOpen: settingsOpen && settingsInline
 
-    readonly property bool anyOpen: conflictDialog.visible || errorDialog.visible || archivePasswordDialog.visible || mainWindow.paneActions.trashDialogOpen || confirmLoader.open || openConfirmLoader.open || openWithLoader.open || executableLoader.open || trustLoader.open || unlockLoader.open || connectLoader.open || credentialLoader.open || propertiesLoader.open || appearanceLoader.open || shortcutsLoader.open || compressLoader.open || extractLoader.open || renameBookmarkLoader.open || emptyTrashLoader.open || clearRecentLoader.open || quitLoader.open || (extractPickerLoader.item?.visible ?? false) || (transferPickerLoader.item?.visible ?? false) || (badgePickerLoader.item?.visible ?? false)
+    readonly property bool anyOpen: conflictDialog.visible || errorDialog.visible || archivePasswordDialog.visible || mainWindow.paneActions.trashDialogOpen || confirmLoader.open || openConfirmLoader.open || openWithLoader.open || executableLoader.open || trustLoader.open || unlockLoader.open || connectLoader.open || credentialLoader.open || propertiesLoader.open || appearanceLoader.open || shortcutsLoader.open || compressLoader.open || extractLoader.open || renameLoader.open || emptyTrashLoader.open || clearRecentLoader.open || quitLoader.open || (extractPickerLoader.item?.visible ?? false) || (transferPickerLoader.item?.visible ?? false) || (badgePickerLoader.item?.visible ?? false)
 
     function dialog(loader) {
         loader.asynchronous = false;
@@ -41,9 +41,17 @@ Item {
     }
 
     function renameBookmark(path) {
-        const nameDialog = dialog(renameBookmarkLoader);
+        const nameDialog = dialog(renameLoader);
         nameDialog.path = path;
+        nameDialog.shareId = "";
         nameDialog.ask(BookmarksService.labelFor(path));
+    }
+
+    function renameShare(mount) {
+        const nameDialog = dialog(renameLoader);
+        nameDialog.path = "";
+        nameDialog.shareId = mount.id;
+        nameDialog.ask(mount.name);
     }
 
     function showProperties(entries) {
@@ -276,14 +284,22 @@ Item {
     }
 
     DialogLoader {
-        id: renameBookmarkLoader
+        id: renameLoader
 
         NameDialog {
             property string path: ""
+            property string shareId: ""
 
+            allowEmpty: shareId !== ""
             title: I18n.tr("Rename", "rename dialog header")
             acceptText: I18n.tr("Rename", "rename dialog header")
-            onSubmitted: name => BookmarksService.rename(path, name)
+            onSubmitted: name => {
+                if (shareId !== "") {
+                    NetworkService.rename(shareId, name);
+                    return;
+                }
+                BookmarksService.rename(path, name);
+            }
         }
     }
 

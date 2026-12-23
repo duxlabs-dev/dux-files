@@ -562,7 +562,7 @@ Singleton {
             "keys": ["F2"],
             "group": "sidebar",
             "scope": "sidebar",
-            "label": I18n.tr("Rename the bookmark", "keyboard shortcut")
+            "label": FileActions.label("rename")
         },
         {
             "id": "sidebarMenu",
