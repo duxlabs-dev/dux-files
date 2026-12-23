@@ -92,9 +92,6 @@
   "%1 …": {
     "%1 …": "%1 …"
   },
-  "%1, %2 matches": {
-    "%1, %2 matches": "%1، %2 مطابقات"
-  },
   "%1/s": {
     "%1/s": "%1/ث"
   },
@@ -1127,9 +1124,6 @@
   "Open items with": {
     "Open items with": "فتح العناصر بـ"
   },
-  "Open the bookmark menu": {
-    "Open the bookmark menu": "فتح قائمة المرجعيات"
-  },
   "Open the containing folder": {
     "Open the containing folder": "فتح المجلد الحاوي"
   },
@@ -1325,9 +1319,6 @@
   "Rename": {
     "Rename": "إعادة تسمية"
   },
-  "Rename the bookmark": {
-    "Rename the bookmark": "إعادة تسمية المرجعية"
-  },
   "Renamed": {
     "Renamed": "تمت إعادة التسمية"
   },
@@ -1447,12 +1438,6 @@
   },
   "Search in Files": {
     "Search in Files": "البحث في Files"
-  },
-  "Search results": {
-    "Search results": "نتائج البحث"
-  },
-  "Search settings": {
-    "Search settings": "البحث في الإعدادات"
   },
   "Search subfolders": {
     "Search subfolders": "البحث في المجلدات الفرعية"

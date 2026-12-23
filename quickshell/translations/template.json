@@ -217,13 +217,6 @@
     "comment": ""
   },
   {
-    "term": "%1, %2 matches",
-    "translation": "",
-    "context": "accessible description of a settings page while searching, name then count",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "%1/s",
     "translation": "",
     "context": "transfer speed, %1 is a size such as 12 MB",
@@ -2632,13 +2625,6 @@
     "comment": ""
   },
   {
-    "term": "Open the bookmark menu",
-    "translation": "",
-    "context": "keyboard shortcut",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Open the containing folder",
     "translation": "",
     "context": "keyboard shortcut",
@@ -3094,13 +3080,6 @@
     "comment": ""
   },
   {
-    "term": "Rename the bookmark",
-    "translation": "",
-    "context": "keyboard shortcut",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Renamed",
     "translation": "",
     "context": "toast after renaming a file",
@@ -3377,20 +3356,6 @@
     "term": "Search in Files",
     "translation": "",
     "context": "placeholder in the search field",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Search results",
-    "translation": "",
-    "context": "settings page header while a search query is typed",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Search settings",
-    "translation": "",
-    "context": "placeholder in the settings search field",
     "reference": "",
     "comment": ""
   },

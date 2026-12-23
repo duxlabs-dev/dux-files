@@ -92,9 +92,6 @@
   "%1 …": {
     "%1 …": "%1 …"
   },
-  "%1, %2 matches": {
-    "%1, %2 matches": "%1, %2 találat"
-  },
   "%1/s": {
     "%1/s": "%1/s"
   },
@@ -390,7 +387,7 @@
     "Contents": "Tartalom"
   },
   "Context menu": {
-    "Context menu": ""
+    "Context menu": "Helyi menü"
   },
   "Copied": {
     "Copied": "Másolva"
@@ -399,7 +396,7 @@
     "Copy": "Másolás"
   },
   "Copy URI": {
-    "Copy URI": ""
+    "Copy URI": "URI másolása"
   },
   "Copy location path": {
     "Copy location path": "Hely elérési útjának másolása"
@@ -570,7 +567,7 @@
     "Empty Trash": "Kuka ürítése"
   },
   "Empty area menu": {
-    "Empty area menu": ""
+    "Empty area menu": "Üres terület menüje"
   },
   "Empty file": {
     "Empty file": "Üres fájl"
@@ -639,7 +636,7 @@
     "Family": "Család"
   },
   "File and folder menu": {
-    "File and folder menu": ""
+    "File and folder menu": "Fájl- és mappamenü"
   },
   "File name size": {
     "File name size": "Fájlnév mérete"
@@ -762,7 +759,7 @@
     "Hidden files after other files": "Rejtett fájlok a többi fájl után"
   },
   "Hide items from right-click menus": {
-    "Hide items from right-click menus": ""
+    "Hide items from right-click menus": "Elemek elrejtése a jobb kattintásos menükből"
   },
   "Home": {
     "Home": "Kezdőlap"
@@ -1127,9 +1124,6 @@
   "Open items with": {
     "Open items with": "Elemek megnyitása ezzel"
   },
-  "Open the bookmark menu": {
-    "Open the bookmark menu": "A könyvjelzőmenü megnyitása"
-  },
   "Open the containing folder": {
     "Open the containing folder": "Tartalmazó mappa megnyitása"
   },
@@ -1325,9 +1319,6 @@
   "Rename": {
     "Rename": "Átnevezés"
   },
-  "Rename the bookmark": {
-    "Rename the bookmark": "A könyvjelző átnevezése"
-  },
   "Renamed": {
     "Renamed": "Átnevezve"
   },
@@ -1447,12 +1438,6 @@
   },
   "Search in Files": {
     "Search in Files": "Keresés a fájlokban"
-  },
-  "Search results": {
-    "Search results": "Keresési eredmények"
-  },
-  "Search settings": {
-    "Search settings": "Beállítások keresése"
   },
   "Search subfolders": {
     "Search subfolders": "Keresés az almappákban"
@@ -1875,7 +1860,7 @@
     "console emulator shell command line": "konzol emulátor parancssor héj"
   },
   "context menu hide show right click": {
-    "context menu hide show right click": ""
+    "context menu hide show right click": "helyi menü elrejtés megjelenítés jobb kattintás"
   },
   "corners rounding shape square": {
     "corners rounding shape square": "sarkok lekerekítés forma négyzet"

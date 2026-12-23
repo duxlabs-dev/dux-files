@@ -92,9 +92,6 @@
   "%1 …": {
     "%1 …": "%1 …"
   },
-  "%1, %2 matches": {
-    "%1, %2 matches": "%1, %2 cocok"
-  },
   "%1/s": {
     "%1/s": "%1/dtk"
   },
@@ -390,7 +387,7 @@
     "Contents": "Isi/konten"
   },
   "Context menu": {
-    "Context menu": ""
+    "Context menu": "Menu konteks"
   },
   "Copied": {
     "Copied": "Disalin"
@@ -399,7 +396,7 @@
     "Copy": "Salin"
   },
   "Copy URI": {
-    "Copy URI": ""
+    "Copy URI": "Salin URI"
   },
   "Copy location path": {
     "Copy location path": "Salin path lokasi"
@@ -570,7 +567,7 @@
     "Empty Trash": "Kosongkan Sampah"
   },
   "Empty area menu": {
-    "Empty area menu": ""
+    "Empty area menu": "Menu area kosong"
   },
   "Empty file": {
     "Empty file": "File kosong"
@@ -639,7 +636,7 @@
     "Family": "Famili"
   },
   "File and folder menu": {
-    "File and folder menu": ""
+    "File and folder menu": "Menu file dan folder"
   },
   "File name size": {
     "File name size": "Ukuran nama file"
@@ -762,7 +759,7 @@
     "Hidden files after other files": "File tersembunyi setelah file lainnya"
   },
   "Hide items from right-click menus": {
-    "Hide items from right-click menus": ""
+    "Hide items from right-click menus": "Sembunyikan item dari menu klik kanan"
   },
   "Home": {
     "Home": "Beranda"
@@ -1127,9 +1124,6 @@
   "Open items with": {
     "Open items with": "Buka item dengan"
   },
-  "Open the bookmark menu": {
-    "Open the bookmark menu": "Buka menu bookmark"
-  },
   "Open the containing folder": {
     "Open the containing folder": "Buka folder yang berisi"
   },
@@ -1325,9 +1319,6 @@
   "Rename": {
     "Rename": "Ganti nama"
   },
-  "Rename the bookmark": {
-    "Rename the bookmark": "Ganti nama bookmark"
-  },
   "Renamed": {
     "Renamed": "Nama sudah diganti"
   },
@@ -1447,12 +1438,6 @@
   },
   "Search in Files": {
     "Search in Files": "Cari di dalam File"
-  },
-  "Search results": {
-    "Search results": "Hasil pencarian"
-  },
-  "Search settings": {
-    "Search settings": "Pengaturan pencarian"
   },
   "Search subfolders": {
     "Search subfolders": "Cari subfolder"
@@ -1875,7 +1860,7 @@
     "console emulator shell command line": "console emulator shell command line konsol baris perintah"
   },
   "context menu hide show right click": {
-    "context menu hide show right click": ""
+    "context menu hide show right click": "context menu hide show right click konteks sembunyikan tampilkan klik kanan"
   },
   "corners rounding shape square": {
     "corners rounding shape square": "corners rounding shape square pojokan tepian ngebulat bentuk kotak"

@@ -1,0 +1,2093 @@
+{
+  "%1 already exist in this folder. Do you want to overwrite them?": {
+    "%1 already exist in this folder. Do you want to overwrite them?": "%1 ya existen en esta carpeta. ¿Desea sobrescribirlos?"
+  },
+  "%1 already exists in this folder.": {
+    "%1 already exists in this folder.": "%1 ya existe en esta carpeta."
+  },
+  "%1 bookmarks imported": {
+    "%1 bookmarks imported": "%1 marcadores importados"
+  },
+  "%1 can be run as a program. Open it in an editor instead to read it first.": {
+    "%1 can be run as a program. Open it in an editor instead to read it first.": "%1 se puede ejecutar como un programa. Ábralo en un editor para leerlo primero."
+  },
+  "%1 folders could not be read": {
+    "%1 folders could not be read": "No se pudieron leer %1 carpetas"
+  },
+  "%1 follows the handler on your %2.": {
+    "%1 follows the handler on your %2.": "%1 sigue el controlador en tu %2."
+  },
+  "%1 from %2": {
+    "%1 from %2": "%1 de %2"
+  },
+  "%1 h %2 min left": {
+    "%1 h %2 min left": "quedan %1 h %2 min"
+  },
+  "%1 has not been marked as trusted. Running it allows it to start any program.": {
+    "%1 has not been marked as trusted. Running it allows it to start any program.": "%1 no se ha marcado como de confianza. Ejecutarlo le permite iniciar cualquier programa."
+  },
+  "%1 hidden": {
+    "%1 hidden": "%1 oculto"
+  },
+  "%1 holds it; Files takes over when it quits.": {
+    "%1 holds it; Files takes over when it quits.": "%1 lo retiene; Archivos tomará el control cuando termine."
+  },
+  "%1 is encrypted. Enter its passphrase to unlock it.": {
+    "%1 is encrypted. Enter its passphrase to unlock it.": "%1 está cifrado. Introduzca su frase de contraseña para desbloquearlo."
+  },
+  "%1 is password protected.": {
+    "%1 is password protected.": "%1 está protegido por contraseña."
+  },
+  "%1 items copied": {
+    "%1 items copied": "%1 elementos copiados"
+  },
+  "%1 items cut": {
+    "%1 items cut": "%1 elementos cortados"
+  },
+  "%1 keys": {
+    "%1 keys": "%1 teclas"
+  },
+  "%1 levels deep": {
+    "%1 levels deep": "%1 niveles de profundidad"
+  },
+  "%1 matching “%2”": {
+    "%1 matching “%2”": "%1 que coinciden con «%2»"
+  },
+  "%1 min left": {
+    "%1 min left": "quedan %1 minutos"
+  },
+  "%1 not detected, using %2.": {
+    "%1 not detected, using %2.": "%1 no detectado, usando %2."
+  },
+  "%1 not detected, using the %2 preset.": {
+    "%1 not detected, using the %2 preset.": "%1 no detectado, usando el ajuste preestablecido de %2."
+  },
+  "%1 px": {
+    "%1 px": "%1 px"
+  },
+  "%1 running operations will be stopped part way through.": {
+    "%1 running operations will be stopped part way through.": "%1 operaciones en ejecución se detendrán a mitad de camino."
+  },
+  "%1 s left": {
+    "%1 s left": "quedan %1 s"
+  },
+  "%1 selected": {
+    "%1 selected": "%1 seleccionado"
+  },
+  "%1 used · %2 free · %3 total": {
+    "%1 used · %2 free · %3 total": "%1 usado · %2 libre · %3 total"
+  },
+  "%1 will be deleted permanently. This cannot be undone.": {
+    "%1 will be deleted permanently. This cannot be undone.": "%1 se eliminará de forma permanente. Esto no se puede deshacer."
+  },
+  "%1 will be moved to the trash.": {
+    "%1 will be moved to the trash.": "%1 se enviará a la papelera."
+  },
+  "%1 with seconds": {
+    "%1 with seconds": "%1 con segundos"
+  },
+  "%1 · %2": {
+    "%1 · %2": "%1 · %2"
+  },
+  "%1 …": {
+    "%1 …": "%1 …"
+  },
+  "%1/s": {
+    "%1/s": "%1/s"
+  },
+  "1 MB to 100 MB": {
+    "1 MB to 100 MB": "De 1 MB a 100 MB"
+  },
+  "1 item copied": {
+    "1 item copied": "1 elemento copiado"
+  },
+  "1 item cut": {
+    "1 item cut": "1 elemento cortado"
+  },
+  "50 is the %1 default.": {
+    "50 is the %1 default.": "50 es el valor predeterminado de %1."
+  },
+  "? or F1 in the main window.": {
+    "? or F1 in the main window.": "? o F1 en la ventana principal."
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Acerca de"
+  },
+  "Accessed": {
+    "Accessed": "Accedido"
+  },
+  "Add or remove one item": {
+    "Add or remove one item": "Añadir o quitar un elemento"
+  },
+  "Add or remove the item under the cursor": {
+    "Add or remove the item under the cursor": "Añadir o quitar el elemento bajo el cursor"
+  },
+  "Add to bookmarks": {
+    "Add to bookmarks": "Añadir a marcadores"
+  },
+  "Address": {
+    "Address": "Dirección"
+  },
+  "Administrator access is not available": {
+    "Administrator access is not available": "El acceso de administrador no está disponible"
+  },
+  "Administrator access is not available because %1 is not installed": {
+    "Administrator access is not available because %1 is not installed": "El acceso de administrador no está disponible porque %1 no está instalado"
+  },
+  "Administrator access is not available because the %1 policy is not installed": {
+    "Administrator access is not available because the %1 policy is not installed": "El acceso de administrador no está disponible porque la directiva %1 no está instalada"
+  },
+  "Administrator access is not available inside the sandbox": {
+    "Administrator access is not available inside the sandbox": "El acceso de administrador no está disponible dentro del espacio aislado"
+  },
+  "Already here": {
+    "Already here": "Ya está aquí"
+  },
+  "Always": {
+    "Always": "Siempre"
+  },
+  "Always use the dark theme.": {
+    "Always use the dark theme.": "Usar siempre el tema oscuro."
+  },
+  "Always use the light theme.": {
+    "Always use the light theme.": "Usar siempre el tema claro."
+  },
+  "Always use this application": {
+    "Always use this application": "Usar siempre esta aplicación"
+  },
+  "Amber": {
+    "Amber": "Ambar"
+  },
+  "Another file manager holds it.": {
+    "Another file manager holds it.": "Otro administrador de archivos lo retiene."
+  },
+  "Any size": {
+    "Any size": "Cualquier tamaño"
+  },
+  "Any time": {
+    "Any time": "Cualquier momento"
+  },
+  "Appearance": {
+    "Appearance": "Apariencia"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "Se aplica una vez que se vuelve a abrir la ventana"
+  },
+  "Apply": {
+    "Apply": "Aplicar"
+  },
+  "Apply to everything inside": {
+    "Apply to everything inside": "Aplicar a todo el contenido"
+  },
+  "Archive": {
+    "Archive": "Archivo comprimido"
+  },
+  "Archive created": {
+    "Archive created": "Archivo comprimido creado"
+  },
+  "Archives": {
+    "Archives": "Archivos comprimidos"
+  },
+  "Ask": {
+    "Ask": "Preguntar"
+  },
+  "Ask every time": {
+    "Ask every time": "Preguntar cada vez"
+  },
+  "Audio": {
+    "Audio": "Audio"
+  },
+  "Auto": {
+    "Auto": "Automático"
+  },
+  "Automatic": {
+    "Automatic": "Automático"
+  },
+  "Automatic uses %1.": {
+    "Automatic uses %1.": "Automático usa %1."
+  },
+  "Available": {
+    "Available": "Disponible"
+  },
+  "Back": {
+    "Back": "Atrás"
+  },
+  "Back to the files": {
+    "Back to the files": "Volver a los archivos"
+  },
+  "Backend": {
+    "Backend": "Backend"
+  },
+  "Backend: not reachable, no activation file": {
+    "Backend: not reachable, no activation file": "Backend: no accesible, sin archivo de activación"
+  },
+  "Backend: served by this instance": {
+    "Backend: served by this instance": "Backend: servido por esta instancia"
+  },
+  "Backend: started on demand through %1": {
+    "Backend: started on demand through %1": "Backend: iniciado bajo demanda a través de %1"
+  },
+  "Background blur": {
+    "Background blur": "Desenfoque de fondo"
+  },
+  "Badges": {
+    "Badges": "Insignias"
+  },
+  "Balanced": {
+    "Balanced": "Equilibrado"
+  },
+  "Behaviour": {
+    "Behaviour": "Comportamiento"
+  },
+  "Being added": {
+    "Being added": "Añadiéndose"
+  },
+  "Blue": {
+    "Blue": "Azul"
+  },
+  "Blurs what shows through the window. Needs an opacity below 100%.": {
+    "Blurs what shows through the window. Needs an opacity below 100%.": "Desenfoca lo que se ve a través de la ventana. Requiere una opacidad inferior al 100%."
+  },
+  "Bookmark this folder": {
+    "Bookmark this folder": "Marcar esta carpeta"
+  },
+  "Browse it": {
+    "Browse it": "Examinar"
+  },
+  "Browsing %1 without extracting it": {
+    "Browsing %1 without extracting it": "Examinando %1 sin extraerlo"
+  },
+  "Browsing shows the contents like a folder without unpacking.": {
+    "Browsing shows the contents like a folder without unpacking.": "Examinar muestra el contenido como una carpeta sin desempaquetar."
+  },
+  "Cancel": {
+    "Cancel": "Cancelar"
+  },
+  "Cancelled": {
+    "Cancelled": "Cancelado"
+  },
+  "Capabilities": {
+    "Capabilities": "Capacidades"
+  },
+  "Changing owner": {
+    "Changing owner": "Cambiando el propietario"
+  },
+  "Changing permissions": {
+    "Changing permissions": "Cambiando los permisos"
+  },
+  "Choose a JSON color theme file.": {
+    "Choose a JSON color theme file.": "Elija un archivo de tema de color JSON."
+  },
+  "Choose a badge image": {
+    "Choose a badge image": "Elige una imagen para la insignia"
+  },
+  "Choose a folder": {
+    "Choose a folder": "Elegir una carpeta"
+  },
+  "Choose a folder icon": {
+    "Choose a folder icon": "Elegir un icono de carpeta"
+  },
+  "Choose folder…": {
+    "Choose folder…": "Elegir carpeta…"
+  },
+  "Clear": {
+    "Clear": "Borrar"
+  },
+  "Clear Recent": {
+    "Clear Recent": "Borrar recientes"
+  },
+  "Clear the clipboard": {
+    "Clear the clipboard": "Limpiar el portapapeles"
+  },
+  "Clear the recent files list?": {
+    "Clear the recent files list?": "¿Borrar la lista de archivos recientes?"
+  },
+  "Clear the selection": {
+    "Clear the selection": "Deseleccionar todo"
+  },
+  "Close": {
+    "Close": "Cerrar"
+  },
+  "Close Settings": {
+    "Close Settings": "Cerrar Configuración"
+  },
+  "Close behavior": {
+    "Close behavior": "Comportamiento al cerrar"
+  },
+  "Close other tabs": {
+    "Close other tabs": "Cerrar otras pestañas"
+  },
+  "Close tab": {
+    "Close tab": "Cerrar pestaña"
+  },
+  "Close tabs to the right": {
+    "Close tabs to the right": "Cerrar pestañas a la derecha"
+  },
+  "Close window": {
+    "Close window": "Cerrar ventana"
+  },
+  "Color source": {
+    "Color source": "Origen del color"
+  },
+  "Column view": {
+    "Column view": "Vista de columnas"
+  },
+  "Columns": {
+    "Columns": "Columnas"
+  },
+  "Comfortable": {
+    "Comfortable": "Cómodo"
+  },
+  "Community": {
+    "Community": "Comunidad"
+  },
+  "Compact": {
+    "Compact": "Compacto"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": "Barras de título del compositor"
+  },
+  "Compress": {
+    "Compress": "Comprimir"
+  },
+  "Compressing": {
+    "Compressing": "Comprimiendo"
+  },
+  "Compress…": {
+    "Compress…": "Comprimir…"
+  },
+  "Confirm": {
+    "Confirm": "Confirmar"
+  },
+  "Confirm before moving to the trash": {
+    "Confirm before moving to the trash": "Confirmar antes de mover a la papelera"
+  },
+  "Connect": {
+    "Connect": "Conectar"
+  },
+  "Connect anonymously": {
+    "Connect anonymously": "Conectar de forma anónima"
+  },
+  "Connect to Server": {
+    "Connect to Server": "Conectar al servidor"
+  },
+  "Connect to Server…": {
+    "Connect to Server…": "Conectar al servidor…"
+  },
+  "Connected": {
+    "Connected": "Conectado"
+  },
+  "Connected, but the share has no local folder. The %1 service may not be running.": {
+    "Connected, but the share has no local folder. The %1 service may not be running.": "Conectado, pero el recurso compartido no tiene una carpeta local. Es posible que el servicio %1 no se esté ejecutando."
+  },
+  "Contents": {
+    "Contents": "Contenido"
+  },
+  "Context menu": {
+    "Context menu": "Menú contextual"
+  },
+  "Copied": {
+    "Copied": "Copiado"
+  },
+  "Copy": {
+    "Copy": "Copiar"
+  },
+  "Copy URI": {
+    "Copy URI": "Copiar URI"
+  },
+  "Copy location path": {
+    "Copy location path": "Copiar ruta de ubicación"
+  },
+  "Copy name": {
+    "Copy name": "Copiar nombre"
+  },
+  "Copy to": {
+    "Copy to": "Copiar a"
+  },
+  "Copy to…": {
+    "Copy to…": "Copiar a…"
+  },
+  "Copying": {
+    "Copying": "Copiando"
+  },
+  "Coral": {
+    "Coral": "Coral"
+  },
+  "Could not read that file, expected a JSON color theme.": {
+    "Could not read that file, expected a JSON color theme.": "No se pudo leer ese archivo, se esperaba un tema de color en formato JSON."
+  },
+  "Count items in folders": {
+    "Count items in folders": "Contar elementos en las carpetas"
+  },
+  "Create": {
+    "Create": "Crear"
+  },
+  "Created": {
+    "Created": "Creado"
+  },
+  "Creating": {
+    "Creating": "Creando"
+  },
+  "Ctrl copies, Alt asks.": {
+    "Ctrl copies, Alt asks.": "Ctrl copia, Alt pregunta."
+  },
+  "Ctrl+H toggles per window.": {
+    "Ctrl+H toggles per window.": "Ctrl+H alterna por ventana."
+  },
+  "Ctrl+Wheel resizes per window.": {
+    "Ctrl+Wheel resizes per window.": "Ctrl+Rueda cambia el tamaño por ventana."
+  },
+  "Current folder": {
+    "Current folder": "Carpeta actual"
+  },
+  "Custom": {
+    "Custom": "Personalizado"
+  },
+  "Cut": {
+    "Cut": "Cortar"
+  },
+  "Cyan": {
+    "Cyan": "Cian"
+  },
+  "Dark": {
+    "Dark": "Oscuro"
+  },
+  "Date format": {
+    "Date format": "Formato de fecha"
+  },
+  "Default": {
+    "Default": "Predeterminado"
+  },
+  "Default application": {
+    "Default application": "Aplicación predeterminada"
+  },
+  "Default applications": {
+    "Default applications": "Aplicaciones predeterminadas"
+  },
+  "Default icon size": {
+    "Default icon size": "Tamaño de icono predeterminado"
+  },
+  "Default view": {
+    "Default view": "Vista predeterminada"
+  },
+  "Delete": {
+    "Delete": "Eliminar"
+  },
+  "Delete permanently": {
+    "Delete permanently": "Eliminar permanentemente"
+  },
+  "Delete permanently?": {
+    "Delete permanently?": "¿Eliminar permanentemente?"
+  },
+  "Deleting": {
+    "Deleting": "Eliminando"
+  },
+  "Dense": {
+    "Dense": "Denso"
+  },
+  "Density": {
+    "Density": "Densidad"
+  },
+  "Details": {
+    "Details": "Detalles"
+  },
+  "Devices": {
+    "Devices": "Dispositivos"
+  },
+  "Devices in the sidebar": {
+    "Devices in the sidebar": "Dispositivos en la barra lateral"
+  },
+  "Disconnect": {
+    "Disconnect": "Desconectar"
+  },
+  "Display family": {
+    "Display family": "Familia de visualización"
+  },
+  "Do this for the rest": {
+    "Do this for the rest": "Hacer esto para el resto"
+  },
+  "Docs": {
+    "Docs": "Documentos"
+  },
+  "Documents": {
+    "Documents": "Documentos"
+  },
+  "Domain": {
+    "Domain": "Dominio"
+  },
+  "Double click": {
+    "Double click": "Doble clic"
+  },
+  "Downloads each file.": {
+    "Downloads each file.": "Descarga cada archivo."
+  },
+  "Drag and drop": {
+    "Drag and drop": "Arrastrar y soltar"
+  },
+  "Drives and mounting": {
+    "Drives and mounting": "Unidades y montaje"
+  },
+  "Drives are unavailable because %1 is not running": {
+    "Drives are unavailable because %1 is not running": "Las unidades no están disponibles porque %1 no se está ejecutando"
+  },
+  "Drives are unavailable because the sandbox cannot reach %1": {
+    "Drives are unavailable because the sandbox cannot reach %1": "Las unidades no están disponibles porque el entorno de aislamiento no puede alcanzar %1"
+  },
+  "Drop on a tab to move files there": {
+    "Drop on a tab to move files there": "Suelte en una pestaña para mover los archivos allí"
+  },
+  "Dropping without a modifier": {
+    "Dropping without a modifier": "Soltar sin una tecla modificadora"
+  },
+  "Duplicate": {
+    "Duplicate": "Duplicar"
+  },
+  "Duplicate tab": {
+    "Duplicate tab": "Duplicar pestaña"
+  },
+  "Duplicated": {
+    "Duplicated": "Duplicado"
+  },
+  "Duplicating": {
+    "Duplicating": "Duplicando"
+  },
+  "Duration": {
+    "Duration": "Duración"
+  },
+  "Each launcher's own configuration folder.": {
+    "Each launcher's own configuration folder.": "Carpeta de configuración propia de cada lanzador."
+  },
+  "Eject": {
+    "Eject": "Expulsar"
+  },
+  "Empty Trash": {
+    "Empty Trash": "Vaciar papelera"
+  },
+  "Empty area menu": {
+    "Empty area menu": "Menú del área vacía"
+  },
+  "Empty file": {
+    "Empty file": "Archivo vacío"
+  },
+  "Empty the trash?": {
+    "Empty the trash?": "¿Vaciar la papelera?"
+  },
+  "Emptying the trash": {
+    "Emptying the trash": "Vaciando la papelera"
+  },
+  "Enter filename...": {
+    "Enter filename...": "Introduce el nombre del archivo..."
+  },
+  "Estimating…": {
+    "Estimating…": "Calculando…"
+  },
+  "Every folder goes back to the default sort and view.": {
+    "Every folder goes back to the default sort and view.": "Todas las carpetas vuelven a la ordenación y vista predeterminadas."
+  },
+  "Everyone": {
+    "Everyone": "Todos"
+  },
+  "Everywhere": {
+    "Everywhere": "En todas partes"
+  },
+  "Execute": {
+    "Execute": "Ejecutar"
+  },
+  "Extract": {
+    "Extract": "Extraer"
+  },
+  "Extract all": {
+    "Extract all": "Extraer todo"
+  },
+  "Extract all…": {
+    "Extract all…": "Extraer todo…"
+  },
+  "Extract beside it": {
+    "Extract beside it": "Extraer junto a él"
+  },
+  "Extract here": {
+    "Extract here": "Extraer aquí"
+  },
+  "Extract into a new folder": {
+    "Extract into a new folder": "Extraer en una nueva carpeta"
+  },
+  "Extract selected": {
+    "Extract selected": "Extraer seleccionados"
+  },
+  "Extract to": {
+    "Extract to": "Extraer en"
+  },
+  "Extracted": {
+    "Extracted": "Extraído"
+  },
+  "Extracted to %1": {
+    "Extracted to %1": "Extraído en %1"
+  },
+  "Extracting": {
+    "Extracting": "Extrayendo"
+  },
+  "Extract…": {
+    "Extract…": "Extraer…"
+  },
+  "Family": {
+    "Family": "Familia"
+  },
+  "File and folder menu": {
+    "File and folder menu": "Menú de archivos y carpetas"
+  },
+  "File name size": {
+    "File name size": "Tamaño del nombre del archivo"
+  },
+  "File operations": {
+    "File operations": "Operaciones de archivo"
+  },
+  "File system": {
+    "File system": "Sistema de archivos"
+  },
+  "Files": {
+    "Files": "Archivos"
+  },
+  "Files Settings": {
+    "Files Settings": "Configuración de Archivos"
+  },
+  "Filter": {
+    "Filter": "Filtro"
+  },
+  "Finished": {
+    "Finished": "Terminado"
+  },
+  "Focus ring": {
+    "Focus ring": "Anillo de enfoque"
+  },
+  "Focus the sidebar": {
+    "Focus the sidebar": "Enfocar la barra lateral"
+  },
+  "Folder appearance": {
+    "Folder appearance": "Apariencia de carpeta"
+  },
+  "Folders": {
+    "Folders": "Carpetas"
+  },
+  "Folders before files": {
+    "Folders before files": "Carpetas antes de los archivos"
+  },
+  "Folders open in new tabs and files open in their applications.": {
+    "Folders open in new tabs and files open in their applications.": "Las carpetas se abren en pestañas nuevas y los archivos en sus aplicaciones."
+  },
+  "Folders open in new tabs, archives are extracted and other files open in their applications.": {
+    "Folders open in new tabs, archives are extracted and other files open in their applications.": "Las carpetas se abren en pestañas nuevas, los archivos comprimidos se extraen y los demás archivos se abren en sus aplicaciones."
+  },
+  "Folders to skip": {
+    "Folders to skip": "Carpetas para omitir"
+  },
+  "Follow %1 colors, falling back to a preset.": {
+    "Follow %1 colors, falling back to a preset.": "Seguir los colores de %1, recurriendo a un ajuste preestablecido si es necesario."
+  },
+  "Following the system color scheme (currently %1).": {
+    "Following the system color scheme (currently %1).": "Siguiendo el esquema de colores del sistema (actualmente %1)."
+  },
+  "Font source": {
+    "Font source": "Origen de la fuente"
+  },
+  "Foreground layers": {
+    "Foreground layers": "Capas de primer plano"
+  },
+  "Forget": {
+    "Forget": "Olvidar"
+  },
+  "Forget all folder settings": {
+    "Forget all folder settings": "Olvidar todos los ajustes de las carpetas"
+  },
+  "Forget all folder settings?": {
+    "Forget all folder settings?": "¿Olvidar todos los ajustes de las carpetas?"
+  },
+  "Forward": {
+    "Forward": "Adelante"
+  },
+  "From the index": {
+    "From the index": "Del índice"
+  },
+  "Fuzzy": {
+    "Fuzzy": "Difuso"
+  },
+  "Games": {
+    "Games": "Juegos"
+  },
+  "Games and prefixes %1 installed.": {
+    "Games and prefixes %1 installed.": "Juegos y prefijos instalados en %1."
+  },
+  "Games folder": {
+    "Games folder": "Carpeta de juegos"
+  },
+  "Games folders": {
+    "Games folders": "Carpetas de juegos"
+  },
+  "Games in the sidebar": {
+    "Games in the sidebar": "Juegos en la barra lateral"
+  },
+  "General": {
+    "General": "General"
+  },
+  "Getting around": {
+    "Getting around": "Desplazamiento"
+  },
+  "Go to that tab": {
+    "Go to that tab": "Ir a esa pestaña"
+  },
+  "Go to the home folder": {
+    "Go to the home folder": "Ir a la carpeta personal"
+  },
+  "Go to the parent folder": {
+    "Go to the parent folder": "Ir a la carpeta superior"
+  },
+  "Green": {
+    "Green": "Verde"
+  },
+  "Grid icon size": {
+    "Grid icon size": "Tamaño de iconos en cuadrícula"
+  },
+  "Grid view": {
+    "Grid view": "Vista de cuadrícula"
+  },
+  "Group": {
+    "Group": "Grupo"
+  },
+  "Hidden files after other files": {
+    "Hidden files after other files": "Archivos ocultos después de otros archivos"
+  },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": "Ocultar elementos de los menús contextuales"
+  },
+  "Home": {
+    "Home": "Inicio"
+  },
+  "Host filesystem": {
+    "Host filesystem": "Sistema de archivos del host"
+  },
+  "Icons": {
+    "Icons": "Iconos"
+  },
+  "Image pasted": {
+    "Image pasted": "Imagen pegada"
+  },
+  "Image web address": {
+    "Image web address": "Dirección web de la imagen"
+  },
+  "Images": {
+    "Images": "Imágenes"
+  },
+  "Import": {
+    "Import": "Importar"
+  },
+  "Import your %1 bookmarks?": {
+    "Import your %1 bookmarks?": "¿Importar sus marcadores de %1?"
+  },
+  "Include hidden files": {
+    "Include hidden files": "Incluir archivos ocultos"
+  },
+  "Include ignored": {
+    "Include ignored": "Incluir ignorados"
+  },
+  "Index is still building, results may be incomplete": {
+    "Index is still building, results may be incomplete": "El índice todavía se está creando, los resultados pueden estar incompletos"
+  },
+  "Interface density": {
+    "Interface density": "Densidad de la interfaz"
+  },
+  "Invert the selection": {
+    "Invert the selection": "Invertir la selección"
+  },
+  "Items in the trash cannot be opened": {
+    "Items in the trash cannot be opened": "Los elementos en la papelera no se pueden abrir"
+  },
+  "Jump to a folder you visited": {
+    "Jump to a folder you visited": "Ir a una carpeta que visitaste"
+  },
+  "Jump to a name or filter the folder with what you type": {
+    "Jump to a name or filter the folder with what you type": "Saltar a un nombre o filtrar la carpeta con lo que escribas"
+  },
+  "Jump to name": {
+    "Jump to name": "Saltar a nombre"
+  },
+  "Jump to the start, the end or the next screen": {
+    "Jump to the start, the end or the next screen": "Saltar al inicio, al final o a la siguiente pantalla"
+  },
+  "Keep a list of recent files": {
+    "Keep a list of recent files": "Mantener una lista de archivos recientes"
+  },
+  "Keep both": {
+    "Keep both": "Mantener ambos"
+  },
+  "Keep running": {
+    "Keep running": "Seguir ejecutando"
+  },
+  "Keeps cards and panes solid when the window is see-through.": {
+    "Keeps cards and panes solid when the window is see-through.": "Mantiene las tarjetas y paneles sólidos cuando la ventana es transparente."
+  },
+  "Keyboard": {
+    "Keyboard": "Teclado"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Atajos de teclado"
+  },
+  "Language": {
+    "Language": "Idioma"
+  },
+  "Larger icons": {
+    "Larger icons": "Iconos más grandes"
+  },
+  "Last used": {
+    "Last used": "Usado por última vez"
+  },
+  "Layer opacity": {
+    "Layer opacity": "Opacidad de capa"
+  },
+  "Lets the desktop show through the window. Text and controls stay solid.": {
+    "Lets the desktop show through the window. Text and controls stay solid.": "Permite ver el escritorio a través de la ventana. El texto y los controles permanecen sólidos."
+  },
+  "Libraries and %1 prefixes.": {
+    "Libraries and %1 prefixes.": "Bibliotecas y prefijos de %1."
+  },
+  "Library": {
+    "Library": "Biblioteca"
+  },
+  "Library · %1": {
+    "Library · %1": "Biblioteca · %1"
+  },
+  "Light": {
+    "Light": "Claro"
+  },
+  "Link": {
+    "Link": "Enlace"
+  },
+  "Linking": {
+    "Linking": "Enlazando"
+  },
+  "Links to": {
+    "Links to": "Enlaza a"
+  },
+  "List icon size": {
+    "List icon size": "Tamaño de iconos en lista"
+  },
+  "List view": {
+    "List view": "Vista de lista"
+  },
+  "Load colors from your own theme file.": {
+    "Load colors from your own theme file.": "Cargar colores desde tu propio archivo de tema."
+  },
+  "Location": {
+    "Location": "Ubicación"
+  },
+  "Lock": {
+    "Lock": "Bloquear"
+  },
+  "Long": {
+    "Long": "Largo"
+  },
+  "Longer": {
+    "Longer": "Más largo"
+  },
+  "MIT License": {
+    "MIT License": "Licencia MIT"
+  },
+  "Maximize": {
+    "Maximize": "Maximizar"
+  },
+  "Medium": {
+    "Medium": "Medio"
+  },
+  "Menu": {
+    "Menu": "Menú"
+  },
+  "Merge": {
+    "Merge": "Combinar"
+  },
+  "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": "Combinar conserva lo que ya está en la carpeta. Reemplazar elimina primero la carpeta y todo su contenido."
+  },
+  "Modified": {
+    "Modified": "Modificado"
+  },
+  "Monochrome": {
+    "Monochrome": "Monocromo"
+  },
+  "Monospace family": {
+    "Monospace family": "Familia monoespaciada"
+  },
+  "More actions": {
+    "More actions": "Más acciones"
+  },
+  "Motion": {
+    "Motion": "Movimiento"
+  },
+  "Mount": {
+    "Mount": "Montar"
+  },
+  "Mounted and removable drives.": {
+    "Mounted and removable drives.": "Unidades montadas y extraíbles."
+  },
+  "Mounted network locations and Connect to Server.": {
+    "Mounted network locations and Connect to Server.": "Ubicaciones de red montadas y Conectar al servidor."
+  },
+  "Move": {
+    "Move": "Mover"
+  },
+  "Move the tab left": {
+    "Move the tab left": "Mover la pestaña a la izquierda"
+  },
+  "Move the tab right": {
+    "Move the tab right": "Mover la pestaña a la derecha"
+  },
+  "Move through the folder": {
+    "Move through the folder": "Moverse por la carpeta"
+  },
+  "Move through the sidebar": {
+    "Move through the sidebar": "Moverse por la barra lateral"
+  },
+  "Move to": {
+    "Move to": "Mover a"
+  },
+  "Move to Trash": {
+    "Move to Trash": "Mover a la papelera"
+  },
+  "Move to the search filters": {
+    "Move to the search filters": "Mover a los filtros de búsqueda"
+  },
+  "Move to…": {
+    "Move to…": "Mover a…"
+  },
+  "Move, copy across drives": {
+    "Move, copy across drives": "Mover, copiar entre unidades"
+  },
+  "Moved": {
+    "Moved": "Movido"
+  },
+  "Moved to trash": {
+    "Moved to trash": "Movido a la papelera"
+  },
+  "Moving": {
+    "Moving": "Moviendo"
+  },
+  "Moving to trash": {
+    "Moving to trash": "Moviendo a la papelera"
+  },
+  "Name": {
+    "Name": "Nombre"
+  },
+  "Name the host terminal to launch.": {
+    "Name the host terminal to launch.": "Nombra la terminal del host a iniciar."
+  },
+  "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": "Lleva el nombre del archivo comprimido. Desactívelo para colocar el contenido directamente en la carpeta elegida."
+  },
+  "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
+    "Names or paths, comma separated. Build and cache folders are skipped anyway.": "Nombres o rutas, separados por comas. Las carpetas de compilación y caché se omiten de todos modos."
+  },
+  "Network": {
+    "Network": "Red"
+  },
+  "Network entries in %1 that are not mounted.": {
+    "Network entries in %1 that are not mounted.": "Entradas de red en %1 que no están montadas."
+  },
+  "Network in the sidebar": {
+    "Network in the sidebar": "Red en la barra lateral"
+  },
+  "Network locations are unavailable because %1 is not running": {
+    "Network locations are unavailable because %1 is not running": "Las ubicaciones de red no están disponibles porque %1 no se está ejecutando"
+  },
+  "Network locations are unavailable because the sandbox cannot reach %1": {
+    "Network locations are unavailable because the sandbox cannot reach %1": "Las ubicaciones de red no están disponibles porque el aislamiento de procesos no puede acceder a %1"
+  },
+  "Never": {
+    "Never": "Nunca"
+  },
+  "New document": {
+    "New document": "Nuevo documento"
+  },
+  "New folder": {
+    "New folder": "Nueva carpeta"
+  },
+  "New folder with selection": {
+    "New folder with selection": "Nueva carpeta con la selección"
+  },
+  "New tab": {
+    "New tab": "Nueva pestaña"
+  },
+  "New tab folder": {
+    "New tab folder": "Carpeta de nueva pestaña"
+  },
+  "New window": {
+    "New window": "Nueva ventana"
+  },
+  "New window folder": {
+    "New window folder": "Carpeta de nueva ventana"
+  },
+  "Next tab": {
+    "Next tab": "Siguiente pestaña"
+  },
+  "No limit": {
+    "No limit": "Sin límite"
+  },
+  "No recent files": {
+    "No recent files": "No hay archivos recientes"
+  },
+  "No results": {
+    "No results": "Sin resultados"
+  },
+  "No session bus.": {
+    "No session bus.": "No hay bus de sesión."
+  },
+  "No theme file selected": {
+    "No theme file selected": "Ningún archivo de tema seleccionado"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "Sin área de título, cerrar con Ctrl+Q"
+  },
+  "Not available": {
+    "Not available": "No disponible"
+  },
+  "Not available because the sandbox cannot start programs on the host": {
+    "Not available because the sandbox cannot start programs on the host": "No disponible porque el aislamiento no puede iniciar programas en el anfitrión"
+  },
+  "Not available inside the sandbox": {
+    "Not available inside the sandbox": "No disponible dentro del aislamiento"
+  },
+  "Not available without access to the host filesystem": {
+    "Not available without access to the host filesystem": "No disponible sin acceso al sistema de archivos del anfitrión"
+  },
+  "Nothing is running": {
+    "Nothing is running": "No hay nada en ejecución"
+  },
+  "Octal": {
+    "Octal": "Octal"
+  },
+  "Off": {
+    "Off": "Desactivado"
+  },
+  "Off only mounts.": {
+    "Off only mounts.": "Desactivado solo montajes."
+  },
+  "Offline": {
+    "Offline": "Desconectado"
+  },
+  "Only launchers with an installed game are listed.": {
+    "Only launchers with an installed game are listed.": "Solo se listan los lanzadores con un juego instalado."
+  },
+  "Only the window process serves the portal": {
+    "Only the window process serves the portal": "Solo el proceso de ventana atiende al portal"
+  },
+  "Opacity": {
+    "Opacity": "Opacidad"
+  },
+  "Open": {
+    "Open": "Abrir"
+  },
+  "Open %1 items?": {
+    "Open %1 items?": "¿Abrir %1 elementos?"
+  },
+  "Open and save dialogs": {
+    "Open and save dialogs": "Diálogos de abrir y guardar"
+  },
+  "Open file": {
+    "Open file": "Abrir archivo"
+  },
+  "Open files": {
+    "Open files": "Abrir archivos"
+  },
+  "Open files with": {
+    "Open files with": "Abrir archivos con"
+  },
+  "Open folders from other apps in a new tab": {
+    "Open folders from other apps in a new tab": "Abrir carpetas de otras aplicaciones en una nueva pestaña"
+  },
+  "Open in editor": {
+    "Open in editor": "Abrir en el editor"
+  },
+  "Open in its application": {
+    "Open in its application": "Abrir en su aplicación"
+  },
+  "Open in new tab": {
+    "Open in new tab": "Abrir en una nueva pestaña"
+  },
+  "Open in new window": {
+    "Open in new window": "Abrir en una nueva ventana"
+  },
+  "Open in split view": {
+    "Open in split view": "Abrir en vista dividida"
+  },
+  "Open in terminal": {
+    "Open in terminal": "Abrir en la terminal"
+  },
+  "Open items with": {
+    "Open items with": "Abrir elementos con"
+  },
+  "Open the containing folder": {
+    "Open the containing folder": "Abrir la carpeta contenedora"
+  },
+  "Open the context menu": {
+    "Open the context menu": "Abrir el menú contextual"
+  },
+  "Open the place": {
+    "Open the place": "Abrir la ubicación"
+  },
+  "Open the preview in a large view": {
+    "Open the preview in a large view": "Abrir la vista previa en vista grande"
+  },
+  "Open unmounted drives on click": {
+    "Open unmounted drives on click": "Abrir unidades no montadas al hacer clic"
+  },
+  "Open with": {
+    "Open with": "Abrir con"
+  },
+  "Opening an archive": {
+    "Opening an archive": "Abriendo un archivo comprimido"
+  },
+  "Opens on any system. Can be protected with a password.": {
+    "Opens on any system. Can be protected with a password.": "Se abre en cualquier sistema. Se puede proteger con contraseña."
+  },
+  "Orange": {
+    "Orange": "Naranja"
+  },
+  "Other applications": {
+    "Other applications": "Otras aplicaciones"
+  },
+  "Other application…": {
+    "Other application…": "Otra aplicación…"
+  },
+  "Over 100 MB": {
+    "Over 100 MB": "Más de 100 MB"
+  },
+  "Owner": {
+    "Owner": "Propietario"
+  },
+  "PDF preview is not available. Install %1 support to view this file.": {
+    "PDF preview is not available. Install %1 support to view this file.": "La vista previa de PDF no está disponible. Instale la compatibilidad con %1 para ver este archivo."
+  },
+  "Palette: %1": {
+    "Palette: %1": "Paleta: %1"
+  },
+  "Passphrase": {
+    "Passphrase": "Frase de contraseña"
+  },
+  "Password": {
+    "Password": "Contraseña"
+  },
+  "Password required": {
+    "Password required": "Contraseña requerida"
+  },
+  "Paste": {
+    "Paste": "Pegar"
+  },
+  "Paste as link": {
+    "Paste as link": "Pegar como enlace"
+  },
+  "Paste into folder": {
+    "Paste into folder": "Pegar en la carpeta"
+  },
+  "Pasted image": {
+    "Pasted image": "Imagen pegada"
+  },
+  "Pasting image": {
+    "Pasting image": "Pegando imagen"
+  },
+  "Permissions": {
+    "Permissions": "Permisos"
+  },
+  "Pink": {
+    "Pink": "Rosa"
+  },
+  "Places": {
+    "Places": "Lugares"
+  },
+  "Playful": {
+    "Playful": "Juguetón"
+  },
+  "Portal file: %1": {
+    "Portal file: %1": "Archivo de portal: %1"
+  },
+  "Portal file: not installed": {
+    "Portal file: not installed": "Archivo de portal: no instalado"
+  },
+  "Preference: %1 is used": {
+    "Preference: %1 is used": "Preferencia: se usa %1"
+  },
+  "Preference: %2 names %1": {
+    "Preference: %2 names %1": "Preferencia: %2 nombres %1"
+  },
+  "Preference: no file chooser backend configured": {
+    "Preference: no file chooser backend configured": "Preferencia: no se configuró ningún backend de selector de archivos"
+  },
+  "Prefix · %1": {
+    "Prefix · %1": "Prefijo · %1"
+  },
+  "Prefixes": {
+    "Prefixes": "Prefijos"
+  },
+  "Preset": {
+    "Preset": "Preajuste"
+  },
+  "Preview": {
+    "Preview": "Vista previa"
+  },
+  "Preview the next or previous selected item": {
+    "Preview the next or previous selected item": "Previsualizar el elemento seleccionado siguiente o anterior"
+  },
+  "Previous tab": {
+    "Previous tab": "Pestaña anterior"
+  },
+  "Properties": {
+    "Properties": "Propiedades"
+  },
+  "Protect with a password": {
+    "Protect with a password": "Proteger con contraseña"
+  },
+  "Protocol": {
+    "Protocol": "Protocolo"
+  },
+  "Purple": {
+    "Purple": "Morado"
+  },
+  "Quick to make and to open. Keeps permissions and links.": {
+    "Quick to make and to open. Keeps permissions and links.": "Rápido de crear y abrir. Conserva permisos y enlaces."
+  },
+  "Quit": {
+    "Quit": "Salir"
+  },
+  "Quit while file operations are running?": {
+    "Quit while file operations are running?": "¿Salir mientras se están ejecutando operaciones de archivos?"
+  },
+  "Radius strength": {
+    "Radius strength": "Intensidad del radio"
+  },
+  "Read": {
+    "Read": "Lectura"
+  },
+  "Recent": {
+    "Recent": "Reciente"
+  },
+  "Recently used": {
+    "Recently used": "Usado recientemente"
+  },
+  "Recommended": {
+    "Recommended": "Recomendado"
+  },
+  "Red": {
+    "Red": "Rojo"
+  },
+  "Redo": {
+    "Redo": "Rehacer"
+  },
+  "Redone": {
+    "Redone": "Rehecho"
+  },
+  "Reduce motion": {
+    "Reduce motion": "Reducir movimiento"
+  },
+  "Regex": {
+    "Regex": "Expresión regular"
+  },
+  "Register as the session file manager": {
+    "Register as the session file manager": "Registrar como el administrador de archivos de la sesión"
+  },
+  "Relative": {
+    "Relative": "Relativo"
+  },
+  "Relevance": {
+    "Relevance": "Relevancia"
+  },
+  "Reload": {
+    "Reload": "Recargar"
+  },
+  "Remember password": {
+    "Remember password": "Recordar contraseña"
+  },
+  "Remember view and sort per folder": {
+    "Remember view and sort per folder": "Recordar vista y orden por carpeta"
+  },
+  "Remove bookmark": {
+    "Remove bookmark": "Eliminar marcador"
+  },
+  "Remove from Recent": {
+    "Remove from Recent": "Quitar de Recientes"
+  },
+  "Remove the bookmark or eject the drive": {
+    "Remove the bookmark or eject the drive": "Eliminar el marcador o expulsar la unidad"
+  },
+  "Rename": {
+    "Rename": "Cambiar nombre"
+  },
+  "Renamed": {
+    "Renamed": "Renombrado"
+  },
+  "Renaming": {
+    "Renaming": "Cambiando nombre"
+  },
+  "Reopen the closed tab": {
+    "Reopen the closed tab": "Reabrir la pestaña cerrada"
+  },
+  "Replace": {
+    "Replace": "Reemplazar"
+  },
+  "Reset the view": {
+    "Reset the view": "Restablecer la vista"
+  },
+  "Reset this folder": {
+    "Reset this folder": "Restablecer esta carpeta"
+  },
+  "Resize icons": {
+    "Resize icons": "Cambiar el tamaño de los iconos"
+  },
+  "Resize the preview, or reset its width": {
+    "Resize the preview, or reset its width": "Cambiar el tamaño de la vista previa o restablecer su ancho"
+  },
+  "Restart": {
+    "Restart": "Reiniciar"
+  },
+  "Restart the portal service": {
+    "Restart the portal service": "Reiniciar el servicio del portal"
+  },
+  "Restart the portal service?": {
+    "Restart the portal service?": "¿Reiniciar el servicio del portal?"
+  },
+  "Restore": {
+    "Restore": "Restaurar"
+  },
+  "Restore default": {
+    "Restore default": "Restaurar predeterminado"
+  },
+  "Restored": {
+    "Restored": "Restaurado"
+  },
+  "Restoring": {
+    "Restoring": "Restaurando"
+  },
+  "Results for “%1” in %2": {
+    "Results for “%1” in %2": "Resultados para «%1» en %2"
+  },
+  "Results in %1": {
+    "Results in %1": "Resultados en %1"
+  },
+  "Retry as administrator": {
+    "Retry as administrator": "Reintentar como administrador"
+  },
+  "Reverse the sort order": {
+    "Reverse the sort order": "Invertir el orden de clasificación"
+  },
+  "Revision": {
+    "Revision": "Revisión"
+  },
+  "Ripple effects": {
+    "Ripple effects": "Efectos de ondas"
+  },
+  "Rotate left": {
+    "Rotate left": "Girar a la izquierda"
+  },
+  "Rotate right": {
+    "Rotate right": "Girar a la derecha"
+  },
+  "Run": {
+    "Run": "Ejecutar"
+  },
+  "Run programs": {
+    "Run programs": "Ejecutar programas"
+  },
+  "Run this desktop file?": {
+    "Run this desktop file?": "¿Ejecutar este archivo de escritorio?"
+  },
+  "Run this file?": {
+    "Run this file?": "¿Ejecutar este archivo?"
+  },
+  "Runtime": {
+    "Runtime": "Tiempo de ejecución"
+  },
+  "Sandbox": {
+    "Sandbox": "Aislamiento de procesos (sandbox)"
+  },
+  "Save": {
+    "Save": "Guardar"
+  },
+  "Save file": {
+    "Save file": "Guardar archivo"
+  },
+  "Save files": {
+    "Save files": "Guardar archivos"
+  },
+  "Save here": {
+    "Save here": "Guardar aquí"
+  },
+  "Saving %1 into the chosen folder": {
+    "Saving %1 into the chosen folder": "Guardando %1 en la carpeta elegida"
+  },
+  "Scale": {
+    "Scale": "Escalar"
+  },
+  "Scroll the preview": {
+    "Scroll the preview": "Desplazar la vista previa"
+  },
+  "Search applications": {
+    "Search applications": "Buscar aplicaciones"
+  },
+  "Search icon": {
+    "Search icon": "Buscar icono"
+  },
+  "Search icons": {
+    "Search icons": "Buscar iconos"
+  },
+  "Search in Files": {
+    "Search in Files": "Buscar en Archivos"
+  },
+  "Search subfolders": {
+    "Search subfolders": "Buscar en subcarpetas"
+  },
+  "Search the disk": {
+    "Search the disk": "Buscar en el disco"
+  },
+  "Search with the %1 index": {
+    "Search with the %1 index": "Buscar con el índice %1"
+  },
+  "Search your home folder": {
+    "Search your home folder": "Buscar en su carpeta personal"
+  },
+  "Searching…": {
+    "Searching…": "Buscando…"
+  },
+  "Select a range": {
+    "Select a range": "Seleccionar un rango"
+  },
+  "Select all": {
+    "Select all": "Seleccionar todo"
+  },
+  "Select folder": {
+    "Select folder": "Seleccionar carpeta"
+  },
+  "Selection": {
+    "Selection": "Selección"
+  },
+  "Set as wallpaper": {
+    "Set as wallpaper": "Establecer como fondo de pantalla"
+  },
+  "Settings": {
+    "Settings": "Configuración"
+  },
+  "Settings folder": {
+    "Settings folder": "Carpeta de configuración"
+  },
+  "Settings folders": {
+    "Settings folders": "Carpetas de configuración"
+  },
+  "Shape": {
+    "Shape": "Forma"
+  },
+  "Shared with other apps.": {
+    "Shared with other apps.": "Compartido con otras aplicaciones."
+  },
+  "Shares on %1": {
+    "Shares on %1": "Recursos compartidos en %1"
+  },
+  "Short": {
+    "Short": "Corto"
+  },
+  "Shorter": {
+    "Shorter": "Más corto"
+  },
+  "Show": {
+    "Show": "Mostrar"
+  },
+  "Show all tabs": {
+    "Show all tabs": "Mostrar todas las pestañas"
+  },
+  "Show devices": {
+    "Show devices": "Mostrar dispositivos"
+  },
+  "Show file extensions": {
+    "Show file extensions": "Mostrar extensiones de archivo"
+  },
+  "Show games": {
+    "Show games": "Mostrar juegos"
+  },
+  "Show hidden files": {
+    "Show hidden files": "Mostrar archivos ocultos"
+  },
+  "Show network": {
+    "Show network": "Mostrar red"
+  },
+  "Show system partitions": {
+    "Show system partitions": "Mostrar particiones del sistema"
+  },
+  "Show thumbnails": {
+    "Show thumbnails": "Mostrar miniaturas"
+  },
+  "Show unmounted network mounts": {
+    "Show unmounted network mounts": "Mostrar puntos de montaje de red desmontados"
+  },
+  "Showing the first %1 results": {
+    "Showing the first %1 results": "Mostrando los primeros %1 resultados"
+  },
+  "Shown in the size column.": {
+    "Shown in the size column.": "Se muestra en la columna de tamaño."
+  },
+  "Sidebar": {
+    "Sidebar": "Barra lateral"
+  },
+  "Sign in": {
+    "Sign in": "Iniciar sesión"
+  },
+  "Single click": {
+    "Single click": "Un solo clic"
+  },
+  "Size": {
+    "Size": "Tamaño"
+  },
+  "Skip": {
+    "Skip": "Omitir"
+  },
+  "Skip images larger than": {
+    "Skip images larger than": "Omitir imágenes mayores que"
+  },
+  "Small files, slow to make. Keeps permissions and links.": {
+    "Small files, slow to make. Keeps permissions and links.": "Archivos pequeños, lentos de crear. Conserva permisos y enlaces."
+  },
+  "Smaller icons": {
+    "Smaller icons": "Iconos más pequeños"
+  },
+  "Smooth": {
+    "Smooth": "Suave"
+  },
+  "Socket": {
+    "Socket": "Socket"
+  },
+  "Some matches may be missing": {
+    "Some matches may be missing": "Es posible que falten algunas coincidencias"
+  },
+  "Sort by": {
+    "Sort by": "Ordenar por"
+  },
+  "Sort by the next column": {
+    "Sort by the next column": "Ordenar por la siguiente columna"
+  },
+  "Sort descending": {
+    "Sort descending": "Orden descendente"
+  },
+  "Spacious": {
+    "Spacious": "Espacioso"
+  },
+  "Split view": {
+    "Split view": "Vista dividida"
+  },
+  "Spring": {
+    "Spring": "Muelle"
+  },
+  "Square": {
+    "Square": "Cuadrado"
+  },
+  "Startup folder": {
+    "Startup folder": "Carpeta de inicio"
+  },
+  "Status": {
+    "Status": "Estado"
+  },
+  "Stop measuring": {
+    "Stop measuring": "Detener medición"
+  },
+  "Such as a separate %1.": {
+    "Such as a separate %1.": "Como un %1 independiente."
+  },
+  "Support %1": {
+    "Support %1": "Compatibilidad con %1"
+  },
+  "Switch pane": {
+    "Switch pane": "Cambiar de panel"
+  },
+  "System": {
+    "System": "Sistema"
+  },
+  "System default": {
+    "System default": "Predeterminado del sistema"
+  },
+  "System locale": {
+    "System locale": "Configuración regional del sistema"
+  },
+  "System preference unavailable, using dark.": {
+    "System preference unavailable, using dark.": "Preferencia del sistema no disponible, usando oscuro."
+  },
+  "Terminal": {
+    "Terminal": "Terminal"
+  },
+  "Terminal, drag and thumbnails": {
+    "Terminal, drag and thumbnails": "Terminal, arrastre y miniaturas"
+  },
+  "The %1 prefix of each game.": {
+    "The %1 prefix of each game.": "El prefijo %1 de cada juego."
+  },
+  "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": {
+    "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": "El cambio surtirá efecto después de reiniciar %1. Los cuadros de diálogo para abrir y guardar de otras aplicaciones se cerrarán."
+  },
+  "The files themselves stay where they are.": {
+    "The files themselves stay where they are.": "Los archivos mismos se quedan donde están."
+  },
+  "The location stopped responding": {
+    "The location stopped responding": "La ubicación dejó de responder"
+  },
+  "The portal list is managed by the system.": {
+    "The portal list is managed by the system.": "La lista de portales es administrada por el sistema."
+  },
+  "The running operation will be stopped part way through.": {
+    "The running operation will be stopped part way through.": "La operación en curso se detendrá a mitad de camino."
+  },
+  "The session bus refused it.": {
+    "The session bus refused it.": "El bus de sesión lo rechazó."
+  },
+  "The system application chooser opens instead": {
+    "The system application chooser opens instead": "En su lugar se abre el selector de aplicaciones del sistema"
+  },
+  "The usual choice on Linux. Keeps permissions and links.": {
+    "The usual choice on Linux. Keeps permissions and links.": "La opción habitual en Linux. Conserva permisos y enlaces."
+  },
+  "Theme": {
+    "Theme": "Tema"
+  },
+  "Theme, shape and motion": {
+    "Theme, shape and motion": "Tema, forma y movimiento"
+  },
+  "Thickness": {
+    "Thickness": "Grosor"
+  },
+  "This file could not be opened": {
+    "This file could not be opened": "No se pudo abrir este archivo"
+  },
+  "This folder": {
+    "This folder": "Esta carpeta"
+  },
+  "This folder is empty": {
+    "This folder is empty": "Esta carpeta está vacía"
+  },
+  "This instance cannot reach the session bus.": {
+    "This instance cannot reach the session bus.": "Esta instancia no puede conectarse al bus de sesión."
+  },
+  "This is not a valid regular expression": {
+    "This is not a valid regular expression": "Esta no es una expresión regular válida"
+  },
+  "This item already exists": {
+    "This item already exists": "Este elemento ya existe"
+  },
+  "This month": {
+    "This month": "Este mes"
+  },
+  "This server offers no shares": {
+    "This server offers no shares": "Este servidor no ofrece recursos compartidos"
+  },
+  "This session": {
+    "This session": "Esta sesión"
+  },
+  "This step cannot be retried as administrator": {
+    "This step cannot be retried as administrator": "Este paso no se puede reintentar como administrador"
+  },
+  "This week": {
+    "This week": "Esta semana"
+  },
+  "Thumbnails": {
+    "Thumbnails": "Miniaturas"
+  },
+  "Thumbnails on network locations": {
+    "Thumbnails on network locations": "Miniaturas en ubicaciones de red"
+  },
+  "Today": {
+    "Today": "Hoy"
+  },
+  "Toggle sidebar": {
+    "Toggle sidebar": "Alternar barra lateral"
+  },
+  "Trash": {
+    "Trash": "Papelera"
+  },
+  "Trash is empty": {
+    "Trash is empty": "La papelera está vacía"
+  },
+  "Trust and run": {
+    "Trust and run": "Confiar y ejecutar"
+  },
+  "Try again": {
+    "Try again": "Reintentar"
+  },
+  "Type": {
+    "Type": "Tipo"
+  },
+  "Type a location": {
+    "Type a location": "Escriba una ubicación"
+  },
+  "Typing in the file list": {
+    "Typing in the file list": "Escribir en la lista de archivos"
+  },
+  "Typography": {
+    "Typography": "Tipografía"
+  },
+  "Unavailable until its drive is mounted": {
+    "Unavailable until its drive is mounted": "No disponible hasta que se monte su unidad"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "No disponible mientras las barras de título del compositor estén activadas"
+  },
+  "Under 1 MB": {
+    "Under 1 MB": "Menos de 1 MB"
+  },
+  "Undo": {
+    "Undo": "Deshacer"
+  },
+  "Undone": {
+    "Undone": "Deshecho"
+  },
+  "Unknown": {
+    "Unknown": "Desconocido"
+  },
+  "Unlock": {
+    "Unlock": "Desbloquear"
+  },
+  "Unlocking": {
+    "Unlocking": "Desbloqueando"
+  },
+  "Unmount": {
+    "Unmount": "Desmontar"
+  },
+  "Untitled document": {
+    "Untitled document": "Documento sin título"
+  },
+  "Untitled folder": {
+    "Untitled folder": "Carpeta sin título"
+  },
+  "Use": {
+    "Use": "Usar"
+  },
+  "Use %1 for open and save dialogs": {
+    "Use %1 for open and save dialogs": "Usar %1 para los cuadros de diálogo de abrir y guardar"
+  },
+  "Use a bundled color palette.": {
+    "Use a bundled color palette.": "Usar una paleta de colores incluida."
+  },
+  "Use an image from a web address": {
+    "Use an image from a web address": "Usar una imagen de una dirección web"
+  },
+  "Use an image from this computer": {
+    "Use an image from this computer": "Usar una imagen de este equipo"
+  },
+  "Use these settings for all folders": {
+    "Use these settings for all folders": "Usar esta configuración para todas las carpetas"
+  },
+  "Use this folder": {
+    "Use this folder": "Usar esta carpeta"
+  },
+  "Username": {
+    "Username": "Nombre de usuario"
+  },
+  "Using %1 dynamic colors.": {
+    "Using %1 dynamic colors.": "Usando colores dinámicos de %1."
+  },
+  "Version": {
+    "Version": "Versión"
+  },
+  "Version and capabilities": {
+    "Version and capabilities": "Versión y capacidades"
+  },
+  "Video": {
+    "Video": "Vídeo"
+  },
+  "View": {
+    "View": "Ver"
+  },
+  "Views, sorting and defaults": {
+    "Views, sorting and defaults": "Vistas, ordenación y valores predeterminados"
+  },
+  "Waiting": {
+    "Waiting": "Esperando"
+  },
+  "Weight": {
+    "Weight": "Peso"
+  },
+  "Where the launcher keeps the games.": {
+    "Where the launcher keeps the games.": "Donde el lanzador guarda los juegos."
+  },
+  "Window": {
+    "Window": "Ventana"
+  },
+  "Window layout": {
+    "Window layout": "Diseño de la ventana"
+  },
+  "Windows": {
+    "Windows": "Ventanas"
+  },
+  "Working": {
+    "Working": "Trabajando"
+  },
+  "Write": {
+    "Write": "Escribir"
+  },
+  "Wrong password": {
+    "Wrong password": "Contraseña incorrecta"
+  },
+  "Your compositor does not support background blur.": {
+    "Your compositor does not support background blur.": "Su compositor no admite el desenfoque de fondo."
+  },
+  "Zoom in": {
+    "Zoom in": "Acercar"
+  },
+  "Zoom out": {
+    "Zoom out": "Alejar"
+  },
+  "accessibility animation disable": {
+    "accessibility animation disable": "accesibilidad animación desactivar"
+  },
+  "animation click feedback": {
+    "animation click feedback": "animación clic respuesta"
+  },
+  "animation speed motion": {
+    "animation speed motion": "animación velocidad movimiento"
+  },
+  "bounce animation motion": {
+    "bounce animation motion": "rebote animación movimiento"
+  },
+  "capability available sandbox": {
+    "capability available sandbox": "capacidad disponible aislamiento"
+  },
+  "cards panes contrast glass": {
+    "cards panes contrast glass": "tarjetas paneles contraste cristal"
+  },
+  "config folder launcher wine prefix": {
+    "config folder launcher wine prefix": "configuración carpeta lanzador prefijo wine"
+  },
+  "console emulator shell command line": {
+    "console emulator shell command line": "consola emulador shell línea de comandos"
+  },
+  "context menu hide show right click": {
+    "context menu hide show right click": "menú contextual ocultar mostrar clic derecho"
+  },
+  "corners rounding shape square": {
+    "corners rounding shape square": "esquinas redondeado forma cuadrado"
+  },
+  "custom theme json file": {
+    "custom theme json file": "tema personalizado archivo json"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "demonio conectado desconectado socket"
+  },
+  "daemon path unix": {
+    "daemon path unix": "demonio ruta unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "demonio protocolo"
+  },
+  "daemon release build": {
+    "daemon release build": "demonio versión compilación"
+  },
+  "dark": {
+    "dark": "oscuro"
+  },
+  "decorations csd ssd window header": {
+    "decorations csd ssd window header": "decoraciones csd ssd ventana encabezado"
+  },
+  "default file manager dbus reveal": {
+    "default file manager dbus reveal": "administrador de archivos predeterminado dbus revelar"
+  },
+  "default folder directory start open home": {
+    "default folder directory start open home": "predeterminada carpeta directorio inicio abrir home"
+  },
+  "delete confirmation prompt": {
+    "delete confirmation prompt": "eliminar confirmación aviso"
+  },
+  "density compact dense spacious comfortable spacing padding rows": {
+    "density compact dense spacious comfortable spacing padding rows": "densidad compacto denso espacioso cómodo espaciado relleno filas"
+  },
+  "directories first sort": {
+    "directories first sort": "carpetas primero ordenar"
+  },
+  "documentation help manual": {
+    "documentation help manual": "documentación ayuda manual"
+  },
+  "dotfiles invisible": {
+    "dotfiles invisible": "archivos ocultos invisible"
+  },
+  "dotfiles sort last bottom": {
+    "dotfiles sort last bottom": "archivos ocultos ordenar último fondo"
+  },
+  "drag drop copy move ask default action": {
+    "drag drop copy move ask default action": "arrastrar soltar copiar mover preguntar acción predeterminada"
+  },
+  "drives usb volumes sidebar hide": {
+    "drives usb volumes sidebar hide": "unidades usb volúmenes barra lateral ocultar"
+  },
+  "flatpak app id": {
+    "flatpak app id": "id de app flatpak"
+  },
+  "focus ring width outline": {
+    "focus ring width outline": "ancho de anillo de enfoque contorno"
+  },
+  "folder memory per-folder remember": {
+    "folder memory per-folder remember": "memoria de carpeta recordar por carpeta"
+  },
+  "font bold typography": {
+    "font bold typography": "fuente negrita tipografía"
+  },
+  "font family typeface dms system qt": {
+    "font family typeface dms system qt": "familia de fuentes tipografía dms sistema qt"
+  },
+  "font size text zoom typography": {
+    "font size text zoom typography": "tamaño de fuente texto zoom tipografía"
+  },
+  "font text names icons tiles rows": {
+    "font text names icons tiles rows": "fuente texto nombres iconos cuadrículas filas"
+  },
+  "font typeface": {
+    "font typeface": "fuente tipografía"
+  },
+  "font typeface code mono": {
+    "font typeface code mono": "fuente tipografía código monoespaciada"
+  },
+  "font typeface headline title": {
+    "font typeface headline title": "fuente tipografía encabezado título"
+  },
+  "frosted glass compositor": {
+    "frosted glass compositor": "cristal esmerilado compositor"
+  },
+  "fstab cifs nfs sshfs automount sidebar hide": {
+    "fstab cifs nfs sshfs automount sidebar hide": "fstab cifs nfs sshfs automount barra lateral ocultar"
+  },
+  "games library steamapps common": {
+    "games library steamapps common": "juegos biblioteca steamapps common"
+  },
+  "gvfs smb sftp remote servers sidebar hide": {
+    "gvfs smb sftp remote servers sidebar hide": "gvfs smb sftp servidores remotos barra lateral ocultar"
+  },
+  "h j k l move, / searches and letters run commands instead of jumping to a name.": {
+    "h j k l move, / searches and letters run commands instead of jumping to a name.": "h j k l mueven, / busca y las letras ejecutan comandos en lugar de saltar a un nombre."
+  },
+  "h j k l move, / searches.": {
+    "h j k l move, / searches.": "h j k l mueven, / busca."
+  },
+  "heroic epic gog amazon": {
+    "heroic epic gog amazon": "heroic epic gog amazon"
+  },
+  "history recently used opened sidebar": {
+    "history recently used opened sidebar": "historial usado recientemente abierto barra lateral"
+  },
+  "hjkl keyboard navigation modal": {
+    "hjkl keyboard navigation modal": "hjkl navegación por teclado modal"
+  },
+  "internal drives udisks home boot": {
+    "internal drives udisks home boot": "unidades internas udisks home boot"
+  },
+  "keyboard outline accessibility": {
+    "keyboard outline accessibility": "teclado contorno accesibilidad"
+  },
+  "keys bindings hotkeys F1": {
+    "keys bindings hotkeys F1": "teclas asignaciones atajos F1"
+  },
+  "light": {
+    "light": "claro"
+  },
+  "light dark mode system color scheme": {
+    "light dark mode system color scheme": "claro oscuro modo sistema esquema de colores"
+  },
+  "list grid columns icons tiles": {
+    "list grid columns icons tiles": "lista cuadrícula columnas iconos mosaicos"
+  },
+  "locale translation interface": {
+    "locale translation interface": "idioma traducción interfaz"
+  },
+  "lutris wine prefix": {
+    "lutris wine prefix": "lutris prefijo wine"
+  },
+  "mount usb removable sidebar": {
+    "mount usb removable sidebar": "montar usb extraíble barra lateral"
+  },
+  "order direction ascending reverse": {
+    "order direction ascending reverse": "orden dirección ascendente descendente"
+  },
+  "order name size modified type date": {
+    "order name size modified type date": "orden nombre tamaño modificado tipo fecha"
+  },
+  "palette dms preset custom accent": {
+    "palette dms preset custom accent": "paleta dms preajuste personalizado énfasis"
+  },
+  "portal file chooser picker xdg": {
+    "portal file chooser picker xdg": "portal selector de archivos xdg"
+  },
+  "preset palette swatch colors": {
+    "preset palette swatch colors": "paleta preestablecida muestra colores"
+  },
+  "previews images video pdf": {
+    "previews images video pdf": "vistas previas imágenes vídeo pdf"
+  },
+  "quit exit hide daemon keep running": {
+    "quit exit hide daemon keep running": "salir cerrar ocultar demonio seguir ejecutando"
+  },
+  "reddit subreddit forum": {
+    "reddit subreddit forum": "reddit subreddit foro"
+  },
+  "remote sftp smb previews": {
+    "remote sftp smb previews": "remoto sftp smb vistas previas"
+  },
+  "reset clear per-folder memory": {
+    "reset clear per-folder memory": "restablecer borrar memoria por carpeta"
+  },
+  "search dotfiles recursive": {
+    "search dotfiles recursive": "buscar archivos ocultos recursivo"
+  },
+  "search exclude ignore": {
+    "search exclude ignore": "buscar excluir ignorar"
+  },
+  "single double click activate": {
+    "single double click activate": "clic simple doble activar"
+  },
+  "size column entries": {
+    "size column entries": "tamaño columna entradas"
+  },
+  "source code repository issues": {
+    "source code repository issues": "código fuente repositorio problemas"
+  },
+  "steam heroic lutris proton games sidebar hide": {
+    "steam heroic lutris proton games sidebar hide": "steam heroic lutris proton juegos barra lateral ocultar"
+  },
+  "steam proton valve": {
+    "steam proton valve": "steam proton valve"
+  },
+  "suffix type filename": {
+    "suffix type filename": "sufijo tipo nombre de archivo"
+  },
+  "tabs external open location": {
+    "tabs external open location": "pestañas externo abrir ubicación"
+  },
+  "thumbnail size limit cap megabytes": {
+    "thumbnail size limit cap megabytes": "tamaño de miniatura límite tope megabytes"
+  },
+  "time modified timestamp iso relative seconds": {
+    "time modified timestamp iso relative seconds": "hora modificado marca de tiempo iso relativo segundos"
+  },
+  "title bar header handle hidden buttons chrome": {
+    "title bar header handle hidden buttons chrome": "barra de título encabezado manejador botones ocultos chrome"
+  },
+  "transparency translucent glass see-through": {
+    "transparency translucent glass see-through": "transparencia traslúcido cristal transparente"
+  },
+  "type-ahead jump filter search keyboard": {
+    "type-ahead jump filter search keyboard": "búsqueda predictiva saltar filtro buscar teclado"
+  },
+  "wine prefix proton compatdata": {
+    "wine prefix proton compatdata": "prefijo wine proton compatdata"
+  },
+  "xdg-desktop-portal": {
+    "xdg-desktop-portal": "xdg-desktop-portal"
+  },
+  "xdg-open handlr mimeo opener default application launch": {
+    "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo abridor aplicación predeterminada iniciar"
+  },
+  "zip tar unpack compressed extract browse": {
+    "zip tar unpack compressed extract browse": "zip tar desempaquetar comprimido extraer examinar"
+  },
+  "zoom rows": {
+    "zoom rows": "zoom filas"
+  },
+  "zoom thumbnails tiles": {
+    "zoom thumbnails tiles": "zoom miniaturas mosaicos"
+  }
+}

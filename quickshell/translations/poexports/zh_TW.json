@@ -92,9 +92,6 @@
   "%1 …": {
     "%1 …": "%1 …"
   },
-  "%1, %2 matches": {
-    "%1, %2 matches": "%1，%2 個相符項目"
-  },
   "%1/s": {
     "%1/s": "%1/秒"
   },
@@ -1127,9 +1124,6 @@
   "Open items with": {
     "Open items with": "開啟項目的方式"
   },
-  "Open the bookmark menu": {
-    "Open the bookmark menu": "開啟書籤選單"
-  },
   "Open the containing folder": {
     "Open the containing folder": "開啟所在資料夾"
   },
@@ -1325,9 +1319,6 @@
   "Rename": {
     "Rename": "重新命名"
   },
-  "Rename the bookmark": {
-    "Rename the bookmark": "重新命名書籤"
-  },
   "Renamed": {
     "Renamed": "已重新命名"
   },
@@ -1447,12 +1438,6 @@
   },
   "Search in Files": {
     "Search in Files": "在檔案中搜尋"
-  },
-  "Search results": {
-    "Search results": "搜尋結果"
-  },
-  "Search settings": {
-    "Search settings": "搜尋設定"
   },
   "Search subfolders": {
     "Search subfolders": "搜尋子資料夾"

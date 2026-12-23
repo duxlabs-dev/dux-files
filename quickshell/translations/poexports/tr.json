@@ -1,0 +1,2093 @@
+{
+  "%1 already exist in this folder. Do you want to overwrite them?": {
+    "%1 already exist in this folder. Do you want to overwrite them?": "%1 bu klasörde zaten var. Üzerine yazmak istiyor musunuz?"
+  },
+  "%1 already exists in this folder.": {
+    "%1 already exists in this folder.": "%1 bu klasörde zaten var."
+  },
+  "%1 bookmarks imported": {
+    "%1 bookmarks imported": "%1 yer imi içe aktarıldı"
+  },
+  "%1 can be run as a program. Open it in an editor instead to read it first.": {
+    "%1 can be run as a program. Open it in an editor instead to read it first.": "%1 bir program olarak çalıştırılabilir. Önce içeriğini okumak için bir düzenleyicide açın."
+  },
+  "%1 folders could not be read": {
+    "%1 folders could not be read": "%1 klasör okunamadı"
+  },
+  "%1 follows the handler on your %2.": {
+    "%1 follows the handler on your %2.": "%1, %2 üzerindeki işleyiciyi izler."
+  },
+  "%1 from %2": {
+    "%1 from %2": "%2 kaynağından %1"
+  },
+  "%1 h %2 min left": {
+    "%1 h %2 min left": "%1 sa %2 dk kaldı"
+  },
+  "%1 has not been marked as trusted. Running it allows it to start any program.": {
+    "%1 has not been marked as trusted. Running it allows it to start any program.": "%1 güvenilir olarak işaretlenmedi. Çalıştırılması, herhangi bir programı başlatmasına izin verir."
+  },
+  "%1 hidden": {
+    "%1 hidden": "%1 gizli"
+  },
+  "%1 holds it; Files takes over when it quits.": {
+    "%1 holds it; Files takes over when it quits.": "%1 şu anda tutuyor; kapandığında Dosyalar devralır."
+  },
+  "%1 is encrypted. Enter its passphrase to unlock it.": {
+    "%1 is encrypted. Enter its passphrase to unlock it.": "%1 şifreli. Kilidini açmak için parola tümcesini girin."
+  },
+  "%1 is password protected.": {
+    "%1 is password protected.": "%1 parola korumalı."
+  },
+  "%1 items copied": {
+    "%1 items copied": "%1 öge kopyalandı"
+  },
+  "%1 items cut": {
+    "%1 items cut": "%1 öge kesildi"
+  },
+  "%1 keys": {
+    "%1 keys": "%1 tuşları"
+  },
+  "%1 levels deep": {
+    "%1 levels deep": "%1 düzey derinlikte"
+  },
+  "%1 matching “%2”": {
+    "%1 matching “%2”": "“%2” ile eşleşen %1"
+  },
+  "%1 min left": {
+    "%1 min left": "%1 dk. kaldı"
+  },
+  "%1 not detected, using %2.": {
+    "%1 not detected, using %2.": "%1 algılanamadı, %2 kullanılıyor."
+  },
+  "%1 not detected, using the %2 preset.": {
+    "%1 not detected, using the %2 preset.": "%1 algılanamadı, %2 ön ayarı kullanılıyor."
+  },
+  "%1 px": {
+    "%1 px": "%1 px"
+  },
+  "%1 running operations will be stopped part way through.": {
+    "%1 running operations will be stopped part way through.": "Çalışan %1 işlem yarıda kesilecek."
+  },
+  "%1 s left": {
+    "%1 s left": "%1 sn kaldı"
+  },
+  "%1 selected": {
+    "%1 selected": "%1 seçildi"
+  },
+  "%1 used · %2 free · %3 total": {
+    "%1 used · %2 free · %3 total": "%1 kullanıldı · %2 boş · %3 toplam"
+  },
+  "%1 will be deleted permanently. This cannot be undone.": {
+    "%1 will be deleted permanently. This cannot be undone.": "%1 kalıcı olarak silinecek. Bu işlem geri alınamaz."
+  },
+  "%1 will be moved to the trash.": {
+    "%1 will be moved to the trash.": "%1 çöp kovasına taşınacak."
+  },
+  "%1 with seconds": {
+    "%1 with seconds": "Saniyeli %1"
+  },
+  "%1 · %2": {
+    "%1 · %2": "%1 · %2"
+  },
+  "%1 …": {
+    "%1 …": "%1 …"
+  },
+  "%1/s": {
+    "%1/s": "%1/sn"
+  },
+  "1 MB to 100 MB": {
+    "1 MB to 100 MB": "1 MB – 100 MB arası"
+  },
+  "1 item copied": {
+    "1 item copied": "1 öge kopyalandı"
+  },
+  "1 item cut": {
+    "1 item cut": "1 öge kesildi"
+  },
+  "50 is the %1 default.": {
+    "50 is the %1 default.": "50, %1 varsayılanıdır."
+  },
+  "? or F1 in the main window.": {
+    "? or F1 in the main window.": "Ana pencerede ? veya F1."
+  },
+  "API": {
+    "API": "API"
+  },
+  "About": {
+    "About": "Hakkında"
+  },
+  "Accessed": {
+    "Accessed": "Erişim tarihi"
+  },
+  "Add or remove one item": {
+    "Add or remove one item": "Bir öge ekle veya kaldır"
+  },
+  "Add or remove the item under the cursor": {
+    "Add or remove the item under the cursor": "İmlecin altındaki ögeyi ekle veya kaldır"
+  },
+  "Add to bookmarks": {
+    "Add to bookmarks": "Yer imlerine ekle"
+  },
+  "Address": {
+    "Address": "Adres"
+  },
+  "Administrator access is not available": {
+    "Administrator access is not available": "Yönetici erişimi kullanılamıyor"
+  },
+  "Administrator access is not available because %1 is not installed": {
+    "Administrator access is not available because %1 is not installed": "%1 yüklü olmadığı için yönetici erişimi kullanılamıyor"
+  },
+  "Administrator access is not available because the %1 policy is not installed": {
+    "Administrator access is not available because the %1 policy is not installed": "%1 ilkesi yüklü olmadığı için yönetici erişimi kullanılamıyor"
+  },
+  "Administrator access is not available inside the sandbox": {
+    "Administrator access is not available inside the sandbox": "Kum havuzu içinde yönetici erişimi kullanılamıyor"
+  },
+  "Already here": {
+    "Already here": "Zaten burada"
+  },
+  "Always": {
+    "Always": "Her zaman"
+  },
+  "Always use the dark theme.": {
+    "Always use the dark theme.": "Her zaman koyu temayı kullan."
+  },
+  "Always use the light theme.": {
+    "Always use the light theme.": "Her zaman açık temayı kullan."
+  },
+  "Always use this application": {
+    "Always use this application": "Her zaman bu uygulamayı kullan"
+  },
+  "Amber": {
+    "Amber": "Kehribar"
+  },
+  "Another file manager holds it.": {
+    "Another file manager holds it.": "Başka bir dosya yöneticisi tutuyor."
+  },
+  "Any size": {
+    "Any size": "Herhangi bir boyut"
+  },
+  "Any time": {
+    "Any time": "Herhangi bir zaman"
+  },
+  "Appearance": {
+    "Appearance": "Görünüm"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "Pencere yeniden açıldığında uygulanır"
+  },
+  "Apply": {
+    "Apply": "Uygula"
+  },
+  "Apply to everything inside": {
+    "Apply to everything inside": "İçindeki her şeye uygula"
+  },
+  "Archive": {
+    "Archive": "Arşiv"
+  },
+  "Archive created": {
+    "Archive created": "Arşiv oluşturuldu"
+  },
+  "Archives": {
+    "Archives": "Arşivler"
+  },
+  "Ask": {
+    "Ask": "Sor"
+  },
+  "Ask every time": {
+    "Ask every time": "Her seferinde sor"
+  },
+  "Audio": {
+    "Audio": "Ses"
+  },
+  "Auto": {
+    "Auto": "Oto"
+  },
+  "Automatic": {
+    "Automatic": "Otomatik"
+  },
+  "Automatic uses %1.": {
+    "Automatic uses %1.": "Otomatik seçeneği %1 kullanır."
+  },
+  "Available": {
+    "Available": "Kullanılabilir"
+  },
+  "Back": {
+    "Back": "Geri"
+  },
+  "Back to the files": {
+    "Back to the files": "Dosyalara dön"
+  },
+  "Backend": {
+    "Backend": "Arka Uç"
+  },
+  "Backend: not reachable, no activation file": {
+    "Backend: not reachable, no activation file": "Arka Uç: ulaşılamıyor, etkinleştirme dosyası yok"
+  },
+  "Backend: served by this instance": {
+    "Backend: served by this instance": "Arka Uç: bu örnek tarafından sunuluyor"
+  },
+  "Backend: started on demand through %1": {
+    "Backend: started on demand through %1": "Arka Uç: gerektiğinde %1 üzerinden başlatılıyor"
+  },
+  "Background blur": {
+    "Background blur": "Arka plan bulanıklığı"
+  },
+  "Badges": {
+    "Badges": "Rozetler"
+  },
+  "Balanced": {
+    "Balanced": "Dengeli"
+  },
+  "Behaviour": {
+    "Behaviour": "Davranış"
+  },
+  "Being added": {
+    "Being added": "Ekleniyor"
+  },
+  "Blue": {
+    "Blue": "Mavi"
+  },
+  "Blurs what shows through the window. Needs an opacity below 100%.": {
+    "Blurs what shows through the window. Needs an opacity below 100%.": "Pencerenin arkasından görünenleri bulanıklaştırır. %100 altında bir opaklık gerektirir."
+  },
+  "Bookmark this folder": {
+    "Bookmark this folder": "Bu klasörü yer imlerine ekle"
+  },
+  "Browse it": {
+    "Browse it": "İçine göz at"
+  },
+  "Browsing %1 without extracting it": {
+    "Browsing %1 without extracting it": "Çıkarılmadan %1 içeriğine göz atılıyor"
+  },
+  "Browsing shows the contents like a folder without unpacking.": {
+    "Browsing shows the contents like a folder without unpacking.": "Göz atma, içeriği çıkarmadan bir klasör gibi gösterir."
+  },
+  "Cancel": {
+    "Cancel": "İptal"
+  },
+  "Cancelled": {
+    "Cancelled": "İptal edildi"
+  },
+  "Capabilities": {
+    "Capabilities": "Yetenekler"
+  },
+  "Changing owner": {
+    "Changing owner": "Sahip değiştiriliyor"
+  },
+  "Changing permissions": {
+    "Changing permissions": "İzinler değiştiriliyor"
+  },
+  "Choose a JSON color theme file.": {
+    "Choose a JSON color theme file.": "Bir JSON renk teması dosyası seçin."
+  },
+  "Choose a badge image": {
+    "Choose a badge image": "Rozet görseli seçin"
+  },
+  "Choose a folder": {
+    "Choose a folder": "Klasör seçin"
+  },
+  "Choose a folder icon": {
+    "Choose a folder icon": "Bir klasör simgesi seçin"
+  },
+  "Choose folder…": {
+    "Choose folder…": "Klasör seç…"
+  },
+  "Clear": {
+    "Clear": "Temizle"
+  },
+  "Clear Recent": {
+    "Clear Recent": "Son Kullanılanları Temizle"
+  },
+  "Clear the clipboard": {
+    "Clear the clipboard": "Panoyu temizle"
+  },
+  "Clear the recent files list?": {
+    "Clear the recent files list?": "Son kullanılan dosyalar listesi temizlensin mi?"
+  },
+  "Clear the selection": {
+    "Clear the selection": "Seçimi temizle"
+  },
+  "Close": {
+    "Close": "Kapat"
+  },
+  "Close Settings": {
+    "Close Settings": "Ayarları Kapat"
+  },
+  "Close behavior": {
+    "Close behavior": "Kapatma davranışı"
+  },
+  "Close other tabs": {
+    "Close other tabs": "Diğer sekmeleri kapat"
+  },
+  "Close tab": {
+    "Close tab": "Sekmeyi kapat"
+  },
+  "Close tabs to the right": {
+    "Close tabs to the right": "Sağdaki sekmeleri kapat"
+  },
+  "Close window": {
+    "Close window": "Pencereyi kapat"
+  },
+  "Color source": {
+    "Color source": "Renk kaynağı"
+  },
+  "Column view": {
+    "Column view": "Sütun görünümü"
+  },
+  "Columns": {
+    "Columns": "Sütunlar"
+  },
+  "Comfortable": {
+    "Comfortable": "Rahat"
+  },
+  "Community": {
+    "Community": "Topluluk"
+  },
+  "Compact": {
+    "Compact": "Kompakt"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": "Kompozitör başlık çubukları"
+  },
+  "Compress": {
+    "Compress": "Sıkıştır"
+  },
+  "Compressing": {
+    "Compressing": "Sıkıştırılıyor"
+  },
+  "Compress…": {
+    "Compress…": "Sıkıştır…"
+  },
+  "Confirm": {
+    "Confirm": "Onayla"
+  },
+  "Confirm before moving to the trash": {
+    "Confirm before moving to the trash": "Çöp kovasına taşımadan önce onayla"
+  },
+  "Connect": {
+    "Connect": "Bağlan"
+  },
+  "Connect anonymously": {
+    "Connect anonymously": "Anonim olarak bağlan"
+  },
+  "Connect to Server": {
+    "Connect to Server": "Sunucuya Bağlan"
+  },
+  "Connect to Server…": {
+    "Connect to Server…": "Sunucuya Bağlan…"
+  },
+  "Connected": {
+    "Connected": "Bağlı"
+  },
+  "Connected, but the share has no local folder. The %1 service may not be running.": {
+    "Connected, but the share has no local folder. The %1 service may not be running.": "Bağlandı, ancak paylaşımın yerel bir klasörü yok. %1 servisi çalışmıyor olabilir."
+  },
+  "Contents": {
+    "Contents": "İçerik"
+  },
+  "Context menu": {
+    "Context menu": "Bağlam menüsü"
+  },
+  "Copied": {
+    "Copied": "Kopyalandı"
+  },
+  "Copy": {
+    "Copy": "Kopyala"
+  },
+  "Copy URI": {
+    "Copy URI": "URI kopyala"
+  },
+  "Copy location path": {
+    "Copy location path": "Konum yolunu kopyala"
+  },
+  "Copy name": {
+    "Copy name": "Adı kopyala"
+  },
+  "Copy to": {
+    "Copy to": "Şuraya kopyala"
+  },
+  "Copy to…": {
+    "Copy to…": "Şuraya kopyala…"
+  },
+  "Copying": {
+    "Copying": "Kopyalanıyor"
+  },
+  "Coral": {
+    "Coral": "Mercan"
+  },
+  "Could not read that file, expected a JSON color theme.": {
+    "Could not read that file, expected a JSON color theme.": "Dosya okunamadı; JSON renk teması bekleniyordu."
+  },
+  "Count items in folders": {
+    "Count items in folders": "Klasörlerdeki ögeleri say"
+  },
+  "Create": {
+    "Create": "Oluştur"
+  },
+  "Created": {
+    "Created": "Oluşturma tarihi"
+  },
+  "Creating": {
+    "Creating": "Oluşturuluyor"
+  },
+  "Ctrl copies, Alt asks.": {
+    "Ctrl copies, Alt asks.": "Ctrl kopyalar, Alt sorar."
+  },
+  "Ctrl+H toggles per window.": {
+    "Ctrl+H toggles per window.": "Ctrl+H pencere başına açıp kapatır."
+  },
+  "Ctrl+Wheel resizes per window.": {
+    "Ctrl+Wheel resizes per window.": "Ctrl+Wheel pencere başına boyutlandırır."
+  },
+  "Current folder": {
+    "Current folder": "Geçerli klasör"
+  },
+  "Custom": {
+    "Custom": "Özel"
+  },
+  "Cut": {
+    "Cut": "Kes"
+  },
+  "Cyan": {
+    "Cyan": "Camgöbeği"
+  },
+  "Dark": {
+    "Dark": "Koyu"
+  },
+  "Date format": {
+    "Date format": "Tarih biçimi"
+  },
+  "Default": {
+    "Default": "Varsayılan"
+  },
+  "Default application": {
+    "Default application": "Varsayılan uygulama"
+  },
+  "Default applications": {
+    "Default applications": "Varsayılan uygulamalar"
+  },
+  "Default icon size": {
+    "Default icon size": "Varsayılan simge boyutu"
+  },
+  "Default view": {
+    "Default view": "Varsayılan görünüm"
+  },
+  "Delete": {
+    "Delete": "Sil"
+  },
+  "Delete permanently": {
+    "Delete permanently": "Kalıcı olarak sil"
+  },
+  "Delete permanently?": {
+    "Delete permanently?": "Kalıcı olarak silinsin mi?"
+  },
+  "Deleting": {
+    "Deleting": "Siliniyor"
+  },
+  "Dense": {
+    "Dense": "Sıkı"
+  },
+  "Density": {
+    "Density": "Yoğunluk"
+  },
+  "Details": {
+    "Details": "Ayrıntılar"
+  },
+  "Devices": {
+    "Devices": "Aygıtlar"
+  },
+  "Devices in the sidebar": {
+    "Devices in the sidebar": "Kenar çubuğunda aygıtlar"
+  },
+  "Disconnect": {
+    "Disconnect": "Bağlantıyı Kes"
+  },
+  "Display family": {
+    "Display family": "Ekran yazı tipi ailesi"
+  },
+  "Do this for the rest": {
+    "Do this for the rest": "Kalanlar için de uygula"
+  },
+  "Docs": {
+    "Docs": "Belgeler"
+  },
+  "Documents": {
+    "Documents": "Dokümanlar"
+  },
+  "Domain": {
+    "Domain": "Etki alanı"
+  },
+  "Double click": {
+    "Double click": "Çift tıklama"
+  },
+  "Downloads each file.": {
+    "Downloads each file.": "Her dosyayı indirir."
+  },
+  "Drag and drop": {
+    "Drag and drop": "Sürükle ve bırak"
+  },
+  "Drives and mounting": {
+    "Drives and mounting": "Sürücüler ve bağlama"
+  },
+  "Drives are unavailable because %1 is not running": {
+    "Drives are unavailable because %1 is not running": "%1 çalışmadığı için sürücüler kullanılamıyor"
+  },
+  "Drives are unavailable because the sandbox cannot reach %1": {
+    "Drives are unavailable because the sandbox cannot reach %1": "Kum havuzu %1 servisine ulaşamadığı için sürücüler kullanılamıyor"
+  },
+  "Drop on a tab to move files there": {
+    "Drop on a tab to move files there": "Dosyaları taşımak için bir sekmenin üzerine bırakın"
+  },
+  "Dropping without a modifier": {
+    "Dropping without a modifier": "Değiştirici tuş olmadan bırakma"
+  },
+  "Duplicate": {
+    "Duplicate": "Çoğalt"
+  },
+  "Duplicate tab": {
+    "Duplicate tab": "Sekmeyi çoğalt"
+  },
+  "Duplicated": {
+    "Duplicated": "Çoğaltıldı"
+  },
+  "Duplicating": {
+    "Duplicating": "Çoğaltılıyor"
+  },
+  "Duration": {
+    "Duration": "Süre"
+  },
+  "Each launcher's own configuration folder.": {
+    "Each launcher's own configuration folder.": "Her başlatıcının kendi yapılandırma klasörü."
+  },
+  "Eject": {
+    "Eject": "Çıkar"
+  },
+  "Empty Trash": {
+    "Empty Trash": "Çöp Kovasını Boşalt"
+  },
+  "Empty area menu": {
+    "Empty area menu": "Boş alan menüsü"
+  },
+  "Empty file": {
+    "Empty file": "Boş dosya"
+  },
+  "Empty the trash?": {
+    "Empty the trash?": "Çöp kovası boşaltılsın mı?"
+  },
+  "Emptying the trash": {
+    "Emptying the trash": "Çöp kovası boşaltılıyor"
+  },
+  "Enter filename...": {
+    "Enter filename...": "Dosya adını girin..."
+  },
+  "Estimating…": {
+    "Estimating…": "Tahmin ediliyor…"
+  },
+  "Every folder goes back to the default sort and view.": {
+    "Every folder goes back to the default sort and view.": "Tüm klasörler varsayılan sıralama ve görünüme döner."
+  },
+  "Everyone": {
+    "Everyone": "Herkes"
+  },
+  "Everywhere": {
+    "Everywhere": "Her yerde"
+  },
+  "Execute": {
+    "Execute": "Çalıştır"
+  },
+  "Extract": {
+    "Extract": "Çıkar"
+  },
+  "Extract all": {
+    "Extract all": "Tümünü çıkar"
+  },
+  "Extract all…": {
+    "Extract all…": "Tümünü çıkar…"
+  },
+  "Extract beside it": {
+    "Extract beside it": "Yanına çıkar"
+  },
+  "Extract here": {
+    "Extract here": "Buraya çıkar"
+  },
+  "Extract into a new folder": {
+    "Extract into a new folder": "Yeni klasöre çıkar"
+  },
+  "Extract selected": {
+    "Extract selected": "Seçileni çıkar"
+  },
+  "Extract to": {
+    "Extract to": "Şuraya çıkar"
+  },
+  "Extracted": {
+    "Extracted": "Çıkarıldı"
+  },
+  "Extracted to %1": {
+    "Extracted to %1": "%1 konumuna çıkarıldı"
+  },
+  "Extracting": {
+    "Extracting": "Çıkarılıyor"
+  },
+  "Extract…": {
+    "Extract…": "Çıkar…"
+  },
+  "Family": {
+    "Family": "Aile"
+  },
+  "File and folder menu": {
+    "File and folder menu": "Dosya ve klasör menüsü"
+  },
+  "File name size": {
+    "File name size": "Dosya adı boyutu"
+  },
+  "File operations": {
+    "File operations": "Dosya işlemleri"
+  },
+  "File system": {
+    "File system": "Dosya sistemi"
+  },
+  "Files": {
+    "Files": "Dosyalar"
+  },
+  "Files Settings": {
+    "Files Settings": "Dosyalar Ayarları"
+  },
+  "Filter": {
+    "Filter": "Filtrele"
+  },
+  "Finished": {
+    "Finished": "Tamamlandı"
+  },
+  "Focus ring": {
+    "Focus ring": "Odak halkası"
+  },
+  "Focus the sidebar": {
+    "Focus the sidebar": "Kenar çubuğuna odaklan"
+  },
+  "Folder appearance": {
+    "Folder appearance": "Klasör görünümü"
+  },
+  "Folders": {
+    "Folders": "Klasörler"
+  },
+  "Folders before files": {
+    "Folders before files": "Klasörler dosyalardan önce"
+  },
+  "Folders open in new tabs and files open in their applications.": {
+    "Folders open in new tabs and files open in their applications.": "Klasörler yeni sekmelerde, dosyalar kendi uygulamalarında açılır."
+  },
+  "Folders open in new tabs, archives are extracted and other files open in their applications.": {
+    "Folders open in new tabs, archives are extracted and other files open in their applications.": "Klasörler yeni sekmelerde açılır, arşivler çıkarılır ve diğer dosyalar kendi uygulamalarında açılır."
+  },
+  "Folders to skip": {
+    "Folders to skip": "Atlanacak klasörler"
+  },
+  "Follow %1 colors, falling back to a preset.": {
+    "Follow %1 colors, falling back to a preset.": "%1 renklerini izler, yoksa bir ön ayara döner."
+  },
+  "Following the system color scheme (currently %1).": {
+    "Following the system color scheme (currently %1).": "Sistem renk şeması izleniyor (şu an %1)."
+  },
+  "Font source": {
+    "Font source": "Yazı tipi kaynağı"
+  },
+  "Foreground layers": {
+    "Foreground layers": "Ön plan katmanları"
+  },
+  "Forget": {
+    "Forget": "Unut"
+  },
+  "Forget all folder settings": {
+    "Forget all folder settings": "Tüm klasör ayarlarını unut"
+  },
+  "Forget all folder settings?": {
+    "Forget all folder settings?": "Tüm klasör ayarları unutulsun mu?"
+  },
+  "Forward": {
+    "Forward": "İleri"
+  },
+  "From the index": {
+    "From the index": "Dizinden"
+  },
+  "Fuzzy": {
+    "Fuzzy": "Bulanık"
+  },
+  "Games": {
+    "Games": "Oyunlar"
+  },
+  "Games and prefixes %1 installed.": {
+    "Games and prefixes %1 installed.": "%1 tarafından kurulan oyunlar ve önekler."
+  },
+  "Games folder": {
+    "Games folder": "Oyun klasörü"
+  },
+  "Games folders": {
+    "Games folders": "Oyun klasörleri"
+  },
+  "Games in the sidebar": {
+    "Games in the sidebar": "Kenar çubuğunda oyunlar"
+  },
+  "General": {
+    "General": "Genel"
+  },
+  "Getting around": {
+    "Getting around": "Gezinme"
+  },
+  "Go to that tab": {
+    "Go to that tab": "O sekmeye git"
+  },
+  "Go to the home folder": {
+    "Go to the home folder": "Ana klasöre git"
+  },
+  "Go to the parent folder": {
+    "Go to the parent folder": "Üst klasöre git"
+  },
+  "Green": {
+    "Green": "Yeşil"
+  },
+  "Grid icon size": {
+    "Grid icon size": "Izgara simge boyutu"
+  },
+  "Grid view": {
+    "Grid view": "Izgara görünümü"
+  },
+  "Group": {
+    "Group": "Grup"
+  },
+  "Hidden files after other files": {
+    "Hidden files after other files": "Gizli dosyaları diğerlerinden sonra göster"
+  },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": "Sağ tık menülerinden ögeleri gizle"
+  },
+  "Home": {
+    "Home": "Ana Klasör"
+  },
+  "Host filesystem": {
+    "Host filesystem": "Ana sistem dosya sistemi"
+  },
+  "Icons": {
+    "Icons": "Simgeler"
+  },
+  "Image pasted": {
+    "Image pasted": "Görsel yapıştırıldı"
+  },
+  "Image web address": {
+    "Image web address": "Görsel web adresi"
+  },
+  "Images": {
+    "Images": "Görseller"
+  },
+  "Import": {
+    "Import": "İçe Aktar"
+  },
+  "Import your %1 bookmarks?": {
+    "Import your %1 bookmarks?": "%1 yer imleriniz içe aktarılsın mı?"
+  },
+  "Include hidden files": {
+    "Include hidden files": "Gizli dosyaları dahil et"
+  },
+  "Include ignored": {
+    "Include ignored": "Yoksayılanları dahil et"
+  },
+  "Index is still building, results may be incomplete": {
+    "Index is still building, results may be incomplete": "Dizin hâlâ oluşturuluyor, sonuçlar eksik olabilir"
+  },
+  "Interface density": {
+    "Interface density": "Arayüz yoğunluğu"
+  },
+  "Invert the selection": {
+    "Invert the selection": "Seçimi tersine çevir"
+  },
+  "Items in the trash cannot be opened": {
+    "Items in the trash cannot be opened": "Çöp kovasındaki ögeler açılamaz"
+  },
+  "Jump to a folder you visited": {
+    "Jump to a folder you visited": "Ziyaret ettiğiniz bir klasöre atla"
+  },
+  "Jump to a name or filter the folder with what you type": {
+    "Jump to a name or filter the folder with what you type": "Yazdıklarınızla bir ada atlayın veya klasörü filtreleyin"
+  },
+  "Jump to name": {
+    "Jump to name": "Ada atla"
+  },
+  "Jump to the start, the end or the next screen": {
+    "Jump to the start, the end or the next screen": "Başa, sona veya sonraki ekrana atla"
+  },
+  "Keep a list of recent files": {
+    "Keep a list of recent files": "Son kullanılan dosyaların listesini tut"
+  },
+  "Keep both": {
+    "Keep both": "İkisini de koru"
+  },
+  "Keep running": {
+    "Keep running": "Çalışmaya devam et"
+  },
+  "Keeps cards and panes solid when the window is see-through.": {
+    "Keeps cards and panes solid when the window is see-through.": "Pencere saydamken kartları ve bölmeleri opak tutar."
+  },
+  "Keyboard": {
+    "Keyboard": "Klavye"
+  },
+  "Keyboard shortcuts": {
+    "Keyboard shortcuts": "Klavye kısayolları"
+  },
+  "Language": {
+    "Language": "Dil"
+  },
+  "Larger icons": {
+    "Larger icons": "Daha büyük simgeler"
+  },
+  "Last used": {
+    "Last used": "Son kullanılan"
+  },
+  "Layer opacity": {
+    "Layer opacity": "Katman opaklığı"
+  },
+  "Lets the desktop show through the window. Text and controls stay solid.": {
+    "Lets the desktop show through the window. Text and controls stay solid.": "Masaüstünün pencerenin arkasından görünmesini sağlar. Metin ve denetimler opak kalır."
+  },
+  "Libraries and %1 prefixes.": {
+    "Libraries and %1 prefixes.": "Kütüphaneler ve %1 önekleri."
+  },
+  "Library": {
+    "Library": "Kütüphane"
+  },
+  "Library · %1": {
+    "Library · %1": "Kütüphane · %1"
+  },
+  "Light": {
+    "Light": "Açık"
+  },
+  "Link": {
+    "Link": "Bağlantı"
+  },
+  "Linking": {
+    "Linking": "Bağlantı oluşturuluyor"
+  },
+  "Links to": {
+    "Links to": "Bağlantı hedefi"
+  },
+  "List icon size": {
+    "List icon size": "Liste simge boyutu"
+  },
+  "List view": {
+    "List view": "Liste görünümü"
+  },
+  "Load colors from your own theme file.": {
+    "Load colors from your own theme file.": "Renkleri kendi tema dosyanızdan yükleyin."
+  },
+  "Location": {
+    "Location": "Konum"
+  },
+  "Lock": {
+    "Lock": "Kilitle"
+  },
+  "Long": {
+    "Long": "Uzun"
+  },
+  "Longer": {
+    "Longer": "Daha uzun"
+  },
+  "MIT License": {
+    "MIT License": "MIT Lisansı"
+  },
+  "Maximize": {
+    "Maximize": "Ekranı kapla"
+  },
+  "Medium": {
+    "Medium": "Orta"
+  },
+  "Menu": {
+    "Menu": "Menü"
+  },
+  "Merge": {
+    "Merge": "Birleştir"
+  },
+  "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": "Birleştir, klasörde zaten bulunanları korur. Değiştir, önce klasörü ve içindeki her şeyi siler."
+  },
+  "Modified": {
+    "Modified": "Değiştirilme tarihi"
+  },
+  "Monochrome": {
+    "Monochrome": "Monokrom"
+  },
+  "Monospace family": {
+    "Monospace family": "Eş genişlikli yazı tipi ailesi"
+  },
+  "More actions": {
+    "More actions": "Daha fazla işlem"
+  },
+  "Motion": {
+    "Motion": "Hareket"
+  },
+  "Mount": {
+    "Mount": "Bağla"
+  },
+  "Mounted and removable drives.": {
+    "Mounted and removable drives.": "Bağlı ve çıkarılabilir sürücüler."
+  },
+  "Mounted network locations and Connect to Server.": {
+    "Mounted network locations and Connect to Server.": "Bağlı ağ konumları ve Sunucuya Bağlan."
+  },
+  "Move": {
+    "Move": "Taşı"
+  },
+  "Move the tab left": {
+    "Move the tab left": "Sekmeyi sola taşı"
+  },
+  "Move the tab right": {
+    "Move the tab right": "Sekmeyi sağa taşı"
+  },
+  "Move through the folder": {
+    "Move through the folder": "Klasörde gezin"
+  },
+  "Move through the sidebar": {
+    "Move through the sidebar": "Kenar çubuğunda gezin"
+  },
+  "Move to": {
+    "Move to": "Şuraya taşı"
+  },
+  "Move to Trash": {
+    "Move to Trash": "Çöp Kovasına Taşı"
+  },
+  "Move to the search filters": {
+    "Move to the search filters": "Arama filtrelerine geç"
+  },
+  "Move to…": {
+    "Move to…": "Şuraya taşı…"
+  },
+  "Move, copy across drives": {
+    "Move, copy across drives": "Sürücüler arası taşıma, kopyalama"
+  },
+  "Moved": {
+    "Moved": "Taşındı"
+  },
+  "Moved to trash": {
+    "Moved to trash": "Çöp kovasına taşındı"
+  },
+  "Moving": {
+    "Moving": "Taşınıyor"
+  },
+  "Moving to trash": {
+    "Moving to trash": "Çöp kovasına taşınıyor"
+  },
+  "Name": {
+    "Name": "Ad"
+  },
+  "Name the host terminal to launch.": {
+    "Name the host terminal to launch.": "Başlatılacak ana sistem uçbiriminin adını yazın."
+  },
+  "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": "Arşivle aynı adı taşır. İçeriği doğrudan seçilen klasöre çıkarmak için kapatın."
+  },
+  "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
+    "Names or paths, comma separated. Build and cache folders are skipped anyway.": "Virgülle ayrılmış adlar veya yollar. Derleme ve önbellek klasörleri zaten atlanır."
+  },
+  "Network": {
+    "Network": "Ağ"
+  },
+  "Network entries in %1 that are not mounted.": {
+    "Network entries in %1 that are not mounted.": "%1 içinde henüz bağlanmamış ağ girdileri."
+  },
+  "Network in the sidebar": {
+    "Network in the sidebar": "Kenar çubuğunda ağ"
+  },
+  "Network locations are unavailable because %1 is not running": {
+    "Network locations are unavailable because %1 is not running": "%1 çalışmadığı için ağ konumları kullanılamıyor"
+  },
+  "Network locations are unavailable because the sandbox cannot reach %1": {
+    "Network locations are unavailable because the sandbox cannot reach %1": "Kum havuzu %1 servisine ulaşamadığı için ağ konumları kullanılamıyor"
+  },
+  "Never": {
+    "Never": "Hiçbir Zaman"
+  },
+  "New document": {
+    "New document": "Yeni belge"
+  },
+  "New folder": {
+    "New folder": "Yeni klasör"
+  },
+  "New folder with selection": {
+    "New folder with selection": "Seçimle yeni klasör"
+  },
+  "New tab": {
+    "New tab": "Yeni sekme"
+  },
+  "New tab folder": {
+    "New tab folder": "Yeni sekme klasörü"
+  },
+  "New window": {
+    "New window": "Yeni pencere"
+  },
+  "New window folder": {
+    "New window folder": "Yeni pencere klasörü"
+  },
+  "Next tab": {
+    "Next tab": "Sonraki sekme"
+  },
+  "No limit": {
+    "No limit": "Sınır yok"
+  },
+  "No recent files": {
+    "No recent files": "Son kullanılan dosya yok"
+  },
+  "No results": {
+    "No results": "Sonuç yok"
+  },
+  "No session bus.": {
+    "No session bus.": "Oturum veri yolu yok."
+  },
+  "No theme file selected": {
+    "No theme file selected": "Tema dosyası seçilmedi"
+  },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "Başlık alanı yok, Ctrl+Q ile kapatın"
+  },
+  "Not available": {
+    "Not available": "Mevcut değil"
+  },
+  "Not available because the sandbox cannot start programs on the host": {
+    "Not available because the sandbox cannot start programs on the host": "Kum havuzu ana sistemde program başlatamadığı için kullanılamıyor"
+  },
+  "Not available inside the sandbox": {
+    "Not available inside the sandbox": "Kum havuzu içinde kullanılamıyor"
+  },
+  "Not available without access to the host filesystem": {
+    "Not available without access to the host filesystem": "Ana sistem dosya sistemine erişim olmadan kullanılamıyor"
+  },
+  "Nothing is running": {
+    "Nothing is running": "Çalışan bir şey yok"
+  },
+  "Octal": {
+    "Octal": "Sekizlik"
+  },
+  "Off": {
+    "Off": "Kapalı"
+  },
+  "Off only mounts.": {
+    "Off only mounts.": "Kapalıyken yalnızca bağlanır."
+  },
+  "Offline": {
+    "Offline": "Çevrimdışı"
+  },
+  "Only launchers with an installed game are listed.": {
+    "Only launchers with an installed game are listed.": "Yalnızca kurulu oyunu olan başlatıcılar listelenir."
+  },
+  "Only the window process serves the portal": {
+    "Only the window process serves the portal": "Portalı yalnızca pencere süreci sunar"
+  },
+  "Opacity": {
+    "Opacity": "Opaklık"
+  },
+  "Open": {
+    "Open": "Aç"
+  },
+  "Open %1 items?": {
+    "Open %1 items?": "%1 öge açılsın mı?"
+  },
+  "Open and save dialogs": {
+    "Open and save dialogs": "Aç ve kaydet iletişim kutuları"
+  },
+  "Open file": {
+    "Open file": "Dosya aç"
+  },
+  "Open files": {
+    "Open files": "Dosyaları aç"
+  },
+  "Open files with": {
+    "Open files with": "Dosyaları şununla aç"
+  },
+  "Open folders from other apps in a new tab": {
+    "Open folders from other apps in a new tab": "Diğer uygulamalardan gelen klasörleri yeni sekmede aç"
+  },
+  "Open in editor": {
+    "Open in editor": "Düzenleyicide aç"
+  },
+  "Open in its application": {
+    "Open in its application": "Kendi uygulamasında aç"
+  },
+  "Open in new tab": {
+    "Open in new tab": "Yeni sekmede aç"
+  },
+  "Open in new window": {
+    "Open in new window": "Yeni pencerede aç"
+  },
+  "Open in split view": {
+    "Open in split view": "Bölünmüş görünümde aç"
+  },
+  "Open in terminal": {
+    "Open in terminal": "Uçbirimde aç"
+  },
+  "Open items with": {
+    "Open items with": "Ögeleri şununla aç"
+  },
+  "Open the containing folder": {
+    "Open the containing folder": "İçeren klasörü aç"
+  },
+  "Open the context menu": {
+    "Open the context menu": "Bağlam menüsünü aç"
+  },
+  "Open the place": {
+    "Open the place": "Konumu aç"
+  },
+  "Open the preview in a large view": {
+    "Open the preview in a large view": "Önizlemeyi büyük görünümde aç"
+  },
+  "Open unmounted drives on click": {
+    "Open unmounted drives on click": "Bağlı olmayan sürücüleri tıklayınca aç"
+  },
+  "Open with": {
+    "Open with": "Birlikte aç"
+  },
+  "Opening an archive": {
+    "Opening an archive": "Bir arşivi açarken"
+  },
+  "Opens on any system. Can be protected with a password.": {
+    "Opens on any system. Can be protected with a password.": "Her sistemde açılır. Parola ile korunabilir."
+  },
+  "Orange": {
+    "Orange": "Turuncu"
+  },
+  "Other applications": {
+    "Other applications": "Diğer uygulamalar"
+  },
+  "Other application…": {
+    "Other application…": "Diğer uygulama…"
+  },
+  "Over 100 MB": {
+    "Over 100 MB": "100 MB üzeri"
+  },
+  "Owner": {
+    "Owner": "Sahip"
+  },
+  "PDF preview is not available. Install %1 support to view this file.": {
+    "PDF preview is not available. Install %1 support to view this file.": "PDF önizlemesi kullanılamıyor. Bu dosyayı görüntülemek için %1 desteğini yükleyin."
+  },
+  "Palette: %1": {
+    "Palette: %1": "Palet: %1"
+  },
+  "Passphrase": {
+    "Passphrase": "Parola tümcesi"
+  },
+  "Password": {
+    "Password": "Parola"
+  },
+  "Password required": {
+    "Password required": "Parola gerekli"
+  },
+  "Paste": {
+    "Paste": "Yapıştır"
+  },
+  "Paste as link": {
+    "Paste as link": "Bağlantı olarak yapıştır"
+  },
+  "Paste into folder": {
+    "Paste into folder": "Klasöre yapıştır"
+  },
+  "Pasted image": {
+    "Pasted image": "Yapıştırılan görsel"
+  },
+  "Pasting image": {
+    "Pasting image": "Görsel yapıştırılıyor"
+  },
+  "Permissions": {
+    "Permissions": "İzinler"
+  },
+  "Pink": {
+    "Pink": "Pembe"
+  },
+  "Places": {
+    "Places": "Yerler"
+  },
+  "Playful": {
+    "Playful": "Canlı"
+  },
+  "Portal file: %1": {
+    "Portal file: %1": "Portal dosyası: %1"
+  },
+  "Portal file: not installed": {
+    "Portal file: not installed": "Portal dosyası: yüklü değil"
+  },
+  "Preference: %1 is used": {
+    "Preference: %1 is used": "Tercih: %1 kullanılıyor"
+  },
+  "Preference: %2 names %1": {
+    "Preference: %2 names %1": "Tercih: %2, %1 olarak belirtiyor"
+  },
+  "Preference: no file chooser backend configured": {
+    "Preference: no file chooser backend configured": "Tercih: dosya seçici arka ucu yapılandırılmamış"
+  },
+  "Prefix · %1": {
+    "Prefix · %1": "Önek · %1"
+  },
+  "Prefixes": {
+    "Prefixes": "Önekler"
+  },
+  "Preset": {
+    "Preset": "Ön ayar"
+  },
+  "Preview": {
+    "Preview": "Önizleme"
+  },
+  "Preview the next or previous selected item": {
+    "Preview the next or previous selected item": "Sonraki veya önceki seçili ögeyi önizle"
+  },
+  "Previous tab": {
+    "Previous tab": "Önceki sekme"
+  },
+  "Properties": {
+    "Properties": "Özellikler"
+  },
+  "Protect with a password": {
+    "Protect with a password": "Parola ile koru"
+  },
+  "Protocol": {
+    "Protocol": "Protokol"
+  },
+  "Purple": {
+    "Purple": "Mor"
+  },
+  "Quick to make and to open. Keeps permissions and links.": {
+    "Quick to make and to open. Keeps permissions and links.": "Oluşturması ve açması hızlıdır. İzinleri ve bağlantıları korur."
+  },
+  "Quit": {
+    "Quit": "Çık"
+  },
+  "Quit while file operations are running?": {
+    "Quit while file operations are running?": "Dosya işlemleri sürerken çıkılsın mı?"
+  },
+  "Radius strength": {
+    "Radius strength": "Köşe yarıçapı gücü"
+  },
+  "Read": {
+    "Read": "Oku"
+  },
+  "Recent": {
+    "Recent": "En Son"
+  },
+  "Recently used": {
+    "Recently used": "Son kullanılanlar"
+  },
+  "Recommended": {
+    "Recommended": "Önerilen"
+  },
+  "Red": {
+    "Red": "Kırmızı"
+  },
+  "Redo": {
+    "Redo": "Yinele"
+  },
+  "Redone": {
+    "Redone": "Yinelendi"
+  },
+  "Reduce motion": {
+    "Reduce motion": "Hareketi azalt"
+  },
+  "Regex": {
+    "Regex": "Regex"
+  },
+  "Register as the session file manager": {
+    "Register as the session file manager": "Oturum dosya yöneticisi olarak kaydet"
+  },
+  "Relative": {
+    "Relative": "Göreli"
+  },
+  "Relevance": {
+    "Relevance": "Alaka düzeyi"
+  },
+  "Reload": {
+    "Reload": "Yeniden Yükle"
+  },
+  "Remember password": {
+    "Remember password": "Parolayı hatırla"
+  },
+  "Remember view and sort per folder": {
+    "Remember view and sort per folder": "Görünüm ve sıralamayı klasör başına hatırla"
+  },
+  "Remove bookmark": {
+    "Remove bookmark": "Yer imini kaldır"
+  },
+  "Remove from Recent": {
+    "Remove from Recent": "Son kullanılanlardan kaldır"
+  },
+  "Remove the bookmark or eject the drive": {
+    "Remove the bookmark or eject the drive": "Yer imini kaldır veya sürücüyü çıkar"
+  },
+  "Rename": {
+    "Rename": "Yeniden Adlandır"
+  },
+  "Renamed": {
+    "Renamed": "Yeniden adlandırıldı"
+  },
+  "Renaming": {
+    "Renaming": "Yeniden adlandırılıyor"
+  },
+  "Reopen the closed tab": {
+    "Reopen the closed tab": "Kapatılan sekmeyi yeniden aç"
+  },
+  "Replace": {
+    "Replace": "Değiştir"
+  },
+  "Reset the view": {
+    "Reset the view": "Görünümü sıfırla"
+  },
+  "Reset this folder": {
+    "Reset this folder": "Bu klasörü sıfırla"
+  },
+  "Resize icons": {
+    "Resize icons": "Simgeleri yeniden boyutlandır"
+  },
+  "Resize the preview, or reset its width": {
+    "Resize the preview, or reset its width": "Önizlemeyi yeniden boyutlandır veya genişliğini sıfırla"
+  },
+  "Restart": {
+    "Restart": "Yeniden Başlat"
+  },
+  "Restart the portal service": {
+    "Restart the portal service": "Portal servisini yeniden başlat"
+  },
+  "Restart the portal service?": {
+    "Restart the portal service?": "Portal servisi yeniden başlatılsın mı?"
+  },
+  "Restore": {
+    "Restore": "Geri Yükle"
+  },
+  "Restore default": {
+    "Restore default": "Varsayılanı geri yükle"
+  },
+  "Restored": {
+    "Restored": "Geri yüklendi"
+  },
+  "Restoring": {
+    "Restoring": "Geri yükleniyor"
+  },
+  "Results for “%1” in %2": {
+    "Results for “%1” in %2": "%2 içinde “%1” için sonuçlar"
+  },
+  "Results in %1": {
+    "Results in %1": "%1 içinde sonuçlar"
+  },
+  "Retry as administrator": {
+    "Retry as administrator": "Yönetici olarak yeniden dene"
+  },
+  "Reverse the sort order": {
+    "Reverse the sort order": "Sıralama düzenini tersine çevir"
+  },
+  "Revision": {
+    "Revision": "Revizyon"
+  },
+  "Ripple effects": {
+    "Ripple effects": "Dalga efektleri"
+  },
+  "Rotate left": {
+    "Rotate left": "Sola döndür"
+  },
+  "Rotate right": {
+    "Rotate right": "Sağa döndür"
+  },
+  "Run": {
+    "Run": "Çalıştır"
+  },
+  "Run programs": {
+    "Run programs": "Programları çalıştır"
+  },
+  "Run this desktop file?": {
+    "Run this desktop file?": "Bu masaüstü dosyası çalıştırılsın mı?"
+  },
+  "Run this file?": {
+    "Run this file?": "Bu dosya çalıştırılsın mı?"
+  },
+  "Runtime": {
+    "Runtime": "Çalışma zamanı"
+  },
+  "Sandbox": {
+    "Sandbox": "Kum havuzu"
+  },
+  "Save": {
+    "Save": "Kaydet"
+  },
+  "Save file": {
+    "Save file": "Dosyayı kaydet"
+  },
+  "Save files": {
+    "Save files": "Dosyaları kaydet"
+  },
+  "Save here": {
+    "Save here": "Buraya kaydet"
+  },
+  "Saving %1 into the chosen folder": {
+    "Saving %1 into the chosen folder": "%1 seçilen klasöre kaydediliyor"
+  },
+  "Scale": {
+    "Scale": "Ölçek"
+  },
+  "Scroll the preview": {
+    "Scroll the preview": "Önizlemeyi kaydır"
+  },
+  "Search applications": {
+    "Search applications": "Uygulamalarda ara"
+  },
+  "Search icon": {
+    "Search icon": "Simge ara"
+  },
+  "Search icons": {
+    "Search icons": "Simgelerde ara"
+  },
+  "Search in Files": {
+    "Search in Files": "Dosyalar'da Ara"
+  },
+  "Search subfolders": {
+    "Search subfolders": "Alt klasörlerde ara"
+  },
+  "Search the disk": {
+    "Search the disk": "Diskte ara"
+  },
+  "Search with the %1 index": {
+    "Search with the %1 index": "%1 diziniyle ara"
+  },
+  "Search your home folder": {
+    "Search your home folder": "Ana klasörünüzde ara"
+  },
+  "Searching…": {
+    "Searching…": "Aranıyor…"
+  },
+  "Select a range": {
+    "Select a range": "Bir aralık seç"
+  },
+  "Select all": {
+    "Select all": "Tümünü seç"
+  },
+  "Select folder": {
+    "Select folder": "Klasör seç"
+  },
+  "Selection": {
+    "Selection": "Seçim"
+  },
+  "Set as wallpaper": {
+    "Set as wallpaper": "Duvar kağıdı yap"
+  },
+  "Settings": {
+    "Settings": "Ayarlar"
+  },
+  "Settings folder": {
+    "Settings folder": "Ayarlar klasörü"
+  },
+  "Settings folders": {
+    "Settings folders": "Ayarlar klasörleri"
+  },
+  "Shape": {
+    "Shape": "Şekil"
+  },
+  "Shared with other apps.": {
+    "Shared with other apps.": "Diğer uygulamalarla paylaşılır."
+  },
+  "Shares on %1": {
+    "Shares on %1": "%1 üzerindeki paylaşımlar"
+  },
+  "Short": {
+    "Short": "Kısa"
+  },
+  "Shorter": {
+    "Shorter": "Daha kısa"
+  },
+  "Show": {
+    "Show": "Göster"
+  },
+  "Show all tabs": {
+    "Show all tabs": "Tüm sekmeleri göster"
+  },
+  "Show devices": {
+    "Show devices": "Aygıtları göster"
+  },
+  "Show file extensions": {
+    "Show file extensions": "Dosya uzantılarını göster"
+  },
+  "Show games": {
+    "Show games": "Oyunları göster"
+  },
+  "Show hidden files": {
+    "Show hidden files": "Gizli dosyaları göster"
+  },
+  "Show network": {
+    "Show network": "Ağı göster"
+  },
+  "Show system partitions": {
+    "Show system partitions": "Sistem bölümlerini göster"
+  },
+  "Show thumbnails": {
+    "Show thumbnails": "Küçük resimleri göster"
+  },
+  "Show unmounted network mounts": {
+    "Show unmounted network mounts": "Bağlı olmayan ağ bağlama noktalarını göster"
+  },
+  "Showing the first %1 results": {
+    "Showing the first %1 results": "İlk %1 sonuç gösteriliyor"
+  },
+  "Shown in the size column.": {
+    "Shown in the size column.": "Boyut sütununda gösterilir."
+  },
+  "Sidebar": {
+    "Sidebar": "Kenar Çubuğu"
+  },
+  "Sign in": {
+    "Sign in": "Giriş yap"
+  },
+  "Single click": {
+    "Single click": "Tek tıklama"
+  },
+  "Size": {
+    "Size": "Boyut"
+  },
+  "Skip": {
+    "Skip": "Atla"
+  },
+  "Skip images larger than": {
+    "Skip images larger than": "Şundan büyük görselleri atla"
+  },
+  "Small files, slow to make. Keeps permissions and links.": {
+    "Small files, slow to make. Keeps permissions and links.": "Küçük dosya üretir, oluşturması yavaştır. İzinleri ve bağlantıları korur."
+  },
+  "Smaller icons": {
+    "Smaller icons": "Daha küçük simgeler"
+  },
+  "Smooth": {
+    "Smooth": "Akıcı"
+  },
+  "Socket": {
+    "Socket": "Soket"
+  },
+  "Some matches may be missing": {
+    "Some matches may be missing": "Bazı eşleşmeler eksik olabilir"
+  },
+  "Sort by": {
+    "Sort by": "Sırala"
+  },
+  "Sort by the next column": {
+    "Sort by the next column": "Sonraki sütuna göre sırala"
+  },
+  "Sort descending": {
+    "Sort descending": "Azalan sırala"
+  },
+  "Spacious": {
+    "Spacious": "Geniş"
+  },
+  "Split view": {
+    "Split view": "Bölünmüş görünüm"
+  },
+  "Spring": {
+    "Spring": "Yaylı"
+  },
+  "Square": {
+    "Square": "Kare"
+  },
+  "Startup folder": {
+    "Startup folder": "Başlangıç klasörü"
+  },
+  "Status": {
+    "Status": "Durum"
+  },
+  "Stop measuring": {
+    "Stop measuring": "Ölçümü durdur"
+  },
+  "Such as a separate %1.": {
+    "Such as a separate %1.": "Ayrı bir %1 gibi."
+  },
+  "Support %1": {
+    "Support %1": "%1 Projesini Destekle"
+  },
+  "Switch pane": {
+    "Switch pane": "Bölmeyi değiştir"
+  },
+  "System": {
+    "System": "Sistem"
+  },
+  "System default": {
+    "System default": "Sistem varsayılanı"
+  },
+  "System locale": {
+    "System locale": "Sistem yerel ayarı"
+  },
+  "System preference unavailable, using dark.": {
+    "System preference unavailable, using dark.": "Sistem tercihi alınamadı, koyu tema kullanılıyor."
+  },
+  "Terminal": {
+    "Terminal": "Uçbirim"
+  },
+  "Terminal, drag and thumbnails": {
+    "Terminal, drag and thumbnails": "Uçbirim, sürükleme ve küçük resimler"
+  },
+  "The %1 prefix of each game.": {
+    "The %1 prefix of each game.": "Her oyunun %1 öneki."
+  },
+  "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": {
+    "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": "Değişiklik %1 yeniden başlatıldığında geçerli olur. Diğer uygulamaların açık olan aç ve kaydet iletişim kutuları kapanır."
+  },
+  "The files themselves stay where they are.": {
+    "The files themselves stay where they are.": "Dosyaların kendileri oldukları yerde kalır."
+  },
+  "The location stopped responding": {
+    "The location stopped responding": "Konum yanıt vermeyi durdurdu"
+  },
+  "The portal list is managed by the system.": {
+    "The portal list is managed by the system.": "Portal listesi sistem tarafından yönetilir."
+  },
+  "The running operation will be stopped part way through.": {
+    "The running operation will be stopped part way through.": "Çalışan işlem yarıda kesilecek."
+  },
+  "The session bus refused it.": {
+    "The session bus refused it.": "Oturum veri yolu isteği reddetti."
+  },
+  "The system application chooser opens instead": {
+    "The system application chooser opens instead": "Bunun yerine sistem uygulama seçicisi açılır"
+  },
+  "The usual choice on Linux. Keeps permissions and links.": {
+    "The usual choice on Linux. Keeps permissions and links.": "Linux'ta alışılmış seçimdir. İzinleri ve bağlantıları korur."
+  },
+  "Theme": {
+    "Theme": "Tema"
+  },
+  "Theme, shape and motion": {
+    "Theme, shape and motion": "Tema, şekil ve hareket"
+  },
+  "Thickness": {
+    "Thickness": "Kalınlık"
+  },
+  "This file could not be opened": {
+    "This file could not be opened": "Bu dosya açılamadı"
+  },
+  "This folder": {
+    "This folder": "Bu klasör"
+  },
+  "This folder is empty": {
+    "This folder is empty": "Bu klasör boş"
+  },
+  "This instance cannot reach the session bus.": {
+    "This instance cannot reach the session bus.": "Bu örnek oturum veri yoluna ulaşamıyor."
+  },
+  "This is not a valid regular expression": {
+    "This is not a valid regular expression": "Bu geçerli bir düzenli ifade değil"
+  },
+  "This item already exists": {
+    "This item already exists": "Bu öge zaten var"
+  },
+  "This month": {
+    "This month": "Bu ay"
+  },
+  "This server offers no shares": {
+    "This server offers no shares": "Bu sunucu paylaşım sunmuyor"
+  },
+  "This session": {
+    "This session": "Bu oturum"
+  },
+  "This step cannot be retried as administrator": {
+    "This step cannot be retried as administrator": "Bu adım yönetici olarak yeniden denenemez"
+  },
+  "This week": {
+    "This week": "Bu hafta"
+  },
+  "Thumbnails": {
+    "Thumbnails": "Küçük resimler"
+  },
+  "Thumbnails on network locations": {
+    "Thumbnails on network locations": "Ağ konumlarında küçük resimler"
+  },
+  "Today": {
+    "Today": "Bugün"
+  },
+  "Toggle sidebar": {
+    "Toggle sidebar": "Kenar çubuğunu aç/kapat"
+  },
+  "Trash": {
+    "Trash": "Çöp Kovası"
+  },
+  "Trash is empty": {
+    "Trash is empty": "Çöp Kovası boş"
+  },
+  "Trust and run": {
+    "Trust and run": "Güven ve çalıştır"
+  },
+  "Try again": {
+    "Try again": "Tekrar dene"
+  },
+  "Type": {
+    "Type": "Tür"
+  },
+  "Type a location": {
+    "Type a location": "Bir konum yazın"
+  },
+  "Typing in the file list": {
+    "Typing in the file list": "Dosya listesinde yazarken"
+  },
+  "Typography": {
+    "Typography": "Tipografi"
+  },
+  "Unavailable until its drive is mounted": {
+    "Unavailable until its drive is mounted": "Sürücüsü bağlanana kadar kullanılamaz"
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "Kompozitör başlık çubukları açıkken kullanılamaz"
+  },
+  "Under 1 MB": {
+    "Under 1 MB": "1 MB altı"
+  },
+  "Undo": {
+    "Undo": "Geri Al"
+  },
+  "Undone": {
+    "Undone": "Geri alındı"
+  },
+  "Unknown": {
+    "Unknown": "Bilinmiyor"
+  },
+  "Unlock": {
+    "Unlock": "Kilidi aç"
+  },
+  "Unlocking": {
+    "Unlocking": "Kilidi açılıyor"
+  },
+  "Unmount": {
+    "Unmount": "Bağlantıyı Kes"
+  },
+  "Untitled document": {
+    "Untitled document": "Adsız belge"
+  },
+  "Untitled folder": {
+    "Untitled folder": "Adsız klasör"
+  },
+  "Use": {
+    "Use": "Kullan"
+  },
+  "Use %1 for open and save dialogs": {
+    "Use %1 for open and save dialogs": "Aç ve kaydet iletişim kutuları için %1 kullan"
+  },
+  "Use a bundled color palette.": {
+    "Use a bundled color palette.": "Birlikte gelen bir renk paleti kullan."
+  },
+  "Use an image from a web address": {
+    "Use an image from a web address": "Bir web adresindeki görseli kullan"
+  },
+  "Use an image from this computer": {
+    "Use an image from this computer": "Bu bilgisayardaki bir görseli kullan"
+  },
+  "Use these settings for all folders": {
+    "Use these settings for all folders": "Bu ayarları tüm klasörler için kullan"
+  },
+  "Use this folder": {
+    "Use this folder": "Bu klasörü kullan"
+  },
+  "Username": {
+    "Username": "Kullanıcı Adı"
+  },
+  "Using %1 dynamic colors.": {
+    "Using %1 dynamic colors.": "%1 dinamik renkleri kullanılıyor."
+  },
+  "Version": {
+    "Version": "Sürüm"
+  },
+  "Version and capabilities": {
+    "Version and capabilities": "Sürüm ve yetenekler"
+  },
+  "Video": {
+    "Video": "Video"
+  },
+  "View": {
+    "View": "Görünüm"
+  },
+  "Views, sorting and defaults": {
+    "Views, sorting and defaults": "Görünümler, sıralama ve varsayılanlar"
+  },
+  "Waiting": {
+    "Waiting": "Bekliyor"
+  },
+  "Weight": {
+    "Weight": "Ağırlık"
+  },
+  "Where the launcher keeps the games.": {
+    "Where the launcher keeps the games.": "Başlatıcının oyunları sakladığı konum."
+  },
+  "Window": {
+    "Window": "Pencere"
+  },
+  "Window layout": {
+    "Window layout": "Pencere düzeni"
+  },
+  "Windows": {
+    "Windows": "Pencereler"
+  },
+  "Working": {
+    "Working": "Çalışıyor"
+  },
+  "Write": {
+    "Write": "Yaz"
+  },
+  "Wrong password": {
+    "Wrong password": "Yanlış parola"
+  },
+  "Your compositor does not support background blur.": {
+    "Your compositor does not support background blur.": "Kompozitörünüz arka plan bulanıklığını desteklemiyor."
+  },
+  "Zoom in": {
+    "Zoom in": "Yakınlaştır"
+  },
+  "Zoom out": {
+    "Zoom out": "Uzaklaştır"
+  },
+  "accessibility animation disable": {
+    "accessibility animation disable": "erişilebilirlik animasyon devre dışı kapatma"
+  },
+  "animation click feedback": {
+    "animation click feedback": "animasyon tıklama geri bildirim"
+  },
+  "animation speed motion": {
+    "animation speed motion": "animasyon hız hareket"
+  },
+  "bounce animation motion": {
+    "bounce animation motion": "sekme zıplama animasyon hareket"
+  },
+  "capability available sandbox": {
+    "capability available sandbox": "yetenek kullanılabilir kum havuzu"
+  },
+  "cards panes contrast glass": {
+    "cards panes contrast glass": "kartlar bölmeler kontrast cam"
+  },
+  "config folder launcher wine prefix": {
+    "config folder launcher wine prefix": "yapılandırma klasör başlatıcı wine önek prefix"
+  },
+  "console emulator shell command line": {
+    "console emulator shell command line": "konsol öykünücü kabuk komut satırı uçbirim"
+  },
+  "context menu hide show right click": {
+    "context menu hide show right click": "bağlam menüsü gizle göster sağ tık"
+  },
+  "corners rounding shape square": {
+    "corners rounding shape square": "köşeler yuvarlama şekil kare"
+  },
+  "custom theme json file": {
+    "custom theme json file": "özel tema json dosyası"
+  },
+  "daemon connected offline socket": {
+    "daemon connected offline socket": "daemon servis bağlı çevrimdışı soket"
+  },
+  "daemon path unix": {
+    "daemon path unix": "daemon servis yolu unix"
+  },
+  "daemon protocol": {
+    "daemon protocol": "daemon servis protokolü"
+  },
+  "daemon release build": {
+    "daemon release build": "daemon servis sürüm derleme"
+  },
+  "dark": {
+    "dark": "koyu"
+  },
+  "decorations csd ssd window header": {
+    "decorations csd ssd window header": "süslemeler csd ssd pencere başlığı"
+  },
+  "default file manager dbus reveal": {
+    "default file manager dbus reveal": "varsayılan dosya yöneticisi dbus göster"
+  },
+  "default folder directory start open home": {
+    "default folder directory start open home": "varsayılan klasör dizin başlangıç aç ana klasör"
+  },
+  "delete confirmation prompt": {
+    "delete confirmation prompt": "silme onayı istemi"
+  },
+  "density compact dense spacious comfortable spacing padding rows": {
+    "density compact dense spacious comfortable spacing padding rows": "yoğunluk kompakt sıkı geniş rahat boşluk dolgu satırlar"
+  },
+  "directories first sort": {
+    "directories first sort": "dizinler önce sırala klasörler"
+  },
+  "documentation help manual": {
+    "documentation help manual": "belgeler yardım kılavuz"
+  },
+  "dotfiles invisible": {
+    "dotfiles invisible": "nokta dosyaları gizli görünmez"
+  },
+  "dotfiles sort last bottom": {
+    "dotfiles sort last bottom": "nokta dosyaları sona sırala alt"
+  },
+  "drag drop copy move ask default action": {
+    "drag drop copy move ask default action": "sürükle bırak kopyala taşı sor varsayılan eylem"
+  },
+  "drives usb volumes sidebar hide": {
+    "drives usb volumes sidebar hide": "sürücüler usb birimler kenar çubuğu gizle"
+  },
+  "flatpak app id": {
+    "flatpak app id": "flatpak uygulama kimliği id"
+  },
+  "focus ring width outline": {
+    "focus ring width outline": "odak halkası genişlik çerçeve anahat"
+  },
+  "folder memory per-folder remember": {
+    "folder memory per-folder remember": "klasör belleği klasör başına hatırla"
+  },
+  "font bold typography": {
+    "font bold typography": "yazı tipi kalın tipografi"
+  },
+  "font family typeface dms system qt": {
+    "font family typeface dms system qt": "yazı tipi ailesi dms sistem qt"
+  },
+  "font size text zoom typography": {
+    "font size text zoom typography": "yazı tipi boyutu metin yakınlaştırma tipografi"
+  },
+  "font text names icons tiles rows": {
+    "font text names icons tiles rows": "yazı tipi metin adlar simgeler döşemeler satırlar"
+  },
+  "font typeface": {
+    "font typeface": "yazı tipi karakter türü"
+  },
+  "font typeface code mono": {
+    "font typeface code mono": "yazı tipi kod eş genişlikli mono"
+  },
+  "font typeface headline title": {
+    "font typeface headline title": "yazı tipi başlık"
+  },
+  "frosted glass compositor": {
+    "frosted glass compositor": "buzlu cam kompozitör"
+  },
+  "fstab cifs nfs sshfs automount sidebar hide": {
+    "fstab cifs nfs sshfs automount sidebar hide": "fstab cifs nfs sshfs otomatik bağlama kenar çubuğu gizle"
+  },
+  "games library steamapps common": {
+    "games library steamapps common": "oyunlar kütüphane steamapps common"
+  },
+  "gvfs smb sftp remote servers sidebar hide": {
+    "gvfs smb sftp remote servers sidebar hide": "gvfs smb sftp uzak sunucular kenar çubuğu gizle"
+  },
+  "h j k l move, / searches and letters run commands instead of jumping to a name.": {
+    "h j k l move, / searches and letters run commands instead of jumping to a name.": "h j k l hareket eder, / arar ve harfler bir ada atlamak yerine komut çalıştırır."
+  },
+  "h j k l move, / searches.": {
+    "h j k l move, / searches.": "h j k l hareket eder, / arar."
+  },
+  "heroic epic gog amazon": {
+    "heroic epic gog amazon": "heroic epic gog amazon"
+  },
+  "history recently used opened sidebar": {
+    "history recently used opened sidebar": "geçmiş son kullanılanlar açılanlar kenar çubuğu"
+  },
+  "hjkl keyboard navigation modal": {
+    "hjkl keyboard navigation modal": "hjkl klavye gezinme kipli"
+  },
+  "internal drives udisks home boot": {
+    "internal drives udisks home boot": "dahili sürücüler udisks home boot"
+  },
+  "keyboard outline accessibility": {
+    "keyboard outline accessibility": "klavye çerçeve erişilebilirlik"
+  },
+  "keys bindings hotkeys F1": {
+    "keys bindings hotkeys F1": "tuşlar kısayollar F1"
+  },
+  "light": {
+    "light": "açık"
+  },
+  "light dark mode system color scheme": {
+    "light dark mode system color scheme": "açık koyu kip sistem renk şeması"
+  },
+  "list grid columns icons tiles": {
+    "list grid columns icons tiles": "liste ızgara sütunlar simgeler döşemeler"
+  },
+  "locale translation interface": {
+    "locale translation interface": "yerel ayar çeviri arayüz dil"
+  },
+  "lutris wine prefix": {
+    "lutris wine prefix": "lutris wine önek prefix"
+  },
+  "mount usb removable sidebar": {
+    "mount usb removable sidebar": "bağla usb çıkarılabilir kenar çubuğu"
+  },
+  "order direction ascending reverse": {
+    "order direction ascending reverse": "sıra yön artan ters"
+  },
+  "order name size modified type date": {
+    "order name size modified type date": "sırala ad boyut değiştirilme tür tarih"
+  },
+  "palette dms preset custom accent": {
+    "palette dms preset custom accent": "palet dms ön ayar özel vurgu"
+  },
+  "portal file chooser picker xdg": {
+    "portal file chooser picker xdg": "portal dosya seçici xdg"
+  },
+  "preset palette swatch colors": {
+    "preset palette swatch colors": "ön ayar palet renk örneği"
+  },
+  "previews images video pdf": {
+    "previews images video pdf": "önizlemeler görseller video pdf"
+  },
+  "quit exit hide daemon keep running": {
+    "quit exit hide daemon keep running": "çıkış kapat gizle daemon servis çalışmaya devam et"
+  },
+  "reddit subreddit forum": {
+    "reddit subreddit forum": "reddit subreddit forum"
+  },
+  "remote sftp smb previews": {
+    "remote sftp smb previews": "uzak sftp smb önizlemeler"
+  },
+  "reset clear per-folder memory": {
+    "reset clear per-folder memory": "sıfırla temizle klasör başına bellek"
+  },
+  "search dotfiles recursive": {
+    "search dotfiles recursive": "ara nokta dosyaları özyinelemeli alt klasörler"
+  },
+  "search exclude ignore": {
+    "search exclude ignore": "ara hariç tut yoksay"
+  },
+  "single double click activate": {
+    "single double click activate": "tek çift tıklama etkinleştir"
+  },
+  "size column entries": {
+    "size column entries": "boyut sütunu ögeler girdiler"
+  },
+  "source code repository issues": {
+    "source code repository issues": "kaynak kodu depo sorunlar"
+  },
+  "steam heroic lutris proton games sidebar hide": {
+    "steam heroic lutris proton games sidebar hide": "steam heroic lutris proton oyunlar kenar çubuğu gizle"
+  },
+  "steam proton valve": {
+    "steam proton valve": "steam proton valve"
+  },
+  "suffix type filename": {
+    "suffix type filename": "sonek tür dosya adı uzantı"
+  },
+  "tabs external open location": {
+    "tabs external open location": "sekmeler harici aç konum"
+  },
+  "thumbnail size limit cap megabytes": {
+    "thumbnail size limit cap megabytes": "küçük resim boyut sınırı megabayt"
+  },
+  "time modified timestamp iso relative seconds": {
+    "time modified timestamp iso relative seconds": "saat değiştirilme zaman damgası iso göreli saniye"
+  },
+  "title bar header handle hidden buttons chrome": {
+    "title bar header handle hidden buttons chrome": "başlık çubuğu tutamaç gizli düğmeler çerçeve"
+  },
+  "transparency translucent glass see-through": {
+    "transparency translucent glass see-through": "saydamlık yarı saydam cam şeffaf"
+  },
+  "type-ahead jump filter search keyboard": {
+    "type-ahead jump filter search keyboard": "yazarken atlama filtre arama klavye"
+  },
+  "wine prefix proton compatdata": {
+    "wine prefix proton compatdata": "wine önek proton compatdata"
+  },
+  "xdg-desktop-portal": {
+    "xdg-desktop-portal": "xdg-desktop-portal"
+  },
+  "xdg-open handlr mimeo opener default application launch": {
+    "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo açıcı varsayılan uygulama başlat"
+  },
+  "zip tar unpack compressed extract browse": {
+    "zip tar unpack compressed extract browse": "zip tar aç sıkıştırılmış çıkar göz at"
+  },
+  "zoom rows": {
+    "zoom rows": "yakınlaştır satırlar"
+  },
+  "zoom thumbnails tiles": {
+    "zoom thumbnails tiles": "yakınlaştır küçük resimler döşemeler"
+  }
+}
