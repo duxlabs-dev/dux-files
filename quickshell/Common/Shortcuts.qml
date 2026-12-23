@@ -569,7 +569,7 @@ Singleton {
             "keys": ["Menu", "Shift+F10"],
             "group": "sidebar",
             "scope": "sidebar",
-            "label": I18n.tr("Open the bookmark menu", "keyboard shortcut")
+            "label": I18n.tr("Open the context menu", "keyboard shortcut")
         },
         {
             "id": "sidebarLeave",
