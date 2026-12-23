@@ -148,7 +148,9 @@ OverlayDialog {
                 required property var modelData
 
                 width: parent.width
-                label: modelData.uri
+                label: modelData.customName || modelData.uri
+                subtitle: modelData.customName ? modelData.uri : ""
+                Accessible.description: subtitle
                 iconName: "folder-remote"
                 actionIcon: "close"
                 busy: NetworkService.connecting

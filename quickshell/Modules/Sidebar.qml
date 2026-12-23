@@ -19,6 +19,7 @@ DFlickable {
     signal dropRequested(string path, var drop)
     signal bookmarkMenuRequested(string path, real pointX, real pointY)
     signal bookmarkRenameRequested(string path)
+    signal shareRenameRequested(var mount)
     signal trashMenuRequested(real pointX, real pointY)
     signal recentMenuRequested(real pointX, real pointY)
     signal leaveRequested
@@ -120,6 +121,10 @@ DFlickable {
             row.actionTriggered();
             break;
         case Qt.Key_F2:
+            if (row instanceof NetworkMountRow && NetworkService.renamable(row.modelData)) {
+                shareRenameRequested(row.modelData);
+                break;
+            }
             if (bookmarkPath(row) === "")
                 return;
             bookmarkRenameRequested(row.dropPath);
