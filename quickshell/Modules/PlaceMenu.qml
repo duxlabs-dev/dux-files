@@ -16,12 +16,13 @@ DMenu {
     readonly property bool recent: place === "recent"
     readonly property bool folder: place === "folder"
     readonly property bool unmounted: mount !== null && !mount.mounted
-    readonly property bool share: mount !== null && mount.mounted && !mount.kernel && mount.kind === "network"
+    readonly property bool share: NetworkService.renamable(mount)
 
     signal tabRequested(string path)
     signal windowRequested(string path)
     signal paneRequested(string path)
     signal renameRequested(string path)
+    signal shareRenameRequested(var mount)
     signal removeRequested(string path)
     signal copyPathRequested(string path)
     signal propertiesRequested(string path)
@@ -77,11 +78,15 @@ DMenu {
     }
 
     DMenuItem {
-        visible: menu.bookmark
+        visible: menu.bookmark || menu.share
         text: FileActions.label("rename")
         iconName: FileActions.icon("rename")
         onClicked: {
             menu.close();
+            if (menu.share) {
+                menu.shareRenameRequested(menu.mount);
+                return;
+            }
             menu.renameRequested(menu.path);
         }
     }

@@ -102,7 +102,7 @@ func (s *Service) Reconnect(uri string) (Mount, error) {
 		choice := op.autoconnectChoice()
 		s.connected(mount, choice, !choice)
 		failed = false
-		return mount, nil
+		return withCustomName(mount, s.servers.customNames()), nil
 	}
 
 	wrapped := mountError(err)

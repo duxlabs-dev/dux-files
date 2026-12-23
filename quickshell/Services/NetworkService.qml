@@ -162,6 +162,20 @@ Singleton {
         });
     }
 
+    function renamable(mount) {
+        return !!mount && mount.mounted && !mount.kernel && mount.kind === "network";
+    }
+
+    function rename(id, name) {
+        transport.callReporting("network.rename", {
+            "id": id,
+            "name": name
+        }, root.requestFailed, result => {
+            if (!result.error)
+                root.refreshRecent();
+        });
+    }
+
     function trashable(paths) {
         const roots = mounts.filter(mount => !mount.kernel && mount.path).map(mount => mount.path + "/");
         return !paths.some(path => roots.some(root => (path + "/").startsWith(root)));

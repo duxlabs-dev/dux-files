@@ -962,8 +962,8 @@ FloatingWindow {
                 id: previewDrawer
 
                 anchors.top: parent.top
-                chipColor: Theme.surfaceContainerLowest
-                rowColor: card.surfaceColor
+                chipColor: Theme.cardSurface
+                rowColor: Theme.chipLayer
                 viewMinimum: card.minimumWidth
                 closable: false
                 anchors.bottom: parent.bottom

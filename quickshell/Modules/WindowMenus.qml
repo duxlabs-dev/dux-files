@@ -170,6 +170,7 @@ Item {
         onWindowRequested: path => menus.mainWindow.actions.newWindowAt(path)
         onPaneRequested: path => menus.mainWindow.actions.openInOtherPane(path)
         onRenameRequested: path => menus.mainWindow.dialogs.renameBookmark(path)
+        onShareRenameRequested: mount => menus.mainWindow.dialogs.renameShare(mount)
         onRemoveRequested: path => BookmarksService.remove(path)
         onCopyPathRequested: path => menus.mainWindow.paneActions.copyText(path)
         onPropertiesRequested: path => menus.mainWindow.dialogs.showPropertiesFor([path])

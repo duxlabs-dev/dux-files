@@ -93,6 +93,7 @@ Item {
         onTrashMenuRequested: (pointX, pointY) => host.mainWindow.menus.presentPlaceMenu("trash", TrashService.filesPath, sidebar, pointX, pointY)
         onRecentMenuRequested: (pointX, pointY) => host.mainWindow.menus.presentPlaceMenu("recent", RecentService.path, sidebar, pointX, pointY)
         onBookmarkRenameRequested: path => host.mainWindow.dialogs.renameBookmark(path)
+        onShareRenameRequested: mount => host.mainWindow.dialogs.renameShare(mount)
         onLeaveRequested: host.leave()
         onDropRequested: (path, drop) => {
             if (DragService.extractArkDrop(drop, path))

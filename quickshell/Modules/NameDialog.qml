@@ -6,6 +6,7 @@ OverlayDialog {
     id: root
 
     property string acceptText: I18n.tr("Save", "dialog button to confirm a name")
+    property bool allowEmpty: false
 
     signal submitted(string name)
 
@@ -17,7 +18,7 @@ OverlayDialog {
 
     function submit() {
         const trimmed = nameField.text.trim();
-        if (trimmed === "")
+        if (trimmed === "" && !allowEmpty)
             return;
         submitted(trimmed);
         close();

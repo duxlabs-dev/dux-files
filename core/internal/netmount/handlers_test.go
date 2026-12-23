@@ -1,6 +1,7 @@
 package netmount
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/duxlabs-dev/dux-files/core/internal/dbustest"
@@ -182,6 +183,70 @@ func TestHandleAnswerReadsNumbersAndBoolsFromStrings(t *testing.T) {
 		require.Len(t, reply, 1, name)
 		assert.Equal(t, tc.want, <-reply, name)
 	}
+}
+
+func rename(t *testing.T, svc *Service, params map[string]any) map[string]any {
+	t.Helper()
+	return call(t, svc, ipc.Request{ID: 11, Method: "network.rename", Params: params})
+}
+
+func recentName(t *testing.T, svc *Service) any {
+	t.Helper()
+	out := call(t, svc, ipc.Request{ID: 13, Method: "network.recent"})
+	servers := out["result"].(map[string]any)["servers"].([]any)
+	require.Len(t, servers, 1)
+	return servers[0].(map[string]any)["customName"]
+}
+
+func TestHandleRenameNamesAShareUntilItIsReset(t *testing.T) {
+	published := make(snapshots, 8)
+	svc := mountedService(t)
+	svc.bus = published
+	named := func() {
+		out := rename(t, svc, map[string]any{"id": "ftp:host=example", "name": "NAS"})
+		assert.Equal(t, map[string]any{"id": "ftp:host=example", "name": "NAS"}, out["result"])
+		assert.Equal(t, "NAS", published.next(t).Mounts[0].Name)
+		assert.Equal(t, "NAS", recentName(t, svc))
+	}
+
+	for _, reset := range []string{"", "probe on example"} {
+		named()
+		out := rename(t, svc, map[string]any{"id": "ftp:host=example", "name": reset})
+		assert.Equal(t, "probe on example", out["result"].(map[string]any)["name"])
+		assert.Equal(t, "probe on example", published.next(t).Mounts[0].Name)
+		assert.Nil(t, recentName(t, svc))
+	}
+
+	named()
+	call(t, svc, ipc.Request{ID: 14, Method: "network.forget", Params: map[string]any{"uri": "ftp://example/"}})
+	assert.Equal(t, "probe on example", published.next(t).Mounts[0].Name)
+}
+
+func TestHandleRenameChecksWhatItWrites(t *testing.T) {
+	svc := mountedService(t)
+	svc.mounts = append(svc.mounts, Mount{ID: "mtp:host=phone", URI: "mtp://phone/", Kind: KindDevice})
+	svc.kernel = []Mount{{ID: "kernel:/mnt/nas", Path: "/mnt/nas", Kind: KindNetwork, Kernel: true}}
+
+	for name, tc := range map[string]struct {
+		id   string
+		name any
+		code string
+	}{
+		"no id":         {"", "NAS", "EINVAL"},
+		"unknown mount": {"ftp:host=other", "NAS", "ENOENT"},
+		"kernel mount":  {"kernel:/mnt/nas", "NAS", "NOTSUPPORTED"},
+		"device":        {"mtp:host=phone", "NAS", "NOTSUPPORTED"},
+		"newline":       {"ftp:host=example", "NAS\ndata", "EINVAL"},
+		"too long":      {"ftp:host=example", strings.Repeat("a", 256), "EINVAL"},
+		"not a string":  {"ftp:host=example", []any{"NAS"}, "EINVAL"},
+	} {
+		out := rename(t, svc, map[string]any{"id": tc.id, "name": tc.name})
+		assert.Equal(t, tc.code, out["code"], name)
+	}
+	assert.NoFileExists(t, svc.servers.path)
+
+	rename(t, svc, map[string]any{"id": "ftp:host=example", "name": "  NAS  "})
+	assert.Equal(t, "NAS", recentName(t, svc))
 }
 
 func TestHandleMountPortableNeedsBothIdentifiers(t *testing.T) {

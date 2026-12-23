@@ -13,7 +13,8 @@ import (
 func Handles(method string) bool {
 	switch method {
 	case "network.mounts", "network.mount", "network.connect", "network.disconnect", "network.answer",
-		"network.recent", "network.forget", "network.mountPortable", "network.autoconnect", "network.reconnect":
+		"network.recent", "network.forget", "network.mountPortable", "network.autoconnect", "network.reconnect",
+		"network.rename":
 		return true
 	}
 	return false
@@ -50,6 +51,8 @@ func (s *Service) Handle(w *ipc.ConnWriter, req ipc.Request) {
 		s.handleAutoconnect(w, req)
 	case "network.reconnect":
 		s.handleReconnect(w, req)
+	case "network.rename":
+		s.handleRename(w, req)
 	default:
 		wire.RespondError(w, req.ID, wire.Fail(files.CodeNotSupported, "unknown network method: %s", req.Method))
 	}
@@ -167,6 +170,25 @@ func optUint(req ipc.Request, key string, fallback uint32) (uint32, error) {
 		}
 	}
 	return 0, wire.Invalid(req.Method + " requires " + key + " to be a whole number")
+}
+
+func (s *Service) handleRename(w *ipc.ConnWriter, req ipc.Request) {
+	id := params.StringOpt(req.Params, "id", "")
+	if id == "" {
+		wire.RespondError(w, req.ID, wire.Invalid("network.rename requires an id"))
+		return
+	}
+	// A name of another type must not read as empty, which resets the name.
+	if _, ok := req.Params["name"].(string); !ok && req.Params["name"] != nil {
+		wire.RespondError(w, req.ID, wire.Invalid("network.rename requires the name to be a string"))
+		return
+	}
+	mount, err := s.Rename(id, params.StringOpt(req.Params, "name", ""))
+	if err != nil {
+		wire.RespondError(w, req.ID, err)
+		return
+	}
+	w.Respond(req.ID, map[string]any{"id": mount.ID, "name": mount.Name})
 }
 
 func (s *Service) handleAnswer(w *ipc.ConnWriter, req ipc.Request) {
