@@ -182,9 +182,12 @@ OverlayDialog {
             FilePlaceRow {
                 required property var modelData
 
+                readonly property string customName: NetworkService.servers.find(server => server.uri === modelData.uri)?.customName ?? ""
+                readonly property string reason: root.failureText(modelData)
+
                 width: parent.width
-                label: modelData.uri
-                subtitle: root.failureText(modelData)
+                label: customName || modelData.uri
+                subtitle: customName ? [reason, modelData.uri].filter(Boolean).join(", ") : reason
                 Accessible.description: subtitle
                 tooltipText: I18n.tr("Reconnect", "action that connects a failed network share again")
                 glyph: "link_off"
