@@ -16,6 +16,7 @@ DMenu {
     readonly property bool recent: place === "recent"
     readonly property bool folder: place === "folder"
     readonly property bool unmounted: mount !== null && !mount.mounted
+    readonly property bool hasLocation: folder || (mount !== null && mount.mounted && path !== "")
 
     signal tabRequested(string path)
     signal windowRequested(string path)
@@ -37,7 +38,7 @@ DMenu {
     }
 
     function presentMount(target, source, pointX, pointY) {
-        present("mount", target.path, source, pointX, pointY, target);
+        present("mount", target.path ?? "", source, pointX, pointY, target);
     }
 
     DMenuItem {
@@ -95,17 +96,22 @@ DMenu {
     }
 
     DMenuItem {
-        visible: menu.mount !== null
-        text: menu.mount ? FilesFormat.mountAction(menu.mount) : ""
-        iconName: menu.unmounted ? "play_arrow" : "eject"
+        visible: menu.mount !== null && menu.mount.actionText !== ""
+        text: menu.mount ? menu.mount.actionText ?? FilesFormat.mountAction(menu.mount) : ""
+        iconName: menu.mount?.actionIcon ?? (menu.unmounted ? "play_arrow" : "eject")
         onClicked: {
             menu.close();
+            // drives and unmounted devices bring their own action
+            if (menu.mount.run) {
+                menu.mount.run();
+                return;
+            }
             menu.mountToggled(menu.mount);
         }
     }
 
     DMenuItem {
-        visible: menu.folder
+        visible: menu.hasLocation
         text: FileActions.label("copyPath")
         iconName: FileActions.icon("copyPath")
         onClicked: {
@@ -115,7 +121,7 @@ DMenu {
     }
 
     DMenuItem {
-        visible: menu.folder
+        visible: menu.hasLocation
         text: FileActions.label("properties")
         iconName: FileActions.icon("properties")
         onClicked: {

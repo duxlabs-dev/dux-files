@@ -125,7 +125,7 @@ DFlickable {
             bookmarkRenameRequested(row.dropPath);
             break;
         case Qt.Key_Menu:
-            if (row instanceof NetworkMountRow) {
+            if (row instanceof MenuPlaceRow) {
                 row.menuRequested(row.width / 2, row.height / 2);
                 break;
             }
@@ -184,12 +184,18 @@ DFlickable {
         }
 
         DevicesSection {
+            id: devicesSection
+
             width: sections.width
             currentPath: sidebar.currentPath
             onNavigateRequested: path => sidebar.navigateRequested(path)
             onTabRequested: path => sidebar.tabRequested(path)
             onUnlockRequested: device => sidebar.unlockRequested(device)
             onDropRequested: (path, drop) => sidebar.dropRequested(path, drop)
+            onMenuRequested: (target, pointX, pointY) => {
+                const point = devicesSection.mapToItem(sidebar, pointX, pointY);
+                sidebar.mountMenuRequested(target, point.x, point.y);
+            }
         }
 
         NetworkSection {
