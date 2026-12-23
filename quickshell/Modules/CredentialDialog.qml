@@ -11,6 +11,7 @@ OverlayDialog {
     property var ask: null
     property string anonymousUri: ""
     readonly property bool isQuestion: ask !== null && ask.type === "question"
+    readonly property bool saveLocked: autoconnectToggle.checked && !anonymousToggle.checked
     readonly property var saveOptions: [I18n.tr("Never", "credential dialog option that forgets the password"), I18n.tr("This session", "credential dialog option that keeps the password until logout"), I18n.tr("Always", "credential dialog option that stores the password in the keyring")]
 
     function present(request) {
@@ -21,7 +22,9 @@ OverlayDialog {
         domainField.text = request.defaultDomain || "";
         passwordField.text = "";
         anonymousToggle.checked = request.canAnonymous === true && request.uri === anonymousUri;
+        autoconnectToggle.checked = false;
         saveDropdown.currentValue = saveOptions[0];
+        autoconnectToggle.checked = request.canAutoconnect === true && request.autoconnect === true;
         open();
     }
 
@@ -29,13 +32,16 @@ OverlayDialog {
         if (!ask)
             return;
         anonymousUri = anonymousToggle.checked ? ask.uri : "";
-        NetworkService.answer(ask.id, {
+        const reply = {
             "password": passwordField.text,
             "user": userField.text,
             "domain": domainField.text,
             "anonymous": anonymousToggle.checked,
-            "save": Math.max(0, saveOptions.indexOf(saveDropdown.currentValue))
-        });
+            "save": saveLocked ? 2 : Math.max(0, saveOptions.indexOf(saveDropdown.currentValue))
+        };
+        if (ask.canAutoconnect === true && !anonymousToggle.checked)
+            reply.autoconnect = autoconnectToggle.checked;
+        NetworkService.answer(ask.id, reply);
         ask = null;
         close();
     }
@@ -109,6 +115,15 @@ OverlayDialog {
             text: I18n.tr("Connect anonymously", "credential dialog option that skips the login")
         }
 
+        DToggle {
+            id: autoconnectToggle
+
+            width: parent.width
+            visible: root.ask !== null && root.ask.canAutoconnect === true && !anonymousToggle.checked
+            text: I18n.tr("Autoconnect", "option that connects a network share automatically at login and when the network comes back")
+            onToggled: checked => autoconnectToggle.checked = checked
+        }
+
         DDropdown {
             id: saveDropdown
 
@@ -117,6 +132,14 @@ OverlayDialog {
             text: I18n.tr("Remember password", "credential dialog option controlling password storage")
             options: root.saveOptions
             currentValue: root.saveOptions[0]
+            enabled: !root.saveLocked
+        }
+
+        Binding {
+            target: saveDropdown
+            property: "currentValue"
+            value: root.saveOptions[2]
+            when: root.saveLocked
         }
     }
 

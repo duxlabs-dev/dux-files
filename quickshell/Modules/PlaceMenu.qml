@@ -16,6 +16,7 @@ DMenu {
     readonly property bool recent: place === "recent"
     readonly property bool folder: place === "folder"
     readonly property bool unmounted: mount !== null && !mount.mounted
+    readonly property bool share: mount !== null && mount.mounted && !mount.kernel && mount.kind === "network"
 
     signal tabRequested(string path)
     signal windowRequested(string path)
@@ -25,6 +26,7 @@ DMenu {
     signal copyPathRequested(string path)
     signal propertiesRequested(string path)
     signal mountToggled(var mount)
+    signal autoconnectToggled(var mount, bool enabled)
     signal emptyTrashRequested
     signal clearRecentRequested
 
@@ -70,6 +72,10 @@ DMenu {
         }
     }
 
+    DMenuDivider {
+        visible: menu.share
+    }
+
     DMenuItem {
         visible: menu.bookmark
         text: FileActions.label("rename")
@@ -87,6 +93,19 @@ DMenu {
         onClicked: {
             menu.close();
             menu.removeRequested(menu.path);
+        }
+    }
+
+    DMenuItem {
+        visible: menu.share
+        text: I18n.tr("Autoconnect", "option that connects a network share automatically at login and when the network comes back")
+        iconName: "autorenew"
+        checked: menu.share && NetworkService.isAutoconnect(menu.mount.uri)
+        Accessible.checkable: true
+        Accessible.checked: checked
+        onClicked: {
+            menu.close();
+            menu.autoconnectToggled(menu.mount, !checked);
         }
     }
 

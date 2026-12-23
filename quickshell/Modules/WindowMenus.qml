@@ -174,6 +174,7 @@ Item {
         onCopyPathRequested: path => menus.mainWindow.paneActions.copyText(path)
         onPropertiesRequested: path => menus.mainWindow.dialogs.showPropertiesFor([path])
         onMountToggled: mount => NetworkService.toggle(mount)
+        onAutoconnectToggled: (mount, enabled) => NetworkService.setAutoconnect(mount.id, enabled)
         onEmptyTrashRequested: menus.mainWindow.dialogs.confirmEmptyTrash()
         onClearRecentRequested: menus.mainWindow.dialogs.confirmClearRecent()
     }
