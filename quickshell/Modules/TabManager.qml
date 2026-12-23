@@ -316,6 +316,9 @@ QtObject {
             return I18n.tr("Recent", "recent files view header and sidebar entry");
         if (path === Paths.strip(Paths.home))
             return I18n.tr("Home", "sidebar entry for the user's home folder");
+        const mount = NetworkService.gvfsMounts.find(entry => FilePaths.normalize(entry.path) === FilePaths.normalize(path));
+        if (mount?.name)
+            return mount.name;
         if (path === "/")
             return "/";
         return FilePaths.baseName(path);

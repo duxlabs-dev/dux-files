@@ -832,6 +832,7 @@ FloatingWindow {
                 rowColor: topSegment.color
                 closable: false
                 body: pane.body
+                mountRoots: NetworkService.gvfsMounts
                 open: window.previewShown
                 available: content.width
                 preferredWidth: CacheData.previewWidth
