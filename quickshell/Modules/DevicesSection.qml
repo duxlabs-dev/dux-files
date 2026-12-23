@@ -17,6 +17,7 @@ FilePlaceSection {
     signal tabRequested(string path)
     signal unlockRequested(var device)
     signal dropRequested(string path, var drop)
+    signal menuRequested(var target, real pointX, real pointY)
 
     function activate(device) {
         if (busyId !== "")
@@ -53,6 +54,64 @@ FilePlaceSection {
             return;
         }
         DevicesService.unmount(device.id, false, done);
+    }
+
+    function triggerAction(device) {
+        if (device.system || device.protected)
+            return;
+        if (!device.mounted) {
+            activate(device);
+            return;
+        }
+        detach(device);
+    }
+
+    // The menu can outlive the device list it was opened on, so look the drive up again.
+    function triggerFromMenu(id, uuid, icon) {
+        const device = DevicesService.devices.find(entry => entry.id === id && entry.uuid === uuid);
+        if (!device || actionIconFor(device) !== icon)
+            return;
+        triggerAction(device);
+    }
+
+    function mountPortable(portable) {
+        busyId = portable.id;
+        NetworkService.mountPortable(portable.monitor, portable.id, () => section.busyId = "");
+    }
+
+    function mountPortableFromMenu(id) {
+        const portable = NetworkService.portables.find(entry => entry.id === id);
+        if (!portable || busyId === id)
+            return;
+        mountPortable(portable);
+    }
+
+    function requestMenu(row, target, pointX, pointY) {
+        const point = row.mapToItem(section, pointX, pointY);
+        menuRequested(target, point.x, point.y);
+    }
+
+    function driveMenuTarget(device) {
+        const id = device.id;
+        const uuid = device.uuid;
+        const icon = actionIconFor(device);
+        return {
+            "path": device.mountPoint,
+            "mounted": device.mounted,
+            "actionText": actionTooltipFor(device),
+            "actionIcon": icon,
+            "run": () => section.triggerFromMenu(id, uuid, icon)
+        };
+    }
+
+    function portableMenuTarget(portable) {
+        const id = portable.id;
+        return {
+            "mounted": false,
+            "actionText": I18n.tr("Mount", "device action"),
+            "actionIcon": "play_arrow",
+            "run": () => section.mountPortableFromMenu(id)
+        };
     }
 
     function actionIconFor(device) {
@@ -116,7 +175,9 @@ FilePlaceSection {
     Repeater {
         model: section.shownDevices
 
-        FilePlaceRow {
+        MenuPlaceRow {
+            id: driveRow
+
             required property var modelData
 
             label: {
@@ -149,14 +210,11 @@ FilePlaceSection {
             }
             onDropped: drop => section.dropRequested(modelData.mountPoint, drop)
             onSpringLoaded: section.navigateRequested(modelData.mountPoint)
-            onActionTriggered: {
-                if (modelData.system || modelData.protected)
+            onActionTriggered: section.triggerAction(modelData)
+            onMenuRequested: (pointX, pointY) => {
+                if (!modelData.mounted && actionIcon === "")
                     return;
-                if (!modelData.mounted) {
-                    section.activate(modelData);
-                    return;
-                }
-                section.detach(modelData);
+                section.requestMenu(driveRow, section.driveMenuTarget(modelData), pointX, pointY);
             }
         }
     }
@@ -164,7 +222,9 @@ FilePlaceSection {
     Repeater {
         model: NetworkService.portables
 
-        FilePlaceRow {
+        MenuPlaceRow {
+            id: portableRow
+
             required property var modelData
 
             label: modelData.name
@@ -173,11 +233,9 @@ FilePlaceSection {
             actionIcon: "play_arrow"
             actionTooltip: I18n.tr("Mount", "device action")
             busy: section.busyId === modelData.id
-            onClicked: {
-                section.busyId = modelData.id;
-                NetworkService.mountPortable(modelData.monitor, modelData.id, () => section.busyId = "");
-            }
+            onClicked: section.mountPortable(modelData)
             onActionTriggered: clicked()
+            onMenuRequested: (pointX, pointY) => section.requestMenu(portableRow, section.portableMenuTarget(modelData), pointX, pointY)
         }
     }
 
@@ -185,7 +243,10 @@ FilePlaceSection {
         model: NetworkService.deviceMounts
 
         NetworkMountRow {
+            id: deviceMountRow
+
             host: section
+            onMenuRequested: (pointX, pointY) => section.requestMenu(deviceMountRow, modelData, pointX, pointY)
         }
     }
 }
