@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import Quickshell
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
@@ -12,6 +13,14 @@ OverlayDialog {
     property string errorText: ""
     property string server: ""
     property var shares: []
+
+    readonly property var recentServers: NetworkService.servers.filter(server => !NetworkService.failures.some(failure => failure.uri === server.uri))
+
+    component SectionHeader: StyledText {
+        color: Theme.primary
+        font.pixelSize: Theme.fontSizeSmall
+        font.weight: Theme.fontWeightMedium
+    }
 
     signal connected(string path)
 
@@ -33,7 +42,7 @@ OverlayDialog {
         if (target === "")
             return;
         errorText = "";
-        NetworkService.connectTo(target, result => root.present(target, result));
+        NetworkService.connectTo(target, result => root.present(target, result), "", autoconnectToggle.checked);
     }
 
     function present(target, result) {
@@ -65,6 +74,17 @@ OverlayDialog {
             open();
     }
 
+    function failureText(failure) {
+        switch (failure.reason) {
+        case "password":
+            return I18n.tr("Password required", "reason a network share could not be connected automatically");
+        case "unreachable":
+            return I18n.tr("Server not reachable", "reason a network share could not be connected automatically");
+        default:
+            return failure.message ?? "";
+        }
+    }
+
     function showFailure(target, result) {
         errorText = result.error || I18n.tr("Connected, but the share has no local folder. The %1 service may not be running.", "connect dialog error when a mounted share has no fuse path, %1 is the service name").arg("gvfs FUSE");
         if (visible)
@@ -75,6 +95,7 @@ OverlayDialog {
 
     title: I18n.tr("Connect to Server", "connect to server dialog header")
     onAccepted: submit("")
+    onAboutToShow: autoconnectToggle.checked = false
 
     Column {
         width: parent.width
@@ -103,12 +124,17 @@ OverlayDialog {
             onAccepted: root.submit("")
         }
 
-        StyledText {
+        DToggle {
+            id: autoconnectToggle
+
+            width: parent.width
+            text: I18n.tr("Autoconnect", "option that connects a network share automatically at login and when the network comes back")
+            onToggled: checked => autoconnectToggle.checked = checked
+        }
+
+        SectionHeader {
             visible: root.server !== ""
             text: I18n.tr("Shares on %1", "header above the shares of a browsed server, %1 is the server").arg(root.server)
-            color: Theme.primary
-            font.pixelSize: Theme.fontSizeSmall
-            font.weight: Theme.fontWeightMedium
         }
 
         StyledText {
@@ -133,16 +159,63 @@ OverlayDialog {
             }
         }
 
-        StyledText {
-            visible: root.server === "" && NetworkService.servers.length > 0
-            text: I18n.tr("Recent", "header above previously used servers")
-            color: Theme.primary
-            font.pixelSize: Theme.fontSizeSmall
-            font.weight: Theme.fontWeightMedium
+        SectionHeader {
+            visible: root.server === "" && NetworkService.failures.length > 0
+            text: I18n.tr("Failed autoconnect", "header above network shares that could not be connected automatically")
         }
 
         Repeater {
-            model: root.server === "" ? NetworkService.servers : []
+            id: failedRows
+
+            // keeps each row, and its focus, across the events that replace the list
+            model: ScriptModel {
+                objectProp: "uri"
+                values: root.server === "" ? NetworkService.failures : []
+            }
+            onItemRemoved: (index, item) => {
+                if (!item.activeFocus)
+                    return;
+                const reason = item.focusReason;
+                Qt.callLater(() => (failedRows.itemAt(Math.min(index, failedRows.count - 1)) ?? addressField).forceActiveFocus(reason));
+            }
+
+            FilePlaceRow {
+                required property var modelData
+
+                readonly property string customName: NetworkService.servers.find(server => server.uri === modelData.uri)?.customName ?? ""
+                readonly property string reason: root.failureText(modelData)
+
+                width: parent.width
+                label: customName || modelData.uri
+                subtitle: customName ? [reason, modelData.uri].filter(Boolean).join(", ") : reason
+                Accessible.description: subtitle
+                tooltipText: I18n.tr("Reconnect", "action that connects a failed network share again")
+                glyph: "link_off"
+                actionIcon: "delete"
+                actionTooltip: I18n.tr("Delete", "confirm dialog default confirm button")
+                busy: modelData.connecting === true
+                onClicked: {
+                    if (!busy)
+                        NetworkService.reconnect(modelData.uri);
+                }
+                onActionTriggered: NetworkService.forget(modelData.uri)
+                Keys.onDeletePressed: event => {
+                    if (!event.isAutoRepeat && !busy)
+                        actionTriggered();
+                }
+            }
+        }
+
+        SectionHeader {
+            visible: root.server === "" && root.recentServers.length > 0
+            text: I18n.tr("Recent", "header above previously used servers")
+        }
+
+        Repeater {
+            model: ScriptModel {
+                objectProp: "uri"
+                values: root.server === "" ? root.recentServers : []
+            }
 
             FilePlaceRow {
                 required property var modelData

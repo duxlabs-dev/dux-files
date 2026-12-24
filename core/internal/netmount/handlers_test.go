@@ -4,9 +4,11 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/duxlabs-dev/dux-files/core/internal/dbustest"
 	"github.com/duxlabs-dev/dux-files/core/internal/ipctest"
 
 	"github.com/duxlabs-dev/dux-go/ipc"
+	"github.com/godbus/dbus/v5"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -83,6 +85,104 @@ func TestHandleRecentRoundTripsThroughTheStore(t *testing.T) {
 
 	out = call(t, svc, ipc.Request{ID: 9, Method: "network.forget", Params: map[string]any{"uri": "sftp://one/"}})
 	assert.Empty(t, out["result"].(map[string]any)["servers"])
+}
+
+func TestHandleAutoconnectRefusesBadRequests(t *testing.T) {
+	svc := mountedService(t)
+	svc.kernel = []Mount{{ID: "kernel:/mnt/nas", Path: "/mnt/nas", Kind: KindNetwork, Kernel: true}}
+	// a question is waiting, so an answer that gets through is accepted
+	op := svc.newOp("ftp://example/")
+	op.pending["/op/1"] = make(chan Answer, 1)
+	svc.ops["/op"] = op
+
+	for name, tc := range map[string]struct {
+		method string
+		params map[string]any
+		code   string
+	}{
+		"no id":              {"network.autoconnect", map[string]any{"enabled": true}, "EINVAL"},
+		"no enabled":         {"network.autoconnect", map[string]any{"id": "ftp://example/"}, "EINVAL"},
+		"enabled not a bool": {"network.autoconnect", map[string]any{"id": "ftp://example/", "enabled": "maybe"}, "EINVAL"},
+		"unknown mount":      {"network.autoconnect", map[string]any{"id": "ftp://other/", "enabled": true}, "ENOENT"},
+		"kernel mount":       {"network.autoconnect", map[string]any{"id": "kernel:/mnt/nas", "enabled": true}, "NOTSUPPORTED"},
+		"no uri":             {"network.reconnect", nil, "EINVAL"},
+		"not autoconnecting": {"network.reconnect", map[string]any{"uri": "ftp://example/"}, "ENOENT"},
+		"connect wrong type": {"network.connect", map[string]any{"uri": "ftp://example/", "autoconnect": 1.0}, "EINVAL"},
+		"answer wrong type":  {"network.answer", map[string]any{"id": "/op/1", "autoconnect": []any{false}}, "EINVAL"},
+	} {
+		out := call(t, svc, ipc.Request{ID: 11, Method: tc.method, Params: tc.params})
+		assert.Equal(t, tc.code, out["code"], name)
+	}
+	assert.NoFileExists(t, svc.servers.path)
+}
+
+func TestHandleAutoconnectRoundTripsThroughTheStore(t *testing.T) {
+	svc := mountedService(t)
+	system := dbustest.Bus(t)
+	svc.connectSystem = func() (*dbus.Conn, error) { return dbus.Connect(system) }
+	t.Cleanup(svc.Close)
+
+	saved := func() any {
+		out := call(t, svc, ipc.Request{ID: 12, Method: "network.recent"})
+		result := out["result"].(map[string]any)
+		assert.Equal(t, []any{}, result["failures"])
+		require.Len(t, result["servers"], 1)
+		return result["servers"].([]any)[0].(map[string]any)["autoconnect"]
+	}
+
+	// `dfiles ipc` sends strings
+	out := call(t, svc, ipc.Request{ID: 13, Method: "network.autoconnect", Params: map[string]any{"id": "ftp:host=example", "enabled": "true"}})
+	assert.Equal(t, map[string]any{"id": "ftp:host=example", "autoconnect": true}, out["result"])
+	assert.Equal(t, true, saved())
+
+	svc.mounts = nil
+	out = call(t, svc, ipc.Request{ID: 14, Method: "network.autoconnect", Params: map[string]any{"id": "ftp://example/", "enabled": false}})
+	assert.Equal(t, map[string]any{"id": "ftp://example/", "autoconnect": false}, out["result"])
+	assert.Nil(t, saved())
+}
+
+// `dfiles ipc` sends every value as a string
+func TestHandleAnswerReadsNumbersAndBoolsFromStrings(t *testing.T) {
+	svc := mountedService(t)
+	op := svc.newOp("ftp://example/")
+	svc.ops["/op"] = op
+
+	for name, tc := range map[string]struct {
+		params map[string]any
+		want   Answer
+		code   string
+	}{
+		"choice string no":       {params: map[string]any{"choice": "1"}, want: Answer{Choice: choiceNo}},
+		"choice string yes":      {params: map[string]any{"choice": "0"}, want: Answer{}},
+		"choice number":          {params: map[string]any{"choice": 1.0}, want: Answer{Choice: choiceNo}},
+		"choice number yes":      {params: map[string]any{"choice": 0.0}, want: Answer{}},
+		"choice missing":         {params: map[string]any{"password": "x"}, want: Answer{Password: "x", Choice: choiceNo}},
+		"choice garbage":         {params: map[string]any{"choice": "no"}, code: "EINVAL"},
+		"choice empty":           {params: map[string]any{"choice": ""}, code: "EINVAL"},
+		"choice negative string": {params: map[string]any{"choice": "-1"}, code: "EINVAL"},
+		"choice negative number": {params: map[string]any{"choice": -1.0}, code: "EINVAL"},
+		"choice fraction":        {params: map[string]any{"choice": 0.5}, code: "EINVAL"},
+		"choice wrong type":      {params: map[string]any{"choice": []any{"1"}}, code: "EINVAL"},
+		"save string":            {params: map[string]any{"save": "2"}, want: Answer{Save: savePermanently, Choice: choiceNo}},
+		"save garbage":           {params: map[string]any{"save": "always"}, code: "EINVAL"},
+		"abort string":           {params: map[string]any{"abort": "true"}, want: Answer{Abort: true, Choice: choiceNo}},
+		"abort string false":     {params: map[string]any{"abort": "false", "choice": "0"}, want: Answer{}},
+		"abort garbage":          {params: map[string]any{"abort": "yes", "choice": "0"}, code: "EINVAL"},
+	} {
+		reply := make(chan Answer, 1)
+		op.pending["/op/1"] = reply
+		tc.params["id"] = "/op/1"
+
+		out := call(t, svc, ipc.Request{ID: 15, Method: "network.answer", Params: tc.params})
+
+		if tc.code != "" {
+			assert.Equal(t, tc.code, out["code"], name)
+			assert.Empty(t, reply, name)
+			continue
+		}
+		require.Len(t, reply, 1, name)
+		assert.Equal(t, tc.want, <-reply, name)
+	}
 }
 
 func rename(t *testing.T, svc *Service, params map[string]any) map[string]any {

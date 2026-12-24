@@ -7,11 +7,13 @@ test("a re-prompt from the same server keeps the anonymous choice", () => {
     const ctx = vm.createContext({
         ask: null,
         anonymousUri: "",
+        saveLocked: false,
         saveOptions: ["Never"],
         userField: {},
         domainField: {},
         passwordField: {},
         anonymousToggle: { checked: false },
+        autoconnectToggle: {},
         saveDropdown: {},
         NetworkService: { answer() {}, abort() {} },
         open() {},

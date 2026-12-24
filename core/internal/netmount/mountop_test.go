@@ -186,3 +186,93 @@ func TestAskPasswordAsksWhenTheURIHadNoUser(t *testing.T) {
 	assert.True(t, ask.NeedUsername)
 	require.NoError(t, svc.Answer(ask.ID, Answer{Abort: true}))
 }
+
+func TestAnAbortedQuestionIsAnsweredWithNo(t *testing.T) {
+	for _, unattended := range []bool{true, false} {
+		svc, bus := opService(t)
+		op := svc.newOp("davs://host/")
+		op.unattended = unattended
+		svc.trackOp(op)
+
+		var aborted bool
+		var choice uint32
+		done := make(chan struct{})
+		go func() {
+			_, aborted, choice, _ = op.AskQuestion("Identity Verification Failed", []string{"Yes", "No"})
+			close(done)
+		}()
+		if !unattended {
+			require.NoError(t, svc.Answer((<-bus.notify).ID, Answer{Abort: true}))
+		}
+		select {
+		case <-done:
+		case <-time.After(time.Second):
+			op.release(nil)
+			t.Fatal("an unattended operation waited for an answer")
+		}
+		assert.True(t, aborted, "unattended: %v", unattended)
+		assert.Equal(t, uint32(1), choice, "unattended: %v", unattended)
+		assert.Equal(t, unattended, len(bus.asks) == 0)
+	}
+}
+
+func TestAskPasswordSavesPermanentlyForAutoconnect(t *testing.T) {
+	off := false
+	cases := []struct {
+		name   string
+		flags  uint32
+		answer Answer
+		saved  bool
+		can    bool
+		save   uint32
+		choice bool
+	}{
+		{"left on", needPassword | savingAllowed, Answer{Password: "x"}, false, true, 2, true},
+		{"switched off", needPassword | savingAllowed, Answer{Password: "x", Save: 1, Autoconnect: &off}, true, true, 1, false},
+		{"anonymous", needPassword | savingAllowed, Answer{Anonymous: true}, false, true, 0, false},
+		{"anonymous, saved before", needPassword | savingAllowed, Answer{Anonymous: true}, true, true, 0, true},
+		{"saving not allowed", needPassword, Answer{Password: "x"}, false, false, 0, false},
+		{"saving not allowed, saved before", needPassword, Answer{Password: "x", Autoconnect: &off}, true, false, 0, true},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			svc, bus := opService(t)
+			op := svc.newOp("smb://host/share")
+			op.canAutoconnect = true
+			op.autoconnect = true
+			op.autoconnectSaved = tc.saved
+			svc.trackOp(op)
+
+			save := make(chan uint32, 1)
+			go func() {
+				_, _, _, _, _, _, saved, _ := op.AskPassword("Enter password", "ana", "", tc.flags)
+				save <- saved
+			}()
+
+			ask := <-bus.notify
+			assert.Equal(t, tc.can, ask.CanAutoconnect)
+			assert.Equal(t, tc.can || tc.saved, ask.Autoconnect)
+
+			require.NoError(t, svc.Answer(ask.ID, tc.answer))
+			assert.Equal(t, tc.save, <-save)
+			assert.Equal(t, tc.choice, op.autoconnectChoice())
+		})
+	}
+}
+
+func TestAskPasswordSavesAURIPasswordForAutoconnect(t *testing.T) {
+	svc, _ := opService(t)
+	op := svc.newOp("sftp://ana@host/")
+	op.password = "s3cret"
+	op.autoconnect = true
+	svc.trackOp(op)
+
+	_, _, _, _, _, _, save, _ := op.AskPassword("Enter password", "ana", "", needPassword|savingAllowed)
+	assert.Equal(t, uint32(2), save)
+	assert.True(t, op.autoconnectChoice())
+
+	op.password = "s3cret"
+	_, _, _, _, _, _, save, _ = op.AskPassword("Enter password", "ana", "", needPassword)
+	assert.Zero(t, save)
+	assert.False(t, op.autoconnectChoice(), "nothing was saved for the next connect")
+}

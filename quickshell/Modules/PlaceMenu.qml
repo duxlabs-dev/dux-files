@@ -28,6 +28,7 @@ DMenu {
     signal copyPathRequested(string path)
     signal propertiesRequested(string path)
     signal mountToggled(var mount)
+    signal autoconnectToggled(var mount, bool enabled)
     signal emptyTrashRequested
     signal clearRecentRequested
 
@@ -98,6 +99,19 @@ DMenu {
         onClicked: {
             menu.close();
             menu.removeRequested(menu.path);
+        }
+    }
+
+    DMenuItem {
+        visible: menu.share
+        text: I18n.tr("Autoconnect", "option that connects a network share automatically at login and when the network comes back")
+        iconName: "autorenew"
+        checked: menu.share && NetworkService.isAutoconnect(menu.mount.uri)
+        Accessible.checkable: true
+        Accessible.checked: checked
+        onClicked: {
+            menu.close();
+            menu.autoconnectToggled(menu.mount, !checked);
         }
     }
 

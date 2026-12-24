@@ -2,6 +2,8 @@ package netmount
 
 import (
 	"cmp"
+	"context"
+	"errors"
 	"slices"
 	"strings"
 	"sync"
@@ -41,6 +43,22 @@ type Service struct {
 	viewer     viewer
 	tableWatch *tableWatch
 
+	// ctx ends the automatic attempts on Close.
+	ctx           context.Context
+	cancel        context.CancelFunc
+	connectSystem func() (*dbus.Conn, error)
+	watchMu       sync.Mutex
+	netWatch      *netWatch
+	publishMu     sync.Mutex
+	exportMu      sync.Mutex
+
+	// autoMu is never held across D-Bus or store calls.
+	autoMu   sync.Mutex
+	busy     map[string]bool
+	retry    map[string]bool
+	paused   map[string]bool
+	failures map[string]Failure
+
 	mu         sync.RWMutex
 	conn       *dbus.Conn
 	mountables []Mountable
@@ -62,7 +80,16 @@ type Snapshot struct {
 }
 
 func NewService(bus Publisher, configDir string) *Service {
+	ctx, cancel := context.WithCancel(context.Background())
 	return &Service{
+		ctx:           ctx,
+		cancel:        cancel,
+		connectSystem: func() (*dbus.Conn, error) { return dbus.ConnectSystemBus() },
+		busy:          map[string]bool{},
+		retry:         map[string]bool{},
+		paused:        map[string]bool{},
+		failures:      map[string]Failure{},
+
 		bus:     bus,
 		servers: newServerStore(configDir),
 		stop:    make(chan struct{}),
@@ -82,6 +109,7 @@ func (s *Service) Start() error {
 	}
 
 	s.run(conn)
+	s.startAutoconnect()
 	return nil
 }
 
@@ -115,10 +143,12 @@ func (s *Service) watch(conn *dbus.Conn) {
 
 func (s *Service) Close() {
 	s.stopped.Do(func() {
+		s.cancel()
 		close(s.stop)
 		if s.tableWatch != nil {
 			s.tableWatch.Stop()
 		}
+		s.syncWatch()
 	})
 }
 
@@ -273,7 +303,7 @@ type Connected struct {
 	Shares   []Share `json:"shares"`
 }
 
-func (s *Service) Connect(uri, password string) (Connected, error) {
+func (s *Service) Connect(uri, password string, autoconnect bool) (Connected, error) {
 	conn := s.connection()
 	if conn == nil {
 		return Connected{}, wire.Fail(files.CodeNotSupported, "gvfs is not running")
@@ -287,29 +317,38 @@ func (s *Service) Connect(uri, password string) (Connected, error) {
 	if err != nil {
 		return Connected{}, err
 	}
+	op := s.newOp(remote.URI)
+	op.password = password
 	if spec.Type() == "smb-server" {
-		return s.browse(conn, remote.URI, password, spec)
+		return s.browse(conn, op, spec)
 	}
-	mount, err := s.mount(conn, remote.URI, password, spec)
+	saved := s.savedAutoconnect(URIOf(spec, s.mountableList()))
+	start := autoconnect || saved
+	op.canAutoconnect, op.autoconnect, op.autoconnectSaved = true, start, saved
+	mount, err := s.mount(context.Background(), conn, op, spec)
 	if err != nil {
-		return Connected{}, err
+		return Connected{}, mountError(err)
 	}
+	// the Sign in dialog's choice wins over the request
+	choice := op.autoconnectChoice()
+	s.connected(mount, choice, autoconnect || choice != start)
 	mount = withCustomName(mount, s.servers.customNames())
 	return Connected{Mount: &mount, Location: LocationIn(mount, URIOf(spec, s.mountableList()))}, nil
 }
 
-func (s *Service) mount(conn *dbus.Conn, uri, password string, spec Spec) (Mount, error) {
+// mount hands back D-Bus errors unwrapped, for failureFor.
+func (s *Service) mount(ctx context.Context, conn *dbus.Conn, op *mountOp, spec Spec) (Mount, error) {
 	if mount, found := s.mountedAt(spec); found {
 		return mount, nil
 	}
-	if err := s.mountLocation(conn, uri, password, spec); err != nil {
+	if err := s.mountLocation(ctx, conn, op, spec); err != nil {
 		return Mount{}, err
 	}
 
 	s.reload(conn)
 	mount, found := s.findBySpec(spec)
 	if !found {
-		return Mount{}, wire.Fail(files.CodeNotSupported, "%s is mounted but gvfs offers no folder for it", uri)
+		return Mount{}, wire.Fail(files.CodeNotSupported, "%s is mounted but gvfs offers no folder for it", op.uri)
 	}
 	s.remember(Server{URI: mount.URI, Name: mount.Name, Scheme: mount.Scheme})
 	s.publishMounts()
@@ -317,9 +356,9 @@ func (s *Service) mount(conn *dbus.Conn, uri, password string, spec Spec) (Mount
 }
 
 // gvfsd-smb-browse keeps a server mount hidden and without a FUSE folder, so its shares are read over D-Bus.
-func (s *Service) browse(conn *dbus.Conn, uri, password string, spec Spec) (Connected, error) {
-	if err := s.mountLocation(conn, uri, password, spec); err != nil {
-		return Connected{}, err
+func (s *Service) browse(conn *dbus.Conn, op *mountOp, spec Spec) (Connected, error) {
+	if err := s.mountLocation(context.Background(), conn, op, spec); err != nil {
+		return Connected{}, mountError(err)
 	}
 
 	var raw wireMount
@@ -332,12 +371,11 @@ func (s *Service) browse(conn *dbus.Conn, uri, password string, spec Spec) (Conn
 		return Connected{}, err
 	}
 	s.remember(Server{URI: server, Name: raw.DisplayName, Scheme: SchemeOf(spec, s.mountableList())})
+	s.publishRecent()
 	return Connected{Server: server, Shares: shares}, nil
 }
 
-func (s *Service) mountLocation(conn *dbus.Conn, uri, password string, spec Spec) error {
-	op := s.newOp(uri)
-	op.password = password
+func (s *Service) mountLocation(ctx context.Context, conn *dbus.Conn, op *mountOp, spec Spec) error {
 	if err := op.export(conn); err != nil {
 		return &files.Error{Code: files.CodeIO, Err: err}
 	}
@@ -345,11 +383,19 @@ func (s *Service) mountLocation(conn *dbus.Conn, uri, password string, spec Spec
 	defer s.releaseOp(op, conn)
 
 	source := wireSource{DBusID: conn.Names()[0], Path: op.path}
-	err := conn.Object(VfsBus, TrackerPath).Call(TrackerIface+".MountLocation", 0, encodeSpec(spec), source).Store()
-	if err != nil && !alreadyMounted(err) {
-		return wrapDBus(err)
+	err := conn.Object(VfsBus, TrackerPath).CallWithContext(ctx, TrackerIface+".MountLocation", 0, encodeSpec(spec), source).Store()
+	if alreadyMounted(err) {
+		return nil
 	}
-	return nil
+	return err
+}
+
+func mountError(err error) error {
+	var known *files.Error
+	if errors.As(err, &known) {
+		return err
+	}
+	return wrapDBus(err)
 }
 
 func (s *Service) remember(server Server) {
@@ -414,6 +460,7 @@ func (s *Service) Disconnect(id string) error {
 		return wrapDBus(err)
 	}
 
+	s.pause(mount.URI)
 	s.reload(conn)
 	s.publishMounts()
 	return nil
@@ -475,13 +522,14 @@ func (s *Service) Answer(id string, answer Answer) error {
 	return nil
 }
 
-func (s *Service) Servers() []Server { return s.servers.list() }
-
 func (s *Service) Forget(uri string) {
 	_, named := s.servers.customNames()[uri]
 	if err := s.servers.forget(uri); err != nil {
 		log.Warnf("network: saving recent servers: %v", err)
 	}
+	s.clearState(uri)
+	s.syncWatch()
+	s.publishRecent()
 	if named {
 		s.publishMounts()
 	}
@@ -504,12 +552,20 @@ func (s *Service) mountedAt(spec Spec) (Mount, bool) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	for _, mount := range s.mounts {
-		rest, ok := strings.CutPrefix(uri, strings.TrimSuffix(mount.URI, "/"))
-		if ok && (rest == "" || strings.HasPrefix(rest, "/")) {
+		if covers(mount.URI, uri) {
 			return mount, true
 		}
 	}
 	return Mount{}, false
+}
+
+func covers(root, uri string) bool {
+	rest, ok := strings.CutPrefix(uri, strings.TrimSuffix(root, "/"))
+	return ok && (rest == "" || strings.HasPrefix(rest, "/"))
+}
+
+func (s *Service) savedAutoconnect(uri string) bool {
+	return slices.ContainsFunc(s.servers.autoconnected(), func(server Server) bool { return covers(server.URI, uri) })
 }
 
 func (s *Service) findBySpec(spec Spec) (Mount, bool) {
@@ -542,6 +598,13 @@ func (s *Service) connection() *dbus.Conn {
 	return s.conn
 }
 
+// godbus's Export reads its object map unlocked, and mounts run concurrently.
+func (s *Service) export(conn *dbus.Conn, handler any, path dbus.ObjectPath, iface string) error {
+	s.exportMu.Lock()
+	defer s.exportMu.Unlock()
+	return conn.Export(handler, path, iface)
+}
+
 func (s *Service) trackOp(op *mountOp) {
 	s.mu.Lock()
 	s.ops[op.path] = op
@@ -570,6 +633,7 @@ func (s *Service) publishMounts() {
 	snapshot := s.Snapshot()
 	snapshot.Portables = portables
 	s.publish(snapshot)
+	s.dropMountedFailures()
 }
 
 func (s *Service) publish(data any) {
