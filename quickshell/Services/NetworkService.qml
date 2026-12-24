@@ -20,6 +20,7 @@ Singleton {
     property var busyIds: []
 
     readonly property var networkMounts: mounts.filter(mount => mount.kind === "network")
+    readonly property var gvfsMounts: mounts.filter(mount => !mount.kernel && mount.path)
 
     function uriForPath(path) {
         for (const mount of networkMounts) {
@@ -152,7 +153,7 @@ Singleton {
     }
 
     function trashable(paths) {
-        const roots = mounts.filter(mount => !mount.kernel && mount.path).map(mount => mount.path + "/");
+        const roots = gvfsMounts.map(mount => mount.path + "/");
         return !paths.some(path => roots.some(root => (path + "/").startsWith(root)));
     }
 

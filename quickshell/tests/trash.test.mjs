@@ -123,7 +123,9 @@ test("trash on a gvfs mount asks for a permanent delete instead", () => {
         subjectFor: paths => paths[0]
     });
     ctx.NetworkService = ctx;
-    lift(source("../Services/NetworkService.qml"), "trashable", ctx);
+    const network = source("../Services/NetworkService.qml");
+    ctx.gvfsMounts = vm.runInContext(network.match(/readonly property var gvfsMounts: (.+)/)[1], ctx);
+    lift(network, "trashable", ctx);
     lift(source("../Modules/PaneActions.qml"), "trashPaths", ctx);
 
     const elsewhere = ["/home/me/a.txt", "/mnt/nas/b.txt", "/run/user/1000/gvfs/ftp:host=nas-2/c.txt"];

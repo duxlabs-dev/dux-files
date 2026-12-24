@@ -969,6 +969,7 @@ FloatingWindow {
                 anchors.bottom: parent.bottom
                 anchors.right: parent.right
                 body: window.activePane.body
+                mountRoots: NetworkService.gvfsMounts
                 open: window.previewOpen && !window.activePane.body.columnsMode && !window.activePane.archiveActive
                 available: content.width
                 preferredWidth: CacheData.previewWidth
