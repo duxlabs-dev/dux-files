@@ -64,6 +64,47 @@ func TestServersForgetDropsOne(t *testing.T) {
 	assert.Equal(t, "sftp://two/", list[0].URI)
 }
 
+func TestServersKeepAutoconnectOnReconnect(t *testing.T) {
+	store := newServerStore(t.TempDir())
+	require.NoError(t, store.setAutoconnect(Server{URI: "smb://nas/data", Name: "data on nas"}, true))
+	require.NoError(t, store.remember(Server{URI: "smb://nas/data", Name: "data on nas.local"}))
+
+	list := store.list()
+	require.Len(t, list, 1)
+	assert.True(t, list[0].Autoconnect)
+	assert.Equal(t, "data on nas.local", list[0].Name)
+}
+
+func TestServersNeverDropAnAutoconnectOne(t *testing.T) {
+	store := newServerStore(t.TempDir())
+	require.NoError(t, store.setAutoconnect(Server{URI: "smb://nas/data"}, true))
+	for i := range recentServers + 5 {
+		require.NoError(t, store.remember(Server{URI: "sftp://host" + strconv.Itoa(i) + "/"}))
+	}
+
+	assert.Len(t, store.list(), recentServers)
+	require.Len(t, store.autoconnected(), 1)
+	assert.Equal(t, "smb://nas/data", store.autoconnected()[0].URI)
+}
+
+func TestServersSetAutoconnect(t *testing.T) {
+	dir := t.TempDir()
+	store := newServerStore(dir)
+	require.NoError(t, store.setAutoconnect(Server{URI: "smb://nas/data"}, false))
+	assert.NoFileExists(t, filepath.Join(dir, "servers.json"))
+
+	require.NoError(t, store.remember(Server{URI: "sftp://one/"}))
+	require.NoError(t, store.setAutoconnect(Server{URI: "smb://nas/data", Scheme: "smb"}, true))
+	added := store.list()
+	require.Len(t, added, 2)
+	assert.Equal(t, "smb://nas/data", added[0].URI)
+	assert.Equal(t, "smb", added[0].Scheme)
+	assert.Greater(t, added[0].LastUsed, int64(0))
+
+	require.NoError(t, store.setAutoconnect(Server{URI: "smb://nas/data"}, false))
+	assert.Empty(t, newServerStore(dir).autoconnected())
+}
+
 func TestServersKeepTheCustomNameOnReconnect(t *testing.T) {
 	store := newServerStore(t.TempDir())
 	require.NoError(t, store.rename(Server{URI: "smb://nas/data", Name: "data on nas"}, "NAS data"))

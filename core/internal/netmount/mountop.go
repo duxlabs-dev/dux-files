@@ -17,22 +17,29 @@ const (
 	needDomain    = 1 << 2
 	savingAllowed = 1 << 3
 	anonAllowed   = 1 << 4
+
+	savePermanently = 2 // G_PASSWORD_SAVE_PERMANENTLY
+
+	// gvfs ignores the abort of a certificate question and accepts the certificate on choice 0
+	choiceNo = 1
 )
 
 type Ask struct {
-	Kind          string   `json:"kind"`
-	ID            string   `json:"id"`
-	Type          string   `json:"type"`
-	Message       string   `json:"message"`
-	URI           string   `json:"uri"`
-	DefaultUser   string   `json:"defaultUser,omitempty"`
-	DefaultDomain string   `json:"defaultDomain,omitempty"`
-	NeedPassword  bool     `json:"needPassword,omitempty"`
-	NeedUsername  bool     `json:"needUsername,omitempty"`
-	NeedDomain    bool     `json:"needDomain,omitempty"`
-	CanSave       bool     `json:"canSave,omitempty"`
-	CanAnonymous  bool     `json:"canAnonymous,omitempty"`
-	Choices       []string `json:"choices,omitempty"`
+	Kind           string   `json:"kind"`
+	ID             string   `json:"id"`
+	Type           string   `json:"type"`
+	Message        string   `json:"message"`
+	URI            string   `json:"uri"`
+	DefaultUser    string   `json:"defaultUser,omitempty"`
+	DefaultDomain  string   `json:"defaultDomain,omitempty"`
+	NeedPassword   bool     `json:"needPassword,omitempty"`
+	NeedUsername   bool     `json:"needUsername,omitempty"`
+	NeedDomain     bool     `json:"needDomain,omitempty"`
+	CanSave        bool     `json:"canSave,omitempty"`
+	CanAnonymous   bool     `json:"canAnonymous,omitempty"`
+	CanAutoconnect bool     `json:"canAutoconnect,omitempty"`
+	Autoconnect    bool     `json:"autoconnect,omitempty"`
+	Choices        []string `json:"choices,omitempty"`
 }
 
 type Answer struct {
@@ -43,6 +50,8 @@ type Answer struct {
 	Anonymous bool
 	Save      uint32
 	Choice    uint32
+	// nil leaves the operation's choice alone.
+	Autoconnect *bool
 }
 
 type mountOp struct {
@@ -52,9 +61,16 @@ type mountOp struct {
 	path     dbus.ObjectPath
 	counter  atomic.Uint32
 
+	unattended     bool
+	canAutoconnect bool
+
 	mu      sync.Mutex
 	pending map[string]chan Answer
 	done    bool
+
+	autoconnect      bool
+	autoconnectSaved bool
+	passwordAsked    bool
 }
 
 func (s *Service) newOp(uri string) *mountOp {
@@ -68,7 +84,7 @@ func (s *Service) newOp(uri string) *mountOp {
 }
 
 func (o *mountOp) export(conn *dbus.Conn) error {
-	return conn.Export(o, o.path, OpIface)
+	return o.service.export(conn, o, o.path, OpIface)
 }
 
 func (o *mountOp) release(conn *dbus.Conn) {
@@ -85,7 +101,7 @@ func (o *mountOp) release(conn *dbus.Conn) {
 	if conn == nil {
 		return
 	}
-	_ = conn.Export(nil, o.path, OpIface)
+	_ = o.service.export(conn, nil, o.path, OpIface)
 }
 
 func (o *mountOp) ask(ask Ask) Answer {
@@ -141,14 +157,58 @@ func (o *mountOp) takePassword(defaultUser string, flags uint32) (string, bool) 
 	return password, true
 }
 
+func (o *mountOp) askedPassword() bool {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	return o.passwordAsked
+}
+
+func (o *mountOp) autoconnectChoice() bool {
+	o.mu.Lock()
+	defer o.mu.Unlock()
+	return o.autoconnect
+}
+
+func (o *mountOp) choose(autoconnect bool) {
+	o.mu.Lock()
+	o.autoconnect = autoconnect
+	o.mu.Unlock()
+}
+
+// signInNotKept is for a sign-in the next mount asks for again.
+// A share that already has Autoconnect keeps it: the keyring may only be missing this once.
+func (o *mountOp) signInNotKept() {
+	if !o.autoconnectSaved {
+		o.choose(false)
+	}
+}
+
+// An automatic connect can only sign in with a password saved permanently.
+func (o *mountOp) saveMode(flags, asked uint32) uint32 {
+	if flags&savingAllowed != 0 && o.autoconnectChoice() {
+		return savePermanently
+	}
+	return asked
+}
+
 func (o *mountOp) nextID() string {
 	return string(o.path) + "/" + strconv.FormatUint(uint64(o.counter.Add(1)), 10)
 }
 
 func (o *mountOp) AskPassword(message, defaultUser, defaultDomain string, flags uint32) (bool, bool, string, string, string, bool, uint32, *dbus.Error) {
-	if password, ok := o.takePassword(defaultUser, flags); ok {
-		return true, false, password, defaultUser, defaultDomain, false, 0, nil
+	if o.unattended {
+		o.mu.Lock()
+		o.passwordAsked = true
+		o.mu.Unlock()
+		return true, true, "", "", "", false, 0, nil
 	}
+	if flags&needPassword != 0 && flags&savingAllowed == 0 {
+		o.signInNotKept()
+	}
+	if password, ok := o.takePassword(defaultUser, flags); ok {
+		return true, false, password, defaultUser, defaultDomain, false, o.saveMode(flags, 0), nil
+	}
+	canAutoconnect := o.canAutoconnect && (flags&savingAllowed != 0 || flags&needPassword == 0)
 	answer := o.ask(Ask{
 		Kind:          "ask",
 		ID:            o.nextID(),
@@ -162,14 +222,29 @@ func (o *mountOp) AskPassword(message, defaultUser, defaultDomain string, flags 
 		NeedDomain:    flags&needDomain != 0,
 		CanSave:       flags&savingAllowed != 0,
 		CanAnonymous:  flags&anonAllowed != 0,
+
+		CanAutoconnect: canAutoconnect,
+		Autoconnect:    o.autoconnectChoice(),
 	})
 	if answer.Abort {
 		return true, true, "", "", "", false, 0, nil
 	}
-	return true, false, answer.Password, answer.User, answer.Domain, answer.Anonymous, answer.Save, nil
+	if canAutoconnect && answer.Autoconnect != nil {
+		o.choose(*answer.Autoconnect)
+	}
+	save := answer.Save
+	if answer.Anonymous {
+		o.signInNotKept()
+	} else {
+		save = o.saveMode(flags, save)
+	}
+	return true, false, answer.Password, answer.User, answer.Domain, answer.Anonymous, save, nil
 }
 
 func (o *mountOp) AskQuestion(message string, choices []string) (bool, bool, uint32, *dbus.Error) {
+	if o.unattended {
+		return true, true, choiceNo, nil
+	}
 	answer := o.ask(Ask{
 		Kind:    "ask",
 		ID:      o.nextID(),
@@ -179,7 +254,7 @@ func (o *mountOp) AskQuestion(message string, choices []string) (bool, bool, uin
 		Choices: choices,
 	})
 	if answer.Abort {
-		return true, true, 0, nil
+		return true, true, choiceNo, nil
 	}
 	return true, false, answer.Choice, nil
 }

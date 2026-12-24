@@ -13,6 +13,7 @@ Singleton {
     property var mounts: []
     property var portables: []
     property var servers: []
+    property var failures: []
     property var schemes: []
     property bool available: false
     property string reason: ""
@@ -63,29 +64,53 @@ Singleton {
         transport.call("network.recent", null, result => {
             if (result.error)
                 return;
-            root.servers = result.servers || [];
+            root._applyRecent(result);
         });
     }
 
     // Blocks in the daemon until gvfs is done, credential round trips included.
-    function connectTo(uri, callback, password) {
+    function connectTo(uri, callback, password, autoconnect) {
         connecting = true;
         const params = {
             "uri": uri
         };
         if (password)
             params.password = password;
+        if (autoconnect === true)
+            params.autoconnect = true;
         transport.callReporting("network.connect", params, root.requestFailed, result => {
             root.connecting = false;
             if (!result.error && result.mount) {
-                if (!root.mounts.some(mount => mount.id === result.mount.id))
-                    root.mounts = root.mounts.concat([result.mount]);
-                root.connected(result.mount);
+                root._addMount(result.mount);
                 root.refreshRecent();
             }
             if (callback)
                 callback(result);
         });
+    }
+
+    function reconnect(uri) {
+        transport.call("network.reconnect", {
+            "uri": uri
+        }, result => {
+            if (result.error && result.code !== "ECANCELED") {
+                root.requestFailed(result.error, result.code);
+                return;
+            }
+            if (result.mount)
+                root._addMount(result.mount);
+        });
+    }
+
+    function isAutoconnect(uri) {
+        return servers.some(server => server.uri === uri && server.autoconnect === true);
+    }
+
+    function setAutoconnect(id, enabled) {
+        transport.callReporting("network.autoconnect", {
+            "id": id,
+            "enabled": enabled
+        }, root.requestFailed, null);
     }
 
     function answer(id, params) {
@@ -157,6 +182,12 @@ Singleton {
         return !paths.some(path => roots.some(root => (path + "/").startsWith(root)));
     }
 
+    function _addMount(mount) {
+        if (!mounts.some(other => other.id === mount.id))
+            mounts = mounts.concat([mount]);
+        connected(mount);
+    }
+
     function _setBusy(id, busy) {
         const others = busyIds.filter(other => other !== id);
         busyIds = busy ? others.concat([id]) : others;
@@ -168,7 +199,7 @@ Singleton {
         }, result => {
             if (result.error)
                 return;
-            root.servers = result.servers || [];
+            root._applyRecent(result);
         });
     }
 
@@ -187,7 +218,15 @@ Singleton {
         case "mounts":
             _applyMounts(data);
             return;
+        case "recent":
+            _applyRecent(data);
+            return;
         }
+    }
+
+    function _applyRecent(data) {
+        servers = data.servers || [];
+        failures = data.failures || [];
     }
 
     function _mountedPaths(list, kernelOnly) {

@@ -14,14 +14,15 @@ import (
 const recentServers = 12
 
 type Server struct {
-	URI        string `json:"uri"`
-	Name       string `json:"name,omitempty"`
-	CustomName string `json:"customName,omitempty"`
-	Scheme     string `json:"scheme,omitempty"`
-	LastUsed   int64  `json:"lastUsedMs"`
+	URI         string `json:"uri"`
+	Name        string `json:"name,omitempty"`
+	CustomName  string `json:"customName,omitempty"`
+	Scheme      string `json:"scheme,omitempty"`
+	Autoconnect bool   `json:"autoconnect,omitempty"`
+	LastUsed    int64  `json:"lastUsedMs"`
 }
 
-func (s Server) pinned() bool { return s.CustomName != "" }
+func (s Server) pinned() bool { return s.CustomName != "" || s.Autoconnect }
 
 type serverStore struct {
 	path string
@@ -49,6 +50,7 @@ func (s *serverStore) remember(server Server) error {
 	s.load()
 
 	if i := s.index(server.URI); i >= 0 {
+		server.Autoconnect = s.items[i].Autoconnect
 		server.CustomName = s.items[i].CustomName
 	}
 	server.LastUsed = s.now().UnixMilli()
@@ -58,6 +60,45 @@ func (s *serverStore) remember(server Server) error {
 }
 
 // server is only added when no entry has its URI.
+func (s *serverStore) setAutoconnect(server Server, on bool) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.load()
+
+	previous := s.items
+	switch i := s.index(server.URI); {
+	case i >= 0:
+		s.items = slices.Clone(previous)
+		s.items[i].Autoconnect = on
+	case !on:
+		return nil
+	default:
+		server.Autoconnect = true
+		server.LastUsed = s.now().UnixMilli()
+		s.items = trimRecent(append([]Server{server}, previous...))
+	}
+
+	if err := s.save(); err != nil {
+		s.items = previous
+		return err
+	}
+	return nil
+}
+
+func (s *serverStore) autoconnected() []Server {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.load()
+
+	var servers []Server
+	for _, server := range s.items {
+		if server.Autoconnect {
+			servers = append(servers, server)
+		}
+	}
+	return servers
+}
+
 func (s *serverStore) rename(server Server, name string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
