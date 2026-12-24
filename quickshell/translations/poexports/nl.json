@@ -92,9 +92,6 @@
   "%1 …": {
     "%1 …": "%1 …"
   },
-  "%1, %2 matches": {
-    "%1, %2 matches": "%1, %2 overeenkomsten"
-  },
   "%1/s": {
     "%1/s": "%1/s"
   },
@@ -390,7 +387,7 @@
     "Contents": "Inhoud"
   },
   "Context menu": {
-    "Context menu": ""
+    "Context menu": "Contextmenu"
   },
   "Copied": {
     "Copied": "Gekopieerd"
@@ -399,7 +396,7 @@
     "Copy": "Kopiëren"
   },
   "Copy URI": {
-    "Copy URI": ""
+    "Copy URI": "URI kopiëren"
   },
   "Copy location path": {
     "Copy location path": "Locatiepad kopiëren"
@@ -570,7 +567,7 @@
     "Empty Trash": "Prullenbak legen"
   },
   "Empty area menu": {
-    "Empty area menu": ""
+    "Empty area menu": "Menu voor leeg gebied"
   },
   "Empty file": {
     "Empty file": "Leeg bestand"
@@ -639,7 +636,7 @@
     "Family": "Familie"
   },
   "File and folder menu": {
-    "File and folder menu": ""
+    "File and folder menu": "Menu voor bestanden en mappen"
   },
   "File name size": {
     "File name size": "Grootte van bestandsnamen"
@@ -762,7 +759,7 @@
     "Hidden files after other files": "Verborgen bestanden na andere bestanden"
   },
   "Hide items from right-click menus": {
-    "Hide items from right-click menus": ""
+    "Hide items from right-click menus": "Items in rechtsklikmenu's verbergen"
   },
   "Home": {
     "Home": "Persoonlijke map"
@@ -1127,9 +1124,6 @@
   "Open items with": {
     "Open items with": "Items openen met"
   },
-  "Open the bookmark menu": {
-    "Open the bookmark menu": "Het bladwijzermenu openen"
-  },
   "Open the containing folder": {
     "Open the containing folder": "De bovenliggende map openen"
   },
@@ -1325,9 +1319,6 @@
   "Rename": {
     "Rename": "Hernoemen"
   },
-  "Rename the bookmark": {
-    "Rename the bookmark": "Bladwijzer hernoemen"
-  },
   "Renamed": {
     "Renamed": "Hernoemd"
   },
@@ -1447,12 +1438,6 @@
   },
   "Search in Files": {
     "Search in Files": "Zoeken in Bestanden"
-  },
-  "Search results": {
-    "Search results": "Zoekresultaten"
-  },
-  "Search settings": {
-    "Search settings": "Instellingen doorzoeken"
   },
   "Search subfolders": {
     "Search subfolders": "Submappen doorzoeken"
@@ -1875,7 +1860,7 @@
     "console emulator shell command line": "console terminal emulator shell opdrachtregel commandoregel command line"
   },
   "context menu hide show right click": {
-    "context menu hide show right click": ""
+    "context menu hide show right click": "contextmenu snelmenu menu verbergen tonen weergeven rechtsklik rechtermuisknop rechts klikken"
   },
   "corners rounding shape square": {
     "corners rounding shape square": "hoeken afronding vorm vierkant corners rounding shape square"

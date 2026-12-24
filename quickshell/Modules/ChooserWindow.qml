@@ -828,8 +828,8 @@ FloatingWindow {
                 anchors.topMargin: content.besidePreview ? FilesMetrics.contentSpacing : 0
                 anchors.bottomMargin: anchors.topMargin
                 anchors.right: parent.right
-                chipColor: Theme.surfaceContainerLowest
-                rowColor: topSegment.color
+                chipColor: Theme.cardSurface
+                rowColor: Theme.chipLayer
                 closable: false
                 body: pane.body
                 mountRoots: NetworkService.gvfsMounts

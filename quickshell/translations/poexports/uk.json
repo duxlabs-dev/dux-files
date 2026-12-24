@@ -92,9 +92,6 @@
   "%1 …": {
     "%1 …": "%1 …"
   },
-  "%1, %2 matches": {
-    "%1, %2 matches": "%1, %2 збігів"
-  },
   "%1/s": {
     "%1/s": "%1/с"
   },
@@ -177,7 +174,7 @@
     "Appearance": "Вигляд"
   },
   "Applies once the window is reopened": {
-    "Applies once the window is reopened": ""
+    "Applies once the window is reopened": "Застосовується після повторного відкриття вікна"
   },
   "Apply": {
     "Apply": "Застосувати"
@@ -315,7 +312,7 @@
     "Close": "Закрити"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "Закрити налаштування"
   },
   "Close behavior": {
     "Close behavior": "Поведінка при закритті"
@@ -330,7 +327,7 @@
     "Close tabs to the right": "Закрити вкладки праворуч"
   },
   "Close window": {
-    "Close window": ""
+    "Close window": "Закрити вікно"
   },
   "Color source": {
     "Color source": "Джерело кольору"
@@ -351,7 +348,7 @@
     "Compact": "Компактний"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "Заголовки композитора"
   },
   "Compress": {
     "Compress": "Стиснути"
@@ -390,7 +387,7 @@
     "Contents": "Вміст"
   },
   "Context menu": {
-    "Context menu": ""
+    "Context menu": "Контекстне меню"
   },
   "Copied": {
     "Copied": "Скопійовано"
@@ -399,7 +396,7 @@
     "Copy": "Копіювати"
   },
   "Copy URI": {
-    "Copy URI": ""
+    "Copy URI": "Копіювати URI"
   },
   "Copy location path": {
     "Copy location path": "Копіювати шлях до розташування"
@@ -570,7 +567,7 @@
     "Empty Trash": "Очистити кошик"
   },
   "Empty area menu": {
-    "Empty area menu": ""
+    "Empty area menu": "Меню порожньої області"
   },
   "Empty file": {
     "Empty file": "Порожній файл"
@@ -639,7 +636,7 @@
     "Family": "Сімейство"
   },
   "File and folder menu": {
-    "File and folder menu": ""
+    "File and folder menu": "Меню файлів і тек"
   },
   "File name size": {
     "File name size": "Розмір імені файлу"
@@ -762,7 +759,7 @@
     "Hidden files after other files": "Приховані файли після інших файлів"
   },
   "Hide items from right-click menus": {
-    "Hide items from right-click menus": ""
+    "Hide items from right-click menus": "Приховати елементи з контекстних меню"
   },
   "Home": {
     "Home": "Дім"
@@ -897,7 +894,7 @@
     "MIT License": "Ліцензія MIT"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "Максимізувати"
   },
   "Medium": {
     "Medium": "Середній"
@@ -1047,7 +1044,7 @@
     "No theme file selected": "Файл теми не вибрано"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "Область заголовка відсутня, закрийте за допомогою Ctrl+Q"
   },
   "Not available": {
     "Not available": "Недоступно"
@@ -1119,16 +1116,13 @@
     "Open in new window": "Відкрити в новому вікні"
   },
   "Open in split view": {
-    "Open in split view": ""
+    "Open in split view": "Відкрити у режимі розділення"
   },
   "Open in terminal": {
     "Open in terminal": "Відкрити в терміналі"
   },
   "Open items with": {
     "Open items with": "Відкрити елементи за допомогою"
-  },
-  "Open the bookmark menu": {
-    "Open the bookmark menu": "Відкрити меню закладок"
   },
   "Open the containing folder": {
     "Open the containing folder": "Відкрити батьківську теку"
@@ -1325,9 +1319,6 @@
   "Rename": {
     "Rename": "Перейменувати"
   },
-  "Rename the bookmark": {
-    "Rename the bookmark": "Перейменувати закладку"
-  },
   "Renamed": {
     "Renamed": "Перейменовано"
   },
@@ -1447,12 +1438,6 @@
   },
   "Search in Files": {
     "Search in Files": "Пошук у Dux Files"
-  },
-  "Search results": {
-    "Search results": "Результати пошуку"
-  },
-  "Search settings": {
-    "Search settings": "Налаштування пошуку"
   },
   "Search subfolders": {
     "Search subfolders": "Шукати в підтеках"
@@ -1743,7 +1728,7 @@
     "Unavailable until its drive is mounted": "Недоступно, поки диск не змонтовано"
   },
   "Unavailable while compositor title bars are on": {
-    "Unavailable while compositor title bars are on": ""
+    "Unavailable while compositor title bars are on": "Недоступно, коли увімкнено заголовки композитора"
   },
   "Under 1 MB": {
     "Under 1 MB": "Менше 1 МБ"
@@ -1827,7 +1812,7 @@
     "Window": "Вікно"
   },
   "Window layout": {
-    "Window layout": ""
+    "Window layout": "Розміщення вікон"
   },
   "Windows": {
     "Windows": "Вікна"
@@ -1875,7 +1860,7 @@
     "console emulator shell command line": "командний рядок оболонки емулятора консолі"
   },
   "context menu hide show right click": {
-    "context menu hide show right click": ""
+    "context menu hide show right click": "контекстне меню приховати показати правий клік"
   },
   "corners rounding shape square": {
     "corners rounding shape square": "заокруглення кутів квадрату"
@@ -1899,7 +1884,7 @@
     "dark": "темний"
   },
   "decorations csd ssd window header": {
-    "decorations csd ssd window header": ""
+    "decorations csd ssd window header": "декорації csd ssd заголовок вікна"
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "типовий менеджер файлів dbus reveal"
@@ -2079,7 +2064,7 @@
     "time modified timestamp iso relative seconds": "час змінено часова мітка ISO відносний секунди"
   },
   "title bar header handle hidden buttons chrome": {
-    "title bar header handle hidden buttons chrome": ""
+    "title bar header handle hidden buttons chrome": "заголовок ручка приховані кнопки chrome"
   },
   "transparency translucent glass see-through": {
     "transparency translucent glass see-through": "прозорість напівпрозоре скло прозорий"

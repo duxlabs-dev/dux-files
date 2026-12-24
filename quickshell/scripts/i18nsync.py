@@ -33,6 +33,11 @@ LANGUAGES = {
     "uk": "uk.json",
     "nl": "nl.json",
     "id": "id.json",
+    "it": "it.json",
+    "ja": "ja.json",
+    "pt-br": "pt.json",
+    "es": "es.json",
+    "tr": "tr.json",
 }
 
 
