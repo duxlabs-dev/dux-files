@@ -74,6 +74,13 @@ FocusScope {
     readonly property int itemTotal: resultsActive ? searchModel.count : snapshotView?.model.total ?? browser.directory.total
     readonly property int hiddenTotal: overlay || showHidden ? 0 : browser.directory.hiddenCount
     readonly property string placeTitle: overlay && !editingPath ? overlay.title : ""
+    // A string, so a mount event that changes none of this leaves the path bar's pills alone.
+    readonly property string mountRootsJson: JSON.stringify(NetworkService.gvfsMounts.map(mount => ({
+                    "path": mount.path,
+                    "name": mount.name,
+                    "uri": mount.uri,
+                    "icon": FileFormat.glyphFor(mount.iconName ?? "")
+                })))
     readonly property var loneEntry: selection.count === 1 ? selectedEntries[0] ?? null : null
     readonly property string loneFolder: loneEntry?.isDir ? loneEntry.path : ""
     property int loneFolderCount: -1
@@ -612,6 +619,7 @@ FocusScope {
         thumbnailSizeLimit: pane.thumbnailSizeLimit
         networkThumbnails: SettingsData.networkThumbnails
         folderJump: FolderHistory
+        mountRoots: JSON.parse(pane.mountRootsJson)
         unlistedPaths: [TrashService.filesPath, RecentService.path]
         header: {
             if (pane.filtering)
