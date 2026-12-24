@@ -54,7 +54,7 @@ Item {
     readonly property real searchShareWidth: Math.max(FilesMetrics.searchMinWidth, Math.min(FilesMetrics.searchMaxWidth, centerWidth * FilesMetrics.searchShare))
     readonly property bool searchNarrow: hostsPath && uncollapsedCenterWidth < FilesMetrics.searchCollapseBelow
     readonly property bool searchEngaged: searchFocused || searchForced || recentPopup.visible
-    readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchEngaged || search.text !== ""))
+    readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchEngaged || (search.displayText ?? search.text) !== ""))
     readonly property bool searchCollapsed: searchNarrow && !searchTakesAll
 
     readonly property bool virtualActive: trashActive || recentActive
@@ -174,7 +174,7 @@ Item {
             return sortKeys;
         }
     }
-    readonly property var recentSuggestions: searchFocused && search.text === "" ? FolderHistory.top(FileBrowserMetrics.suggestionRows, currentPath).map(match => PathCompletion.row(match, "visited")) : []
+    readonly property var recentSuggestions: searchFocused && (search.displayText ?? search.text) === "" ? FolderHistory.top(FileBrowserMetrics.suggestionRows, currentPath).map(match => PathCompletion.row(match, "visited")) : []
 
     signal sidebarToggled
     signal hiddenToggled
@@ -235,7 +235,7 @@ Item {
     }
 
     function clearSearch() {
-        search.text = "";
+        search.clear();
         searchCleared();
     }
 
@@ -263,8 +263,11 @@ Item {
     }
 
     onFilterTextChanged: {
-        if (search.text !== filterText)
+        if ((search.displayText ?? search.text) !== filterText) {
+            if (search.composing)
+                Qt.inputMethod.reset();
             search.text = filterText;
+        }
     }
 
     implicitHeight: FilesMetrics.topbarControlSize
@@ -768,19 +771,22 @@ Item {
             if (!hasFocus)
                 topbar.searchForced = false;
         }
-        onTextChanged: {
+        onDisplayTextChanged: {
             recentPopup.highlightIndex = -1;
-            if (text !== topbar.filterText)
-                topbar.filterChanged(text);
+            if (displayText !== topbar.filterText)
+                topbar.filterChanged(displayText);
         }
         onAccepted: {
+            const query = (displayText ?? text).trim();
+            if (composing)
+                Qt.inputMethod.commit();
             const picked = recentPopup.highlightedRow();
             if (picked) {
                 topbar.openRecent(picked.path);
                 return;
             }
-            if (text.trim() !== "")
-                topbar.searchRequested(text.trim());
+            if (query !== "")
+                topbar.searchRequested(query);
         }
     }
 

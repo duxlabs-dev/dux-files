@@ -28,11 +28,15 @@ OverlayDialog {
     function submit() {
         if (!ask)
             return;
+        const user = userField.displayText ?? userField.text;
+        const domain = domainField.displayText ?? domainField.text;
+        if (userField.composing || domainField.composing || passwordField.composing)
+            Qt.inputMethod.commit();
         anonymousUri = anonymousToggle.checked ? ask.uri : "";
         NetworkService.answer(ask.id, {
             "password": passwordField.text,
-            "user": userField.text,
-            "domain": domainField.text,
+            "user": user,
+            "domain": domain,
             "anonymous": anonymousToggle.checked,
             "save": Math.max(0, saveOptions.indexOf(saveDropdown.currentValue))
         });
