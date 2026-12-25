@@ -146,6 +146,7 @@ Item {
                 text: row.detail()
                 color: row.job.state === "failed" ? Theme.error : Theme.surfaceVariantText
                 font.pixelSize: Theme.fontSizeSmall
+                wrapMode: Text.NoWrap
                 elide: Text.ElideMiddle
             }
 
