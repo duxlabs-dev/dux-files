@@ -169,3 +169,80 @@ function runsToPlainText(runs) {
         return "";
     return runs.map(r => r.text || "").join("");
 }
+
+// TextEdit reports line and paragraph breaks of a selection as U+2028 and U+2029.
+function cleanSelectedText(text) {
+    return String(text || "").replace(/\u200b/g, "").replace(/[\u2028\u2029]/g, "\n");
+}
+
+function tsvCell(cell) {
+    return String(cell ?? "").replace(/[\t\r\n]+/g, " ");
+}
+
+function rowToTSV(row) {
+    return (row || []).map(tsvCell).join("\t");
+}
+
+function tableToTSV(headers, rows) {
+    const lines = [];
+    if (headers && headers.length > 0)
+        lines.push(rowToTSV(headers));
+    for (const row of rows || [])
+        lines.push(rowToTSV(row));
+    return lines.join("\n");
+}
+
+function listItemToPlainText(item) {
+    const text = runsToPlainText(item.runs).trim();
+    if (text === "")
+        return "";
+    const indent = "  ".repeat(Math.min(item.depth || 0, 6));
+    switch (item.checked) {
+    case true:
+        return `${indent}[x] ${text}`;
+    case false:
+        return `${indent}[ ] ${text}`;
+    default:
+        return item.ordered === true ? `${indent}${item.number || 0}. ${text}` : `${indent}• ${text}`;
+    }
+}
+
+function blockToPlainText(block) {
+    switch (block?.type) {
+    case "heading":
+    case "paragraph":
+        return runsToPlainText(block.runs).trim();
+    case "blockquote":
+        return runsToPlainText(block.runs).trim().split("\n").map(line => "> " + line).join("\n").replace(/^> $/, "");
+    case "code":
+        return String(block.text || "");
+    case "list":
+        return (block.items || []).map(listItemToPlainText).filter(line => line !== "").join("\n");
+    case "table":
+        return tableToTSV(block.headers, block.rows);
+    case "thematic_break":
+        return "---";
+    default:
+        return "";
+    }
+}
+
+function blocksToPlainText(blocks) {
+    return (blocks || []).map(blockToPlainText).filter(text => text !== "").join("\n\n");
+}
+
+function slideToPlainText(slide) {
+    if (!slide)
+        return "";
+    return [blocksToPlainText(slide.blocks), String(slide.notes || "").trim()].filter(text => text !== "").join("\n\n");
+}
+
+function slidesToPlainText(slides, slideLabel) {
+    const parts = [];
+    (slides || []).forEach((slide, index) => {
+        const text = slideToPlainText(slide);
+        if (text !== "")
+            parts.push(slides.length > 1 ? `--- ${slideLabel(index)} ---\n${text}` : text);
+    });
+    return parts.join("\n\n");
+}

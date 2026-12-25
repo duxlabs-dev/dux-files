@@ -22,6 +22,7 @@ Item {
     property var slides: []
     property int currentSlide: 0
     property int requestId: 0
+    property bool allSelected: false
 
     readonly property int slideCount: slides.length
     readonly property var activeSlide: (currentSlide >= 0 && currentSlide < slides.length) ? slides[currentSlide] : null
@@ -31,8 +32,13 @@ Item {
         return b.length === 1 && b[0].type === "image" && (b[0].src ?? "") !== "";
     }
 
+    function slideLabel(index) {
+        return I18n.tr("Slide %1", "slide outline entry when the slide has no title, %1 is its number").arg(index + 1);
+    }
+
     function load() {
         const req = ++requestId;
+        allSelected = false;
         if (path === "") {
             slides = [];
             currentSlide = 0;
@@ -77,6 +83,47 @@ Item {
         slideScroll.contentY = Math.max(0, Math.min(maxY, slideScroll.contentY + direction * Theme.fontSizeMedium * 4));
     }
 
+    function selectAll() {
+        if (activeSlide)
+            allSelected = true;
+    }
+
+    function copyAllText() {
+        PreviewHooks.copyText(PreviewView.slideToPlainText(activeSlide), I18n.tr("Copied", "toast after copying files"));
+    }
+
+    function copyAllSlides() {
+        PreviewHooks.copyText(PreviewView.slidesToPlainText(slides, slideLabel), I18n.tr("Copied all text", "toast after copying the whole text of a previewed file"));
+    }
+
+    function copySelectionOrAll(selection) {
+        if (!allSelected && PreviewHooks.copyText(selection ?? "", I18n.tr("Copied", "toast after copying files")))
+            return;
+        copyAllText();
+    }
+
+    function openMenu(source, pointX, pointY, context) {
+        const rows = ctxMenu.contextRows(allSelected ? null : context);
+        if (rows.length > 0)
+            rows.push({
+                "separator": true
+            });
+        rows.push(ctxMenu.selectAllRow(root));
+        rows.push({
+            "label": I18n.tr("Copy slide text", "context menu entry copying the text and notes of the slide on screen"),
+            "icon": "content_copy",
+            "action": () => root.copyAllText()
+        });
+        if (slideCount > 1)
+            rows.push({
+                "label": I18n.tr("Copy all slides", "context menu entry copying the text of every slide"),
+                "icon": "library_books",
+                "action": () => root.copyAllSlides()
+            });
+        ctxMenu.present(source, pointX, pointY, rows);
+    }
+
+    onCurrentSlideChanged: allSelected = false
     onPathChanged: {
         currentSlide = 0;
         reloadTimer.restart();
@@ -91,6 +138,10 @@ Item {
         onTriggered: root.load()
     }
 
+    PreviewMenu {
+        id: ctxMenu
+    }
+
     PreviewOutline {
         id: slideOutline
 
@@ -102,7 +153,7 @@ Item {
         minimumWidth: 130
         maximumWidth: 240
         items: root.slides.map((slide, i) => ({
-                    "title": slide.title ? `${i + 1}. ${slide.title}` : I18n.tr("Slide %1", "slide outline entry when the slide has no title, %1 is its number").arg(i + 1)
+                    "title": slide.title ? `${i + 1}. ${slide.title}` : root.slideLabel(i)
                 }))
         isCurrent: (item, index) => index === root.currentSlide
         onActivated: index => root.goToSlide(index)
@@ -120,8 +171,23 @@ Item {
         radius: Theme.cornerRadiusM
         color: Theme.surfaceContainer
         border.width: Theme.outlineWidth
-        border.color: Theme.outlineVariant
+        border.color: root.allSelected ? Theme.primary : Theme.outlineVariant
         visible: !root.loading && root.errorText === "" && root.activeSlide !== null
+
+        MouseArea {
+            id: slideBackdrop
+
+            anchors.fill: parent
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            onPressed: mouse => {
+                if (mouse.button === Qt.RightButton) {
+                    root.openMenu(slideBackdrop, mouse.x, mouse.y, null);
+                    return;
+                }
+                root.allSelected = false;
+                mouse.accepted = false;
+            }
+        }
 
         Image {
             id: heroSlideImage
@@ -134,6 +200,14 @@ Item {
             fillMode: Image.PreserveAspectFit
             asynchronous: true
             smooth: true
+
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.RightButton
+                onPressed: mouse => root.openMenu(heroSlideImage, mouse.x, mouse.y, {
+                        "image": root.activeSlide.blocks[0].src
+                    })
+            }
         }
 
         DFlickable {
@@ -175,12 +249,15 @@ Item {
                             PreviewRichText {
                                 visible: blk.bType === "heading" || blk.bType === "paragraph"
                                 width: parent.width
+                                host: root
                                 runs: blk.modelData.runs
                                 font.pixelSize: blk.bType === "heading" ? Theme.fontSizeXLarge : Theme.fontSizeMedium
                                 font.weight: blk.bType === "heading" ? Theme.shiftedFontWeight(Font.Bold) : Theme.fontWeight
                             }
 
                             Image {
+                                id: slideImage
+
                                 visible: blk.bType === "image" && (blk.modelData.src ?? "") !== ""
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 width: parent.width
@@ -192,6 +269,14 @@ Item {
                                 fillMode: Image.PreserveAspectFit
                                 asynchronous: true
                                 smooth: true
+
+                                MouseArea {
+                                    anchors.fill: parent
+                                    acceptedButtons: Qt.RightButton
+                                    onPressed: mouse => root.openMenu(slideImage, mouse.x, mouse.y, {
+                                            "image": blk.modelData.src
+                                        })
+                                }
                             }
 
                             PreviewTableBlock {
@@ -200,6 +285,7 @@ Item {
                                 maxWidth: parent.width
                                 maxRows: 25
                                 bordered: false
+                                host: root
                                 blockData: blk.bType === "table" ? blk.modelData : ({})
                             }
                         }
@@ -242,15 +328,14 @@ Item {
                 contentWidth: width
                 contentHeight: notesEdit.implicitHeight
 
-                TextEdit {
+                PreviewSelectableText {
                     id: notesEdit
 
                     width: parent.width
-                    readOnly: true
-                    selectByMouse: true
+                    host: root
+                    textFormat: TextEdit.PlainText
                     wrapMode: TextEdit.Wrap
                     text: root.activeSlide?.notes ?? ""
-                    color: Theme.surfaceText
                     font.pixelSize: Theme.fontSizeSmall
                 }
             }

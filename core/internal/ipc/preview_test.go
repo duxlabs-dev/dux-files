@@ -54,6 +54,25 @@ func TestPreviewTruncatesOnRuneBoundary(t *testing.T) {
 	assert.EqualValues(t, 200, result["size"])
 }
 
+func TestPreviewWholeReadsPastTheHeadLimit(t *testing.T) {
+	dir := t.TempDir()
+	path := filepath.Join(dir, "long.log")
+	content := strings.Repeat("0123456789abcde\n", previewMaxBytes/16+10)
+	require.NoError(t, os.WriteFile(path, []byte(content), 0o644))
+
+	out := routeAndRead(t, Request{ID: 5, Method: "files.preview", Params: map[string]any{"path": path, "whole": true}}, Deps{})
+	result := out["result"].(map[string]any)
+	assert.Equal(t, content, result["text"])
+	assert.Equal(t, false, result["truncated"])
+
+	huge := filepath.Join(dir, "huge.log")
+	require.NoError(t, os.WriteFile(huge, []byte(strings.Repeat("x", previewWholeBytes+5)), 0o644))
+	out = routeAndRead(t, Request{ID: 6, Method: "files.preview", Params: map[string]any{"path": huge, "whole": true}}, Deps{})
+	result = out["result"].(map[string]any)
+	assert.Equal(t, true, result["truncated"])
+	assert.Len(t, result["text"], previewWholeBytes)
+}
+
 func TestPreviewRejectsDirectoriesAndRelativePaths(t *testing.T) {
 	dir := t.TempDir()
 

@@ -19,6 +19,16 @@ Singleton {
         FileBrowserMetrics.previewExpandAction = (entry, backingWindow) => WindowService.previewExpandRequested(entry, backingWindow);
     }
 
+    function copyText(text, notice) {
+        const clean = PreviewView.cleanSelectedText(text);
+        if (clean === "")
+            return false;
+        Quickshell.clipboardText = clean;
+        ClipboardService.clear();
+        ToastService.info(notice);
+        return true;
+    }
+
     // Probing writes the service, so it can't run inside the pane's binding.
     function backendAvailable(kind) {
         const service = kind === "pdf" ? PdfService : MediaService;
