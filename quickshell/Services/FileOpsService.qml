@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import qs.Common
 import qs.Services
+import qs.DCommon.FileBrowser
 
 Singleton {
     id: root
@@ -266,6 +267,30 @@ Singleton {
                 "reason": result.reason || ""
             };
         });
+    }
+
+    function affectedDirs(job) {
+        if (!job)
+            return [];
+        const dirs = [];
+        const addDir = path => {
+            if (path && !dirs.includes(path))
+                dirs.push(path);
+        };
+        const addParent = path => {
+            if (path)
+                addDir(FilePaths.parentOf(path));
+        };
+        for (const source of job.sources ?? [])
+            addParent(source);
+        for (const moved of job.moved ?? []) {
+            addParent(moved.from);
+            addParent(moved.to);
+        }
+        for (const created of job.created ?? [])
+            addParent(created.path);
+        addDir(job.dest);
+        return dirs;
     }
 
     function _scoped(method, params, scope) {
