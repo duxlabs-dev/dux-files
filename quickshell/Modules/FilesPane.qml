@@ -247,6 +247,14 @@ FocusScope {
         browser.directory.reload();
     }
 
+    function reloadIfAffected(dirs) {
+        if (browser.directory.watching)
+            return;
+        if (!dirs.includes(path))
+            return;
+        reloadListing();
+    }
+
     function refreshOnActivate() {
         if (recentActive || resultsActive)
             return;
