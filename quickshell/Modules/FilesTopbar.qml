@@ -461,9 +461,14 @@ Item {
                     readonly property real dpr: Window.window?.devicePixelRatio ?? 1
                     readonly property real stroke: Math.max(1, Math.round(Theme.outlineWidthFocused * dpr)) / dpr
                     readonly property point scene: {
+                        topbar.x;
+                        topbar.y;
                         topbar.width;
                         topbar.height;
+                        rightTrailing.x;
+                        rightTrailing.y;
                         overviewButton.x;
+                        overviewButton.y;
                         return overviewButton.mapToItem(null, 0, 0);
                     }
 
@@ -491,11 +496,20 @@ Item {
                         }
                     }
 
+                    TextMetrics {
+                        id: tabCountMetrics
+
+                        font: tabCountText.font
+                        text: tabCountText.text
+                    }
+
                     StyledText {
                         id: tabCountText
 
-                        x: parent.snap((parent.width - implicitWidth) / 2)
-                        y: parent.snap((parent.height - implicitHeight) / 2)
+                        readonly property rect tight: tabCountMetrics.tightBoundingRect
+
+                        x: parent.snap(tight.width > 0 ? parent.width / 2 - (tight.x + tight.width / 2) : (parent.width - implicitWidth) / 2)
+                        y: parent.snap(tight.height > 0 ? parent.height / 2 - (baselineOffset + tight.y + tight.height / 2) : (parent.height - implicitHeight) / 2)
                         text: String(Math.min(topbar.tabCount, FilesMetrics.tabCountCap))
                         color: overviewButton.contentColor
                         font.pixelSize: Theme.fontSizeSmall
