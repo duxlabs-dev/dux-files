@@ -20,26 +20,22 @@ function context() {
     return ctx;
 }
 
-test("collects destination and source parents", () => {
+test("removing kinds collect source parents and destination", () => {
     const ctx = context();
-    assert.deepEqual([...ctx.affectedDirs({ sources: ["/net/a/f1.txt", "/net/a/f2.txt"], dest: "/net/b" })], ["/net/a", "/net/b"]);
+    assert.deepEqual([...ctx.affectedDirs({ kind: "move", sources: ["/net/a/f"], dest: "/net/b" })], ["/net/a", "/net/b"]);
+    assert.deepEqual([...ctx.affectedDirs({ kind: "trash", sources: ["/net/a/f"] })], ["/net/a"]);
+    assert.deepEqual([...ctx.affectedDirs({ kind: "undo", moved: [{ from: "/net/b/f", to: "/net/a/f" }] })], ["/net/b", "/net/a"]);
 });
 
-test("covers moves, renames and created entries", () => {
+test("non-removing kinds only touch destination and created entries", () => {
     const ctx = context();
-    assert.deepEqual([...ctx.affectedDirs({ moved: [{ from: "/net/x/old", to: "/net/y/new" }] })], ["/net/x", "/net/y"]);
-    assert.deepEqual([...ctx.affectedDirs({ sources: ["/net/a/old"], created: [{ path: "/net/a/new" }] })], ["/net/a"]);
+    assert.deepEqual([...ctx.affectedDirs({ kind: "copy", sources: ["/net/a/f"], dest: "/net/b" })], ["/net/b"]);
+    assert.deepEqual([...ctx.affectedDirs({ kind: "extract", created: [{ path: "/net/z/inner/file" }], dest: "/net/z/inner" })], ["/net/z/inner"]);
 });
 
-test("dedupes and skips empty paths", () => {
+test("dedupes and handles missing jobs", () => {
     const ctx = context();
-    assert.deepEqual([...ctx.affectedDirs({ sources: ["/n/a", "/n/b"], dest: "/n" })], ["/n"]);
-    assert.deepEqual([...ctx.affectedDirs({ dest: "" })], []);
-});
-
-test("handles missing jobs and unknown fields", () => {
-    const ctx = context();
-    assert.deepEqual([...ctx.affectedDirs({})], []);
+    assert.deepEqual([...ctx.affectedDirs({ kind: "move", sources: ["/n/a", "/n/b"], dest: "/n" })], ["/n"]);
+    assert.deepEqual([...ctx.affectedDirs({ kind: "copy", dest: "" })], []);
     assert.deepEqual([...ctx.affectedDirs(null)], []);
-    assert.deepEqual([...ctx.affectedDirs({ sources: [], dest: "/net/c" })], ["/net/c"]);
 });

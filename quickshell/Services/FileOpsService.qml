@@ -273,6 +273,8 @@ Singleton {
         if (!job)
             return [];
         const dirs = [];
+        const removes = job.kind === "move" || job.kind === "rename" || job.kind === "trash"
+            || job.kind === "delete" || job.kind === "undo" || job.kind === "redo" || job.kind === "restore";
         const addDir = path => {
             if (path && !dirs.includes(path))
                 dirs.push(path);
@@ -281,8 +283,9 @@ Singleton {
             if (path)
                 addDir(FilePaths.parentOf(path));
         };
-        for (const source of job.sources ?? [])
-            addParent(source);
+        if (removes)
+            for (const source of job.sources ?? [])
+                addParent(source);
         for (const moved of job.moved ?? []) {
             addParent(moved.from);
             addParent(moved.to);

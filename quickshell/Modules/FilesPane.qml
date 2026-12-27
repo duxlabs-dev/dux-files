@@ -252,7 +252,30 @@ FocusScope {
             return;
         if (!dirs.includes(path))
             return;
+        const list = scroller;
+        if (list) {
+            _scrollY = list.contentY;
+            _scrollPending = true;
+        }
         reloadListing();
+    }
+
+    property bool _scrollPending: false
+    property real _scrollY: 0
+
+    Connections {
+        target: browser.directory
+
+        function onListed() {
+            if (!_scrollPending)
+                return;
+            _scrollPending = false;
+            const list = scroller;
+            if (!list)
+                return;
+            list.contentY = _scrollY;
+            list.returnToBounds();
+        }
     }
 
     function refreshOnActivate() {

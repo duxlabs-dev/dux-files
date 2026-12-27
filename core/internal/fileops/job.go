@@ -274,9 +274,6 @@ func (j *job) movedLocked() []Moved {
 	}
 	var moved []Moved
 	for _, p := range j.record.pairs {
-		if !p.dir {
-			continue
-		}
 		moved = append(moved, Moved{From: p.dst, To: p.src})
 	}
 	return moved
