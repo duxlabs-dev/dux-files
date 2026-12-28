@@ -51,7 +51,9 @@ OverlayDialog {
     }
 
     function submit() {
-        const trimmed = nameField.text.trim();
+        const trimmed = nameField.displayText.trim();
+        nameField.commitInputMethod();
+        passwordField.commitInputMethod();
         if (trimmed === "" || paths.length === 0)
             return;
         const password = canProtect && protect ? passwordField.text : "";

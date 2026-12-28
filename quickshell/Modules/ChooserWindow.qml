@@ -25,7 +25,7 @@ FloatingWindow {
     readonly property var filterGlobs: filterIndex >= 0 && filterIndex < filters.length ? (filters[filterIndex].globs ?? []) : []
     readonly property string opScope: "chooser" + requestId
     readonly property string typedTarget: {
-        const typed = nameField.text.trim();
+        const typed = nameField.displayText.trim();
         if (typed.startsWith("/") || typed.startsWith("~"))
             return FilePaths.normalize(typed);
         return typed === "" || pane.path === "" ? "" : FilePaths.join(pane.path, typed);
@@ -278,6 +278,7 @@ FloatingWindow {
     }
 
     function acceptCurrent() {
+        nameField.commitInputMethod();
         if (!canAccept)
             return;
         errorText = "";
@@ -985,7 +986,7 @@ FloatingWindow {
             required property var modelData
 
             enabled: !window.dialogOpen && (modelData.scope === "path" || !window.textEditing)
-            sequences: modelData.keys
+            sequences: window.textEditing ? modelData.keys.filter(key => key.length > 1) : modelData.keys
             onActivated: menus.runAction(modelData.id)
         }
     }
