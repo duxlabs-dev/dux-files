@@ -26,10 +26,11 @@ QtObject {
     readonly property ListModel entries: ListModel {}
     readonly property int count: entries.count
     readonly property bool pollOnFocus: false
+    readonly property int refillAbove: 500
 
     property var _all: []
     property var _shown: []
-    property var _positions: new Map()
+    property var _positions: ({})
     property var _life: ({
             "stale": false
         })
@@ -85,7 +86,7 @@ QtObject {
         sortKey = key;
         sortDescending = descending;
         _all = sorted(_all, key, descending);
-        _refilter();
+        _refilter(true);
     }
 
     function sortBy(key) {
@@ -96,7 +97,7 @@ QtObject {
     }
 
     function indexOfPath(target) {
-        return _positions.get(target) ?? -1;
+        return _positions[target] ?? -1;
     }
 
     function requestThumbnails(first, last) {
@@ -111,7 +112,7 @@ QtObject {
             if (life.stale || result.error)
                 return;
             for (const item of result.results || []) {
-                const index = root._positions.get(item.path);
+                const index = root._positions[item.path];
                 if (!item.thumbnail || index === undefined)
                     continue;
                 root._shown[index].thumbnail = item.thumbnail;
@@ -140,9 +141,11 @@ QtObject {
             return next;
         }
         const mirror = shown.slice();
-        const kept = new Set(next.map(entry => entry.path));
+        const kept = ({});
+        for (const entry of next)
+            kept[entry.path] = true;
         for (let i = mirror.length - 1; i >= 0; i--) {
-            if (kept.has(mirror[i].path))
+            if (kept[mirror[i].path])
                 continue;
             list.remove(i);
             mirror.splice(i, 1);
@@ -167,13 +170,29 @@ QtObject {
         return next;
     }
 
-    function _refilter() {
-        _shown = syncInto(entries, _shown, filtered(_all, nameFilter));
+    function movedRows(shown, next) {
+        let kept = 0;
+        for (const entry of next) {
+            if (shown[kept]?.path === entry.path)
+                kept++;
+        }
+        return next.length - kept;
+    }
+
+    function _refilter(resorted) {
+        const next = filtered(_all, nameFilter);
+        // Filling the list again is cheaper than moving that many rows one by one.
+        if (resorted && movedRows(_shown, next) > refillAbove)
+            _shown = [];
+        _shown = syncInto(entries, _shown, next);
         _index();
         listed();
     }
 
     function _index() {
-        _positions = new Map(_shown.map((entry, index) => [entry.path, index]));
+        const positions = ({});
+        for (let i = 0; i < _shown.length; i++)
+            positions[_shown[i].path] = i;
+        _positions = positions;
     }
 }
