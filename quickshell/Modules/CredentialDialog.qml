@@ -31,11 +31,16 @@ OverlayDialog {
     function submit() {
         if (!ask)
             return;
+        const user = userField.displayText;
+        const domain = domainField.displayText;
+        userField.commitInputMethod();
+        domainField.commitInputMethod();
+        passwordField.commitInputMethod();
         anonymousUri = anonymousToggle.checked ? ask.uri : "";
         const reply = {
             "password": passwordField.text,
-            "user": userField.text,
-            "domain": domainField.text,
+            "user": user,
+            "domain": domain,
             "anonymous": anonymousToggle.checked,
             "save": saveLocked ? 2 : Math.max(0, saveOptions.indexOf(saveDropdown.currentValue))
         };

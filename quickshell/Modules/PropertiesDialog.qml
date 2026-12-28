@@ -194,7 +194,8 @@ OverlayDialog {
                             select(0, FileFormat.stemLength(text, root.primary.isDir));
                     }
                     onAccepted: {
-                        const trimmed = text.trim();
+                        const trimmed = displayText.trim();
+                        commitInputMethod();
                         if (trimmed === "" || trimmed === root.primary.name || trimmed.includes("/"))
                             return;
                         root.renameRequested(root.primary.path, trimmed);
