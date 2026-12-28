@@ -25,7 +25,7 @@ FloatingWindow {
     readonly property var filterGlobs: filterIndex >= 0 && filterIndex < filters.length ? (filters[filterIndex].globs ?? []) : []
     readonly property string opScope: "chooser" + requestId
     readonly property string typedTarget: {
-        const typed = nameField.text.trim();
+        const typed = nameField.displayText.trim();
         if (typed.startsWith("/") || typed.startsWith("~"))
             return FilePaths.normalize(typed);
         return typed === "" || pane.path === "" ? "" : FilePaths.join(pane.path, typed);
@@ -278,6 +278,7 @@ FloatingWindow {
     }
 
     function acceptCurrent() {
+        nameField.commitInputMethod();
         if (!canAccept)
             return;
         errorText = "";
@@ -455,12 +456,16 @@ FloatingWindow {
             anchors.top: header.bottom
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            width: window.sidebarDocked ? Math.max(FilesMetrics.sidebarMinWidth, Math.min(FilesMetrics.sidebarWidth, surface.width - Math.max(FilesMetrics.windowMinWidth, content.minimumWidth + FilesMetrics.contentMarginH))) : 0
+            property real openness: window.sidebarDocked ? 1 : 0
+
+            width: sidebarSplitter.sidebarWidth * openness
             clip: true
 
-            Behavior on width {
+            Behavior on openness {
                 enabled: Theme.animationsEnabled
                 NumberAnimation {
+                    id: sidebarSlide
+
                     duration: Theme.expressiveDurations.expressiveSlowEffects
                     easing.type: Easing.BezierSpline
                     easing.bezierCurve: Theme.expressiveCurves.expressiveSlowEffects
@@ -524,9 +529,6 @@ FloatingWindow {
                 hostsPath: true
                 pathEditing: pane.editingPath
                 placeTitle: pane.placeTitle
-                selectionCount: pane.editingPath ? 0 : pane.selection.count
-                selectionBytes: pane.body.selectedBytes()
-                selectionActions: false
                 hiddenShown: window.showHidden
                 compact: window.compact
                 backEnabled: pane.canGoBack
@@ -555,7 +557,6 @@ FloatingWindow {
                     pane.focusBody();
                     pane.body.jumpTo(0, Qt.NoModifier);
                 }
-                onSelectionCleared: pane.selection.clear()
                 onSidebarToggled: window.setSidebarShown(!window.sidebarShown)
                 onHiddenToggled: window.setShowHidden(!window.showHidden)
                 onBackRequested: pane.back()
@@ -582,6 +583,7 @@ FloatingWindow {
                     framed: false
                     internalPreview: false
                     pathBarHost: topbar.pathSlot
+                    bottomInset: selectionBar.wanted ? FilesMetrics.selectionBarRoom : 0
                     folderViews: false
                     showHidden: window.showHidden
                     sortKey: window.sortKey
@@ -612,6 +614,26 @@ FloatingWindow {
                         window.errorText = "";
                         if (path !== "")
                             FolderHistory.visit(path);
+                    }
+                }
+
+                Loader {
+                    id: selectionBar
+
+                    readonly property bool wanted: !pane.editingPath && pane.selection.count > 0
+                    property real fade: 0
+
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    anchors.bottom: parent.bottom
+                    anchors.bottomMargin: FilesMetrics.selectionBarMargin
+                    active: wanted || fade > 0
+                    sourceComponent: SelectionToolbar {
+                        shown: selectionBar.wanted
+                        count: pane.selection.count
+                        bytes: pane.body.selectedBytes()
+                        actionsShown: false
+                        onFadeChanged: selectionBar.fade = fade
+                        onCleared: pane.selection.clear()
                     }
                 }
             }
@@ -747,7 +769,7 @@ FloatingWindow {
                         visible: window.saving
                         fieldHeight: FilesMetrics.topbarControlSize
                         cornerRadius: Theme.fullRadius(width, height)
-                        backgroundColor: Theme.surfaceContainerLowest
+                        backgroundColor: Theme.toolbarFieldSurface
                         borderWidth: 0
                         focusedBorderWidth: Math.max(Theme.outlineWidthFocused, Theme.focusRingWidth)
                         placeholderText: I18n.tr("Enter filename...", "file browser save filename input placeholder")
@@ -807,16 +829,31 @@ FloatingWindow {
                 anchors.topMargin: content.besidePreview ? FilesMetrics.contentSpacing : 0
                 anchors.bottomMargin: anchors.topMargin
                 anchors.right: parent.right
-                chipColor: Theme.surfaceContainerLowest
-                rowColor: topSegment.color
+                chipColor: Theme.cardSurface
+                rowColor: Theme.chipLayer
                 closable: false
                 body: pane.body
+                mountRoots: NetworkService.gvfsMounts
                 open: window.previewShown
                 available: content.width
                 preferredWidth: CacheData.previewWidth
                 onResized: width => pane.setPreviewWidth(width)
                 onFocusRequested: pane.focusBody()
             }
+        }
+
+        DSidebarSplitter {
+            id: sidebarSplitter
+
+            anchors.top: sidebarSlot.top
+            anchors.bottom: sidebarSlot.bottom
+            anchors.left: sidebarSlot.right
+            anchors.leftMargin: -width / 2
+            visible: window.sidebarDocked && !sidebarSlide.running
+            cacheKey: "filePicker"
+            defaultWidth: FilesMetrics.sidebarWidth
+            minimumWidth: FilesMetrics.sidebarMinWidth
+            maximumWidth: surface.width - Math.max(FilesMetrics.windowMinWidth, content.minimumWidth + FilesMetrics.contentMarginH)
         }
 
         Item {
@@ -949,7 +986,7 @@ FloatingWindow {
             required property var modelData
 
             enabled: !window.dialogOpen && (modelData.scope === "path" || !window.textEditing)
-            sequences: modelData.keys
+            sequences: window.textEditing ? modelData.keys.filter(key => key.length > 1) : modelData.keys
             onActivated: menus.runAction(modelData.id)
         }
     }

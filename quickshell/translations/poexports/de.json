@@ -18,7 +18,7 @@
     "%1 follows the handler on your %2.": "%1 folgt dem Handler auf Ihrer %2."
   },
   "%1 from %2": {
-    "%1 from %2": ""
+    "%1 from %2": "%1 von %2"
   },
   "%1 h %2 min left": {
     "%1 h %2 min left": "%1 Std. %2 Min. verbleibend"
@@ -66,7 +66,7 @@
     "%1 px": "%1 px"
   },
   "%1 running operations will be stopped part way through.": {
-    "%1 running operations will be stopped part way through.": "%1 laufende Vorgänge werden auf halbem Weg abgebrochen."
+    "%1 running operations will be stopped part way through.": "%1 laufende Operationen werden auf halbem Weg abgebrochen."
   },
   "%1 s left": {
     "%1 s left": "%1 Sek. verbleibend"
@@ -91,9 +91,6 @@
   },
   "%1 …": {
     "%1 …": "%1 …"
-  },
-  "%1, %2 matches": {
-    "%1, %2 matches": "%1, %2 Übereinstimmungen"
   },
   "%1/s": {
     "%1/s": "%1/s"
@@ -176,6 +173,9 @@
   "Appearance": {
     "Appearance": "Erscheinungsbild"
   },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": "Gilt, sobald das Fenster erneut geöffnet wird"
+  },
   "Apply": {
     "Apply": "Anwenden"
   },
@@ -195,7 +195,7 @@
     "Ask": "Fragen"
   },
   "Ask every time": {
-    "Ask every time": "Jedes mal fragen"
+    "Ask every time": "Jedes Mal fragen"
   },
   "Audio": {
     "Audio": "Audio"
@@ -228,7 +228,7 @@
     "Backend: served by this instance": "Backend: Bedient von dieser Instanz"
   },
   "Backend: started on demand through %1": {
-    "Backend: started on demand through %1": "Backend: Gestartet bei Abruf über %1"
+    "Backend: started on demand through %1": "Backend: Gestartet auf Abruf durch %1"
   },
   "Background blur": {
     "Background blur": "Hintergrundunschärfe"
@@ -255,13 +255,13 @@
     "Bookmark this folder": "Diesen Ordner mit Lesezeichen versehen"
   },
   "Browse it": {
-    "Browse it": ""
+    "Browse it": "Durchsuchen"
   },
   "Browsing %1 without extracting it": {
-    "Browsing %1 without extracting it": ""
+    "Browsing %1 without extracting it": "%1 wird durchsucht, ohne es zu entpacken"
   },
   "Browsing shows the contents like a folder without unpacking.": {
-    "Browsing shows the contents like a folder without unpacking.": ""
+    "Browsing shows the contents like a folder without unpacking.": "Durchsuchen zeigt den Inhalt wie einen Ordner, ohne diesen zu entpacken."
   },
   "Cancel": {
     "Cancel": "Abbrechen"
@@ -285,10 +285,10 @@
     "Choose a badge image": "Ein Badge-Bild wählen"
   },
   "Choose a folder": {
-    "Choose a folder": ""
+    "Choose a folder": "Wählen Sie einen Ordner"
   },
   "Choose a folder icon": {
-    "Choose a folder icon": ""
+    "Choose a folder icon": "Wählen Sie ein Ordner-Icon"
   },
   "Choose folder…": {
     "Choose folder…": "Ordner wählen …"
@@ -311,6 +311,9 @@
   "Close": {
     "Close": "Schließen"
   },
+  "Close Settings": {
+    "Close Settings": "Einstellungen schließen"
+  },
   "Close behavior": {
     "Close behavior": "Schließverhalten"
   },
@@ -322,6 +325,9 @@
   },
   "Close tabs to the right": {
     "Close tabs to the right": "Tabs zur rechten schließen"
+  },
+  "Close window": {
+    "Close window": "Fenster schließen"
   },
   "Color source": {
     "Color source": "Farbquelle"
@@ -336,10 +342,13 @@
     "Comfortable": "Komfortabel"
   },
   "Community": {
-    "Community": ""
+    "Community": "Community"
   },
   "Compact": {
     "Compact": "Kompakt"
+  },
+  "Compositor title bars": {
+    "Compositor title bars": "Compositor-Titelleisten"
   },
   "Compress": {
     "Compress": "Komprimieren"
@@ -375,13 +384,19 @@
     "Connected, but the share has no local folder. The %1 service may not be running.": "Verbunden, aber die Freigabe hat keinen lokalen Ordner. Der %1-Dienst wird möglicherweise nicht ausgeführt."
   },
   "Contents": {
-    "Contents": "Content"
+    "Contents": "Inhalt"
+  },
+  "Context menu": {
+    "Context menu": "Kontextmenü"
   },
   "Copied": {
     "Copied": "Kopiert"
   },
   "Copy": {
     "Copy": "Kopieren"
+  },
+  "Copy URI": {
+    "Copy URI": "URI kopieren"
   },
   "Copy location path": {
     "Copy location path": "Speicherortpfad kopieren"
@@ -447,16 +462,16 @@
     "Default": "Vorgabe"
   },
   "Default application": {
-    "Default application": "Vorgegebene Anwendung"
+    "Default application": "Vorgabeanwendung"
   },
   "Default applications": {
-    "Default applications": "Vorgegebene Anwendungen"
+    "Default applications": "Vorgabeanwendungen"
   },
   "Default icon size": {
     "Default icon size": "Vorgegebene Icon-Größe"
   },
   "Default view": {
-    "Default view": "Vorgegebene Ansicht"
+    "Default view": "Vorgabeansicht"
   },
   "Delete": {
     "Delete": "Löschen"
@@ -492,7 +507,7 @@
     "Display family": "Display-Familie"
   },
   "Do this for the rest": {
-    "Do this for the rest": "Für den Rest wiederholen"
+    "Do this for the rest": "Dies für den Rest erledigen"
   },
   "Docs": {
     "Docs": "Dokumentation"
@@ -537,7 +552,7 @@
     "Duplicated": "Dupliziert"
   },
   "Duplicating": {
-    "Duplicating": "Duplizieren"
+    "Duplicating": "Duplikation"
   },
   "Duration": {
     "Duration": "Dauer"
@@ -550,6 +565,9 @@
   },
   "Empty Trash": {
     "Empty Trash": "Papierkorb leeren"
+  },
+  "Empty area menu": {
+    "Empty area menu": "Menü für leeren Bereich"
   },
   "Empty file": {
     "Empty file": "Leere Datei"
@@ -579,25 +597,25 @@
     "Execute": "Ausführen"
   },
   "Extract": {
-    "Extract": ""
+    "Extract": "Entpacken"
   },
   "Extract all": {
-    "Extract all": ""
+    "Extract all": "Alle entpacken"
   },
   "Extract all…": {
-    "Extract all…": ""
+    "Extract all…": "Alle entpacken …"
   },
   "Extract beside it": {
-    "Extract beside it": ""
+    "Extract beside it": "Daneben entpacken"
   },
   "Extract here": {
     "Extract here": "Hier entpacken"
   },
   "Extract into a new folder": {
-    "Extract into a new folder": ""
+    "Extract into a new folder": "In einen neuen Ordner entpacken"
   },
   "Extract selected": {
-    "Extract selected": ""
+    "Extract selected": "Ausgewählte entpacken"
   },
   "Extract to": {
     "Extract to": "Entpacken nach"
@@ -612,10 +630,13 @@
     "Extracting": "Entpacken"
   },
   "Extract…": {
-    "Extract…": ""
+    "Extract…": "Entpacken …"
   },
   "Family": {
     "Family": "Familie"
+  },
+  "File and folder menu": {
+    "File and folder menu": "Datei- und Ordnermenü"
   },
   "File name size": {
     "File name size": "Größe des Dateinamens"
@@ -630,7 +651,7 @@
     "Files": "Dateien"
   },
   "Files Settings": {
-    "Files Settings": "Einstellungen Dateien"
+    "Files Settings": "Einstellungen für Dateien"
   },
   "Filter": {
     "Filter": "Filtern"
@@ -663,7 +684,7 @@
     "Folders to skip": "Zu überspringende Ordner"
   },
   "Follow %1 colors, falling back to a preset.": {
-    "Follow %1 colors, falling back to a preset.": "%1 Farben folgen, andernfalls auf ein Preset zurückgreifend."
+    "Follow %1 colors, falling back to a preset.": "%1-Farben folgen, andernfalls auf ein Preset zurückgreifend."
   },
   "Following the system color scheme (currently %1).": {
     "Following the system color scheme (currently %1).": "Dem Farbschema des Systems folgend (derzeit %1)."
@@ -737,6 +758,9 @@
   "Hidden files after other files": {
     "Hidden files after other files": "Ausgeblendete Dateien nach anderen Dateien"
   },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": "Elemente aus Rechtsklick-Menüs ausblenden"
+  },
   "Home": {
     "Home": "Home"
   },
@@ -783,16 +807,16 @@
     "Jump to a folder you visited": "Zu einem von Ihnen besuchten Ordner springen"
   },
   "Jump to a name or filter the folder with what you type": {
-    "Jump to a name or filter the folder with what you type": "Zu einem Name springen oder den Ordner anhand Ihrer Eingabe filtern"
+    "Jump to a name or filter the folder with what you type": "Zu einem Namen springen oder den Ordner anhand Ihrer Eingabe filtern"
   },
   "Jump to name": {
-    "Jump to name": "Zum Name springen"
+    "Jump to name": "Zum Namen springen"
   },
   "Jump to the start, the end or the next screen": {
     "Jump to the start, the end or the next screen": "Zum Anfang, zum Ende oder zum nächsten Bildschirm springen"
   },
   "Keep a list of recent files": {
-    "Keep a list of recent files": "Liste an zuletzt verwendeten Dateien behalten"
+    "Keep a list of recent files": "Liste der zuletzt verwendeten Dateien behalten"
   },
   "Keep both": {
     "Keep both": "Beide behalten"
@@ -869,6 +893,9 @@
   "MIT License": {
     "MIT License": "MIT Lizenz"
   },
+  "Maximize": {
+    "Maximize": "Maximieren"
+  },
   "Medium": {
     "Medium": "Mittel"
   },
@@ -879,7 +906,7 @@
     "Merge": "Zusammenführen"
   },
   "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
-    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": ""
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": "Zusammenführen behält bei, was sich bereits im Ordner befindet. Ersetzen löscht zuerst den Ordner und alles darin."
   },
   "Modified": {
     "Modified": "Modifiziert"
@@ -906,7 +933,7 @@
     "Mounted network locations and Connect to Server.": "Eingehängte Netzwerkspeicherorte und Mit Server verbinden."
   },
   "Move": {
-    "Move": "Bewegen"
+    "Move": "Verschieben"
   },
   "Move the tab left": {
     "Move the tab left": "Tab nach links verschieben"
@@ -933,7 +960,7 @@
     "Move to…": "Verschieben nach ..."
   },
   "Move, copy across drives": {
-    "Move, copy across drives": "Verschieben, über Laufwerken hinweg kopieren"
+    "Move, copy across drives": "Verschieben, über Laufwerke hinweg kopieren"
   },
   "Moved": {
     "Moved": "Verschoben"
@@ -945,7 +972,7 @@
     "Moving": "Verschieben"
   },
   "Moving to trash": {
-    "Moving to trash": "In den Papierkorb verschieben"
+    "Moving to trash": "In Papierkorb verschieben"
   },
   "Name": {
     "Name": "Name"
@@ -954,16 +981,16 @@
     "Name the host terminal to launch.": "Namen des zu startenden Host-Terminals festlegen."
   },
   "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
-    "Named after the archive. Turn off to put the contents straight into the chosen folder.": ""
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": "Nach dem Archiv benannt. Ausschalten, um den Inhalt direkt in den gewählten Ordner abzulegen."
   },
   "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
-    "Names or paths, comma separated. Build and cache folders are skipped anyway.": "Namen oder Pfade, getrennt durch Kommas. Build- und Cache-Ordner werden ohnehin übersprungen."
+    "Names or paths, comma separated. Build and cache folders are skipped anyway.": "Namen oder Pfade, getrennt durch Komma. Build- und Cache-Ordner werden sowieso übersprungen."
   },
   "Network": {
     "Network": "Netzwerk"
   },
   "Network entries in %1 that are not mounted.": {
-    "Network entries in %1 that are not mounted.": ""
+    "Network entries in %1 that are not mounted.": "Netzwerkeinträge in %1, die nicht eingehängt sind."
   },
   "Network in the sidebar": {
     "Network in the sidebar": "Netzwerk in der Seitenleiste"
@@ -975,7 +1002,7 @@
     "Network locations are unavailable because the sandbox cannot reach %1": "Netzwerkspeicherorte sind nicht verfügbar, da die Sandbox %1 nicht erreichen kann"
   },
   "Never": {
-    "Never": "Niemals"
+    "Never": "Nie"
   },
   "New document": {
     "New document": "Neues Dokument"
@@ -1016,6 +1043,9 @@
   "No theme file selected": {
     "No theme file selected": "Keine Theme-Datei ausgewählt"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": "Kein Titelbereich, schließen mit Strg+Q"
+  },
   "Not available": {
     "Not available": "Nicht verfügbar"
   },
@@ -1037,11 +1067,8 @@
   "Off": {
     "Off": "Aus"
   },
-  "Off leaves decorations to the compositor. Applies to new windows.": {
-    "Off leaves decorations to the compositor. Applies to new windows.": "\"Aus\" überlässt Dekorationen dem Compositor. Gilt für neue Fenster."
-  },
   "Off only mounts.": {
-    "Off only mounts.": "Aus bewirkt nur das Einhängen."
+    "Off only mounts.": "\"Aus\" nur Einbindungen."
   },
   "Offline": {
     "Offline": "Offline"
@@ -1080,7 +1107,7 @@
     "Open in editor": "In Editor öffnen"
   },
   "Open in its application": {
-    "Open in its application": ""
+    "Open in its application": "In der zugehörigen Anwendung öffnen"
   },
   "Open in new tab": {
     "Open in new tab": "In neuem Tab öffnen"
@@ -1088,17 +1115,14 @@
   "Open in new window": {
     "Open in new window": "In neuem Fenster öffnen"
   },
+  "Open in split view": {
+    "Open in split view": "In geteilter Ansicht öffnen"
+  },
   "Open in terminal": {
     "Open in terminal": "In Terminal öffnen"
   },
-  "Open in the other pane": {
-    "Open in the other pane": "In anderem Fensterbereich öffnen"
-  },
   "Open items with": {
     "Open items with": "Elemente öffnen mit"
-  },
-  "Open the bookmark menu": {
-    "Open the bookmark menu": "Das Lesezeichen-Menü öffnen"
   },
   "Open the containing folder": {
     "Open the containing folder": "Den beinhaltenden Ordner öffnen"
@@ -1119,10 +1143,10 @@
     "Open with": "Öffnen mit"
   },
   "Opening an archive": {
-    "Opening an archive": ""
+    "Opening an archive": "Ein Archiv wird geöffnet"
   },
   "Opens on any system. Can be protected with a password.": {
-    "Opens on any system. Can be protected with a password.": ""
+    "Opens on any system. Can be protected with a password.": "Lässt sich auf jedem System öffnen. Kann mit einem Passwort geschützt werden."
   },
   "Orange": {
     "Orange": "Orange"
@@ -1131,7 +1155,7 @@
     "Other applications": "Andere Anwendungen"
   },
   "Other application…": {
-    "Other application…": "Andere Anwendungen…"
+    "Other application…": "Andere Anwendung …"
   },
   "Over 100 MB": {
     "Over 100 MB": "Über 100 MB"
@@ -1140,7 +1164,7 @@
     "Owner": "Eigentümer"
   },
   "PDF preview is not available. Install %1 support to view this file.": {
-    "PDF preview is not available. Install %1 support to view this file.": "PDF-Vorschau ist nicht verfügbar. Installieren Sie die %1-Unterstützung, um diese Datei anzuzeigen."
+    "PDF preview is not available. Install %1 support to view this file.": "PDF-Vorschau ist nicht verfügbar. Installieren Sie die %1-Unterstützung, um diese Datei anzusehen."
   },
   "Palette: %1": {
     "Palette: %1": "Palette: %1"
@@ -1152,7 +1176,7 @@
     "Password": "Passwort"
   },
   "Password required": {
-    "Password required": "Passwort benötigt"
+    "Password required": "Passwort erforderlich"
   },
   "Paste": {
     "Paste": "Einfügen"
@@ -1179,7 +1203,7 @@
     "Places": "Orte"
   },
   "Playful": {
-    "Playful": "Spielerisch"
+    "Playful": "Verspielt"
   },
   "Portal file: %1": {
     "Portal file: %1": "Portal-Datei: %1"
@@ -1191,7 +1215,7 @@
     "Preference: %1 is used": "Präferenz: %1 wird verwendet"
   },
   "Preference: %2 names %1": {
-    "Preference: %2 names %1": "Präferenz: %2 Namee %1"
+    "Preference: %2 names %1": "Präferenz: %2 Namen %1"
   },
   "Preference: no file chooser backend configured": {
     "Preference: no file chooser backend configured": "Präferenz: Kein Dateiauswahl-Backend konfiguriert"
@@ -1224,10 +1248,10 @@
     "Protocol": "Protokoll"
   },
   "Purple": {
-    "Purple": "Lila"
+    "Purple": "Violett"
   },
   "Quick to make and to open. Keeps permissions and links.": {
-    "Quick to make and to open. Keeps permissions and links.": ""
+    "Quick to make and to open. Keeps permissions and links.": "Schnell zu erstellen und zu öffnen. Behält Berechtigungen und Links bei."
   },
   "Quit": {
     "Quit": "Beenden"
@@ -1295,9 +1319,6 @@
   "Rename": {
     "Rename": "Umbenennen"
   },
-  "Rename the bookmark": {
-    "Rename the bookmark": "Lesezeichen umbenennen"
-  },
   "Renamed": {
     "Renamed": "Umbenannt"
   },
@@ -1362,10 +1383,10 @@
     "Ripple effects": "Welleneffekte"
   },
   "Rotate left": {
-    "Rotate left": "Links drehen"
+    "Rotate left": "Linksdrehung"
   },
   "Rotate right": {
-    "Rotate right": "Rechts drehen"
+    "Rotate right": "Rechtsdrehung"
   },
   "Run": {
     "Run": "Ausführen"
@@ -1418,23 +1439,17 @@
   "Search in Files": {
     "Search in Files": "In Dateien suchen"
   },
-  "Search results": {
-    "Search results": "Suchergebnisse"
-  },
-  "Search settings": {
-    "Search settings": "Sucheinstellungen"
-  },
   "Search subfolders": {
     "Search subfolders": "Unterordner suchen"
   },
   "Search the disk": {
-    "Search the disk": "Die Festplatte durchsuchen"
+    "Search the disk": "Auf Datenträger suchen"
   },
   "Search with the %1 index": {
     "Search with the %1 index": "Suche mit dem %1-Index"
   },
   "Search your home folder": {
-    "Search your home folder": "Ihren Home-Ordner durchsuchen"
+    "Search your home folder": "In Ihrem Home-Ordner suchen"
   },
   "Searching…": {
     "Searching…": "Wird gesucht …"
@@ -1452,7 +1467,7 @@
     "Selection": "Auswahl"
   },
   "Set as wallpaper": {
-    "Set as wallpaper": ""
+    "Set as wallpaper": "Als Hintergrundbild festlegen"
   },
   "Settings": {
     "Settings": "Einstellungen"
@@ -1479,7 +1494,7 @@
     "Shorter": "Kürzer"
   },
   "Show": {
-    "Show": "Zeigen"
+    "Show": "Anzeigen"
   },
   "Show all tabs": {
     "Show all tabs": "Alle Tabs zeigen"
@@ -1506,13 +1521,13 @@
     "Show thumbnails": "Thumbnails zeigen"
   },
   "Show unmounted network mounts": {
-    "Show unmounted network mounts": ""
+    "Show unmounted network mounts": "Nicht eingehängte Netzwerk-Einbindungen zeigen"
   },
   "Showing the first %1 results": {
     "Showing the first %1 results": "Die ersten %1 Ergebnisse werden angezeigt"
   },
   "Shown in the size column.": {
-    "Shown in the size column.": "Wird in der Spalte für die Größe angezeigt."
+    "Shown in the size column.": "Wird in der Spalte \"Größe\" angezeigt."
   },
   "Sidebar": {
     "Sidebar": "Seitenleiste"
@@ -1533,7 +1548,7 @@
     "Skip images larger than": "Bilder überspringen größer als"
   },
   "Small files, slow to make. Keeps permissions and links.": {
-    "Small files, slow to make. Keeps permissions and links.": ""
+    "Small files, slow to make. Keeps permissions and links.": "Kleine Dateien, langsam zu erstellen. Behält Berechtigungen und Links bei."
   },
   "Smaller icons": {
     "Smaller icons": "Kleinere Icons"
@@ -1575,7 +1590,7 @@
     "Status": "Status"
   },
   "Stop measuring": {
-    "Stop measuring": "Messung beenden"
+    "Stop measuring": "Messung stoppen"
   },
   "Such as a separate %1.": {
     "Such as a separate %1.": "Wie etwa ein separater %1."
@@ -1596,7 +1611,7 @@
     "System locale": "Systemgebietsschema"
   },
   "System preference unavailable, using dark.": {
-    "System preference unavailable, using dark.": "Systempräferenz nicht verfügbar, verwendet wird dunkel."
+    "System preference unavailable, using dark.": "Systempräferenz nicht verfügbar, verwendet wird \"Dunkel\"."
   },
   "Terminal": {
     "Terminal": "Terminal"
@@ -1614,22 +1629,22 @@
     "The files themselves stay where they are.": "Die Dateien selbst bleiben, wo sie sind."
   },
   "The location stopped responding": {
-    "The location stopped responding": ""
+    "The location stopped responding": "Der Ort reagiert nicht mehr"
   },
   "The portal list is managed by the system.": {
     "The portal list is managed by the system.": "Die Portal-Liste wird vom System verwaltet."
   },
   "The running operation will be stopped part way through.": {
-    "The running operation will be stopped part way through.": "Der laufende Vorgang wird auf halbem Weg abgebrochen."
+    "The running operation will be stopped part way through.": "Die laufende Operation wird auf halbem Weg abgebrochen."
   },
   "The session bus refused it.": {
-    "The session bus refused it.": "Der Session-Bus hat dies abgelehnt."
+    "The session bus refused it.": "Der Session-Bus hat dies verweigert."
   },
   "The system application chooser opens instead": {
     "The system application chooser opens instead": "Stattdessen öffnet sich die System-Anwendungsauswahl"
   },
   "The usual choice on Linux. Keeps permissions and links.": {
-    "The usual choice on Linux. Keeps permissions and links.": ""
+    "The usual choice on Linux. Keeps permissions and links.": "Die übliche Wahl unter Linux. Behält Berechtigungen und Links bei."
   },
   "Theme": {
     "Theme": "Theme"
@@ -1679,14 +1694,11 @@
   "Thumbnails on network locations": {
     "Thumbnails on network locations": "Thumbnails an Netzwerkspeicherorten"
   },
-  "Title bars": {
-    "Title bars": "Titelleisten"
-  },
   "Today": {
     "Today": "Heute"
   },
   "Toggle sidebar": {
-    "Toggle sidebar": "Seitenleiste ein-/ausblenden"
+    "Toggle sidebar": "Seitenleiste umschalten"
   },
   "Trash": {
     "Trash": "Papierkorb"
@@ -1715,6 +1727,9 @@
   "Unavailable until its drive is mounted": {
     "Unavailable until its drive is mounted": "Nicht verfügbar, bis das Laufwerk eingehängt ist"
   },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": "Nicht verfügbar, solange die Titelleisten des Compositors eingeschaltet sind"
+  },
   "Under 1 MB": {
     "Under 1 MB": "Unter 1 MB"
   },
@@ -1731,7 +1746,7 @@
     "Unlock": "Entsperren"
   },
   "Unlocking": {
-    "Unlocking": ""
+    "Unlocking": "Entsperren"
   },
   "Unmount": {
     "Unmount": "Aushängen"
@@ -1796,6 +1811,9 @@
   "Window": {
     "Window": "Fenster"
   },
+  "Window layout": {
+    "Window layout": "Fensterlayout"
+  },
   "Windows": {
     "Windows": "Fenster"
   },
@@ -1812,7 +1830,7 @@
     "Your compositor does not support background blur.": "Ihr Compositor unterstützt keine Hintergrundunschärfe."
   },
   "Zoom in": {
-    "Zoom in": "Hineinzoomen"
+    "Zoom in": "Heranzoomen"
   },
   "Zoom out": {
     "Zoom out": "Herauszoomen"
@@ -1827,7 +1845,7 @@
     "animation speed motion": "Animationsgeschwindigkeit Bewegung"
   },
   "bounce animation motion": {
-    "bounce animation motion": "Abprall Animation Bewegung"
+    "bounce animation motion": "Nachschwingen Animation Bewegung"
   },
   "capability available sandbox": {
     "capability available sandbox": "Fähigkeit verfügbar Sandbox"
@@ -1839,13 +1857,16 @@
     "config folder launcher wine prefix": "Konfigurationsordner Launcher Wine-Prefix"
   },
   "console emulator shell command line": {
-    "console emulator shell command line": "Konsolen-Emulator Shell-Befehlszeile"
+    "console emulator shell command line": "Konsole Emulator Shell Befehlszeile"
+  },
+  "context menu hide show right click": {
+    "context menu hide show right click": "Kontextmenü ausblenden zeigen Rechtsklick"
   },
   "corners rounding shape square": {
-    "corners rounding shape square": "Ecken Abrundung Form quadratisch"
+    "corners rounding shape square": "Ecken Abrundung Form quadratisch eckig"
   },
   "custom theme json file": {
-    "custom theme json file": "Benutzerdefinierte Theme-JSON-Datei"
+    "custom theme json file": "Benutzerdef. Theme-JSON-Datei"
   },
   "daemon connected offline socket": {
     "daemon connected offline socket": "Daemon verbunden offline Socket"
@@ -1862,11 +1883,11 @@
   "dark": {
     "dark": "Dunkel"
   },
-  "decorations csd window header": {
-    "decorations csd window header": "Dekorationen CSD Fenster Kopfzeile"
+  "decorations csd ssd window header": {
+    "decorations csd ssd window header": "Dekorationen csd ssd Fenster Kopfzeile"
   },
   "default file manager dbus reveal": {
-    "default file manager dbus reveal": "Vorgegebener Dateimanager D-Bus reveal"
+    "default file manager dbus reveal": "Vorgabe Dateimanager D-Bus aufzeigen"
   },
   "default folder directory start open home": {
     "default folder directory start open home": "Vorgabe Ordner Verzeichnis Start Öffnen Home"
@@ -1887,13 +1908,13 @@
     "dotfiles invisible": "Dotfiles unsichtbar"
   },
   "dotfiles sort last bottom": {
-    "dotfiles sort last bottom": "Dotfiles-Sortierung zuletzt unten"
+    "dotfiles sort last bottom": "Dotfiles sortieren zuletzt unten"
   },
   "drag drop copy move ask default action": {
-    "drag drop copy move ask default action": "Drag & Drop Kopieren Verschieben Fragen Vorgabeaktion"
+    "drag drop copy move ask default action": "Drag Ziehen Drop Ablegen Kopieren Verschieben Fragen Vorgabeaktion"
   },
   "drives usb volumes sidebar hide": {
-    "drives usb volumes sidebar hide": "Laufwerke USB Volumes Seitenleiste ausblenden"
+    "drives usb volumes sidebar hide": "Laufwerke USB Volumes Lautstärke Seitenleiste ausblenden"
   },
   "flatpak app id": {
     "flatpak app id": "Flatpak-App-ID"
@@ -1908,7 +1929,7 @@
     "font bold typography": "Schriftart fett Typografie"
   },
   "font family typeface dms system qt": {
-    "font family typeface dms system qt": "Schriftfamilie Schriftart dms System qt"
+    "font family typeface dms system qt": "Schriftfamilie Schrifttype dms System qt"
   },
   "font size text zoom typography": {
     "font size text zoom typography": "Schriftgröße Text Zoom Typografie"
@@ -1917,19 +1938,19 @@
     "font text names icons tiles rows": "Schriftart Text Namen Icons Kacheln Reihen"
   },
   "font typeface": {
-    "font typeface": "Schriftart Typeface"
+    "font typeface": "Schriftart Schrifttype"
   },
   "font typeface code mono": {
-    "font typeface code mono": "Schriftart Typeface Code Mono"
+    "font typeface code mono": "Schriftart Schrifttype Code Mono"
   },
   "font typeface headline title": {
-    "font typeface headline title": "Schriftart Typeface Überschrift Titel"
+    "font typeface headline title": "Schriftart Schrifttype Headline Titel"
   },
   "frosted glass compositor": {
     "frosted glass compositor": "Mattiertes Glas Compositor"
   },
   "fstab cifs nfs sshfs automount sidebar hide": {
-    "fstab cifs nfs sshfs automount sidebar hide": ""
+    "fstab cifs nfs sshfs automount sidebar hide": "fstab cifs nfs sshfs automount Seitenleiste ausblenden"
   },
   "games library steamapps common": {
     "games library steamapps common": "Spiele Bibliothek Steamapps Common"
@@ -1977,7 +1998,7 @@
     "lutris wine prefix": "Lutris Wine-Prefix"
   },
   "mount usb removable sidebar": {
-    "mount usb removable sidebar": "Einhängen USB Wechselmedien Seitenleiste"
+    "mount usb removable sidebar": "Einhängen USB entfernbar Seitenleiste"
   },
   "order direction ascending reverse": {
     "order direction ascending reverse": "Reihenfolge Richtung aufsteigend umgekehrt"
@@ -2001,13 +2022,13 @@
     "quit exit hide daemon keep running": "Verlassen Beenden Ausblenden Daemon Laufen lassen"
   },
   "reddit subreddit forum": {
-    "reddit subreddit forum": ""
+    "reddit subreddit forum": "reddit subreddit forum"
   },
   "remote sftp smb previews": {
-    "remote sftp smb previews": "Entfernt sftp smb Vorschauen"
+    "remote sftp smb previews": "Remote sftp smb Vorschauen"
   },
   "reset clear per-folder memory": {
-    "reset clear per-folder memory": "Zurücksetzen Speicher pro Ordner löschen"
+    "reset clear per-folder memory": "Zurücksetzen löschen Speicher pro Ordner"
   },
   "search dotfiles recursive": {
     "search dotfiles recursive": "Dotfiles rekursiv suchen"
@@ -2016,7 +2037,7 @@
     "search exclude ignore": "Suche ausschließen ignorieren"
   },
   "single double click activate": {
-    "single double click activate": "Einfach- Doppel-Klick Aktivieren"
+    "single double click activate": "Einzel Doppel Klick aktivieren"
   },
   "size column entries": {
     "size column entries": "Größe Spalte Einträge"
@@ -2042,8 +2063,11 @@
   "time modified timestamp iso relative seconds": {
     "time modified timestamp iso relative seconds": "Zeit geändert Zeitstempel ISO relativ Sekunden"
   },
+  "title bar header handle hidden buttons chrome": {
+    "title bar header handle hidden buttons chrome": "Titelleiste Kopfzeile Handle ausgeblendet Schaltflächen Chrome"
+  },
   "transparency translucent glass see-through": {
-    "transparency translucent glass see-through": "Transparenz durchscheinend Glas durchsichtig"
+    "transparency translucent glass see-through": "Transparenz transluzent Glas durchsichtig"
   },
   "type-ahead jump filter search keyboard": {
     "type-ahead jump filter search keyboard": "Tastaturpuffer springen Filter Suche Tastatur"
@@ -2055,13 +2079,13 @@
     "xdg-desktop-portal": "xdg-desktop-portal"
   },
   "xdg-open handlr mimeo opener default application launch": {
-    "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo Öffner vorgegebene Anwendung Start"
+    "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo Öffner vorgegeben Vorgabeanwendung Start"
   },
   "zip tar unpack compressed extract browse": {
-    "zip tar unpack compressed extract browse": ""
+    "zip tar unpack compressed extract browse": "zip tar entpacken komprimiert extrahieren durchsuchen"
   },
   "zoom rows": {
-    "zoom rows": "Zoom Zeilen"
+    "zoom rows": "Reihen zoomen"
   },
   "zoom thumbnails tiles": {
     "zoom thumbnails tiles": "Zoom Thumbnails Kacheln"

@@ -126,6 +126,11 @@ Item {
         tabMenu.present(index, source, pointX, pointY);
     }
 
+    function presentWindowMenu(source, pointX, pointY) {
+        const point = source.mapToItem(menus.anchorItem, pointX, pointY);
+        windowMenu.openAt(point.x, point.y);
+    }
+
     FileContextMenu {
         id: itemMenu
 
@@ -138,6 +143,7 @@ Item {
         singleImage: live && menus.selectionIsImage()
         hasClipboard: live && ClipboardService.hasFiles
         extractable: live && menus.selectionIsExtractable()
+        copyUriAvailable: live ? NetworkService.uriForPath(menus.mainWindow.selectedPaths().length > 0 ? menus.mainWindow.selectedPaths()[0] : menus.mainWindow.activePane.path) !== "" : false
         inResults: live && menus.mainWindow.activePane.resultsActive
         inTrash: live && menus.mainWindow.activePane.trashActive
         trashAvailable: !live || NetworkService.trashable(menus.mainWindow.selectedPaths())
@@ -164,10 +170,12 @@ Item {
         onWindowRequested: path => menus.mainWindow.actions.newWindowAt(path)
         onPaneRequested: path => menus.mainWindow.actions.openInOtherPane(path)
         onRenameRequested: path => menus.mainWindow.dialogs.renameBookmark(path)
+        onShareRenameRequested: mount => menus.mainWindow.dialogs.renameShare(mount)
         onRemoveRequested: path => BookmarksService.remove(path)
         onCopyPathRequested: path => menus.mainWindow.paneActions.copyText(path)
         onPropertiesRequested: path => menus.mainWindow.dialogs.showPropertiesFor([path])
         onMountToggled: mount => NetworkService.toggle(mount)
+        onAutoconnectToggled: (mount, enabled) => NetworkService.setAutoconnect(mount.id, enabled)
         onEmptyTrashRequested: menus.mainWindow.dialogs.confirmEmptyTrash()
         onClearRecentRequested: menus.mainWindow.dialogs.confirmClearRecent()
     }
@@ -233,6 +241,33 @@ Item {
             onClicked: {
                 tabMenu.close();
                 menus.mainWindow.tabManager.closeTabsToRight(tabMenu.index);
+            }
+        }
+    }
+
+    DMenu {
+        id: windowMenu
+
+        readonly property var controls: menus.mainWindow.windowControls
+
+        anchorItem: menus.anchorItem
+
+        DMenuItem {
+            visible: windowMenu.controls.canMaximize
+            text: menus.mainWindow.maximized ? I18n.tr("Restore", "window menu entry returning a maximized window to its size") : I18n.tr("Maximize", "window menu entry filling the screen with the window")
+            iconName: menus.mainWindow.maximized ? "fullscreen_exit" : "fullscreen"
+            onClicked: {
+                windowMenu.close();
+                windowMenu.controls.tryToggleMaximize();
+            }
+        }
+
+        DMenuItem {
+            text: FileActions.label("closeWindow")
+            iconName: FileActions.icon("closeWindow")
+            onClicked: {
+                windowMenu.close();
+                menus.mainWindow.requestClose();
             }
         }
     }

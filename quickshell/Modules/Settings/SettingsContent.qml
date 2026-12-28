@@ -5,6 +5,8 @@ import qs.Modules
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
 import qs.DCommon.Common as DC
+import qs.DCommon.Settings as DSettings
+import "../../DCommon/Common/WindowLayout.js" as WindowLayout
 
 Item {
     id: root
@@ -13,21 +15,66 @@ Item {
     property var hostWindow: null
     property real windowButtonsReserve: 0
     property FloatingWindowControls windowDragControls: null
+    property bool showBack: false
     property string searchQuery: ""
-    property var results: []
-    property var matchCounts: []
-
-    readonly property bool searching: searchQuery.trim() !== ""
-    readonly property Item scroller: {
-        if (searching)
-            return resultsPage;
-        return pages.count > currentIndex ? pages.itemAt(currentIndex).item : null;
-    }
+    readonly property alias results: pageStack.results
+    readonly property real pageHeaderHeight: pageHeader.height
     readonly property date sampleTime: new Date()
-    readonly property var pageComponents: [generalPage, appearancePage, behaviourPage, devicesPage, aboutPage]
-    readonly property var pageLabels: [I18n.tr("General", "settings sidebar tab label"), I18n.tr("Appearance", "settings sidebar tab label"), I18n.tr("Behaviour", "settings sidebar tab label"), I18n.tr("Devices", "sidebar section listing drives and volumes"), I18n.tr("About", "settings sidebar tab label")]
+    readonly property var groups: [[
+            {
+                accent: "blue",
+                id: 0,
+                component: generalPage,
+                title: I18n.tr("General", "settings sidebar tab label"),
+                hint: I18n.tr("Views, sorting and defaults", "settings sidebar tab hint"),
+                icon: "tune"
+            },
+            {
+                accent: "blue",
+                id: 1,
+                component: appearancePage,
+                title: I18n.tr("Appearance", "settings sidebar tab label"),
+                hint: I18n.tr("Theme, shape and motion", "settings sidebar tab hint"),
+                icon: "palette"
+            },
+            {
+                accent: "blue",
+                id: 2,
+                component: behaviourPage,
+                title: I18n.tr("Behaviour", "settings sidebar tab label"),
+                hint: I18n.tr("Terminal, drag and thumbnails", "settings sidebar tab hint"),
+                icon: "touch_app"
+            }
+        ], [
+            {
+                accent: "green",
+                id: 3,
+                component: devicesPage,
+                title: I18n.tr("Devices", "sidebar section listing drives and volumes"),
+                hint: I18n.tr("Drives and mounting", "settings sidebar tab hint"),
+                icon: "hard_drive"
+            },
+            {
+                accent: "green",
+                id: 4,
+                component: contextMenuPage,
+                title: I18n.tr("Context menu", "settings sidebar tab label"),
+                hint: I18n.tr("Hide items from right-click menus", "settings sidebar tab hint"),
+                icon: "checklist"
+            }
+        ], [
+            {
+                accent: "purple",
+                id: 5,
+                component: aboutPage,
+                title: I18n.tr("About", "settings sidebar tab label"),
+                hint: I18n.tr("Version and capabilities", "settings sidebar tab hint"),
+                icon: "info"
+            }
+        ]]
+    readonly property var pages: [].concat(...groups)
 
-    signal resultPicked(int page, var row)
+    signal backRequested
     property var terminals: []
     property var fileManagerStatus: ({})
     property var portalStatus: ({})
@@ -359,129 +406,25 @@ Item {
         return "";
     }
 
-    function collectRows(item, out, state) {
-        for (const child of item.children) {
-            if (!child.visible)
-                continue;
-            if (child.isSettingsCard === true)
-                state.section = child.title;
-            if (child.isSettingsRow === true) {
-                if (child.title !== "")
-                    out.push({
-                        "row": child,
-                        "section": state.section
-                    });
-                continue;
-            }
-            collectRows(child, out, state);
-        }
-        return out;
-    }
-
-    function rebuildResults() {
-        if (!searching) {
-            results = [];
-            matchCounts = [];
+    function setContextMenuItemHidden(scope, id, hidden) {
+        const key = scope + ":" + id;
+        const current = SettingsData.hiddenContextMenuItems;
+        if (hidden) {
+            if (!current.includes(key))
+                SettingsData.hiddenContextMenuItems = current.concat([key]);
             return;
         }
-        const found = [];
-        const counts = [];
-        for (let page = 0; page < pages.count; page++) {
-            counts.push(0);
-            const item = pages.itemAt(page)?.item;
-            if (!item)
-                continue;
-            for (const hit of collectRows(item, [], {
-                "section": ""
-            })) {
-                const score = SettingsSearch.score(searchQuery, hit.row.title, hit.row.subtitle, hit.row.keywords);
-                if (score <= 0)
-                    continue;
-                counts[page]++;
-                found.push({
-                    "page": page,
-                    "order": found.length,
-                    "score": score,
-                    "title": hit.row.title,
-                    "where": [pageLabels[page], hit.section].filter(part => part !== "").join(" · "),
-                    "row": hit.row
-                });
-            }
-        }
-        found.sort((a, b) => b.score - a.score || a.order - b.order);
-        results = found;
-        matchCounts = counts;
+        if (current.includes(key))
+            SettingsData.hiddenContextMenuItems = current.filter(entry => entry !== key);
     }
 
-    function pickFirst() {
-        if (results.length === 0)
-            return;
-        resultPicked(results[0].page, results[0].row);
+    function showResult(result, keyboard) {
+        pageStack.showResult(result, keyboard);
     }
 
-    function revealRow(row) {
-        revealTimer.row = row;
-        revealTimer.restart();
-    }
-
-    function scrollToRow(row) {
-        if (!row)
-            return;
-        let page = row.parent;
-        while (page && page.isSettingsPage !== true)
-            page = page.parent;
-        if (!page)
-            return;
-        page.revealRow(row);
-        flashTimer.flash(row);
-    }
-
-    onSearchQueryChanged: rebuild.restart()
-    onTerminalsChanged: rebuild.restart()
-    onFileManagerStatusChanged: rebuild.restart()
-    onPortalStatusChanged: rebuild.restart()
-
-    Timer {
-        id: rebuild
-
-        interval: 0
-        onTriggered: root.rebuildResults()
-    }
-
-    Timer {
-        id: flashTimer
-
-        property Item row: null
-
-        function flash(next) {
-            clear();
-            row = next;
-            row.highlighted = true;
-            restart();
-        }
-
-        function clear() {
-            if (row)
-                row.highlighted = false;
-            row = null;
-        }
-
-        interval: SettingsMetrics.flashHold
-        onTriggered: clear()
-    }
-
-    Timer {
-        id: revealTimer
-
-        property var row: null
-
-        interval: 0
-        onTriggered: {
-            if (row)
-                root.scrollToRow(row);
-            row = null;
-        }
-    }
+    onTerminalsChanged: pageStack.refreshResults()
+    onFileManagerStatusChanged: pageStack.refreshResults()
+    onPortalStatusChanged: pageStack.refreshResults()
 
     Component.onCompleted: {
         loadTerminals();
@@ -518,26 +461,24 @@ Item {
         onConfirmed: FolderViews.clear()
     }
 
-    MouseArea {
+    DWindowDragArea {
         x: -SettingsMetrics.panePadding
         width: parent.width + SettingsMetrics.panePadding * 2
         height: pageHeader.height
-        enabled: root.windowDragControls !== null
-        onPressed: root.windowDragControls.tryStartMove()
-        onDoubleClicked: root.windowDragControls.tryToggleMaximize()
+        controls: root.windowDragControls
     }
 
     // The page scrolls away behind its header
     Loader {
-        anchors.left: pagesHost.left
-        anchors.right: pagesHost.right
+        anchors.left: pageStack.left
+        anchors.right: pageStack.right
         height: pageHeader.height
-        active: root.scroller?.isSettingsPage ?? false
+        active: pageStack.currentItem?.isSettingsPage ?? false
         sourceComponent: DEdgeFade {
-            target: root.scroller
+            target: pageStack.currentItem
 
             Binding {
-                target: root.scroller
+                target: pageStack.currentItem
                 property: "fadeEdges"
                 value: false
             }
@@ -551,86 +492,43 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         height: Math.max(SettingsMetrics.pageHeaderHeight, pageHeading.implicitHeight + Theme.spacingM * 2)
 
+        DActionButton {
+            id: backButton
+
+            anchors.left: parent.left
+            anchors.verticalCenter: parent.verticalCenter
+            visible: root.showBack
+            buttonSize: Theme.buttonHeightS
+            iconName: "arrow_back"
+            tooltipText: I18n.tr("Close Settings", "tooltip on the button leaving settings")
+            onClicked: root.backRequested()
+        }
+
         StyledText {
             id: pageHeading
-            anchors.left: parent.left
+            anchors.left: backButton.visible ? backButton.right : parent.left
+            anchors.leftMargin: backButton.visible ? Theme.spacingS : 0
             anchors.right: parent.right
             anchors.rightMargin: Math.max(0, root.windowButtonsReserve - SettingsMetrics.panePadding - (root.width - pageHeader.width) / 2)
             anchors.verticalCenter: parent.verticalCenter
             wrapMode: Text.WordWrap
             horizontalAlignment: Text.AlignLeft
-            text: root.searching ? I18n.tr("Search results", "settings page header while a search query is typed") : root.pageLabels[root.currentIndex]
+            text: root.pages.find(page => page.id === root.currentIndex).title
             font.pixelSize: Theme.fontSizeXXLarge
             color: Theme.surfaceText
         }
     }
 
-    Item {
-        id: pagesHost
+    DSettings.SettingsPageStack {
+        id: pageStack
 
         anchors.top: pageHeader.bottom
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        clip: true
-
-        Repeater {
-            id: pages
-
-            model: root.pageComponents.length
-
-            Loader {
-                id: pageLoader
-
-                required property int index
-                readonly property bool current: root.currentIndex === index
-
-                width: pagesHost.width
-                height: pagesHost.height
-                y: current ? 0 : pagesHost.height
-                active: current || root.searching
-                enabled: current && !root.searching
-                visible: !(current && root.searching)
-                sourceComponent: root.pageComponents[index]
-                onLoaded: rebuild.restart()
-            }
-        }
-    }
-
-    Rectangle {
-        anchors.fill: pagesHost
-        visible: root.searching
-        color: "transparent"
-        clip: true
-
-        SettingsPage {
-            id: resultsPage
-
-            StyledText {
-                visible: root.results.length === 0
-                width: parent.width
-                text: I18n.tr("No results", "search results header when nothing matched")
-                font.pixelSize: Theme.fontSizeMedium
-                color: Theme.surfaceVariantText
-                horizontalAlignment: Text.AlignLeft
-            }
-
-            SettingsGroup {
-                Repeater {
-                    model: root.results
-
-                    SettingsRow {
-                        required property var modelData
-
-                        clickable: true
-                        showChevron: true
-                        title: modelData.title
-                        subtitle: modelData.where
-                        onClicked: root.resultPicked(modelData.page, modelData.row)
-                    }
-                }
-            }
-        }
+        pages: root.pages
+        currentPage: root.currentIndex
+        query: root.searchQuery
     }
 
     component OptionDropdownRow: SettingsDropdownRow {
@@ -751,6 +649,12 @@ Item {
                     ]
                     current: SettingsData.closeBehavior
                     onPicked: value => SettingsData.closeBehavior = value
+                }
+
+                DSettings.SettingsWindowModeRow {
+                    size: "small"
+                    value: SettingsData.settingsWindow
+                    onValueSelected: value => SettingsData.settingsWindow = value
                 }
 
                 FolderOptionRow {
@@ -1281,11 +1185,28 @@ Item {
             SettingsCard {
                 title: I18n.tr("Windows", "appearance settings section label")
 
-                SettingsToggleRow {
-                    text: I18n.tr("Title bars", "window title bars toggle label")
-                    keywords: I18n.tr("decorations csd window header", "settings search keywords, space separated, add synonyms in your language")
-                    description: I18n.tr("Off leaves decorations to the compositor. Applies to new windows.", "window title bars toggle description")
+                SettingsRow {
+                    title: I18n.tr("Window layout", "setting label choosing how the window draws its title area")
+                    keywords: I18n.tr("title bar header handle hidden buttons chrome", "settings search keywords, space separated, add synonyms in your language")
+                    subtitle: SettingsData.windowTitleBars ? "" : I18n.tr("Unavailable while compositor title bars are on", "window layout setting, disabled reason")
+                    settingKey: "windowLayout"
+                    enabled: SettingsData.windowTitleBars
+
+                    body: DSettings.SettingsWindowLayoutPicker {
+                        value: WindowLayout.normalize(SettingsData.windowLayout)
+                        hiddenDescription: I18n.tr("No title area, close with Ctrl+Q", "window layout description; Ctrl+Q closes the window")
+                        onChosen: value => SettingsData.windowLayout = value
+                    }
+                }
+
+                // Unlike the local wrapper, this toggle is inverted against its key.
+                DSettings.SettingsToggleRow {
+                    text: I18n.tr("Compositor title bars", "toggle: the compositor decorates the window instead of the app")
+                    keywords: I18n.tr("decorations csd ssd window header", "settings search keywords, space separated, add synonyms in your language")
+                    description: I18n.tr("Applies once the window is reopened", "compositor title bars toggle description")
                     settingKey: "windowTitleBars"
+                    checked: !SettingsData.windowTitleBars
+                    onToggled: checked => SettingsData.windowTitleBars = !checked
                 }
 
                 SettingsSliderRow {
@@ -1628,6 +1549,54 @@ Item {
                 iconName: "info"
                 iconColor: Theme.surfaceVariantText
                 title: FilesFormat.featureUnavailable(SandboxService.reason("devices"))
+            }
+        }
+    }
+
+    Component {
+        id: contextMenuPage
+        SettingsPage {
+            FileContextMenu {
+                id: catalogSource
+                visible: false
+                selectionCount: 1
+                hasDirectory: true
+                hasClipboard: true
+                extractable: true
+            }
+
+            SettingsCard {
+                title: I18n.tr("File and folder menu", "context menu settings section label for the item right-click menu")
+
+                Repeater {
+                    model: catalogSource.itemRows.filter(row => row.id !== "separator" && (FileActions.available(row.id, "folder") || FileActions.available(row.id, "recent") || FileActions.available(row.id, "results")))
+
+                    SettingsToggleRow {
+                        required property var modelData
+                        text: modelData.label
+                        iconName: modelData.icon
+                        keywords: I18n.tr("context menu hide show right click", "settings search keywords, space separated, add synonyms in your language")
+                        checked: !SettingsData.hiddenContextMenuItems.includes("item:" + modelData.id)
+                        onToggled: checked => root.setContextMenuItemHidden("item", modelData.id, !checked)
+                    }
+                }
+            }
+
+            SettingsCard {
+                title: I18n.tr("Empty area menu", "context menu settings section label for the folder background right-click menu")
+
+                Repeater {
+                    model: catalogSource.backgroundRows.filter(row => row.id !== "separator" && FileActions.available(row.id, "folder"))
+
+                    SettingsToggleRow {
+                        required property var modelData
+                        text: modelData.label
+                        iconName: modelData.icon
+                        keywords: I18n.tr("context menu hide show right click", "settings search keywords, space separated, add synonyms in your language")
+                        checked: !SettingsData.hiddenContextMenuItems.includes("background:" + modelData.id)
+                        onToggled: checked => root.setContextMenuItemHidden("background", modelData.id, !checked)
+                    }
+                }
             }
         }
     }

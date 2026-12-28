@@ -92,9 +92,6 @@
   "%1 …": {
     "%1 …": "%1 …"
   },
-  "%1, %2 matches": {
-    "%1, %2 matches": "%1，%2 個相符項目"
-  },
   "%1/s": {
     "%1/s": "%1/秒"
   },
@@ -175,6 +172,9 @@
   },
   "Appearance": {
     "Appearance": "外觀"
+  },
+  "Applies once the window is reopened": {
+    "Applies once the window is reopened": ""
   },
   "Apply": {
     "Apply": "套用"
@@ -311,6 +311,9 @@
   "Close": {
     "Close": "關閉"
   },
+  "Close Settings": {
+    "Close Settings": ""
+  },
   "Close behavior": {
     "Close behavior": "關閉行為"
   },
@@ -322,6 +325,9 @@
   },
   "Close tabs to the right": {
     "Close tabs to the right": "關閉右側分頁"
+  },
+  "Close window": {
+    "Close window": ""
   },
   "Color source": {
     "Color source": "色彩來源"
@@ -340,6 +346,9 @@
   },
   "Compact": {
     "Compact": ""
+  },
+  "Compositor title bars": {
+    "Compositor title bars": ""
   },
   "Compress": {
     "Compress": "壓縮"
@@ -377,11 +386,17 @@
   "Contents": {
     "Contents": "內容"
   },
+  "Context menu": {
+    "Context menu": ""
+  },
   "Copied": {
     "Copied": "已複製"
   },
   "Copy": {
     "Copy": "複製"
+  },
+  "Copy URI": {
+    "Copy URI": ""
   },
   "Copy location path": {
     "Copy location path": "複製位置路徑"
@@ -551,6 +566,9 @@
   "Empty Trash": {
     "Empty Trash": "清空垃圾桶"
   },
+  "Empty area menu": {
+    "Empty area menu": ""
+  },
   "Empty file": {
     "Empty file": "空白檔案"
   },
@@ -616,6 +634,9 @@
   },
   "Family": {
     "Family": ""
+  },
+  "File and folder menu": {
+    "File and folder menu": ""
   },
   "File name size": {
     "File name size": ""
@@ -736,6 +757,9 @@
   },
   "Hidden files after other files": {
     "Hidden files after other files": ""
+  },
+  "Hide items from right-click menus": {
+    "Hide items from right-click menus": ""
   },
   "Home": {
     "Home": "主資料夾"
@@ -868,6 +892,9 @@
   },
   "MIT License": {
     "MIT License": "MIT 授權條款"
+  },
+  "Maximize": {
+    "Maximize": ""
   },
   "Medium": {
     "Medium": ""
@@ -1016,6 +1043,9 @@
   "No theme file selected": {
     "No theme file selected": "未選擇主題檔案"
   },
+  "No title area, close with Ctrl+Q": {
+    "No title area, close with Ctrl+Q": ""
+  },
   "Not available": {
     "Not available": "無法使用"
   },
@@ -1036,9 +1066,6 @@
   },
   "Off": {
     "Off": "關閉"
-  },
-  "Off leaves decorations to the compositor. Applies to new windows.": {
-    "Off leaves decorations to the compositor. Applies to new windows.": "關閉時將視窗裝飾交由合成器處理。對新視窗生效。"
   },
   "Off only mounts.": {
     "Off only mounts.": "關閉時僅掛載。"
@@ -1088,17 +1115,14 @@
   "Open in new window": {
     "Open in new window": "在新視窗中開啟"
   },
+  "Open in split view": {
+    "Open in split view": ""
+  },
   "Open in terminal": {
     "Open in terminal": "在終端機中開啟"
   },
-  "Open in the other pane": {
-    "Open in the other pane": "在另一個窗格中開啟"
-  },
   "Open items with": {
     "Open items with": "開啟項目的方式"
-  },
-  "Open the bookmark menu": {
-    "Open the bookmark menu": "開啟書籤選單"
   },
   "Open the containing folder": {
     "Open the containing folder": "開啟所在資料夾"
@@ -1295,9 +1319,6 @@
   "Rename": {
     "Rename": "重新命名"
   },
-  "Rename the bookmark": {
-    "Rename the bookmark": "重新命名書籤"
-  },
   "Renamed": {
     "Renamed": "已重新命名"
   },
@@ -1417,12 +1438,6 @@
   },
   "Search in Files": {
     "Search in Files": "在檔案中搜尋"
-  },
-  "Search results": {
-    "Search results": "搜尋結果"
-  },
-  "Search settings": {
-    "Search settings": "搜尋設定"
   },
   "Search subfolders": {
     "Search subfolders": "搜尋子資料夾"
@@ -1679,9 +1694,6 @@
   "Thumbnails on network locations": {
     "Thumbnails on network locations": "網路位置上的縮圖"
   },
-  "Title bars": {
-    "Title bars": "標題列"
-  },
   "Today": {
     "Today": "今天"
   },
@@ -1714,6 +1726,9 @@
   },
   "Unavailable until its drive is mounted": {
     "Unavailable until its drive is mounted": ""
+  },
+  "Unavailable while compositor title bars are on": {
+    "Unavailable while compositor title bars are on": ""
   },
   "Under 1 MB": {
     "Under 1 MB": "小於 1 MB"
@@ -1796,6 +1811,9 @@
   "Window": {
     "Window": "視窗"
   },
+  "Window layout": {
+    "Window layout": ""
+  },
   "Windows": {
     "Windows": "視窗"
   },
@@ -1841,6 +1859,9 @@
   "console emulator shell command line": {
     "console emulator shell command line": "主控台 終端機 命令 命令列"
   },
+  "context menu hide show right click": {
+    "context menu hide show right click": ""
+  },
   "corners rounding shape square": {
     "corners rounding shape square": "圓角 形狀 直角"
   },
@@ -1862,8 +1883,8 @@
   "dark": {
     "dark": "深色"
   },
-  "decorations csd window header": {
-    "decorations csd window header": "視窗裝飾 csd 標題列"
+  "decorations csd ssd window header": {
+    "decorations csd ssd window header": ""
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "預設 檔案管理員 dbus 顯示"
@@ -2041,6 +2062,9 @@
   },
   "time modified timestamp iso relative seconds": {
     "time modified timestamp iso relative seconds": ""
+  },
+  "title bar header handle hidden buttons chrome": {
+    "title bar header handle hidden buttons chrome": ""
   },
   "transparency translucent glass see-through": {
     "transparency translucent glass see-through": ""

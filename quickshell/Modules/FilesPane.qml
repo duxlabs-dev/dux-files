@@ -33,6 +33,8 @@ FocusScope {
     property bool internalPreview: true
     property Item pathBarHost: null
     property int connectRequest: 0
+    property point gridResize: Qt.point(0, 0)
+    property real bottomInset: 0
 
     readonly property alias path: browser.path
     readonly property alias canGoBack: browser.canGoBack
@@ -72,6 +74,13 @@ FocusScope {
     readonly property int itemTotal: resultsActive ? searchModel.count : snapshotView?.model.total ?? browser.directory.total
     readonly property int hiddenTotal: overlay || showHidden ? 0 : browser.directory.hiddenCount
     readonly property string placeTitle: overlay && !editingPath ? overlay.title : ""
+    // A string, so a mount event that changes none of this leaves the path bar's pills alone.
+    readonly property string mountRootsJson: JSON.stringify(NetworkService.gvfsMounts.map(mount => ({
+                    "path": mount.path,
+                    "name": mount.name,
+                    "uri": mount.uri,
+                    "icon": FileFormat.glyphFor(mount.iconName ?? "")
+                })))
     readonly property var loneEntry: selection.count === 1 ? selectedEntries[0] ?? null : null
     readonly property string loneFolder: loneEntry?.isDir ? loneEntry.path : ""
     property int loneFolderCount: -1
@@ -239,7 +248,7 @@ FocusScope {
     }
 
     function refreshOnActivate() {
-        if (recentActive)
+        if (recentActive || resultsActive)
             return;
         refresh();
     }
@@ -474,6 +483,14 @@ FocusScope {
             focusBody();
     }
 
+    // Lets the last rows scroll clear of a bar floating over the view.
+    Binding {
+        target: pane.scroller
+        property: "bottomMargin"
+        value: pane.bottomInset
+        when: pane.bottomInset > 0 && pane.scroller instanceof Flickable
+    }
+
     Timer {
         id: loneFolderSettle
 
@@ -574,6 +591,7 @@ FocusScope {
         sortDescending: pane.sortDescending
         viewMode: pane.viewMode
         gridZoom: SessionData.gridZoom
+        gridResize: pane.gridResize
         listZoom: SessionData.listZoom
         columnZoom: SessionData.columnZoom
         columnPaneWidth: SessionData.columnPaneWidth
@@ -601,6 +619,7 @@ FocusScope {
         thumbnailSizeLimit: pane.thumbnailSizeLimit
         networkThumbnails: SettingsData.networkThumbnails
         folderJump: FolderHistory
+        mountRoots: JSON.parse(pane.mountRootsJson)
         unlistedPaths: [TrashService.filesPath, RecentService.path]
         header: {
             if (pane.filtering)
@@ -609,7 +628,7 @@ FocusScope {
         }
         pathBarTrailing: pane.framed ? paneStatus : null
         pathBarHost: pane.pathBarHost
-        pathBarColor: Theme.surfaceContainerLowest
+        pathBarColor: Theme.toolbarFieldSurface
         emptyText: {
             if (pane.virtualActive)
                 return "";

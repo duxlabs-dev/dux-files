@@ -117,6 +117,7 @@ FilePlaceSection {
             FilePlaceRow {
                 label: section.groupTitle(group.modelData.key)
                 glyph: "sports_esports"
+                preferGlyph: true
                 expandable: true
                 expanded: section.expanded(group.modelData.key)
                 onClicked: section.toggle(group.modelData.key)
@@ -152,6 +153,7 @@ FilePlaceSection {
                             visible: section.expanded(group.modelData.key)
                             label: section.placeTitle(modelData)
                             iconName: "folder"
+                            preferGlyph: true
                             enabled: !modelData.missing
                             tooltipText: modelData.missing ? I18n.tr("Unavailable until its drive is mounted", "games sidebar row for a library on a drive that is not mounted") : modelData.path
                             selected: !modelData.missing && section.currentPath === modelData.path

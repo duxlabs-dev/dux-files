@@ -63,6 +63,12 @@ Item {
         case "copyPath":
             actions.copyText((paths.length > 0 ? paths : [pane.path]).join("\n"));
             return;
+        case "copyUri": {
+            const targets = paths.length > 0 ? paths : [pane.path];
+            const uris = targets.map(p => NetworkService.uriForPath(p)).filter(u => u !== "");
+            actions.copyText(uris.join("\n"));
+            return;
+        }
         case "newFolder":
             actions.newFolder(pane.virtualActive ? "" : pane.path);
             return;
@@ -115,6 +121,7 @@ Item {
         selectionCount: live ? menus.pane.selectedEntries.length : 0
         hasDirectory: live && menus.pane.selectedEntries.length > 0 && menus.pane.selectedEntries.every(entry => entry.isDir)
         hasClipboard: live && ClipboardService.hasFiles
+        copyUriAvailable: live ? NetworkService.uriForPath(menus.pane.selectedEntries.length > 0 ? menus.pane.selectedEntries[0].path : menus.pane.path) !== "" : false
         onActionTriggered: id => menus.runAction(id)
         onClosed: live = false
     }

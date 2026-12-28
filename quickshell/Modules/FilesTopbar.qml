@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 
 import QtQuick
+import QtQuick.Shapes
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
@@ -30,6 +31,7 @@ Item {
     property bool folderRemembered: false
     property bool folderHasSettings: false
     property bool showSidebarToggle: true
+    property bool sidebarShown: false
     property bool showNewFolder: false
     property bool showSplit: true
     property bool showOverflow: true
@@ -40,9 +42,6 @@ Item {
     property bool flatNavigation: false
     property bool hostsPath: false
     property string placeTitle: ""
-    property int selectionCount: 0
-    property real selectionBytes: -1
-    property bool selectionActions: true
     property bool showTabOverview: false
     property bool overviewOpen: false
     property int tabCount: 1
@@ -54,13 +53,9 @@ Item {
     readonly property real uncollapsedCenterWidth: width - leftActions.width - rightActions.fixedWidth - FilesMetrics.topbarSpacing * 2
     readonly property real searchShareWidth: Math.max(FilesMetrics.searchMinWidth, Math.min(FilesMetrics.searchMaxWidth, centerWidth * FilesMetrics.searchShare))
     readonly property bool searchNarrow: hostsPath && uncollapsedCenterWidth < FilesMetrics.searchCollapseBelow
-    readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchFocused || searchForced || search.text !== ""))
+    readonly property bool searchEngaged: searchFocused || searchForced || recentPopup.visible
+    readonly property bool searchTakesAll: !hostsPath || (searchNarrow && (searchEngaged || search.displayText !== ""))
     readonly property bool searchCollapsed: searchNarrow && !searchTakesAll
-    readonly property bool selectionShown: hostsPath && selectionCount > 1
-    readonly property string selectionText: {
-        const items = I18n.tr("%1 selected", "count of selected items").arg(selectionCount);
-        return selectionBytes < 0 ? items : `${items} · ${FileFormat.size(selectionBytes)}`;
-    }
 
     readonly property bool virtualActive: trashActive || recentActive
     readonly property bool creationBlocked: virtualActive || readOnly
@@ -179,7 +174,7 @@ Item {
             return sortKeys;
         }
     }
-    readonly property var recentSuggestions: searchFocused && search.text === "" ? FolderHistory.top(FileBrowserMetrics.suggestionRows, currentPath).map(match => PathCompletion.row(match, "visited")) : []
+    readonly property var recentSuggestions: searchFocused && search.displayText === "" ? FolderHistory.top(FileBrowserMetrics.suggestionRows, currentPath).map(match => PathCompletion.row(match, "visited")) : []
 
     signal sidebarToggled
     signal hiddenToggled
@@ -204,14 +199,13 @@ Item {
     signal reloadRequested
     signal terminalRequested
     signal settingsRequested
+    signal closeWindowRequested
     signal shortcutsRequested
     signal filterChanged(string text)
     signal searchRequested(string query)
     signal searchCleared
     signal locationRequested(var location)
     signal resultsRequested
-    signal selectionCleared
-    signal selectionActionRequested(string action)
     signal overviewToggled
     signal overviewDropHovered
 
@@ -241,7 +235,7 @@ Item {
     }
 
     function clearSearch() {
-        search.text = "";
+        search.clear();
         searchCleared();
     }
 
@@ -269,8 +263,11 @@ Item {
     }
 
     onFilterTextChanged: {
-        if (search.text !== filterText)
+        if (search.displayText !== filterText) {
+            if (search.composing)
+                Qt.inputMethod.reset();
             search.text = filterText;
+        }
     }
 
     implicitHeight: FilesMetrics.topbarControlSize
@@ -287,7 +284,7 @@ Item {
         FlatButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: topbar.showSidebarToggle
-            iconName: "menu"
+            iconName: topbar.sidebarShown ? "menu_open" : "menu"
             tooltipText: I18n.tr("Toggle sidebar", "tooltip on the button showing or hiding the sidebar")
             onClicked: topbar.sidebarToggled()
         }
@@ -460,17 +457,48 @@ Item {
                 tooltipText: I18n.tr("Show all tabs", "tooltip on the button opening the tab overview")
                 onClicked: topbar.overviewToggled()
 
-                Rectangle {
-                    anchors.centerIn: parent
-                    width: Theme.iconSizeMedium
-                    height: Theme.iconSizeMedium
-                    radius: Theme.cornerRadiusXS
-                    color: "transparent"
-                    border.width: Theme.outlineWidthFocused
-                    border.color: overviewButton.contentColor
+                // On whole device pixels with coverage antialiasing: a feathered or off-grid outline smears at fractional scales.
+                Shape {
+                    id: tabCountBox
+
+                    readonly property real dpr: Window.window?.devicePixelRatio ?? 1
+                    readonly property real stroke: Math.max(1, Math.round(Theme.outlineWidthFocused * dpr)) / dpr
+                    readonly property point scene: {
+                        topbar.width;
+                        topbar.height;
+                        overviewButton.x;
+                        return overviewButton.mapToItem(null, 0, 0);
+                    }
+
+                    function snap(value) {
+                        return Math.round(value * dpr) / dpr;
+                    }
+
+                    x: snap(scene.x + (overviewButton.width - width) / 2) - scene.x
+                    y: snap(scene.y + (overviewButton.height - height) / 2) - scene.y
+                    width: snap(Math.max(height, tabCountText.implicitWidth + Theme.spacingXS))
+                    height: snap(Theme.iconSizeMedium - Theme.spacingXS)
+                    preferredRendererType: Shape.CurveRenderer
+
+                    ShapePath {
+                        strokeWidth: tabCountBox.stroke
+                        strokeColor: overviewButton.contentColor
+                        fillColor: "transparent"
+
+                        PathRectangle {
+                            x: tabCountBox.stroke / 2
+                            y: tabCountBox.stroke / 2
+                            width: tabCountBox.width - tabCountBox.stroke
+                            height: tabCountBox.height - tabCountBox.stroke
+                            radius: Theme.cornerRadiusXS
+                        }
+                    }
 
                     StyledText {
-                        anchors.centerIn: parent
+                        id: tabCountText
+
+                        x: parent.snap((parent.width - implicitWidth) / 2)
+                        y: parent.snap((parent.height - implicitHeight) / 2)
                         text: String(Math.min(topbar.tabCount, FilesMetrics.tabCountCap))
                         color: overviewButton.contentColor
                         font.pixelSize: Theme.fontSizeSmall
@@ -701,6 +729,13 @@ Item {
                 iconName: FileActions.icon("settings")
                 onClicked: menu.pick(() => topbar.settingsRequested())
             }
+
+            DMenuItem {
+                visible: menu.moreRows
+                text: FileActions.label("closeWindow")
+                iconName: FileActions.icon("closeWindow")
+                onClicked: menu.pick(() => topbar.closeWindowRequested())
+            }
         }
     }
 
@@ -714,7 +749,7 @@ Item {
         width: {
             if (topbar.searchTakesAll)
                 return topbar.centerWidth;
-            if (topbar.searchFocused || topbar.searchForced)
+            if (topbar.searchEngaged)
                 return Math.min(topbar.centerWidth, Math.max(topbar.searchShareWidth, FileBrowserMetrics.suggestionMinWidth));
             if (topbar.pathEditing && topbar.hostsPath)
                 return Math.min(topbar.searchShareWidth, Math.max(0, topbar.centerWidth - FileBrowserMetrics.suggestionMinWidth - FilesMetrics.topbarSpacing));
@@ -722,7 +757,7 @@ Item {
         }
         fieldHeight: FilesMetrics.topbarControlSize
         leftIconSize: Theme.iconSizeMedium
-        backgroundColor: Theme.surfaceContainerLowest
+        backgroundColor: Theme.toolbarFieldSurface
         bottomLeftRadius: radius * (1 - recentPopup.attachment)
         bottomRightRadius: bottomLeftRadius
         color: Theme.blend(Theme.foregroundColor(backgroundColor, !usePopupTransparency), recentPopup.containerColor, recentPopup.attachment)
@@ -736,19 +771,21 @@ Item {
             if (!hasFocus)
                 topbar.searchForced = false;
         }
-        onTextChanged: {
+        onDisplayTextChanged: {
             recentPopup.highlightIndex = -1;
-            if (text !== topbar.filterText)
-                topbar.filterChanged(text);
+            if (displayText !== topbar.filterText)
+                topbar.filterChanged(displayText);
         }
         onAccepted: {
+            const query = displayText.trim();
+            commitInputMethod();
             const picked = recentPopup.highlightedRow();
             if (picked) {
                 topbar.openRecent(picked.path);
                 return;
             }
-            if (text.trim() !== "")
-                topbar.searchRequested(text.trim());
+            if (query !== "")
+                topbar.searchRequested(query);
         }
     }
 
@@ -767,7 +804,6 @@ Item {
             id: pathSlot
 
             anchors.fill: parent
-            visible: !topbar.selectionShown
         }
 
         StyledText {
@@ -775,66 +811,13 @@ Item {
             anchors.right: parent.right
             anchors.leftMargin: Theme.spacingM
             anchors.verticalCenter: parent.verticalCenter
-            visible: !topbar.selectionShown && topbar.placeTitle !== ""
+            visible: topbar.placeTitle !== ""
             text: topbar.placeTitle
             color: Theme.surfaceText
             font.pixelSize: Theme.fontSizeMedium
             font.weight: Theme.fontWeightMedium
             horizontalAlignment: Text.AlignLeft
             elide: Text.ElideMiddle
-        }
-
-        Item {
-            anchors.fill: parent
-            visible: topbar.selectionShown
-
-            FlatButton {
-                id: clearSelection
-
-                anchors.left: parent.left
-                anchors.verticalCenter: parent.verticalCenter
-                iconName: "close"
-                tooltipText: I18n.tr("Clear the selection", "tooltip on the button clearing the file selection")
-                onClicked: topbar.selectionCleared()
-            }
-
-            StyledText {
-                anchors.left: clearSelection.right
-                anchors.right: selectionButtons.visible ? selectionButtons.left : parent.right
-                anchors.leftMargin: Theme.spacingS
-                anchors.rightMargin: Theme.spacingS
-                anchors.verticalCenter: parent.verticalCenter
-                text: topbar.selectionText
-                color: Theme.surfaceText
-                font.pixelSize: Theme.fontSizeMedium
-                font.weight: Theme.fontWeightMedium
-                horizontalAlignment: Text.AlignLeft
-                wrapMode: Text.NoWrap
-                elide: Text.ElideRight
-            }
-
-            Row {
-                id: selectionButtons
-
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                spacing: FilesMetrics.topbarSpacing
-                visible: topbar.selectionActions
-
-                Repeater {
-                    model: ["copy", "cut", "trash"]
-
-                    FlatButton {
-                        required property string modelData
-
-                        iconName: FileActions.icon(modelData)
-                        iconColor: modelData === "trash" ? Theme.error : Theme.surfaceText
-                        backgroundColor: Theme.chipLayer
-                        tooltipText: FileActions.label(modelData)
-                        onClicked: topbar.selectionActionRequested(modelData)
-                    }
-                }
-            }
         }
     }
 
@@ -867,7 +850,8 @@ Item {
         id: recentPopup
 
         anchorItem: search
-        width: search.width
+        width: Math.min(topbar.width, Math.max(search.width, FileBrowserMetrics.suggestionMinWidth))
+        x: Math.max(-search.x, Math.min(I18n.isRtl ? search.width - width : 0, topbar.width - search.x - width))
         rows: topbar.recentSuggestions
         visible: topbar.recentSuggestions.length > 0
         onChosen: row => topbar.openRecent(row.path)

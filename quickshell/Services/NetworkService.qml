@@ -13,6 +13,7 @@ Singleton {
     property var mounts: []
     property var portables: []
     property var servers: []
+    property var failures: []
     property var schemes: []
     property bool available: false
     property string reason: ""
@@ -20,6 +21,21 @@ Singleton {
     property var busyIds: []
 
     readonly property var networkMounts: mounts.filter(mount => mount.kind === "network")
+    readonly property var gvfsMounts: mounts.filter(mount => !mount.kernel && mount.path)
+
+    function uriForPath(path) {
+        for (const mount of networkMounts) {
+            if (!mount.path || !mount.uri)
+                continue;
+            if (path === mount.path)
+                return mount.uri;
+            if (path.startsWith(mount.path + "/")) {
+                const suffix = path.slice(mount.path.length);
+                return mount.uri.replace(/\/$/, "") + suffix.split("/").map(encodeURIComponent).join("/");
+            }
+        }
+        return "";
+    }
     readonly property var deviceMounts: mounts.filter(mount => mount.kind === "device")
 
     signal askRequested(var ask)
@@ -48,29 +64,53 @@ Singleton {
         transport.call("network.recent", null, result => {
             if (result.error)
                 return;
-            root.servers = result.servers || [];
+            root._applyRecent(result);
         });
     }
 
     // Blocks in the daemon until gvfs is done, credential round trips included.
-    function connectTo(uri, callback, password) {
+    function connectTo(uri, callback, password, autoconnect) {
         connecting = true;
         const params = {
             "uri": uri
         };
         if (password)
             params.password = password;
+        if (autoconnect === true)
+            params.autoconnect = true;
         transport.callReporting("network.connect", params, root.requestFailed, result => {
             root.connecting = false;
             if (!result.error && result.mount) {
-                if (!root.mounts.some(mount => mount.id === result.mount.id))
-                    root.mounts = root.mounts.concat([result.mount]);
-                root.connected(result.mount);
+                root._addMount(result.mount);
                 root.refreshRecent();
             }
             if (callback)
                 callback(result);
         });
+    }
+
+    function reconnect(uri) {
+        transport.call("network.reconnect", {
+            "uri": uri
+        }, result => {
+            if (result.error && result.code !== "ECANCELED") {
+                root.requestFailed(result.error, result.code);
+                return;
+            }
+            if (result.mount)
+                root._addMount(result.mount);
+        });
+    }
+
+    function isAutoconnect(uri) {
+        return servers.some(server => server.uri === uri && server.autoconnect === true);
+    }
+
+    function setAutoconnect(id, enabled) {
+        transport.callReporting("network.autoconnect", {
+            "id": id,
+            "enabled": enabled
+        }, root.requestFailed, null);
     }
 
     function answer(id, params) {
@@ -123,9 +163,29 @@ Singleton {
         });
     }
 
+    function renamable(mount) {
+        return !!mount && mount.mounted && !mount.kernel && mount.kind === "network";
+    }
+
+    function rename(id, name) {
+        transport.callReporting("network.rename", {
+            "id": id,
+            "name": name
+        }, root.requestFailed, result => {
+            if (!result.error)
+                root.refreshRecent();
+        });
+    }
+
     function trashable(paths) {
-        const roots = mounts.filter(mount => !mount.kernel && mount.path).map(mount => mount.path + "/");
+        const roots = gvfsMounts.map(mount => mount.path + "/");
         return !paths.some(path => roots.some(root => (path + "/").startsWith(root)));
+    }
+
+    function _addMount(mount) {
+        if (!mounts.some(other => other.id === mount.id))
+            mounts = mounts.concat([mount]);
+        connected(mount);
     }
 
     function _setBusy(id, busy) {
@@ -139,7 +199,7 @@ Singleton {
         }, result => {
             if (result.error)
                 return;
-            root.servers = result.servers || [];
+            root._applyRecent(result);
         });
     }
 
@@ -158,7 +218,15 @@ Singleton {
         case "mounts":
             _applyMounts(data);
             return;
+        case "recent":
+            _applyRecent(data);
+            return;
         }
+    }
+
+    function _applyRecent(data) {
+        servers = data.servers || [];
+        failures = data.failures || [];
     }
 
     function _mountedPaths(list, kernelOnly) {

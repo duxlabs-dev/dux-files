@@ -19,6 +19,7 @@ DFlickable {
     signal dropRequested(string path, var drop)
     signal bookmarkMenuRequested(string path, real pointX, real pointY)
     signal bookmarkRenameRequested(string path)
+    signal shareRenameRequested(var mount)
     signal trashMenuRequested(real pointX, real pointY)
     signal recentMenuRequested(real pointX, real pointY)
     signal leaveRequested
@@ -120,12 +121,16 @@ DFlickable {
             row.actionTriggered();
             break;
         case Qt.Key_F2:
+            if (row instanceof NetworkMountRow && NetworkService.renamable(row.modelData)) {
+                shareRenameRequested(row.modelData);
+                break;
+            }
             if (bookmarkPath(row) === "")
                 return;
             bookmarkRenameRequested(row.dropPath);
             break;
         case Qt.Key_Menu:
-            if (row instanceof NetworkMountRow) {
+            if (row instanceof MenuPlaceRow) {
                 row.menuRequested(row.width / 2, row.height / 2);
                 break;
             }
@@ -184,12 +189,18 @@ DFlickable {
         }
 
         DevicesSection {
+            id: devicesSection
+
             width: sections.width
             currentPath: sidebar.currentPath
             onNavigateRequested: path => sidebar.navigateRequested(path)
             onTabRequested: path => sidebar.tabRequested(path)
             onUnlockRequested: device => sidebar.unlockRequested(device)
             onDropRequested: (path, drop) => sidebar.dropRequested(path, drop)
+            onMenuRequested: (target, pointX, pointY) => {
+                const point = devicesSection.mapToItem(sidebar, pointX, pointY);
+                sidebar.mountMenuRequested(target, point.x, point.y);
+            }
         }
 
         NetworkSection {

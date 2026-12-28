@@ -86,6 +86,7 @@ FilePlaceSection {
             width: reorderList.width
             label: recent ? I18n.tr("Recent", "recent files view header and sidebar entry") : trash ? I18n.tr("Trash", "trash view header and sidebar entry") : section.labelFor(modelData)
             glyph: recent ? "history" : ""
+            preferGlyph: !modelData.icon
             iconName: recent ? "" : trash ? (TrashService.count > 0 ? "user-trash-full" : "user-trash") : section.iconFor(modelData)
             path: recent || trash ? "" : target
             tooltipText: {

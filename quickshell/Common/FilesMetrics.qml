@@ -30,7 +30,6 @@ Singleton {
     readonly property real searchCollapseBelow: Theme.sidebarWidth * 1.8
     readonly property real statusBarHeight: topbarControlSize
     readonly property real cardPadding: Theme.spacingS
-    readonly property real sidebarRailWidth: FileBrowserMetrics.sidebarRailWidth
     readonly property real overviewCardMinWidth: Theme.sidebarWidth * 0.75
     readonly property real overviewCardMaxWidth: Theme.sidebarWidth * 1.5
     readonly property real overviewCardAspect: 1.3
@@ -49,8 +48,13 @@ Singleton {
     readonly property real splitterHandleHeight: FileBrowserMetrics.splitterHandleHeight
     readonly property real minimumPaneFraction: 0.2
 
-    readonly property real tabHeight: Theme.buttonHeightS
-    readonly property real tabBandHeight: tabHeight + contentSpacing * 2
+    readonly property real selectionBarButtonSize: Theme.buttonHeightS + Theme.spacingS
+    readonly property real selectionBarHeight: selectionBarButtonSize + Theme.spacingL
+    readonly property real selectionBarMargin: Theme.spacingL
+    readonly property real selectionBarRoom: selectionBarHeight + selectionBarMargin * 2
+    readonly property real selectionBarRise: Theme.spacingL
+    readonly property real selectionBarEnterScale: 0.95
+
     readonly property int tabShortcutCount: 9
     readonly property int closedTabHistory: 10
     readonly property int defaultGridZoom: FileBrowserMetrics.defaultGridZoom
@@ -62,7 +66,6 @@ Singleton {
     }
     readonly property real tabMinWidth: Theme.sidebarWidth * 0.6
     readonly property real tabMaxWidth: Theme.sidebarWidth * 0.9
-    readonly property real tabSpacing: Theme.spacingXS
     readonly property int tabHoverDelay: FileBrowserMetrics.springLoadDelay
 
     readonly property real dragGhostSize: FileBrowserMetrics.gridIconSizes[0]

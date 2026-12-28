@@ -217,13 +217,6 @@
     "comment": ""
   },
   {
-    "term": "%1, %2 matches",
-    "translation": "",
-    "context": "accessible description of a settings page while searching, name then count",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "%1/s",
     "translation": "",
     "context": "transfer speed, %1 is a size such as 12 MB",
@@ -409,6 +402,13 @@
     "term": "Appearance",
     "translation": "",
     "context": "settings sidebar tab label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Applies once the window is reopened",
+    "translation": "",
+    "context": "compositor title bars toggle description",
     "reference": "",
     "comment": ""
   },
@@ -728,6 +728,13 @@
     "comment": ""
   },
   {
+    "term": "Close Settings",
+    "translation": "",
+    "context": "tooltip on the button leaving settings",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Close behavior",
     "translation": "",
     "context": "close behavior setting label",
@@ -752,6 +759,13 @@
     "term": "Close tabs to the right",
     "translation": "",
     "context": "tab context menu entry closing the tabs after this one",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Close window",
+    "translation": "",
+    "context": "menu entry and keyboard shortcut closing this file manager window",
     "reference": "",
     "comment": ""
   },
@@ -794,6 +808,13 @@
     "term": "Compact",
     "translation": "",
     "context": "interface density option fitting the most items on screen",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Compositor title bars",
+    "translation": "",
+    "context": "toggle: the compositor decorates the window instead of the app",
     "reference": "",
     "comment": ""
   },
@@ -882,6 +903,13 @@
     "comment": ""
   },
   {
+    "term": "Context menu",
+    "translation": "",
+    "context": "settings sidebar tab label",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Copied",
     "translation": "",
     "context": "toast after copying files",
@@ -892,6 +920,13 @@
     "term": "Copy",
     "translation": "",
     "context": "context menu entry copying the selection",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Copy URI",
+    "translation": "",
+    "context": "menu entry copying the network URI of the location to the clipboard",
     "reference": "",
     "comment": ""
   },
@@ -1288,6 +1323,13 @@
     "comment": ""
   },
   {
+    "term": "Empty area menu",
+    "translation": "",
+    "context": "context menu settings section label for the folder background right-click menu",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Empty file",
     "translation": "",
     "context": "new document menu entry creating a blank file",
@@ -1438,6 +1480,13 @@
     "term": "Family",
     "translation": "",
     "context": "font family dropdown label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "File and folder menu",
+    "translation": "",
+    "context": "context menu settings section label for the item right-click menu",
     "reference": "",
     "comment": ""
   },
@@ -1682,7 +1731,7 @@
   {
     "term": "Go to the parent folder",
     "translation": "",
-    "context": "keyboard shortcut",
+    "context": "keyboard shortcut | tooltip on the button going up to the parent folder",
     "reference": "",
     "comment": ""
   },
@@ -1718,6 +1767,13 @@
     "term": "Hidden files after other files",
     "translation": "",
     "context": "hidden files last toggle label",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Hide items from right-click menus",
+    "translation": "",
+    "context": "settings sidebar tab hint",
     "reference": "",
     "comment": ""
   },
@@ -2026,6 +2082,13 @@
     "term": "MIT License",
     "translation": "",
     "context": "about page license footer link",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Maximize",
+    "translation": "",
+    "context": "window menu entry filling the screen with the window",
     "reference": "",
     "comment": ""
   },
@@ -2373,6 +2436,13 @@
     "comment": ""
   },
   {
+    "term": "No title area, close with Ctrl+Q",
+    "translation": "",
+    "context": "window layout description; Ctrl+Q closes the window",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Not available",
     "translation": "",
     "context": "explanation for a feature the environment does not permit",
@@ -2418,13 +2488,6 @@
     "term": "Off",
     "translation": "",
     "context": "animation duration option",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Off leaves decorations to the compositor. Applies to new windows.",
-    "translation": "",
-    "context": "window title bars toggle description",
     "reference": "",
     "comment": ""
   },
@@ -2541,6 +2604,13 @@
     "comment": ""
   },
   {
+    "term": "Open in split view",
+    "translation": "",
+    "context": "context menu entry opening a folder in the pane beside the current one, turning split view on if needed",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Open in terminal",
     "translation": "",
     "context": "context menu entry opening a terminal",
@@ -2548,23 +2618,9 @@
     "comment": ""
   },
   {
-    "term": "Open in the other pane",
-    "translation": "",
-    "context": "context menu entry opening a folder beside the current one",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Open items with",
     "translation": "",
     "context": "setting label choosing single or double click",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Open the bookmark menu",
-    "translation": "",
-    "context": "keyboard shortcut",
     "reference": "",
     "comment": ""
   },
@@ -3024,13 +3080,6 @@
     "comment": ""
   },
   {
-    "term": "Rename the bookmark",
-    "translation": "",
-    "context": "keyboard shortcut",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Renamed",
     "translation": "",
     "context": "toast after renaming a file",
@@ -3110,7 +3159,7 @@
   {
     "term": "Restore",
     "translation": "",
-    "context": "trash action returning items to where they were deleted from",
+    "context": "trash action returning items to where they were deleted from | window menu entry returning a maximized window to its size",
     "reference": "",
     "comment": ""
   },
@@ -3307,20 +3356,6 @@
     "term": "Search in Files",
     "translation": "",
     "context": "placeholder in the search field",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Search results",
-    "translation": "",
-    "context": "settings page header while a search query is typed",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Search settings",
-    "translation": "",
-    "context": "placeholder in the settings search field",
     "reference": "",
     "comment": ""
   },
@@ -3920,13 +3955,6 @@
     "comment": ""
   },
   {
-    "term": "Title bars",
-    "translation": "",
-    "context": "window title bars toggle label",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Today",
     "translation": "",
     "context": "search filter chip for files changed today",
@@ -4000,6 +4028,13 @@
     "term": "Unavailable until its drive is mounted",
     "translation": "",
     "context": "games sidebar row for a library on a drive that is not mounted",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Unavailable while compositor title bars are on",
+    "translation": "",
+    "context": "window layout setting, disabled reason",
     "reference": "",
     "comment": ""
   },
@@ -4193,6 +4228,13 @@
     "comment": ""
   },
   {
+    "term": "Window layout",
+    "translation": "",
+    "context": "setting label choosing how the window draws its title area",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Windows",
     "translation": "",
     "context": "appearance settings section label",
@@ -4298,6 +4340,13 @@
     "comment": ""
   },
   {
+    "term": "context menu hide show right click",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "corners rounding shape square",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
@@ -4347,7 +4396,7 @@
     "comment": ""
   },
   {
-    "term": "decorations csd window header",
+    "term": "decorations csd ssd window header",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
     "reference": "",
@@ -4761,6 +4810,13 @@
   },
   {
     "term": "time modified timestamp iso relative seconds",
+    "translation": "",
+    "context": "settings search keywords, space separated, add synonyms in your language",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "title bar header handle hidden buttons chrome",
     "translation": "",
     "context": "settings search keywords, space separated, add synonyms in your language",
     "reference": "",

@@ -43,6 +43,7 @@ QtObject {
         case "pasteInto":
             return selected === 1 ? id : "";
         case "copyPath":
+        case "copyUri":
         case "properties":
             return selected > 0 ? id : "";
         default:
@@ -87,6 +88,9 @@ QtObject {
             return;
         case "newTab":
             mainWindow.tabManager.newTab("", false);
+            return;
+        case "closeWindow":
+            mainWindow.requestClose();
             return;
         case "newWindow":
             if (SettingsData.newWindowFolder === "current")
@@ -292,6 +296,11 @@ QtObject {
         case "copyPath":
             mainWindow.paneActions.copyText((mainWindow.selectedPaths().length > 0 ? mainWindow.selectedPaths() : [currentPath]).join("\n"));
             return;
+        case "copyUri": {
+            const uris = mainWindow.selectedPaths().map(p => NetworkService.uriForPath(p)).filter(u => u !== "");
+            mainWindow.paneActions.copyText(uris.join("\n"));
+            return;
+        }
         case "copyName":
             mainWindow.paneActions.copyText(mainWindow.selectedEntries().map(entry => entry.name).join("\n"));
             return;
@@ -334,6 +343,7 @@ QtObject {
             return runPrefixedVimKey(event.key, shift);
         const body = activePane.body;
         const columns = body.view?.columnsPerRow ?? 1;
+        const sideways = body.viewMode === "grid" && !shift;
         switch (event.key) {
         case Qt.Key_J:
             body.moveCursor(columns, event.modifiers);
@@ -342,12 +352,20 @@ QtObject {
             body.moveCursor(-columns, event.modifiers);
             return true;
         case Qt.Key_H:
+            if (sideways) {
+                body.moveCursor(-1, event.modifiers);
+                return true;
+            }
             if (shift)
                 activePane.back();
             else
                 activePane.up();
             return true;
         case Qt.Key_L:
+            if (sideways) {
+                body.moveCursor(1, event.modifiers);
+                return true;
+            }
             if (shift)
                 activePane.forward();
             else

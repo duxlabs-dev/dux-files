@@ -92,7 +92,7 @@ func (s *Service) listShares(conn *dbus.Conn, mount wireMount, server string) ([
 		server: server,
 		done:   make(chan struct{}),
 	}
-	if err := conn.Export(lister, lister.path, EnumeratorIface); err != nil {
+	if err := s.export(conn, lister, lister.path, EnumeratorIface); err != nil {
 		return nil, &files.Error{Code: files.CodeIO, Err: err}
 	}
 	s.mu.Lock()
@@ -102,7 +102,7 @@ func (s *Service) listShares(conn *dbus.Conn, mount wireMount, server string) ([
 		s.mu.Lock()
 		delete(s.listers, lister.path)
 		s.mu.Unlock()
-		_ = conn.Export(nil, lister.path, EnumeratorIface)
+		_ = s.export(conn, nil, lister.path, EnumeratorIface)
 	}()
 
 	err := conn.Object(mount.DBusID, mount.ObjectPath).Call(MountIface+".Enumerate", 0, byteStringOf("/"), string(lister.path), shareAttributes, uint32(0), server).Store()

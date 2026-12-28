@@ -16,15 +16,19 @@ DMenu {
     readonly property bool recent: place === "recent"
     readonly property bool folder: place === "folder"
     readonly property bool unmounted: mount !== null && !mount.mounted
+    readonly property bool hasLocation: folder || (mount !== null && mount.mounted && path !== "")
+    readonly property bool share: NetworkService.renamable(mount)
 
     signal tabRequested(string path)
     signal windowRequested(string path)
     signal paneRequested(string path)
     signal renameRequested(string path)
+    signal shareRenameRequested(var mount)
     signal removeRequested(string path)
     signal copyPathRequested(string path)
     signal propertiesRequested(string path)
     signal mountToggled(var mount)
+    signal autoconnectToggled(var mount, bool enabled)
     signal emptyTrashRequested
     signal clearRecentRequested
 
@@ -37,7 +41,7 @@ DMenu {
     }
 
     function presentMount(target, source, pointX, pointY) {
-        present("mount", target.path, source, pointX, pointY, target);
+        present("mount", target.path ?? "", source, pointX, pointY, target);
     }
 
     DMenuItem {
@@ -70,12 +74,20 @@ DMenu {
         }
     }
 
+    DMenuDivider {
+        visible: menu.share
+    }
+
     DMenuItem {
-        visible: menu.bookmark
+        visible: menu.bookmark || menu.share
         text: FileActions.label("rename")
         iconName: FileActions.icon("rename")
         onClicked: {
             menu.close();
+            if (menu.share) {
+                menu.shareRenameRequested(menu.mount);
+                return;
+            }
             menu.renameRequested(menu.path);
         }
     }
@@ -90,22 +102,40 @@ DMenu {
         }
     }
 
+    DMenuItem {
+        visible: menu.share
+        text: I18n.tr("Autoconnect", "option that connects a network share automatically at login and when the network comes back")
+        iconName: "autorenew"
+        checked: menu.share && NetworkService.isAutoconnect(menu.mount.uri)
+        Accessible.checkable: true
+        Accessible.checked: checked
+        onClicked: {
+            menu.close();
+            menu.autoconnectToggled(menu.mount, !checked);
+        }
+    }
+
     DMenuDivider {
         visible: !menu.bookmark && !menu.unmounted
     }
 
     DMenuItem {
-        visible: menu.mount !== null
-        text: menu.mount ? FilesFormat.mountAction(menu.mount) : ""
-        iconName: menu.unmounted ? "play_arrow" : "eject"
+        visible: menu.mount !== null && menu.mount.actionText !== ""
+        text: menu.mount ? menu.mount.actionText ?? FilesFormat.mountAction(menu.mount) : ""
+        iconName: menu.mount?.actionIcon ?? (menu.unmounted ? "play_arrow" : "eject")
         onClicked: {
             menu.close();
+            // drives and unmounted devices bring their own action
+            if (menu.mount.run) {
+                menu.mount.run();
+                return;
+            }
             menu.mountToggled(menu.mount);
         }
     }
 
     DMenuItem {
-        visible: menu.folder
+        visible: menu.hasLocation
         text: FileActions.label("copyPath")
         iconName: FileActions.icon("copyPath")
         onClicked: {
@@ -115,7 +145,7 @@ DMenu {
     }
 
     DMenuItem {
-        visible: menu.folder
+        visible: menu.hasLocation
         text: FileActions.label("properties")
         iconName: FileActions.icon("properties")
         onClicked: {

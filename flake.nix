@@ -82,7 +82,7 @@
             duxQtRuntime ? duxQtRuntimeFor pkgs,
           }:
           let
-            version = "2.1.0";
+            version = "2.2.0";
             thumbnailTools = with pkgs; [
               bubblewrap
               ffmpegthumbnailer
@@ -102,7 +102,7 @@
             pname = "dux-files";
             src = ./.;
             modRoot = "core";
-            vendorHash = "sha256-ouRtYLE5yRa39Z6BupAT6oJzwXEt+NrIEVt/7cIaiVw=";
+            vendorHash = "sha256-UigtqFd7vqV3N8B5ZuuNFsX5LwktY63GSXdsr/JXxL8=";
 
             subPackages = [ "cmd/dfiles" ];
 

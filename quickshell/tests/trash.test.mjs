@@ -93,6 +93,25 @@ test("a refresh keeps the rows that stayed and lands on the new order", () => {
     assert.deepEqual(list.rows, []);
 });
 
+test("a new order refills a big list, the same order leaves it alone", () => {
+    const ctx = modelContext();
+    for (const name of ["setSort", "movedRows", "_refilter", "_index"])
+        lift(snapshotModel, name, ctx);
+    const rows = Array.from({ length: 1000 }, (_, i) => item("file " + String(i).padStart(4, "0"), i));
+    Object.assign(ctx, { entries: new FakeList([]), _all: rows, _shown: [], nameFilter: "", refillAbove: 500, listed() {} });
+
+    ctx.setSort("deleted", true);
+    assert.equal(ctx.entries.rows[0].name, "file 0999");
+    ctx.entries.writes = 0;
+    ctx.setSort("deleted", false);
+    assert.deepEqual(ctx.entries.rows.map(row => row.name), rows.map(row => row.name));
+    assert.ok(ctx.entries.writes < 10, `${ctx.entries.writes} writes`);
+
+    ctx.entries.writes = 0;
+    ctx.setSort("name", false);
+    assert.equal(ctx.entries.writes, 0);
+});
+
 test("restore sends one job per trash directory", () => {
     const calls = [];
     const ctx = vm.createContext({
@@ -123,7 +142,9 @@ test("trash on a gvfs mount asks for a permanent delete instead", () => {
         subjectFor: paths => paths[0]
     });
     ctx.NetworkService = ctx;
-    lift(source("../Services/NetworkService.qml"), "trashable", ctx);
+    const network = source("../Services/NetworkService.qml");
+    ctx.gvfsMounts = vm.runInContext(network.match(/readonly property var gvfsMounts: (.+)/)[1], ctx);
+    lift(network, "trashable", ctx);
     lift(source("../Modules/PaneActions.qml"), "trashPaths", ctx);
 
     const elsewhere = ["/home/me/a.txt", "/mnt/nas/b.txt", "/run/user/1000/gvfs/ftp:host=nas-2/c.txt"];

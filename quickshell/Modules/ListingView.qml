@@ -150,6 +150,7 @@ Rectangle {
         selection: selectionModel
         viewMode: view.host.viewMode === "columns" ? "list" : view.host.viewMode
         gridZoom: SessionData.gridZoom
+        gridResize: view.host.gridResize
         listZoom: SessionData.listZoom
         listColumns: view.listColumns
         columnWidths: SessionData.columnWidths

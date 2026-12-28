@@ -1,18 +1,16 @@
 import QtQuick
 import qs.Common
 import qs.Services
-import qs.DCommon.FileBrowser
 
-FilePlaceRow {
+MenuPlaceRow {
     id: row
 
     required property var modelData
     required property var host
 
-    signal menuRequested(real pointX, real pointY)
-
     label: modelData.name
     iconName: modelData.iconName
+    preferGlyph: true
     tooltipText: modelData.kernel ? [modelData.path, modelData.source].filter(text => text).join("\n") : ""
     actionIcon: modelData.mounted ? "eject" : "play_arrow"
     actionTooltip: FilesFormat.mountAction(modelData)
@@ -23,9 +21,4 @@ FilePlaceRow {
     onDropped: drop => host.dropRequested(modelData.path, drop)
     onSpringLoaded: host.navigateRequested(modelData.path)
     onActionTriggered: NetworkService.toggle(modelData)
-
-    TapHandler {
-        acceptedButtons: Qt.RightButton
-        onTapped: point => row.menuRequested(point.position.x, point.position.y)
-    }
 }
