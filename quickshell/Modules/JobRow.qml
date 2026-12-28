@@ -146,7 +146,8 @@ Item {
                 text: row.detail()
                 color: row.job.state === "failed" ? Theme.error : Theme.surfaceVariantText
                 font.pixelSize: Theme.fontSizeSmall
-                elide: Text.ElideMiddle
+                wrapMode: row.job.state === "failed" ? Text.WordWrap : Text.NoWrap
+                elide: row.job.state === "failed" ? Text.ElideNone : Text.ElideMiddle
             }
 
             StyledText {
