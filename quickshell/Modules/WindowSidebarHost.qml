@@ -19,7 +19,7 @@ Item {
     readonly property bool compact: width < FilesMetrics.sidebarOverlayBreakpoint
     readonly property bool docked: !compact
     readonly property bool dockedOpen: docked && !SettingsData.sidebarCollapsed
-    readonly property bool focused: ItemTree.isInside(focusItem, dockedSidebar) || ItemTree.isInside(focusItem, overlaySidebar)
+    readonly property bool focused: ItemTree.isInside(focusItem, dockedSidebar) || (overlaySidebarLoader.item !== null && ItemTree.isInside(focusItem, overlaySidebarLoader.item))
     readonly property alias dockedWidth: sidebarSlot.width
     readonly property alias dockedFullWidth: sidebarSlot.expandedWidth
     readonly property alias sliding: slideAnimation.running
@@ -42,9 +42,9 @@ Item {
             overlayOpen = true;
         else
             SettingsData.sidebarCollapsed = false;
-        const sidebar = compact ? overlaySidebar : dockedSidebar;
-        const shown = compact ? sidebarOverlay.visible : dockedSidebar.visible;
-        if (!shown) {
+        const sidebar = compact ? overlaySidebarLoader.item : dockedSidebar;
+        const shown = compact ? (overlaySidebarLoader.item?.visible ?? false) : dockedSidebar.visible;
+        if (!sidebar || !shown) {
             focusPending = true;
             return;
         }
@@ -231,11 +231,17 @@ Item {
             onClicked: host.overlayOpen = false
         }
 
-        WindowSidebar {
-            id: overlaySidebar
+        Loader {
+            id: overlaySidebarLoader
 
             anchors.fill: parent
             anchors.topMargin: overlayToggle.y + overlayToggle.height + FilesMetrics.sidebarPadding
+            active: sidebarOverlay.visible
+            onLoaded: {
+                if (item.visible)
+                    host.focusIfPending(item);
+            }
+            sourceComponent: WindowSidebar {}
         }
     }
 }
