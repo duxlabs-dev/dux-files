@@ -12,6 +12,7 @@ Item {
     required property var mainWindow
     property Item focusItem: null
     property bool overlayOpen: false
+    property bool overlayLoaded: false
     property bool focusPending: false
     property real contentMinWidth: FilesMetrics.windowMinWidth
     property real dockedTop: 0
@@ -23,6 +24,11 @@ Item {
     readonly property alias dockedWidth: sidebarSlot.width
     readonly property alias dockedFullWidth: sidebarSlot.expandedWidth
     readonly property alias sliding: slideAnimation.running
+
+    onOverlayOpenChanged: {
+        if (overlayOpen)
+            overlayLoaded = true;
+    }
 
     onCompactChanged: {
         if (!compact)
@@ -235,11 +241,14 @@ Item {
             id: overlaySidebarLoader
 
             anchors.fill: parent
+            anchors.margins: FilesMetrics.sidebarPadding
             anchors.topMargin: overlayToggle.y + overlayToggle.height + FilesMetrics.sidebarPadding
-            active: sidebarOverlay.visible
+            active: host.overlayLoaded
             onLoaded: {
-                if (item.visible)
-                    host.focusIfPending(item);
+                if (!item.visible)
+                    return;
+                DevicesService.refreshUsage(false);
+                host.focusIfPending(item);
             }
             sourceComponent: WindowSidebar {}
         }
