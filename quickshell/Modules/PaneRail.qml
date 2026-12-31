@@ -18,7 +18,7 @@ Item {
     signal canceled
     signal dockRequested(string side)
 
-    height: FilesMetrics.paneRailHeight
+    height: FilesMetrics.paneBodyMargin + label.implicitHeight
     activeFocusOnTab: visible
     Accessible.role: Accessible.Grip
     Accessible.name: I18n.tr("Move this pane", "accessible name of the bar on top of a split pane that moves it to another side")
@@ -48,7 +48,8 @@ Item {
 
         readonly property bool hot: grip.containsMouse || grip.dragging || rail.activeFocus
 
-        anchors.centerIn: parent
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.verticalCenter: label.verticalCenter
         width: FilesMetrics.paneRailHandleWidth
         height: Theme.spacingXS
         radius: Theme.cornerRadiusFull
@@ -56,11 +57,13 @@ Item {
     }
 
     StyledText {
+        id: label
+
         anchors.left: parent.left
         anchors.right: handle.left
         anchors.leftMargin: FilesMetrics.paneBodyMarginH
         anchors.rightMargin: Theme.spacingS
-        anchors.verticalCenter: parent.verticalCenter
+        anchors.bottom: parent.bottom
         text: rail.title
         color: rail.active ? Theme.primary : Theme.surfaceVariantText
         font.pixelSize: Theme.fontSizeSmall

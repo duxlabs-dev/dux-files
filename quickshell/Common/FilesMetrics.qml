@@ -29,7 +29,6 @@ Singleton {
     readonly property real paneRadius: FileBrowserMetrics.paneRadius
     readonly property real paneBodyMargin: FileBrowserMetrics.paneMargin
     readonly property real paneBodyMarginH: FileBrowserMetrics.paneMarginHorizontal
-    readonly property real paneRailHeight: Theme.iconSize
     readonly property real paneRailHandleWidth: Theme.iconSizeLarge
     readonly property real splitterWidth: FileBrowserMetrics.splitterWidth
     readonly property real splitterHandleHeight: FileBrowserMetrics.splitterHandleHeight

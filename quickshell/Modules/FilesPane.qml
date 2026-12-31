@@ -88,11 +88,11 @@ FocusScope {
     readonly property string placeTitle: overlay && !editingPath ? overlay.title : ""
     // A string, so a mount event that changes none of this leaves the path bar's pills alone.
     readonly property string mountRootsJson: JSON.stringify(NetworkService.gvfsMounts.map(mount => ({
-                    "path": mount.path,
-                    "name": mount.name,
-                    "uri": mount.uri,
-                    "icon": FileFormat.glyphFor(mount.iconName ?? "")
-                })))
+                "path": mount.path,
+                "name": mount.name,
+                "uri": mount.uri,
+                "icon": FileFormat.glyphFor(mount.iconName ?? "")
+            })))
     readonly property real thumbnailSizeLimit: SettingsData.thumbnailSizeLimitMb > 0 ? SettingsData.thumbnailSizeLimitMb * 1000000 : -1
 
     signal activateRequested(var entry)
@@ -345,7 +345,8 @@ FocusScope {
         searchModel.query = query;
         searchModel.options = SearchFilters.options(state);
         searchModel.start();
-        results.focusBody();
+        if (!results.chips.menuOpen)
+            results.focusBody();
     }
 
     function openMatch(entry) {
@@ -368,7 +369,7 @@ FocusScope {
     function closeSearch() {
         if (resultsActive)
             searchModel.clear();
-        results.chips.resetScope();
+        results.chips.reset();
         nameFilter = "";
     }
 

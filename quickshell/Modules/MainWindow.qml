@@ -169,11 +169,25 @@ FloatingWindow {
         setSplitRatio(splitRatio + fraction);
     }
 
+    function dockPlan(index, side) {
+        const leads = side === "top" || side === (I18n.isRtl ? "right" : "left");
+        return {
+            "stacked": side === "top" || side === "bottom",
+            "flipped": (index === 0) !== leads
+        };
+    }
+
+    function movesPane(index, side) {
+        const plan = dockPlan(index, side);
+        return plan.stacked !== splitStacked || plan.flipped !== splitFlipped;
+    }
+
     function dockPane(index, side) {
-        const start = I18n.isRtl ? "right" : "left";
-        const leads = side === "top" || side === start;
-        splitStacked = side === "top" || side === "bottom";
-        splitFlipped = (index === 0) !== leads;
+        if (side === "" || !movesPane(index, side))
+            return;
+        const plan = dockPlan(index, side);
+        splitStacked = plan.stacked;
+        splitFlipped = plan.flipped;
         setSplitRatio(0.5);
         if (!primary)
             return;
@@ -526,7 +540,7 @@ FloatingWindow {
         height: area.height
         radius: FilesMetrics.paneRadius
         color: window.splitView ? bodySegment.color : "transparent"
-        border.width: window.splitView && active ? Theme.outlineWidthFocused : 0
+        border.width: window.splitView && active && panesRow.dockSide === "" ? Theme.outlineWidthFocused : 0
         border.color: Theme.primary
 
         PaneRail {
@@ -539,7 +553,10 @@ FloatingWindow {
             title: slot.title
             active: slot.active
             onPressed: window.activePaneIndex = slot.paneIndex
-            onDragged: scenePosition => panesRow.dockSide = panesRow.dockSideAt(scenePosition)
+            onDragged: scenePosition => {
+                const side = panesRow.dockSideAt(scenePosition);
+                panesRow.dockSide = window.movesPane(slot.paneIndex, side) ? side : "";
+            }
             onDropped: {
                 window.dockPane(slot.paneIndex, panesRow.dockSide);
                 panesRow.dockSide = "";
@@ -858,6 +875,22 @@ FloatingWindow {
                     readonly property real span: window.splitStacked ? height : width
                     readonly property real usableSpan: Math.max(1, span - FilesMetrics.splitterWidth)
                     readonly property real firstSpan: Math.round(usableSpan * window.splitRatio)
+                    readonly property rect dockArea: {
+                        const halfWidth = Math.round((width - FilesMetrics.splitterWidth) / 2);
+                        const halfHeight = Math.round((height - FilesMetrics.splitterWidth) / 2);
+                        switch (dockSide) {
+                        case "left":
+                            return Qt.rect(0, 0, halfWidth, height);
+                        case "right":
+                            return Qt.rect(width - halfWidth, 0, halfWidth, height);
+                        case "top":
+                            return Qt.rect(0, 0, width, halfHeight);
+                        case "bottom":
+                            return Qt.rect(0, height - halfHeight, width, halfHeight);
+                        default:
+                            return Qt.rect(0, 0, 0, 0);
+                        }
+                    }
 
                     anchors.fill: parent
 
@@ -941,10 +974,10 @@ FloatingWindow {
                     }
 
                     Rectangle {
-                        x: panesRow.dockSide === "right" ? parent.width / 2 : 0
-                        y: panesRow.dockSide === "bottom" ? parent.height / 2 : 0
-                        width: ["left", "right"].includes(panesRow.dockSide) ? parent.width / 2 : parent.width
-                        height: ["top", "bottom"].includes(panesRow.dockSide) ? parent.height / 2 : parent.height
+                        x: panesRow.dockArea.x
+                        y: panesRow.dockArea.y
+                        width: panesRow.dockArea.width
+                        height: panesRow.dockArea.height
                         visible: panesRow.dockSide !== ""
                         radius: FilesMetrics.paneRadius
                         color: Theme.withAlpha(Theme.primary, Theme.stateLayerPressed)
