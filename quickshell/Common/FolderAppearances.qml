@@ -75,16 +75,13 @@ Singleton {
     }
 
     function moved(pairs) {
-        let next = entries;
-        for (const pair of pairs) {
-            const from = pathKey(pair.from);
-            if (!FolderViews.hasKeysUnder(next, from))
-                continue;
-            next = FolderViews.renameKeys(next, from, pathKey(pair.to));
-        }
-        if (next === entries)
+        const moves = pairs.map(pair => ({
+                    "from": pathKey(pair.from),
+                    "to": pathKey(pair.to)
+                })).filter(move => FolderViews.hasKeysUnder(entries, move.from));
+        if (moves.length === 0)
             return;
-        _commit(next, "");
+        _commit(FolderViews.renameKeys(entries, moves), "");
     }
 
     function _commit(next, key) {

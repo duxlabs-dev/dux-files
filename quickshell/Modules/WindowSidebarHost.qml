@@ -138,21 +138,10 @@ Item {
             id: dockedSidebar
 
             anchors.top: parent.top
-            anchors.bottom: dockedJobs.top
-            anchors.left: parent.left
-            anchors.bottomMargin: dockedJobs.visible ? FilesMetrics.sidebarSectionSpacing : 0
-            width: Math.max(0, parent.expandedWidth - FilesMetrics.sidebarPadding * 2)
-            visible: parent.width > 0
-        }
-
-        SidebarJobs {
-            id: dockedJobs
-
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            anchors.margins: FilesMetrics.sidebarPadding
-            width: dockedSidebar.width
-            maximumHeight: parent.height * FilesMetrics.sidebarJobsShare
+            width: Math.max(0, parent.expandedWidth - FilesMetrics.sidebarPadding * 2)
+            visible: parent.width > 0
         }
     }
 

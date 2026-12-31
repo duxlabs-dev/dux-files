@@ -16,8 +16,11 @@ func (r *runner) rename() error {
 	if dst == src {
 		return nil
 	}
+	if p := (pair{src: src, dst: dst}); onlyCaseDiffers(p) {
+		return skipToNil(r.renameCycle([]pair{p}))
+	}
 	if _, err := os.Lstat(dst); err == nil {
-		return errors.New("a file named " + r.job.spec.name + " already exists")
+		return nameTaken(r.job.spec.name)
 	}
 	if err := r.retry(src, func(fs FS) error { return fs.Rename(src, dst, true) }); err != nil {
 		return skipToNil(err)
@@ -47,7 +50,7 @@ func (r *runner) newFile() error {
 	r.setTotals(1, 0, false)
 
 	if _, err := os.Lstat(path); err == nil {
-		return errors.New("a file named " + r.job.spec.name + " already exists")
+		return nameTaken(r.job.spec.name)
 	}
 
 	template := r.job.spec.template

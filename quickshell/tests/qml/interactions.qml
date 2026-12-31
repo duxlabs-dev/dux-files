@@ -359,9 +359,7 @@ ShellRoot {
                 return null;
             }
             const topbarJobs = findIn(win.topbar, JobsButton);
-            const sidebarJobs = findIn(surface, SidebarJobs);
             verify(topbarJobs !== null);
-            verify(sidebarJobs !== null);
             FileOpsService.jobs = [
                 {
                     id: "j1",
@@ -376,9 +374,9 @@ ShellRoot {
                     }
                 }
             ];
-            tryCompare(sidebarJobs, "visible", true);
-            check(topbarJobs.visible, false);
+            tryCompare(topbarJobs, "visible", true);
             FileOpsService.jobs = [];
+            tryCompare(topbarJobs, "visible", false);
 
             const host = win.sidebar;
             const splitter = findIn(host, DSidebarSplitter);
@@ -424,11 +422,13 @@ ShellRoot {
             dialogs.openSettings();
             check(dialogs.settingsOpen, false);
             dialogs.openSettings();
-            win.openLocations([{
+            win.openLocations([
+                {
                     kind: "folder",
                     path: "/tmp",
                     select: []
-                }], true);
+                }
+            ], true);
             check([dialogs.settingsOpen, pane.path], [false, "/tmp"]);
             SettingsData.settingsWindow = "window";
             root.log.info("FIXTURE PASS");

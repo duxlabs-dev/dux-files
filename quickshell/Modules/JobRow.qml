@@ -18,12 +18,19 @@ Item {
             return "error";
         return job.cancelled ? "cancel" : "check_circle";
     }
-    readonly property real fraction: {
-        const total = job.progress.bytesTotal > 0 ? job.progress.bytesTotal : job.progress.filesTotal;
-        const done = job.progress.bytesTotal > 0 ? job.progress.bytesDone : job.progress.filesDone;
-        if (total <= 0)
-            return 0;
-        return Math.min(1, done / total);
+    readonly property real fraction: Math.max(0, FileOpsService.progressOf(job))
+    readonly property string kindIcon: {
+        switch (job.kind) {
+        case "move":
+            return "drive_file_move";
+        case "renameMany":
+            return FileActions.icon("rename");
+        case "emptyTrash":
+        case "delete":
+            return "delete_forever";
+        default:
+            return FileActions.icon(job.kind) || "construction";
+        }
     }
 
     function detail() {
@@ -40,13 +47,21 @@ Item {
         return FilePaths.baseName(job.progress.currentPath);
     }
 
-    implicitHeight: content.implicitHeight
+    implicitHeight: content.implicitHeight + Theme.spacingM * 2
+
+    Rectangle {
+        anchors.fill: parent
+        radius: Theme.cornerRadiusM
+        color: Theme.chipSurface
+    }
 
     ColumnLayout {
         id: content
 
         anchors.left: parent.left
         anchors.right: parent.right
+        anchors.margins: Theme.spacingM
+        anchors.verticalCenter: parent.verticalCenter
         spacing: Theme.spacingXS
 
         RowLayout {
@@ -54,9 +69,8 @@ Item {
             spacing: Theme.spacingS
 
             DIcon {
-                visible: row.finished
-                name: row.outcomeIcon
-                size: Theme.iconSizeSmall
+                name: row.finished ? row.outcomeIcon : row.kindIcon
+                size: Theme.iconSizeMedium
                 color: row.job.state === "failed" ? Theme.error : Theme.primary
             }
 
@@ -94,7 +108,7 @@ Item {
             Layout.preferredHeight: Theme.spacingXS
             visible: row.finished
             radius: Theme.cornerRadiusFull
-            color: Theme.chipSurface
+            color: Theme.outlineVariant
 
             Rectangle {
                 width: parent.width * expiry.remaining
@@ -118,7 +132,7 @@ Item {
             visible: !row.finished
             Layout.preferredHeight: Theme.spacingXS
             radius: Theme.cornerRadiusFull
-            color: Theme.chipSurface
+            color: Theme.outlineVariant
 
             Rectangle {
                 width: parent.width * row.fraction

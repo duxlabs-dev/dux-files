@@ -33,7 +33,7 @@ Popup {
     contentItem: Loader {
         active: root.visible
         sourceComponent: Column {
-            spacing: Theme.spacingM
+            spacing: Theme.spacingS
 
             Component.onDestruction: FileOpsService.holdHistory(false)
 
@@ -41,11 +41,27 @@ Popup {
                 onHoveredChanged: FileOpsService.holdHistory(hovered)
             }
 
-            StyledText {
-                text: I18n.tr("File operations", "jobs popover header")
-                color: Theme.primary
-                font.pixelSize: Theme.fontSizeMedium
-                font.weight: Theme.fontWeightMedium
+            Item {
+                width: root.availableWidth
+                height: clearButton.height
+
+                StyledText {
+                    anchors.left: parent.left
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: I18n.tr("File operations", "jobs popover header")
+                    color: Theme.surfaceText
+                    font.pixelSize: Theme.fontSizeLarge
+                    font.weight: Theme.fontWeightMedium
+                }
+
+                TextButton {
+                    id: clearButton
+
+                    anchors.right: parent.right
+                    enabled: FileOpsService.activeCount < FileOpsService.jobs.length
+                    text: I18n.tr("Clear", "file operations list: remove a finished operation")
+                    onClicked: FileOpsService.dismissFinished()
+                }
             }
 
             Repeater {

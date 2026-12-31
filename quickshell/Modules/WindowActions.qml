@@ -296,11 +296,12 @@ QtObject {
         case "copyPath":
             mainWindow.paneActions.copyText((mainWindow.selectedPaths().length > 0 ? mainWindow.selectedPaths() : [currentPath]).join("\n"));
             return;
-        case "copyUri": {
-            const uris = mainWindow.selectedPaths().map(p => NetworkService.uriForPath(p)).filter(u => u !== "");
-            mainWindow.paneActions.copyText(uris.join("\n"));
-            return;
-        }
+        case "copyUri":
+            {
+                const uris = mainWindow.selectedPaths().map(p => NetworkService.uriForPath(p)).filter(u => u !== "");
+                mainWindow.paneActions.copyText(uris.join("\n"));
+                return;
+            }
         case "copyName":
             mainWindow.paneActions.copyText(mainWindow.selectedEntries().map(entry => entry.name).join("\n"));
             return;
@@ -519,10 +520,14 @@ QtObject {
     }
 
     function renameSelection() {
-        const entry = mainWindow.firstSelected();
-        if (!entry)
+        const entries = mainWindow.selectedEntries();
+        if (entries.length === 0)
             return;
-        activePane.beginRename(entry.path);
+        if (entries.length > 1) {
+            mainWindow.dialogs.askRenameMany(activePane.body);
+            return;
+        }
+        activePane.beginRename(entries[0].path);
     }
 
     function showProperties() {

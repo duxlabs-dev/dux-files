@@ -34,6 +34,10 @@ Singleton {
                 "active": I18n.tr("Renaming", "file operation in progress"),
                 "done": I18n.tr("Renamed", "toast after renaming a file")
             },
+            "renameMany": {
+                "active": I18n.tr("Renaming", "file operation in progress"),
+                "done": I18n.tr("Renamed", "toast after renaming a file")
+            },
             "compress": {
                 "active": I18n.tr("Compressing", "file operation in progress"),
                 "done": I18n.tr("Archive created", "toast after compressing files")

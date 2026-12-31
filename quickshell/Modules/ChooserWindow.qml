@@ -4,9 +4,11 @@ import QtQuick
 import Quickshell
 import qs.Common
 import qs.Services
+import qs.DCommon.Common as DC
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
 import "../DCommon/Common/WindowFit.js" as WindowFit
+import "../DCommon/Common/WindowLayout.js" as WindowLayout
 
 FloatingWindow {
     id: window
@@ -85,10 +87,11 @@ FloatingWindow {
     property var pendingTargets: []
     property bool settled: false
     property bool restoring: false
+    property bool motionReady: false
 
+    readonly property string chromeLayout: WindowLayout.effective(SettingsData.windowLayout, SettingsData.windowTitleBars)
     readonly property bool compact: width < FilesMetrics.sidebarOverlayBreakpoint
     readonly property bool sidebarDocked: sidebarShown && !compact
-    readonly property bool previewShown: previewOpen && !compact
     readonly property bool textEditing: surface.focusItem instanceof TextInput || surface.focusItem instanceof TextEdit
     readonly property bool dialogOpen: overwriteDialog.visible || connectDialog.visible || unlockDialog.visible || conflictDialog.visible || errorDialog.visible || credentialDialog.visible || paneActions.trashDialogOpen
 
@@ -102,6 +105,11 @@ FloatingWindow {
     visible: request !== null
 
     onClosed: cancel()
+    // The saved layout is in place before the window maps, so only later changes animate.
+    onBackingWindowVisibleChanged: {
+        if (backingWindowVisible)
+            Qt.callLater(() => motionReady = true);
+    }
 
     WindowBlur {
         targetWindow: window
@@ -180,7 +188,24 @@ FloatingWindow {
         });
     }
 
+    function sortBy(key) {
+        if (pane.resultsActive || pane.virtualActive) {
+            pane.sortBy(key);
+            return;
+        }
+        sortKey = key;
+        persist({
+            "sortKey": key
+        });
+    }
+
     function setDirection(descending) {
+        if (descending === pane.effectiveSortDescending)
+            return;
+        if (pane.resultsActive || pane.virtualActive) {
+            pane.flipSort();
+            return;
+        }
         sortDescending = descending;
         persist({
             "sortDesc": descending
@@ -374,10 +399,8 @@ FloatingWindow {
     }
 
     function editorContains(position) {
-        const inTopbar = topbar.mapFromItem(surface, position.x, position.y);
-        if (topbar.searchFocused && topbar.searchContains(inTopbar.x, inTopbar.y))
-            return true;
-        return pane.editingPath && topbar.pathContains(inTopbar.x, inTopbar.y);
+        const local = topbar.mapFromItem(surface, position.x, position.y);
+        return (topbar.searchFocused || pane.editingPath) && topbar.barContains(local.x, local.y);
     }
 
     function dismissEditors(position) {
@@ -386,7 +409,7 @@ FloatingWindow {
         if (!topbar.searchFocused)
             return;
         const inTopbar = topbar.mapFromItem(surface, position.x, position.y);
-        if (!topbar.searchContains(inTopbar.x, inTopbar.y))
+        if (!topbar.barContains(inTopbar.x, inTopbar.y))
             pane.focusBody();
     }
 
@@ -443,17 +466,93 @@ FloatingWindow {
             id: header
 
             anchors.top: parent.top
+            anchors.topMargin: handleLoader.height
             anchors.left: parent.left
             anchors.right: parent.right
+            height: visible ? implicitHeight : 0
+            visible: window.chromeLayout === "integrated"
+            bottomPadding: FilesMetrics.cardPadding
             controls: windowControls
             title: window.title
             onCloseRequested: window.cancel()
         }
 
+        FilesTopbar {
+            id: topbar
+
+            anchors.top: header.bottom
+            anchors.topMargin: header.height > 0 || handleLoader.active ? 0 : FilesMetrics.cardPadding
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: FilesMetrics.topbarInset
+            anchors.rightMargin: FilesMetrics.topbarInset
+            showSidebarToggle: !window.compact
+            sidebarShown: window.sidebarDocked
+            showNewFolder: true
+            showOverflow: false
+            allowColumns: false
+            showPreview: true
+            previewOpen: window.previewOpen
+            previewAvailable: previewDrawer.fits
+            hiddenShown: window.showHidden
+            pathEditing: pane.editingPath
+            placeTitle: pane.placeTitle
+            itemTotal: pane.itemTotal
+            hiddenTotal: pane.hiddenTotal
+            backEnabled: pane.canGoBack
+            forwardEnabled: pane.canGoForward
+            upEnabled: pane.canGoUp
+            sortKey: pane.effectiveSortKey
+            sortDescending: pane.effectiveSortDescending
+            resultsActive: pane.resultsActive
+            viewMode: window.viewMode
+            zoomLevel: pane.zoomLevel
+            trashActive: pane.trashActive
+            recentActive: pane.recentActive
+            readOnly: pane.archiveActive
+            filterText: pane.nameFilter
+            currentPath: pane.path
+            searchRoot: pane.searchRoot
+            searchOptions: pane.searchOptions
+            onFilterChanged: text => pane.nameFilter = text
+            onSearchRequested: query => pane.startSearch(query, null)
+            onSearchCleared: {
+                pane.closeSearch();
+                pane.focusBody();
+            }
+            onLocationRequested: location => {
+                if (location.kind === "folder")
+                    pane.navigate(location.path);
+                else
+                    pane.openTypedLocation(location);
+                pane.focusBody();
+            }
+            onMatchRequested: entry => {
+                pane.openMatch(entry);
+                pane.focusBody();
+            }
+            onResultsRequested: {
+                pane.focusBody();
+                pane.body.jumpTo(0, Qt.NoModifier);
+            }
+            onSidebarToggled: window.setSidebarShown(!window.sidebarShown)
+            onHiddenToggled: window.setShowHidden(!window.showHidden)
+            onPreviewToggled: window.setPreviewOpen(!window.previewOpen)
+            onViewModeSelected: mode => window.setViewMode(mode)
+            onZoomRequested: level => pane.setZoom(window.viewMode, level)
+            onSortKeySelected: key => window.sortBy(key)
+            onSortDirectionSelected: descending => window.setDirection(descending)
+            onBackRequested: pane.back()
+            onForwardRequested: pane.forward()
+            onUpRequested: pane.up()
+            onNewFolderRequested: menus.runAction("newFolder")
+        }
+
         Item {
             id: sidebarSlot
 
-            anchors.top: header.bottom
+            anchors.top: topbar.bottom
+            anchors.topMargin: FilesMetrics.cardPadding
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             property real openness: window.sidebarDocked ? 1 : 0
@@ -462,7 +561,7 @@ FloatingWindow {
             clip: true
 
             Behavior on openness {
-                enabled: Theme.animationsEnabled
+                enabled: Theme.animationsEnabled && window.motionReady
                 NumberAnimation {
                     id: sidebarSlide
 
@@ -491,7 +590,7 @@ FloatingWindow {
         Item {
             id: content
 
-            anchors.top: header.bottom
+            anchors.top: sidebarSlot.top
             anchors.bottom: parent.bottom
             anchors.left: parent.left
             anchors.right: parent.right
@@ -499,80 +598,13 @@ FloatingWindow {
             anchors.leftMargin: Math.max(FilesMetrics.contentMarginH, sidebarSlot.width)
             anchors.rightMargin: FilesMetrics.contentMarginH
 
-            readonly property real minimumWidth: topbar.minimumWidth + FilesMetrics.cardPadding * 2
-            readonly property bool besidePreview: previewDrawer.width > 0
-
-            CardSegment {
-                id: topSegment
-
-                first: true
-                anchors.top: parent.top
-                height: topbar.height + FilesMetrics.cardPadding * 2
-                bottomRightRadius: content.besidePreview ? FilesMetrics.paneRadius : bottomRadius
-            }
-
-            FilesTopbar {
-                id: topbar
-
-                anchors.top: parent.top
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.margins: FilesMetrics.cardPadding
-                showSidebarToggle: !window.compact
-                showNewFolder: true
-                showSplit: false
-                showOverflow: false
-                allowColumns: false
-                showHiddenToggle: true
-                showViewControls: false
-                flatNavigation: true
-                hostsPath: true
-                pathEditing: pane.editingPath
-                placeTitle: pane.placeTitle
-                hiddenShown: window.showHidden
-                compact: window.compact
-                backEnabled: pane.canGoBack
-                forwardEnabled: pane.canGoForward
-                upEnabled: pane.canGoUp
-                sortKey: pane.effectiveSortKey
-                sortDescending: pane.effectiveSortDescending
-                resultsActive: pane.resultsActive
-                viewMode: window.viewMode
-                previewOpen: window.previewOpen
-                trashActive: pane.trashActive
-                recentActive: pane.recentActive
-                filterText: pane.nameFilter
-                currentPath: pane.path
-                onFilterChanged: text => pane.nameFilter = text
-                onSearchRequested: query => pane.startSearch(query, null)
-                onSearchCleared: {
-                    pane.closeSearch();
-                    pane.focusBody();
-                }
-                onLocationRequested: location => {
-                    pane.openTypedLocation(location);
-                    pane.focusBody();
-                }
-                onResultsRequested: {
-                    pane.focusBody();
-                    pane.body.jumpTo(0, Qt.NoModifier);
-                }
-                onSidebarToggled: window.setSidebarShown(!window.sidebarShown)
-                onHiddenToggled: window.setShowHidden(!window.showHidden)
-                onBackRequested: pane.back()
-                onForwardRequested: pane.forward()
-                onUpRequested: pane.up()
-                onNewFolderRequested: menus.runAction("newFolder")
-                onNewDocumentRequested: (parentMenu, row) => menus.showNewDocumentSubmenu(parentMenu, row)
-            }
-
             CardSegment {
                 id: listSegment
 
-                anchors.top: topSegment.bottom
-                anchors.bottom: statusSegment.top
+                first: true
+                anchors.top: parent.top
+                anchors.bottom: actionSegment.top
                 anchors.right: previewDrawer.left
-                anchors.topMargin: Theme.groupedListGap
                 anchors.bottomMargin: Theme.groupedListGap
 
                 FilesPane {
@@ -589,7 +621,7 @@ FloatingWindow {
                     sortKey: window.sortKey
                     sortDescending: window.sortDescending
                     viewMode: window.viewMode
-                    previewOpen: window.previewShown
+                    previewOpen: window.previewOpen
                     filters: window.filterGlobs
                     multiSelect: window.multiple
                     escapeClearsSelection: false
@@ -636,37 +668,6 @@ FloatingWindow {
                         onCleared: pane.selection.clear()
                     }
                 }
-            }
-
-            CardSegment {
-                id: statusSegment
-
-                anchors.bottom: actionSegment.top
-                anchors.right: previewDrawer.left
-                anchors.bottomMargin: Theme.groupedListGap
-                height: statusBar.implicitHeight + FilesMetrics.cardPadding * 2
-            }
-
-            StatusBar {
-                id: statusBar
-
-                anchors.fill: statusSegment
-                anchors.margins: FilesMetrics.cardPadding
-                total: pane.itemTotal
-                hidden: pane.hiddenTotal
-                hint: pane.selectionHint
-                viewMode: window.viewMode
-                viewModes: topbar.viewModes
-                showPreview: !window.compact
-                previewOpen: window.previewOpen
-                previewLabel: topbar.previewLabel
-                sortKeys: topbar.activeSortKeys
-                sortKey: pane.effectiveSortKey
-                sortDescending: pane.effectiveSortDescending
-                onViewModeSelected: mode => window.setViewMode(mode)
-                onPreviewToggled: window.setPreviewOpen(!window.previewOpen)
-                onSortKeySelected: key => window.setSort(key)
-                onSortDirectionToggled: window.setDirection(!window.sortDescending)
             }
 
             CardSegment {
@@ -824,17 +825,19 @@ FloatingWindow {
             FilePreviewDrawer {
                 id: previewDrawer
 
-                anchors.top: topSegment.bottom
+                readonly property bool fits: widthFor(available) > 0
+
+                anchors.top: parent.top
                 anchors.bottom: actionSegment.top
-                anchors.topMargin: content.besidePreview ? FilesMetrics.contentSpacing : 0
-                anchors.bottomMargin: anchors.topMargin
+                anchors.bottomMargin: width > 0 ? FilesMetrics.contentSpacing : 0
                 anchors.right: parent.right
+                animated: window.motionReady
                 chipColor: Theme.cardSurface
                 rowColor: Theme.chipLayer
                 closable: false
                 body: pane.body
                 mountRoots: NetworkService.gvfsMounts
-                open: window.previewShown
+                open: window.previewOpen
                 available: content.width
                 preferredWidth: CacheData.previewWidth
                 onResized: width => pane.setPreviewWidth(width)
@@ -853,7 +856,7 @@ FloatingWindow {
             cacheKey: "filePicker"
             defaultWidth: FilesMetrics.sidebarWidth
             minimumWidth: FilesMetrics.sidebarMinWidth
-            maximumWidth: surface.width - Math.max(FilesMetrics.windowMinWidth, content.minimumWidth + FilesMetrics.contentMarginH)
+            maximumWidth: surface.width - Math.max(FilesMetrics.windowMinWidth, FilesMetrics.previewMinWidth + FilesMetrics.contentMarginH)
         }
 
         Item {
@@ -995,5 +998,19 @@ FloatingWindow {
         id: windowControls
 
         targetWindow: window
+    }
+
+    // After the resize edges, so the top edge under the grip moves the window instead.
+    Loader {
+        id: handleLoader
+
+        anchors.top: parent.top
+        anchors.horizontalCenter: parent.horizontalCenter
+        active: window.chromeLayout === "handle"
+        height: active ? implicitHeight : 0
+        sourceComponent: DWindowHandle {
+            controls: windowControls
+            onCloseRequested: window.cancel()
+        }
     }
 }

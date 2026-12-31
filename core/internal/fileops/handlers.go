@@ -45,6 +45,9 @@ func (m *Manager) Handle(ctx context.Context, w *ipc.ConnWriter, req ipc.Request
 	case "files.op.dropAction":
 		handleDropAction(w, req)
 		return
+	case "files.op.renameClashes":
+		handleRenameClashes(w, req)
+		return
 	case "files.op.portalTransfer":
 		m.handlePortalTransfer(ctx, w, req)
 		return
@@ -59,6 +62,24 @@ func (m *Manager) Handle(ctx context.Context, w *ipc.ConnWriter, req ipc.Request
 		return
 	}
 	w.Respond(req.ID, map[string]any{"job": m.enqueue(s).view()})
+}
+
+func handleRenameClashes(w *ipc.ConnWriter, req ipc.Request) {
+	_, pairs, err := renameParams(req)
+	if err != nil {
+		wire.RespondError(w, req.ID, err)
+		return
+	}
+	w.Respond(req.ID, map[string]any{"clashes": renameClashes(pairs, renameHolders(pairs))})
+}
+
+func renameParams(req ipc.Request) ([]string, []pair, error) {
+	sources, err := absPaths(req, "paths")
+	if err != nil {
+		return nil, nil, err
+	}
+	pairs, err := renamePairs(sources, wire.StringList(req.Params, "names"))
+	return sources, pairs, err
 }
 
 func handleDropAction(w *ipc.ConnWriter, req ipc.Request) {
@@ -126,6 +147,13 @@ func specOf(req ipc.Request) (spec, error) {
 		s.name = params.StringOpt(req.Params, "name", "")
 		if len(s.sources) != 1 || !pathutil.ValidName(s.name) {
 			return spec{}, wire.Invalid("files.op.rename requires an absolute path and a name")
+		}
+	case "files.op.renameMany":
+		s.kind = KindRenameMany
+		var err error
+		s.sources, s.pairs, err = renameParams(req)
+		if err != nil {
+			return spec{}, err
 		}
 	case "files.op.newFolder", "files.op.newFile":
 		s.kind = Kind(strings.TrimPrefix(req.Method, "files.op."))

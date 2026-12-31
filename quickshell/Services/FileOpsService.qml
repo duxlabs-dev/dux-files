@@ -16,7 +16,12 @@ Singleton {
     property var jobs: []
     property string lastDestination: ""
 
-    readonly property int activeCount: jobs.filter(job => job.state !== "done" && job.state !== "failed").length
+    readonly property var activeJobs: jobs.filter(job => !_finished(job))
+    readonly property int activeCount: activeJobs.length
+    readonly property real activeProgress: {
+        const known = activeJobs.map(progressOf).filter(share => share >= 0);
+        return known.length === 0 ? -1 : known.reduce((sum, share) => sum + share, 0) / known.length;
+    }
 
     readonly property int historyDuration: Timing.timeout
     property var historyDeadlines: ({})
@@ -65,6 +70,20 @@ Singleton {
             "path": path,
             "name": name
         }, scope);
+    }
+
+    function renameMany(paths, names, scope) {
+        _scoped("files.op.renameMany", {
+            "paths": paths,
+            "names": names
+        }, scope);
+    }
+
+    function renameClashes(paths, names, callback) {
+        DuxFilesService.call("files.op.renameClashes", {
+            "paths": paths,
+            "names": names
+        }, result => callback(result.clashes ?? {}));
     }
 
     function newFolder(dir, name, scope, unique) {
@@ -331,6 +350,19 @@ Singleton {
         if (!job || !_finished(job))
             return;
         _drop([jobId]);
+    }
+
+    function dismissFinished() {
+        _drop(jobs.filter(_finished).map(job => job.id));
+    }
+
+    function progressOf(job) {
+        const progress = job.progress;
+        const inBytes = progress.bytesTotal > 0;
+        const total = inBytes ? progress.bytesTotal : progress.filesTotal;
+        if (progress.estimating || total <= 0)
+            return -1;
+        return Math.min(1, (inBytes ? progress.bytesDone : progress.filesDone) / total);
     }
 
     function holdHistory(held) {
