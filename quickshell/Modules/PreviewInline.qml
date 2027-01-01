@@ -113,7 +113,7 @@ Item {
             list.push({
                 "id": "rows",
                 "label": I18n.tr("Rows", "preview row label for table row count"),
-                "value": String(tableView.totalRows)
+                "value": tableView.scanCapped ? `${tableView.totalRows}+` : String(tableView.totalRows)
             });
             if ((tableView?.sheets?.length ?? 0) > 1) {
                 list.push({
@@ -136,6 +136,21 @@ Item {
                 || ((effectiveKind === "video" || effectiveKind === "audio") && content.mediaFailed))
             return I18n.tr("This file could not be opened", "large preview placeholder");
         return "";
+    }
+
+    // The find field ignores these, and the file view around the pane would
+    // move its selection and replace the preview.
+    Keys.onPressed: event => {
+        if (!findOpen)
+            return;
+        switch (event.key) {
+        case Qt.Key_Up:
+        case Qt.Key_Down:
+        case Qt.Key_PageUp:
+        case Qt.Key_PageDown:
+            event.accepted = true;
+            break;
+        }
     }
 
     function stop() {

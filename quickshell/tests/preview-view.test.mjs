@@ -5,7 +5,7 @@ import { source } from "./qml-script.mjs";
 
 const ctx = vm.createContext({});
 vm.runInContext(source("../Common/PreviewView.js").replace(/^\.pragma.*$/gm, ""), ctx);
-const view = vm.runInContext("({kindFor, isAnimatedImage, inlineSupports, clampZoom, steppedZoom, canZoom, normalizeAngle, panLimit, clampPan, formatTime, runsToRichText})", ctx);
+const view = vm.runInContext("({kindFor, isAnimatedImage, inlineSupports, clampZoom, steppedZoom, canZoom, normalizeAngle, panLimit, clampPan, formatTime, runsToRichText, decodeWidth, anchorTarget})", ctx);
 
 test("kindFor classifies media, documents, tables, slides, code and unsupported binaries", () => {
     assert.equal(view.kindFor("application/pdf"), "pdf");
@@ -60,7 +60,23 @@ test("runsToRichText escapes HTML and preserves safe formatting", () => {
         { text: "<script>", bold: true },
         { text: " link", href: "https://example.org" }
     ], "#3399ff");
-    assert.equal(html, '<b>&lt;script&gt;</b><a href="https://example.org" style="color:#3399ff"> link</a>');
+    assert.equal(html, '<span style="white-space:pre-wrap"><b>&lt;script&gt;</b><a href="https://example.org" style="color:#3399ff"> link</a></span>');
+});
+
+test("images decode near the shown size in steps", () => {
+    assert.equal(view.decodeWidth(640, 1), 768);
+    assert.equal(view.decodeWidth(641, 1), 768);
+    assert.equal(view.decodeWidth(640, 2), 1280);
+    assert.equal(view.decodeWidth(0, 0), 256);
+});
+
+test("anchors find their heading", () => {
+    const outline = [{ id: "install", target: 4 }, { id: "configuración", target: 9 }];
+    assert.equal(view.anchorTarget(outline, "#install"), 4);
+    assert.equal(view.anchorTarget(outline, "#Install"), 4);
+    assert.equal(view.anchorTarget(outline, "#configuraci%C3%B3n"), 9);
+    assert.equal(view.anchorTarget(outline, "#100%"), -1);
+    assert.equal(view.anchorTarget(outline, "https://example.org"), -1);
 });
 
 test("stepping up and down is symmetric and clamped", () => {

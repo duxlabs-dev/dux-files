@@ -114,6 +114,24 @@ function formatTime(ms) {
     return hours > 0 ? `${hours}:${pad(mins)}:${pad(secs)}` : `${mins}:${pad(secs)}`;
 }
 
+// Decode width for an image shown boxWidth wide. Steps of 256 px keep a resize
+// from decoding again on every pixel.
+function decodeWidth(boxWidth, pixelRatio) {
+    return Math.max(256, Math.ceil(boxWidth * (pixelRatio > 0 ? pixelRatio : 1) / 256) * 256);
+}
+
+function anchorTarget(outline, link) {
+    if (!String(link).startsWith("#"))
+        return -1;
+    let id = String(link).slice(1);
+    try {
+        id = decodeURIComponent(id);
+    } catch (e) {}
+    const items = outline || [];
+    const hit = items.find(item => item.id === id) ?? items.find(item => String(item.id).toLowerCase() === id.toLowerCase());
+    return hit ? hit.target : -1;
+}
+
 function escapeHtml(text) {
     return String(text || "")
         .replace(/&/g, "&amp;")
@@ -142,7 +160,8 @@ function runsToRichText(runs, linkColor) {
             html = `<a href="${escapeHtml(run.href)}" style="color:${linkColor || "#66aaff"}">${html}</a>`;
         parts.push(html);
     }
-    return parts.join("");
+    // Rich text folds tabs and repeated spaces otherwise.
+    return `<span style="white-space:pre-wrap">${parts.join("")}</span>`;
 }
 
 function runsToPlainText(runs) {

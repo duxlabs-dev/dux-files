@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
+import "../Common/PreviewView.js" as PreviewView
 
 Item {
     id: root
@@ -14,6 +15,7 @@ Item {
     property string mime: ""
     property int revision: 0
     property bool outlineOpen: false
+    property var files: DirectoryService
 
     property bool loading: false
     property string errorText: ""
@@ -73,7 +75,7 @@ Item {
         }
     }
 
-    function load() {
+    function load(keepPosition) {
         const req = ++requestId;
         if (path === "") {
             blocks = [];
@@ -88,7 +90,7 @@ Item {
         }
         loading = true;
         errorText = "";
-        DirectoryService.previewRich(path, {
+        files.previewRich(path, {
             "mime": mime
         }, result => {
             if (!root || req !== root.requestId)
@@ -104,14 +106,17 @@ Item {
                 root.pendingLocalJump = -1;
                 return;
             }
-            root.blockPage = 0;
+            const page = keepPosition === true ? root.blockPage : 0;
+            const scroll = keepPosition === true ? docFlick.contentY : 0;
             root.pendingLocalJump = -1;
             root.blocks = result.blocks ?? [];
+            root.blockPage = Math.min(page, root.pageCount - 1);
             root.outline = result.outline ?? [];
             root.warnings = result.warnings ?? [];
             root.sourceToggle = result.sourceToggle === true;
             docFlick.stopMomentum();
-            docFlick.contentY = 0;
+            docColumn.forceLayout();
+            docFlick.contentY = root.blockPage === page ? Math.max(0, Math.min(docFlick.contentHeight - docFlick.height, scroll)) : 0;
         });
     }
 
@@ -144,6 +149,12 @@ Item {
             return;
         }
         scrollToLocalIndex(localIdx);
+    }
+
+    function jumpToAnchor(link) {
+        const target = PreviewView.anchorTarget(outline, link);
+        if (target >= 0)
+            jumpToBlock(target);
     }
 
     function goToPage(nextPage) {
@@ -191,9 +202,15 @@ Item {
         docFlick.contentY = Math.max(0, Math.min(maxY, docFlick.contentY + direction * docFlick.height * 0.85));
     }
 
+    function scrollStep(direction) {
+        docFlick.stopMomentum();
+        const maxY = Math.max(0, docFlick.contentHeight - docFlick.height);
+        docFlick.contentY = Math.max(0, Math.min(maxY, docFlick.contentY + direction * Theme.fontSizeMedium * 4));
+    }
+
     onPathChanged: reloadTimer.restart()
     onMimeChanged: reloadTimer.restart()
-    onRevisionChanged: load()
+    onRevisionChanged: load(!loading)
 
     Timer {
         id: reloadTimer
@@ -215,6 +232,7 @@ Item {
 
             width: maxWidth
             runs: blockData?.runs
+            onAnchorActivated: link => root.jumpToAnchor(link)
             font.pixelSize: {
                 if (bType !== "heading")
                     return Theme.fontSizeMedium;
@@ -267,6 +285,7 @@ Item {
                 anchors.rightMargin: Theme.spacingS
                 anchors.topMargin: Theme.spacingS
                 runs: quoteBox.blockData?.runs
+                onAnchorActivated: link => root.jumpToAnchor(link)
                 color: Theme.surfaceVariantText
                 font.pixelSize: Theme.fontSizeMedium
                 font.italic: true
@@ -354,6 +373,7 @@ Item {
                     PreviewRichText {
                         width: Math.max(1, listRow.width - listRow.leftPadding - 28)
                         runs: listRow.modelData.runs
+                        onAnchorActivated: link => root.jumpToAnchor(link)
                         font.pixelSize: Theme.fontSizeMedium
                     }
                 }
@@ -379,7 +399,8 @@ Item {
             readonly property string imgSrc: blockData?.src ?? ""
 
             width: Math.min(maxWidth, 640)
-            height: status === Image.Ready ? Math.min(420, sourceSize.height * (width / Math.max(1, sourceSize.width))) : 0
+            height: status === Image.Ready && implicitWidth > 0 ? Math.min(420, implicitHeight * (width / implicitWidth)) : 0
+            sourceSize.width: PreviewView.decodeWidth(width, Screen.devicePixelRatio)
             source: imgSrc !== "" ? FilePaths.toFileUrl(imgSrc) : ""
             fillMode: Image.PreserveAspectFit
             asynchronous: true

@@ -400,6 +400,10 @@ ShellRoot {
             check([preview.open, preview.entry?.path, pane.selection.paths], [true, "/tmp/document1", ["/tmp/document1"]]);
             preview.stepEntryRequested(1);
             check(preview.entry?.path, "/tmp/document2");
+            for (const key of [Qt.Key_Down, Qt.Key_Up, Qt.Key_PageDown, Qt.Key_End]) {
+                keyClick(key);
+                check([preview.open, preview.entry?.path, pane.selection.paths], [true, "/tmp/document2", ["/tmp/document2"]]);
+            }
             preview.zoom = 2;
             preview.stepEntryRequested(1);
             check([preview.open, preview.entry?.path, preview.zoom, pane.selection.paths], [true, "/tmp/document2", 2, ["/tmp/document2"]]);

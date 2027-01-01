@@ -24,6 +24,7 @@ Item {
     property int totalLines: 0
     property bool hasMore: false
     property bool scanCapped: false
+    property bool lineCut: false
     property int requestId: 0
     property string loadedPath: ""
     property int loadedOffset: -1
@@ -46,6 +47,7 @@ Item {
         totalLines = 0;
         hasMore = false;
         scanCapped = false;
+        lineCut = false;
         matches = [];
         currentMatch = -1;
     }
@@ -84,6 +86,7 @@ Item {
             root.totalLines = result.totalLines ?? root.lineCount;
             root.hasMore = result.hasMore === true;
             root.scanCapped = result.scanCapped === true;
+            root.lineCut = result.lineCut === true;
             if (sameView) {
                 root.recomputeMatches(true, prevMatch);
                 flick.contentY = Math.max(0, Math.min(Math.max(0, flick.contentHeight - flick.height), prevY));
@@ -154,6 +157,12 @@ Item {
         flick.contentY = Math.max(0, Math.min(Math.max(0, flick.contentHeight - flick.height), flick.contentY + direction * flick.height * 0.85));
     }
 
+    function scrollStep(direction) {
+        flick.stopMomentum();
+        const maxY = Math.max(0, flick.contentHeight - flick.height);
+        flick.contentY = Math.max(0, Math.min(maxY, flick.contentY + direction * Theme.fontSizeMedium * 4));
+    }
+
     onPathChanged: loadPage(0, false)
     onRevisionChanged: loadPage(loadedPath === path ? lineOffset : 0, true)
     onSearchQueryChanged: recomputeMatches(false, -1)
@@ -218,7 +227,7 @@ Item {
     RowLayout {
         id: pageBar
 
-        visible: root.hasPrevPage || root.hasNextPage || root.scanCapped
+        visible: root.hasPrevPage || root.hasNextPage || root.scanCapped || root.lineCut
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
@@ -233,12 +242,15 @@ Item {
 
         StyledText {
             Layout.fillWidth: true
-            text: root.scanCapped
+            text: root.lineCut
+                ? I18n.tr("Line %1 is too long to show whole", "status indicator for paged text preview when a line is cut, %1 is its number").arg(root.lineOffset + root.lineCount)
+                : root.scanCapped
                 ? I18n.tr("Lines %1–%2 of %3+", "status indicator for paged text preview when the file is longer than the preview reads, %3 is the number of lines read").arg(root.lineOffset + 1).arg(root.lineOffset + root.lineCount).arg(root.totalLines)
                 : I18n.tr("Lines %1–%2 of %3", "status indicator for paged text preview").arg(root.lineOffset + 1).arg(root.lineOffset + root.lineCount).arg(root.totalLines)
             color: Theme.surfaceVariantText
             font.pixelSize: Theme.fontSizeSmall
             horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
         }
 
         DActionButton {

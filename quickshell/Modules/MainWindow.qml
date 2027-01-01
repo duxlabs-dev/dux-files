@@ -651,7 +651,7 @@ FloatingWindow {
         }
 
         Keys.onPressed: event => {
-            if (window.textEditing)
+            if (window.textEditing || window.preview.open)
                 return;
             if (!window.sidebarFocused && !ItemTree.isInside(surface.focusItem, window.activePane)) {
                 window.activePane.handleStrayKey(event);

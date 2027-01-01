@@ -79,6 +79,15 @@ ShellRoot {
     }
 
     Component {
+        id: tableComponent
+
+        PreviewTable {
+            width: 400
+            height: 300
+        }
+    }
+
+    Component {
         id: textComponent
 
         PreviewText {
@@ -561,6 +570,134 @@ ShellRoot {
             compare(viewer.currentMatch, 0);
             compare(flick.contentY, 0);
             viewer.destroy();
+        }
+
+        function richFiles(reply) {
+            return {
+                "previewRich": (path, options, callback) => callback(reply(path, options))
+            };
+        }
+
+        function paragraphs(count) {
+            const blocks = [];
+            for (let i = 0; i < count; i++)
+                blocks.push({
+                    "type": "paragraph",
+                    "runs": [{
+                            "text": `paragraph ${i}`
+                        }]
+                });
+            return blocks;
+        }
+
+        function test_document_refresh_keeps_place() {
+            let total = 700;
+            const doc = docComponent.createObject(host, {
+                "files": richFiles(() => ({
+                            "blocks": paragraphs(total),
+                            "outline": [{
+                                    "id": "last-part",
+                                    "title": "Last part",
+                                    "target": 650
+                                }]
+                        }))
+            });
+            const flick = fixture.findItem(doc, item => item && item.hasOwnProperty("contentY") && item.contentHeight > 1000);
+            doc.path = "/tmp/notes.md";
+            tryCompare(doc, "pageCount", 3);
+            doc.goToPage(1);
+            const scroller = flick ?? fixture.findItem(doc, item => item && item.hasOwnProperty("contentY") && item.contentHeight > 1000);
+            tryVerify(() => scroller.contentHeight > 2000);
+            scroller.contentY = 900;
+            total = 701;
+            doc.revision++;
+            compare([doc.blocks.length, doc.blockPage, scroller.contentY], [701, 1, 900]);
+            doc.jumpToAnchor("#last-part");
+            tryCompare(doc, "blockPage", 2);
+            total = 10;
+            doc.revision++;
+            compare([doc.blockPage, scroller.contentY], [0, 0]);
+            doc.path = "/tmp/other.md";
+            tryCompare(scroller, "contentY", 0);
+            doc.destroy();
+        }
+
+        function test_table_refresh_keeps_sort_and_scroll() {
+            let rows = 200;
+            const table = tableComponent.createObject(host, {
+                "files": richFiles(() => {
+                    const data = [];
+                    for (let i = 0; i < rows; i++)
+                        data.push([String(i), "b", "c", "d"]);
+                    return {
+                        "table": {
+                            "columns": [0, 1, 2, 3].map(i => ({
+                                        "index": i,
+                                        "name": `c${i}`,
+                                        "numeric": i === 0
+                                    })),
+                            "rows": data,
+                            "rowOffset": 0,
+                            "totalRows": rows,
+                            "scanCapped": true
+                        }
+                    };
+                })
+            });
+            table.path = "/tmp/a.csv";
+            tryVerify(() => table.displayRows.length === 200);
+            const list = fixture.findItem(table, item => item && item.hasOwnProperty("maximumContentY"));
+            table.sortBy(0);
+            table.sortBy(0);
+            tryVerify(() => list.maximumContentY > 1000);
+            list.contentY = list.originY + 600;
+            list.contentX = 120;
+            rows = 201;
+            table.revision++;
+            compare([table.displayRows[0][0], table.sortCol, table.sortDesc], ["200", 0, true]);
+            compare([list.contentY - list.originY, list.contentX], [600, 120]);
+            verify(fixture.findItem(table, item => typeof item.text === "string" && item.text === "Rows 1–201 of 201+ · 4 columns") !== null);
+            table.destroy();
+        }
+
+        function test_table_block_shows_hidden_rows() {
+            const doc = docComponent.createObject(host);
+            const rows = [];
+            for (let i = 0; i < 60; i++)
+                rows.push([String(i)]);
+            doc.blocks = [{
+                    "type": "table",
+                    "headers": ["n"],
+                    "rows": rows
+                }];
+            let box = null;
+            tryVerify(() => {
+                box = fixture.findItem(doc, item => item && item.hasOwnProperty("hiddenRows"));
+                return box !== null;
+            });
+            compare([box.bodyRows.length, box.hiddenRows], [40, 20]);
+            const label = fixture.findItem(box, item => item.text === "Show more rows (20 hidden)");
+            verify(label !== null && label.visible);
+            box.extraRows += 200;
+            compare([box.bodyRows.length, box.hiddenRows, label.visible], [60, 0, false]);
+            doc.destroy();
+        }
+
+        function test_rich_text_keeps_white_space() {
+            const doc = docComponent.createObject(host);
+            doc.blocks = [{
+                    "type": "paragraph",
+                    "runs": [{
+                            "text": "a\tb    c"
+                        }]
+                }];
+            let edit = null;
+            tryVerify(() => {
+                edit = fixture.findItem(doc, item => item && item.hasOwnProperty("runs"));
+                return edit !== null;
+            });
+            compare(edit.getText(0, edit.length), "a\tb    c");
+            doc.destroy();
         }
 
         function cleanupTestCase() {

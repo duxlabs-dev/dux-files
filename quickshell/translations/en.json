@@ -1,20 +1,26 @@
 [
   {
+    "term": "# becomes the number, ## gives 01, 02, 03",
+    "context": "# becomes the number, ## gives 01, 02, 03",
+    "reference": "Modules/BatchRenameDialog.qml:266",
+    "comment": "bulk rename hint under the name field"
+  },
+  {
     "term": "%1 already exist in this folder. Do you want to overwrite them?",
     "context": "%1 already exist in this folder. Do you want to overwrite them?",
-    "reference": "Modules/ChooserWindow.qml:911",
+    "reference": "Modules/ChooserWindow.qml:916",
     "comment": "file chooser overwrite dialog message, %1 lists the file names"
   },
   {
     "term": "%1 already exists in this folder.",
     "context": "%1 already exists in this folder.",
-    "reference": "Modules/ConflictDialog.qml:19, Modules/ChooserWindow.qml:911",
+    "reference": "Modules/BatchRenameDialog.qml:165, Modules/ConflictDialog.qml:19, Modules/ChooserWindow.qml:916",
     "comment": "file conflict dialog explanation"
   },
   {
     "term": "%1 bookmarks imported",
     "context": "%1 bookmarks imported",
-    "reference": "Modules/MainWindow.qml:146",
+    "reference": "Modules/MainWindow.qml:148",
     "comment": "toast after importing gtk bookmarks"
   },
   {
@@ -50,13 +56,13 @@
   {
     "term": "%1 has not been marked as trusted. Running it allows it to start any program.",
     "context": "%1 has not been marked as trusted. Running it allows it to start any program.",
-    "reference": "Modules/WindowDialogs.qml:255",
+    "reference": "Modules/WindowDialogs.qml:259",
     "comment": "untrusted desktop file dialog explanation"
   },
   {
     "term": "%1 hidden",
     "context": "%1 hidden",
-    "reference": "Modules/PaneStatus.qml:25",
+    "reference": "Modules/FilesTopbar.qml:151",
     "comment": "count of hidden items left out of a folder listing"
   },
   {
@@ -72,21 +78,33 @@
     "comment": "unlock dialog explanation"
   },
   {
+    "term": "%1 is inside a folder that is also being renamed",
+    "context": "%1 is inside a folder that is also being renamed",
+    "reference": "Modules/BatchRenameDialog.qml:167",
+    "comment": "bulk rename problem, %1 is the current name"
+  },
+  {
     "term": "%1 is password protected.",
     "context": "%1 is password protected.",
     "reference": "Modules/ArchivePasswordDialog.qml:28",
     "comment": "archive password dialog explanation"
   },
   {
+    "term": "%1 is too long for a name",
+    "context": "%1 is too long for a name",
+    "reference": "Modules/BatchRenameDialog.qml:161",
+    "comment": "bulk rename problem, %1 is the new name"
+  },
+  {
     "term": "%1 items copied",
     "context": "%1 items copied",
-    "reference": "Modules/PaneStatus.qml:45",
+    "reference": "Modules/FilesTopbar.qml:37",
     "comment": "clipboard indicator for copied items"
   },
   {
     "term": "%1 items cut",
     "context": "%1 items cut",
-    "reference": "Modules/PaneStatus.qml:41",
+    "reference": "Modules/FilesTopbar.qml:33",
     "comment": "clipboard indicator for cut items"
   },
   {
@@ -126,6 +144,12 @@
     "comment": "auto color source status when the shell is missing, %1 is Dux Shell, %2 is a preset name"
   },
   {
+    "term": "%1 of %2 will be renamed",
+    "context": "%1 of %2 will be renamed",
+    "reference": "Modules/BatchRenameDialog.qml:104",
+    "comment": "bulk rename summary, %1 is how many names change, %2 is how many items are selected"
+  },
+  {
     "term": "%1 px",
     "context": "%1 px",
     "reference": "Modules/Settings/SettingsContent.qml:185, Modules/Settings/SettingsContent.qml:190",
@@ -134,7 +158,7 @@
   {
     "term": "%1 running operations will be stopped part way through.",
     "context": "%1 running operations will be stopped part way through.",
-    "reference": "Modules/WindowDialogs.qml:411",
+    "reference": "Modules/WindowDialogs.qml:423",
     "comment": "quit confirmation explanation for several running file operations"
   },
   {
@@ -158,7 +182,7 @@
   {
     "term": "%1 will be deleted permanently. This cannot be undone.",
     "context": "%1 will be deleted permanently. This cannot be undone.",
-    "reference": "Modules/PaneActions.qml:98, Modules/WindowDialogs.qml:386, Modules/WindowDialogs.qml:424",
+    "reference": "Modules/PaneActions.qml:98, Modules/WindowDialogs.qml:398, Modules/WindowDialogs.qml:436",
     "comment": "permanent delete confirmation explanation"
   },
   {
@@ -176,8 +200,8 @@
   {
     "term": "%1 · %2",
     "context": "%1 · %2",
-    "reference": "Common/FilesFormat.qml:78, Modules/PaneStatus.qml:25, Modules/PropertiesDialog.qml:106, Modules/GamesSection.qml:79",
-    "comment": "folder status: item count then hidden count | games sidebar row for the proton prefixes of a steam library, %1 is Proton, %2 is the library | properties size row: bytes then item count | transfer speed then time left"
+    "reference": "Common/FilesFormat.qml:78, Modules/GamesSection.qml:79, Modules/PropertiesDialog.qml:106",
+    "comment": "games sidebar row for the proton prefixes of a steam library, %1 is Proton, %2 is the library | properties size row: bytes then item count | transfer speed then time left"
   },
   {
     "term": "%1 × %2",
@@ -206,13 +230,13 @@
   {
     "term": "1 item copied",
     "context": "1 item copied",
-    "reference": "Modules/PaneStatus.qml:43",
+    "reference": "Modules/FilesTopbar.qml:35",
     "comment": "clipboard indicator for a single copied item"
   },
   {
     "term": "1 item cut",
     "context": "1 item cut",
-    "reference": "Modules/PaneStatus.qml:39",
+    "reference": "Modules/FilesTopbar.qml:31",
     "comment": "clipboard indicator for a single cut item"
   },
   {
@@ -226,6 +250,12 @@
     "context": "? or F1 in the main window.",
     "reference": "Modules/Settings/SettingsContent.qml:953",
     "comment": "keyboard shortcuts settings row description"
+  },
+  {
+    "term": "A name cannot be empty or contain a slash",
+    "context": "A name cannot be empty or contain a slash",
+    "reference": "Modules/BatchRenameDialog.qml:169",
+    "comment": "inline rename validation message"
   },
   {
     "term": "API",
@@ -258,6 +288,12 @@
     "comment": "keyboard shortcut"
   },
   {
+    "term": "Add text",
+    "context": "Add text",
+    "reference": "Modules/BatchRenameDialog.qml:32",
+    "comment": "bulk rename mode adding text to every name"
+  },
+  {
     "term": "Add to bookmarks",
     "context": "Add to bookmarks",
     "reference": "Common/FileActions.qml:78",
@@ -266,7 +302,7 @@
   {
     "term": "Address",
     "context": "Address",
-    "reference": "Modules/ConnectServerDialog.qml:101",
+    "reference": "Modules/ConnectServerDialog.qml:123",
     "comment": "label for a server address input"
   },
   {
@@ -294,6 +330,12 @@
     "comment": "file operation error dialog explanation"
   },
   {
+    "term": "After the name",
+    "context": "After the name",
+    "reference": "Modules/BatchRenameDialog.qml:42",
+    "comment": "bulk rename option putting the text behind the current name"
+  },
+  {
     "term": "Already here",
     "context": "Already here",
     "reference": "Modules/ConflictDialog.qml:35",
@@ -302,7 +344,7 @@
   {
     "term": "Always",
     "context": "Always",
-    "reference": "Modules/CredentialDialog.qml:14",
+    "reference": "Modules/CredentialDialog.qml:15",
     "comment": "credential dialog option that stores the password in the keyring"
   },
   {
@@ -380,7 +422,7 @@
   {
     "term": "Archive created",
     "context": "Archive created",
-    "reference": "Modules/JobLabels.qml:39",
+    "reference": "Modules/JobLabels.qml:43",
     "comment": "toast after compressing files"
   },
   {
@@ -414,6 +456,12 @@
     "comment": "color source button group option following DMS | font source button group option following DMS | theme mode button group option"
   },
   {
+    "term": "Autoconnect",
+    "context": "Autoconnect",
+    "reference": "Modules/ConnectServerDialog.qml:132, Modules/CredentialDialog.qml:128, Modules/PlaceMenu.qml:107",
+    "comment": "option that connects a network share automatically at login and when the network comes back"
+  },
+  {
     "term": "Automatic",
     "context": "Automatic",
     "reference": "Modules/Settings/SettingsContent.qml:250",
@@ -434,7 +482,7 @@
   {
     "term": "Back",
     "context": "Back",
-    "reference": "Common/Shortcuts.qml:100, Modules/FilesTopbar.qml:294",
+    "reference": "Common/Shortcuts.qml:100",
     "comment": "tooltip on the button going to the previous location"
   },
   {
@@ -486,6 +534,12 @@
     "comment": "spring bounce option"
   },
   {
+    "term": "Before the name",
+    "context": "Before the name",
+    "reference": "Modules/BatchRenameDialog.qml:38",
+    "comment": "bulk rename option putting the text in front of the current name"
+  },
+  {
     "term": "Behaviour",
     "context": "Behaviour",
     "reference": "Modules/Settings/SettingsContent.qml:44",
@@ -500,7 +554,7 @@
   {
     "term": "Binary file",
     "context": "Binary file",
-    "reference": "Modules/PreviewText.qml:213",
+    "reference": "Modules/PreviewText.qml:222",
     "comment": "preview note when a file has no readable text"
   },
   {
@@ -530,7 +584,7 @@
   {
     "term": "Browsing %1 without extracting it",
     "context": "Browsing %1 without extracting it",
-    "reference": "Modules/FilesPane.qml:739",
+    "reference": "Modules/FilesPane.qml:723",
     "comment": "banner above the listing while browsing inside an archive, %1 is the archive file name"
   },
   {
@@ -542,13 +596,13 @@
   {
     "term": "Cancel",
     "context": "Cancel",
-    "reference": "Modules/JobRow.qml:83, Modules/OverlayDialog.qml:11, Modules/ChooserWindow.qml:812, Modules/DragController.qml:159",
+    "reference": "Modules/DragController.qml:159, Modules/JobRow.qml:97, Modules/OverlayDialog.qml:11, Modules/ChooserWindow.qml:814",
     "comment": "dialog button to cancel"
   },
   {
     "term": "Cancelled",
     "context": "Cancelled",
-    "reference": "Modules/JobRow.qml:33",
+    "reference": "Modules/JobRow.qml:40",
     "comment": "file operation was cancelled"
   },
   {
@@ -560,13 +614,13 @@
   {
     "term": "Changing owner",
     "context": "Changing owner",
-    "reference": "Modules/JobLabels.qml:78",
+    "reference": "Modules/JobLabels.qml:82",
     "comment": "file operation in progress"
   },
   {
     "term": "Changing permissions",
     "context": "Changing permissions",
-    "reference": "Modules/JobLabels.qml:74",
+    "reference": "Modules/JobLabels.qml:78",
     "comment": "file operation in progress"
   },
   {
@@ -578,7 +632,7 @@
   {
     "term": "Choose a badge image",
     "context": "Choose a badge image",
-    "reference": "Modules/WindowDialogs.qml:220",
+    "reference": "Modules/WindowDialogs.qml:224",
     "comment": "file picker title for a folder badge image"
   },
   {
@@ -590,7 +644,7 @@
   {
     "term": "Choose a folder icon",
     "context": "Choose a folder icon",
-    "reference": "Modules/WindowDialogs.qml:220",
+    "reference": "Modules/WindowDialogs.qml:224",
     "comment": "file picker title for a folder icon image"
   },
   {
@@ -602,25 +656,25 @@
   {
     "term": "Clear",
     "context": "Clear",
-    "reference": "Modules/FolderAppearanceDialog.qml:278, Modules/JobRow.qml:83",
+    "reference": "Modules/FolderAppearanceDialog.qml:278, Modules/JobRow.qml:97, Modules/JobsPopover.qml:62",
     "comment": "file operations list: remove a finished operation | folder appearance action clearing the badge"
   },
   {
     "term": "Clear Recent",
     "context": "Clear Recent",
-    "reference": "Common/FileActions.qml:196, Modules/WindowDialogs.qml:398, Modules/RecentView.qml:40",
+    "reference": "Common/FileActions.qml:196, Modules/RecentView.qml:40, Modules/WindowDialogs.qml:410",
     "comment": "action emptying the recently used list without touching the files"
   },
   {
     "term": "Clear the clipboard",
     "context": "Clear the clipboard",
-    "reference": "Modules/PaneStatus.qml:120",
+    "reference": "Modules/FilesTopbar.qml:271",
     "comment": "tooltip on the button dropping the copied or cut items"
   },
   {
     "term": "Clear the recent files list?",
     "context": "Clear the recent files list?",
-    "reference": "Modules/WindowDialogs.qml:396",
+    "reference": "Modules/WindowDialogs.qml:408",
     "comment": "confirmation header before emptying the recently used list"
   },
   {
@@ -632,7 +686,7 @@
   {
     "term": "Close",
     "context": "Close",
-    "reference": "Modules/FolderAppearanceDialog.qml:353, Modules/PropertiesDialog.qml:262, Modules/SearchResults.qml:74, Modules/ShortcutsOverlay.qml:109, Modules/PreviewOverlay.qml:458",
+    "reference": "Modules/FolderAppearanceDialog.qml:353, Modules/PropertiesDialog.qml:263, Modules/SearchResults.qml:74, Modules/ShortcutsOverlay.qml:109, Modules/PreviewOverlay.qml:481",
     "comment": "dialog button closing the dialog | dialog button dismissing a dialog | dialog button to close | tooltip on the button closing the large preview"
   },
   {
@@ -656,19 +710,19 @@
   {
     "term": "Close other tabs",
     "context": "Close other tabs",
-    "reference": "Modules/WindowMenus.qml:227",
+    "reference": "Modules/WindowMenus.qml:228",
     "comment": "tab context menu entry closing every tab but this one"
   },
   {
     "term": "Close tab",
     "context": "Close tab",
-    "reference": "Common/Shortcuts.qml:180, Modules/WindowMenus.qml:217, Modules/TabOverview.qml:233",
+    "reference": "Common/Shortcuts.qml:180, Modules/WindowMenus.qml:218",
     "comment": "tooltip on the button closing a tab"
   },
   {
     "term": "Close tabs to the right",
     "context": "Close tabs to the right",
-    "reference": "Modules/WindowMenus.qml:237",
+    "reference": "Modules/WindowMenus.qml:238",
     "comment": "tab context menu entry closing the tabs after this one"
   },
   {
@@ -686,19 +740,19 @@
   {
     "term": "Column %1",
     "context": "Column %1",
-    "reference": "Modules/PreviewTable.qml:288",
+    "reference": "Modules/PreviewTable.qml:315",
     "comment": "table header when the column has no name, %1 is its position"
   },
   {
     "term": "Column view",
     "context": "Column view",
-    "reference": "Common/Shortcuts.qml:274, Modules/FilesTopbar.qml:78, Modules/Settings/SettingsContent.qml:142",
+    "reference": "Common/Shortcuts.qml:274, Modules/Settings/SettingsContent.qml:142",
     "comment": "view mode showing folders side by side"
   },
   {
     "term": "Columns",
     "context": "Columns",
-    "reference": "Modules/FilesTopbar.qml:629",
+    "reference": "Modules/FilesTopbar.qml:180",
     "comment": "view menu entry choosing which list columns are shown"
   },
   {
@@ -728,13 +782,13 @@
   {
     "term": "Compress",
     "context": "Compress",
-    "reference": "Modules/CompressDialog.qml:64",
+    "reference": "Modules/CompressDialog.qml:66",
     "comment": "compress dialog header"
   },
   {
     "term": "Compressing",
     "context": "Compressing",
-    "reference": "Modules/JobLabels.qml:38",
+    "reference": "Modules/JobLabels.qml:42",
     "comment": "file operation in progress"
   },
   {
@@ -746,7 +800,7 @@
   {
     "term": "Confirm",
     "context": "Confirm",
-    "reference": "Modules/CredentialDialog.qml:58",
+    "reference": "Modules/CredentialDialog.qml:69",
     "comment": "dialog header for a question the server asked"
   },
   {
@@ -758,19 +812,19 @@
   {
     "term": "Connect",
     "context": "Connect",
-    "reference": "Modules/ConnectServerDialog.qml:165",
+    "reference": "Modules/ConnectServerDialog.qml:239",
     "comment": "connect to server dialog action"
   },
   {
     "term": "Connect anonymously",
     "context": "Connect anonymously",
-    "reference": "Modules/CredentialDialog.qml:109",
+    "reference": "Modules/CredentialDialog.qml:120",
     "comment": "credential dialog option that skips the login"
   },
   {
     "term": "Connect to Server",
     "context": "Connect to Server",
-    "reference": "Modules/ConnectServerDialog.qml:76",
+    "reference": "Modules/ConnectServerDialog.qml:97",
     "comment": "connect to server dialog header"
   },
   {
@@ -788,13 +842,13 @@
   {
     "term": "Connected, but the share has no local folder. The %1 service may not be running.",
     "context": "Connected, but the share has no local folder. The %1 service may not be running.",
-    "reference": "Modules/ConnectServerDialog.qml:69",
+    "reference": "Modules/ConnectServerDialog.qml:90",
     "comment": "connect dialog error when a mounted share has no fuse path, %1 is the service name"
   },
   {
     "term": "Contents",
     "context": "Contents",
-    "reference": "Modules/SearchChips.qml:179",
+    "reference": "Modules/SearchChips.qml:51",
     "comment": "search chip matching the text inside indexed files"
   },
   {
@@ -812,7 +866,7 @@
   {
     "term": "Copy",
     "context": "Copy",
-    "reference": "Common/FileActions.qml:93, Modules/DragController.qml:132, Modules/DragActionChip.qml:30, Modules/Settings/SettingsContent.qml:224",
+    "reference": "Common/FileActions.qml:93, Modules/DragActionChip.qml:30, Modules/DragController.qml:132, Modules/Settings/SettingsContent.qml:224",
     "comment": "context menu entry copying the selection"
   },
   {
@@ -836,7 +890,7 @@
   {
     "term": "Copy to",
     "context": "Copy to",
-    "reference": "Modules/WindowDialogs.qml:361",
+    "reference": "Modules/WindowDialogs.qml:373",
     "comment": "folder picker title for copying the selection"
   },
   {
@@ -872,7 +926,7 @@
   {
     "term": "Create",
     "context": "Create",
-    "reference": "Modules/CompressDialog.qml:115",
+    "reference": "Modules/CompressDialog.qml:117",
     "comment": "dialog button creating an item"
   },
   {
@@ -884,7 +938,7 @@
   {
     "term": "Creating",
     "context": "Creating",
-    "reference": "Modules/JobLabels.qml:62, Modules/JobLabels.qml:66, Modules/JobLabels.qml:70",
+    "reference": "Modules/JobLabels.qml:66, Modules/JobLabels.qml:70, Modules/JobLabels.qml:74",
     "comment": "file operation in progress"
   },
   {
@@ -974,7 +1028,7 @@
   {
     "term": "Delete",
     "context": "Delete",
-    "reference": "Modules/ConfirmDialog.qml:10, Modules/PaneActions.qml:99",
+    "reference": "Modules/ConfirmDialog.qml:10, Modules/ConnectServerDialog.qml:196, Modules/PaneActions.qml:99",
     "comment": "confirm dialog default confirm button"
   },
   {
@@ -986,7 +1040,7 @@
   {
     "term": "Delete permanently?",
     "context": "Delete permanently?",
-    "reference": "Modules/PaneActions.qml:97, Modules/WindowDialogs.qml:423",
+    "reference": "Modules/PaneActions.qml:97, Modules/WindowDialogs.qml:435",
     "comment": "permanent delete confirmation header"
   },
   {
@@ -1016,7 +1070,7 @@
   {
     "term": "Devices",
     "context": "Devices",
-    "reference": "Modules/DevicesSection.qml:151, Modules/Settings/SettingsContent.qml:53, Modules/Settings/SettingsAboutPage.qml:36",
+    "reference": "Modules/DevicesSection.qml:151, Modules/Settings/SettingsAboutPage.qml:36, Modules/Settings/SettingsContent.qml:53",
     "comment": "sidebar section listing drives and volumes"
   },
   {
@@ -1064,7 +1118,7 @@
   {
     "term": "Domain",
     "context": "Domain",
-    "reference": "Modules/CredentialDialog.qml:91",
+    "reference": "Modules/CredentialDialog.qml:102",
     "comment": "label for a network domain input"
   },
   {
@@ -1104,12 +1158,6 @@
     "comment": "explanation when the flatpak lacks the udisks2 permission, %1 is the service name"
   },
   {
-    "term": "Drop on a tab to move files there",
-    "context": "Drop on a tab to move files there",
-    "reference": "Modules/TabOverview.qml:116",
-    "comment": "tab overview hint shown while files are dragged"
-  },
-  {
     "term": "Dropping without a modifier",
     "context": "Dropping without a modifier",
     "reference": "Modules/Settings/SettingsContent.qml:1366",
@@ -1124,25 +1172,25 @@
   {
     "term": "Duplicate tab",
     "context": "Duplicate tab",
-    "reference": "Modules/WindowMenus.qml:196",
+    "reference": "Modules/WindowMenus.qml:197",
     "comment": "tab context menu entry opening a copy of this tab beside it"
   },
   {
     "term": "Duplicated",
     "context": "Duplicated",
-    "reference": "Modules/JobLabels.qml:51",
+    "reference": "Modules/JobLabels.qml:55",
     "comment": "toast after copying files beside themselves"
   },
   {
     "term": "Duplicating",
     "context": "Duplicating",
-    "reference": "Modules/JobLabels.qml:50",
+    "reference": "Modules/JobLabels.qml:54",
     "comment": "file operation in progress"
   },
   {
     "term": "Duration",
     "context": "Duration",
-    "reference": "Modules/Settings/SettingsContent.qml:1261, Modules/PreviewInline.qml:103",
+    "reference": "Modules/PreviewInline.qml:103, Modules/Settings/SettingsContent.qml:1261",
     "comment": "animation duration setting label | preview row label for media length"
   },
   {
@@ -1160,7 +1208,7 @@
   {
     "term": "Empty Trash",
     "context": "Empty Trash",
-    "reference": "Common/FileActions.qml:185, Modules/WindowDialogs.qml:387, Modules/TrashView.qml:42",
+    "reference": "Common/FileActions.qml:185, Modules/TrashView.qml:42, Modules/WindowDialogs.qml:399",
     "comment": "action deleting everything in the trash"
   },
   {
@@ -1178,7 +1226,7 @@
   {
     "term": "Empty the trash?",
     "context": "Empty the trash?",
-    "reference": "Modules/WindowDialogs.qml:385",
+    "reference": "Modules/WindowDialogs.qml:397",
     "comment": "confirmation header before deleting everything in the trash"
   },
   {
@@ -1190,13 +1238,13 @@
   {
     "term": "Enter filename...",
     "context": "Enter filename...",
-    "reference": "Modules/ChooserWindow.qml:776",
+    "reference": "Modules/ChooserWindow.qml:778",
     "comment": "file browser save filename input placeholder"
   },
   {
     "term": "Estimating…",
     "context": "Estimating…",
-    "reference": "Modules/JobRow.qml:37",
+    "reference": "Modules/JobRow.qml:44",
     "comment": "file operation is still measuring the work"
   },
   {
@@ -1232,7 +1280,7 @@
   {
     "term": "Extract all",
     "context": "Extract all",
-    "reference": "Modules/FilesPane.qml:764",
+    "reference": "Modules/FilesPane.qml:748",
     "comment": "button unpacking the whole archive being browsed"
   },
   {
@@ -1262,13 +1310,13 @@
   {
     "term": "Extract selected",
     "context": "Extract selected",
-    "reference": "Modules/FilesPane.qml:754",
+    "reference": "Modules/FilesPane.qml:738",
     "comment": "button unpacking the selected entries of the archive being browsed"
   },
   {
     "term": "Extract to",
     "context": "Extract to",
-    "reference": "Modules/WindowDialogs.qml:335, Modules/ExtractDialog.qml:58",
+    "reference": "Modules/ExtractDialog.qml:58, Modules/WindowDialogs.qml:347",
     "comment": "folder picker title for unpacking archives"
   },
   {
@@ -1286,7 +1334,7 @@
   {
     "term": "Extracting",
     "context": "Extracting",
-    "reference": "Modules/JobLabels.qml:42",
+    "reference": "Modules/JobLabels.qml:46",
     "comment": "file operation in progress"
   },
   {
@@ -1294,6 +1342,12 @@
     "context": "Extract…",
     "reference": "Common/FileActions.qml:159",
     "comment": "context menu entry unpacking the selection with a choice of folder and options"
+  },
+  {
+    "term": "Failed autoconnect",
+    "context": "Failed autoconnect",
+    "reference": "Modules/ConnectServerDialog.qml:165",
+    "comment": "header above network shares that could not be connected automatically"
   },
   {
     "term": "Family",
@@ -1316,7 +1370,7 @@
   {
     "term": "File operations",
     "context": "File operations",
-    "reference": "Modules/JobsButton.qml:16, Modules/JobsPopover.qml:45, Modules/SidebarJobs.qml:14",
+    "reference": "Modules/JobsButton.qml:11, Modules/JobsPopover.qml:51",
     "comment": "jobs popover header"
   },
   {
@@ -1328,7 +1382,7 @@
   {
     "term": "Files",
     "context": "Files",
-    "reference": "Common/Shortcuts.qml:598, Modules/TabManager.qml:312, Modules/Settings/SettingsContent.qml:889, Modules/Settings/SettingsAboutPage.qml:97",
+    "reference": "Common/Shortcuts.qml:598, Modules/TabManager.qml:312, Modules/Settings/SettingsAboutPage.qml:97, Modules/Settings/SettingsContent.qml:889",
     "comment": "keyboard shortcut group | main window title"
   },
   {
@@ -1344,27 +1398,39 @@
     "comment": "typing in the file list option"
   },
   {
+    "term": "Filters",
+    "context": "Filters",
+    "reference": "Modules/SearchChips.qml:232",
+    "comment": "search chip opening the menu with the date, size and matching filters"
+  },
+  {
+    "term": "Find",
+    "context": "Find",
+    "reference": "Modules/BatchRenameDialog.qml:306",
+    "comment": "bulk rename field holding the text to look for in every name"
+  },
+  {
     "term": "Find in preview",
     "context": "Find in preview",
-    "reference": "Modules/PreviewInline.qml:360, Modules/PreviewOverlay.qml:440",
+    "reference": "Modules/PreviewInline.qml:375, Modules/PreviewOverlay.qml:463",
     "comment": "tooltip on button opening the preview search bar"
   },
   {
     "term": "Finished",
     "context": "Finished",
-    "reference": "Modules/JobRow.qml:39",
+    "reference": "Modules/JobRow.qml:46",
     "comment": "file operation completed"
   },
   {
     "term": "First page",
     "context": "First page",
-    "reference": "Modules/PreviewOverlay.qml:615",
+    "reference": "Modules/PreviewOverlay.qml:638",
     "comment": "tooltip on first page button in PDF preview"
   },
   {
     "term": "First slide",
     "context": "First slide",
-    "reference": "Modules/PreviewSlides.qml:263",
+    "reference": "Modules/PreviewSlides.qml:272",
     "comment": "tooltip on button jumping to first slide"
   },
   {
@@ -1400,13 +1466,13 @@
   {
     "term": "Folders open in new tabs and files open in their applications.",
     "context": "Folders open in new tabs and files open in their applications.",
-    "reference": "Modules/WindowDialogs.qml:321",
+    "reference": "Modules/WindowDialogs.qml:333",
     "comment": "explanation in the confirmation before opening many items"
   },
   {
     "term": "Folders open in new tabs, archives are extracted and other files open in their applications.",
     "context": "Folders open in new tabs, archives are extracted and other files open in their applications.",
-    "reference": "Modules/WindowDialogs.qml:321",
+    "reference": "Modules/WindowDialogs.qml:333",
     "comment": "explanation in the confirmation before opening many items, some of them archives"
   },
   {
@@ -1460,7 +1526,7 @@
   {
     "term": "Forward",
     "context": "Forward",
-    "reference": "Common/Shortcuts.qml:108, Modules/FilesTopbar.qml:303",
+    "reference": "Common/Shortcuts.qml:108",
     "comment": "tooltip on the button going to the next location"
   },
   {
@@ -1472,7 +1538,7 @@
   {
     "term": "Fuzzy",
     "context": "Fuzzy",
-    "reference": "Modules/SearchChips.qml:155",
+    "reference": "Modules/SearchChips.qml:41",
     "comment": "search chip also matching names whose letters appear in order"
   },
   {
@@ -1532,8 +1598,8 @@
   {
     "term": "Go to the parent folder",
     "context": "Go to the parent folder",
-    "reference": "Common/Shortcuts.qml:84, Modules/FilesTopbar.qml:321",
-    "comment": "keyboard shortcut | tooltip on the button going up to the parent folder"
+    "reference": "Common/Shortcuts.qml:84",
+    "comment": "keyboard shortcut"
   },
   {
     "term": "Green",
@@ -1550,7 +1616,7 @@
   {
     "term": "Grid view",
     "context": "Grid view",
-    "reference": "Common/Shortcuts.qml:267, Modules/FilesTopbar.qml:68, Modules/Settings/SettingsContent.qml:138",
+    "reference": "Common/Shortcuts.qml:267, Modules/Settings/SettingsContent.qml:138",
     "comment": "view mode showing items as tiles"
   },
   {
@@ -1592,7 +1658,7 @@
   {
     "term": "Image pasted",
     "context": "Image pasted",
-    "reference": "Modules/JobLabels.qml:55",
+    "reference": "Modules/JobLabels.qml:59",
     "comment": "toast after writing a clipboard image into the folder"
   },
   {
@@ -1610,19 +1676,19 @@
   {
     "term": "Images outside the document folder skipped: %1",
     "context": "Images outside the document folder skipped: %1",
-    "reference": "Modules/PreviewDocument.qml:68",
+    "reference": "Modules/PreviewDocument.qml:70",
     "comment": "preview warning, %1 is how many images point outside the folder of the document"
   },
   {
     "term": "Import",
     "context": "Import",
-    "reference": "Modules/MainWindow.qml:144",
+    "reference": "Modules/MainWindow.qml:146",
     "comment": "toast action importing gtk bookmarks"
   },
   {
     "term": "Import your %1 bookmarks?",
     "context": "Import your %1 bookmarks?",
-    "reference": "Modules/MainWindow.qml:143",
+    "reference": "Modules/MainWindow.qml:145",
     "comment": "toast offering to copy the gtk file chooser bookmarks once, %1 is GTK"
   },
   {
@@ -1634,7 +1700,7 @@
   {
     "term": "Include ignored",
     "context": "Include ignored",
-    "reference": "Modules/SearchChips.qml:167",
+    "reference": "Modules/SearchChips.qml:61",
     "comment": "search chip walking gitignored entries and heavy folders too"
   },
   {
@@ -1736,13 +1802,13 @@
   {
     "term": "Last page",
     "context": "Last page",
-    "reference": "Modules/PreviewOverlay.qml:648",
+    "reference": "Modules/PreviewOverlay.qml:671",
     "comment": "tooltip on last page button in PDF preview"
   },
   {
     "term": "Last slide",
     "context": "Last slide",
-    "reference": "Modules/PreviewSlides.qml:305",
+    "reference": "Modules/PreviewSlides.qml:314",
     "comment": "tooltip on button jumping to last slide"
   },
   {
@@ -1788,15 +1854,21 @@
     "comment": "theme mode button group option"
   },
   {
+    "term": "Line %1 is too long to show whole",
+    "context": "Line %1 is too long to show whole",
+    "reference": "Modules/PreviewText.qml:246",
+    "comment": "status indicator for paged text preview when a line is cut, %1 is its number"
+  },
+  {
     "term": "Lines %1–%2 of %3",
     "context": "Lines %1–%2 of %3",
-    "reference": "Modules/PreviewText.qml:238",
+    "reference": "Modules/PreviewText.qml:249",
     "comment": "status indicator for paged text preview"
   },
   {
     "term": "Lines %1–%2 of %3+",
     "context": "Lines %1–%2 of %3+",
-    "reference": "Modules/PreviewText.qml:237",
+    "reference": "Modules/PreviewText.qml:248",
     "comment": "status indicator for paged text preview when the file is longer than the preview reads, %3 is the number of lines read"
   },
   {
@@ -1808,7 +1880,7 @@
   {
     "term": "Linking",
     "context": "Linking",
-    "reference": "Modules/JobLabels.qml:58",
+    "reference": "Modules/JobLabels.qml:62",
     "comment": "file operation in progress"
   },
   {
@@ -1826,7 +1898,7 @@
   {
     "term": "List view",
     "context": "List view",
-    "reference": "Common/Shortcuts.qml:260, Modules/FilesTopbar.qml:73, Modules/Settings/SettingsContent.qml:134",
+    "reference": "Common/Shortcuts.qml:260, Modules/Settings/SettingsContent.qml:134",
     "comment": "view mode showing one row per item"
   },
   {
@@ -1868,7 +1940,7 @@
   {
     "term": "Maximize",
     "context": "Maximize",
-    "reference": "Modules/WindowMenus.qml:256",
+    "reference": "Modules/WindowMenus.qml:257",
     "comment": "window menu entry filling the screen with the window"
   },
   {
@@ -1922,8 +1994,14 @@
   {
     "term": "More actions",
     "context": "More actions",
-    "reference": "Modules/FilesTopbar.qml:530",
+    "reference": "Modules/FilesTopbar.qml:207",
     "comment": "tooltip on the overflow menu button"
+  },
+  {
+    "term": "More than one item would be named %1",
+    "context": "More than one item would be named %1",
+    "reference": "Modules/BatchRenameDialog.qml:163",
+    "comment": "bulk rename problem, %1 is the new name"
   },
   {
     "term": "Motion",
@@ -1952,7 +2030,7 @@
   {
     "term": "Move",
     "context": "Move",
-    "reference": "Modules/DragController.qml:141, Modules/DragActionChip.qml:38, Modules/Settings/SettingsContent.qml:228",
+    "reference": "Modules/DragActionChip.qml:38, Modules/DragController.qml:141, Modules/Settings/SettingsContent.qml:228",
     "comment": "drag label for moving files"
   },
   {
@@ -1966,6 +2044,12 @@
     "context": "Move the tab right",
     "reference": "Common/Shortcuts.qml:224",
     "comment": "keyboard shortcut moving the tab toward the end of the tab row"
+  },
+  {
+    "term": "Move this pane",
+    "context": "Move this pane",
+    "reference": "Modules/PaneRail.qml:24",
+    "comment": "accessible name of the bar on top of a split pane that moves it to another side"
   },
   {
     "term": "Move through the folder",
@@ -1982,7 +2066,7 @@
   {
     "term": "Move to",
     "context": "Move to",
-    "reference": "Modules/WindowDialogs.qml:361",
+    "reference": "Modules/WindowDialogs.qml:373",
     "comment": "folder picker title for moving the selection"
   },
   {
@@ -2042,7 +2126,7 @@
   {
     "term": "Name",
     "context": "Name",
-    "reference": "Modules/PropertiesDialog.qml:190, Modules/NameDialog.qml:34, Modules/CompressDialog.qml:73, Modules/Settings/SettingsContent.qml:201",
+    "reference": "Modules/CompressDialog.qml:75, Modules/NameDialog.qml:35, Modules/PropertiesDialog.qml:190, Modules/Settings/SettingsContent.qml:201",
     "comment": "file browser sort criterion option | label for a file name input"
   },
   {
@@ -2096,7 +2180,7 @@
   {
     "term": "Never",
     "context": "Never",
-    "reference": "Modules/CredentialDialog.qml:14",
+    "reference": "Modules/CredentialDialog.qml:15",
     "comment": "credential dialog option that forgets the password"
   },
   {
@@ -2108,8 +2192,8 @@
   {
     "term": "New folder",
     "context": "New folder",
-    "reference": "Common/FileActions.qml:133, Modules/FilesTopbar.qml:331",
-    "comment": "file browser toolbar button creating a folder | new folder dialog header"
+    "reference": "Common/FileActions.qml:133",
+    "comment": "new folder dialog header"
   },
   {
     "term": "New folder with selection",
@@ -2118,9 +2202,21 @@
     "comment": "context menu entry moving the selection into a new folder"
   },
   {
+    "term": "New name",
+    "context": "New name",
+    "reference": "Modules/BatchRenameDialog.qml:265",
+    "comment": "bulk rename field holding the name every item gets"
+  },
+  {
+    "term": "New name #",
+    "context": "New name #",
+    "reference": "Modules/BatchRenameDialog.qml:52",
+    "comment": "bulk rename starting text, # stands for the number and has to stay"
+  },
+  {
     "term": "New tab",
     "context": "New tab",
-    "reference": "Common/Shortcuts.qml:172, Modules/TabOverview.qml:324, Modules/MainWindow.qml:678",
+    "reference": "Common/Shortcuts.qml:172, Modules/MainWindow.qml:720",
     "comment": "context menu entry opening a folder in a new tab | tooltip on the button opening a new tab"
   },
   {
@@ -2144,13 +2240,13 @@
   {
     "term": "Next file",
     "context": "Next file",
-    "reference": "Modules/PreviewOverlay.qml:408",
+    "reference": "Modules/PreviewOverlay.qml:431",
     "comment": "tooltip on button previewing the next file"
   },
   {
     "term": "Next lines",
     "context": "Next lines",
-    "reference": "Modules/PreviewText.qml:247",
+    "reference": "Modules/PreviewText.qml:259",
     "comment": "tooltip on button loading next lines of a large text file"
   },
   {
@@ -2162,25 +2258,25 @@
   {
     "term": "Next page",
     "context": "Next page",
-    "reference": "Modules/PreviewInline.qml:312, Modules/PreviewOverlay.qml:640",
+    "reference": "Modules/PreviewInline.qml:327, Modules/PreviewOverlay.qml:663",
     "comment": "tooltip on next page button in PDF preview"
   },
   {
     "term": "Next rows",
     "context": "Next rows",
-    "reference": "Modules/PreviewTable.qml:394",
+    "reference": "Modules/PreviewTable.qml:423",
     "comment": "tooltip on button showing next rows in table preview"
   },
   {
     "term": "Next section",
     "context": "Next section",
-    "reference": "Modules/PreviewDocument.qml:555",
+    "reference": "Modules/PreviewDocument.qml:576",
     "comment": "tooltip on button loading next section of a long document"
   },
   {
     "term": "Next slide",
     "context": "Next slide",
-    "reference": "Modules/PreviewSlides.qml:297",
+    "reference": "Modules/PreviewSlides.qml:306",
     "comment": "tooltip on button going to next slide"
   },
   {
@@ -2202,15 +2298,21 @@
     "comment": "preview search status when nothing matched"
   },
   {
+    "term": "No names change",
+    "context": "No names change",
+    "reference": "Modules/BatchRenameDialog.qml:103",
+    "comment": "bulk rename note when the current settings leave every name as it is"
+  },
+  {
     "term": "No recent files",
     "context": "No recent files",
-    "reference": "Modules/RecentView.qml:18, Modules/BookmarksSection.qml:94",
+    "reference": "Modules/BookmarksSection.qml:94, Modules/RecentView.qml:18",
     "comment": "recent files view placeholder when nothing was opened yet"
   },
   {
     "term": "No results",
     "context": "No results",
-    "reference": "Modules/FilesPane.qml:628, Modules/RecentView.qml:18, Modules/TrashView.qml:19, Modules/SearchResults.qml:42",
+    "reference": "Modules/FilesPane.qml:625, Modules/RecentView.qml:18, Modules/SearchResults.qml:42, Modules/TrashView.qml:19",
     "comment": "search results header when nothing matched"
   },
   {
@@ -2258,8 +2360,14 @@
   {
     "term": "Nothing is running",
     "context": "Nothing is running",
-    "reference": "Modules/JobsPopover.qml:63",
+    "reference": "Modules/JobsPopover.qml:79",
     "comment": "jobs popover empty state"
+  },
+  {
+    "term": "Number",
+    "context": "Number",
+    "reference": "Modules/BatchRenameDialog.qml:24",
+    "comment": "bulk rename mode giving every item a name with a number"
   },
   {
     "term": "Octal",
@@ -2294,7 +2402,7 @@
   {
     "term": "Only the beginning of this document is shown",
     "context": "Only the beginning of this document is shown",
-    "reference": "Modules/PreviewDocument.qml:62",
+    "reference": "Modules/PreviewDocument.qml:64",
     "comment": "preview warning when a document is too large to read whole"
   },
   {
@@ -2312,13 +2420,13 @@
   {
     "term": "Open",
     "context": "Open",
-    "reference": "Common/FileActions.qml:21, Modules/OpenWithDialog.qml:160, Modules/WindowDialogs.qml:322, Modules/ChooserWindow.qml:59, Modules/PreviewOverlay.qml:447",
+    "reference": "Common/FileActions.qml:21, Modules/OpenWithDialog.qml:160, Modules/WindowDialogs.qml:334, Modules/ChooserWindow.qml:61, Modules/PreviewOverlay.qml:470",
     "comment": "context menu entry opening a file | file browser open button | tooltip on button opening the previewed file in its default app"
   },
   {
     "term": "Open %1 items?",
     "context": "Open %1 items?",
-    "reference": "Modules/WindowDialogs.qml:320",
+    "reference": "Modules/WindowDialogs.qml:332",
     "comment": "confirmation before opening many selected items at once"
   },
   {
@@ -2330,13 +2438,13 @@
   {
     "term": "Open file",
     "context": "Open file",
-    "reference": "Modules/ChooserWindow.qml:71",
+    "reference": "Modules/ChooserWindow.qml:73",
     "comment": "file chooser default title when picking one file"
   },
   {
     "term": "Open files",
     "context": "Open files",
-    "reference": "Modules/ChooserWindow.qml:71, Modules/Settings/SettingsContent.qml:1350",
+    "reference": "Modules/ChooserWindow.qml:73, Modules/Settings/SettingsContent.qml:1350",
     "comment": "behaviour settings section label for the file opener | file chooser default title when picking several files"
   },
   {
@@ -2384,7 +2492,7 @@
   {
     "term": "Open in terminal",
     "context": "Open in terminal",
-    "reference": "Common/FileActions.qml:68, Modules/Settings/SettingsContent.qml:1337, Modules/Settings/SettingsAboutPage.qml:44",
+    "reference": "Common/FileActions.qml:68, Modules/Settings/SettingsAboutPage.qml:44, Modules/Settings/SettingsContent.qml:1337",
     "comment": "context menu entry opening a terminal"
   },
   {
@@ -2414,7 +2522,7 @@
   {
     "term": "Open the preview in a large view",
     "context": "Open the preview in a large view",
-    "reference": "Common/Shortcuts.qml:338, Modules/FilesTopbar.qml:82",
+    "reference": "Common/Shortcuts.qml:338, Modules/FilesTopbar.qml:171",
     "comment": "keyboard shortcut opening the preview overlay"
   },
   {
@@ -2456,7 +2564,7 @@
   {
     "term": "Other application…",
     "context": "Other application…",
-    "reference": "Modules/WindowMenus.qml:341",
+    "reference": "Modules/WindowMenus.qml:342",
     "comment": "open with menu entry opening the full application picker"
   },
   {
@@ -2480,7 +2588,7 @@
   {
     "term": "Page %1",
     "context": "Page %1",
-    "reference": "Modules/PreviewDocument.qml:407",
+    "reference": "Modules/PreviewDocument.qml:428",
     "comment": "page break label inside document preview"
   },
   {
@@ -2498,7 +2606,7 @@
   {
     "term": "Part %1 of %2",
     "context": "Part %1 of %2",
-    "reference": "Modules/PreviewDocument.qml:545",
+    "reference": "Modules/PreviewDocument.qml:566",
     "comment": "page indicator for very long documents in preview"
   },
   {
@@ -2516,8 +2624,8 @@
   {
     "term": "Password required",
     "context": "Password required",
-    "reference": "Modules/ArchivePasswordDialog.qml:27",
-    "comment": "archive password dialog header"
+    "reference": "Modules/ArchivePasswordDialog.qml:27, Modules/ConnectServerDialog.qml:81",
+    "comment": "archive password dialog header | reason a network share could not be connected automatically"
   },
   {
     "term": "Paste",
@@ -2546,7 +2654,7 @@
   {
     "term": "Pasting image",
     "context": "Pasting image",
-    "reference": "Modules/JobLabels.qml:54",
+    "reference": "Modules/JobLabels.qml:58",
     "comment": "file operation in progress"
   },
   {
@@ -2636,13 +2744,13 @@
   {
     "term": "Preview",
     "context": "Preview",
-    "reference": "Common/Shortcuts.qml:331, Modules/FilesTopbar.qml:81",
+    "reference": "Common/Shortcuts.qml:331",
     "comment": "view menu entry and shortcut showing or hiding the preview drawer"
   },
   {
     "term": "Preview stops at the block limit",
     "context": "Preview stops at the block limit",
-    "reference": "Modules/PreviewDocument.qml:64",
+    "reference": "Modules/PreviewDocument.qml:66",
     "comment": "preview warning when a document has more paragraphs, headings or tables than the preview shows"
   },
   {
@@ -2654,13 +2762,13 @@
   {
     "term": "Previous file",
     "context": "Previous file",
-    "reference": "Modules/PreviewOverlay.qml:401",
+    "reference": "Modules/PreviewOverlay.qml:424",
     "comment": "tooltip on button previewing the previous file"
   },
   {
     "term": "Previous lines",
     "context": "Previous lines",
-    "reference": "Modules/PreviewText.qml:230",
+    "reference": "Modules/PreviewText.qml:239",
     "comment": "tooltip on button loading previous lines of a large text file"
   },
   {
@@ -2672,25 +2780,25 @@
   {
     "term": "Previous page",
     "context": "Previous page",
-    "reference": "Modules/PreviewInline.qml:294, Modules/PreviewOverlay.qml:623",
+    "reference": "Modules/PreviewInline.qml:309, Modules/PreviewOverlay.qml:646",
     "comment": "tooltip on previous page button in PDF preview"
   },
   {
     "term": "Previous rows",
     "context": "Previous rows",
-    "reference": "Modules/PreviewTable.qml:373",
+    "reference": "Modules/PreviewTable.qml:400",
     "comment": "tooltip on button showing previous rows in table preview"
   },
   {
     "term": "Previous section",
     "context": "Previous section",
-    "reference": "Modules/PreviewDocument.qml:539",
+    "reference": "Modules/PreviewDocument.qml:560",
     "comment": "tooltip on button loading previous section of a long document"
   },
   {
     "term": "Previous slide",
     "context": "Previous slide",
-    "reference": "Modules/PreviewSlides.qml:270",
+    "reference": "Modules/PreviewSlides.qml:279",
     "comment": "tooltip on button going to previous slide"
   },
   {
@@ -2708,13 +2816,13 @@
   {
     "term": "Protect with a password",
     "context": "Protect with a password",
-    "reference": "Modules/CompressDialog.qml:97",
+    "reference": "Modules/CompressDialog.qml:99",
     "comment": "compress dialog option encrypting the archive"
   },
   {
     "term": "Protocol",
     "context": "Protocol",
-    "reference": "Modules/ConnectServerDialog.qml:88",
+    "reference": "Modules/ConnectServerDialog.qml:110",
     "comment": "label for the network protocol picker"
   },
   {
@@ -2732,13 +2840,13 @@
   {
     "term": "Quit",
     "context": "Quit",
-    "reference": "Modules/WindowDialogs.qml:412, Modules/Settings/SettingsContent.qml:647",
+    "reference": "Modules/WindowDialogs.qml:424, Modules/Settings/SettingsContent.qml:647",
     "comment": "close behavior button group option to quit the app"
   },
   {
     "term": "Quit while file operations are running?",
     "context": "Quit while file operations are running?",
-    "reference": "Modules/WindowDialogs.qml:410",
+    "reference": "Modules/WindowDialogs.qml:422",
     "comment": "confirmation header when closing the last window would stop running file operations"
   },
   {
@@ -2756,7 +2864,7 @@
   {
     "term": "Recent",
     "context": "Recent",
-    "reference": "Modules/ConnectServerDialog.qml:138, Modules/RecentView.qml:13, Modules/BookmarksSection.qml:87, Modules/TabManager.qml:316",
+    "reference": "Modules/BookmarksSection.qml:87, Modules/ConnectServerDialog.qml:212, Modules/RecentView.qml:13, Modules/TabManager.qml:316",
     "comment": "header above previously used servers | recent files view header and sidebar entry"
   },
   {
@@ -2770,6 +2878,12 @@
     "context": "Recommended",
     "reference": "Modules/OpenWithDialog.qml:48",
     "comment": "open with dialog section listing apps registered for the file type"
+  },
+  {
+    "term": "Reconnect",
+    "context": "Reconnect",
+    "reference": "Modules/ConnectServerDialog.qml:193",
+    "comment": "action that connects a failed network share again"
   },
   {
     "term": "Red",
@@ -2798,7 +2912,7 @@
   {
     "term": "Regex",
     "context": "Regex",
-    "reference": "Modules/SearchChips.qml:159",
+    "reference": "Modules/SearchChips.qml:46",
     "comment": "search chip treating the query as a regular expression"
   },
   {
@@ -2816,7 +2930,7 @@
   {
     "term": "Relevance",
     "context": "Relevance",
-    "reference": "Modules/FilesTopbar.qml:92",
+    "reference": "Modules/FilesTopbar.qml:44",
     "comment": "sort criterion for search results, best match first"
   },
   {
@@ -2828,7 +2942,7 @@
   {
     "term": "Remember password",
     "context": "Remember password",
-    "reference": "Modules/CredentialDialog.qml:117",
+    "reference": "Modules/CredentialDialog.qml:137",
     "comment": "credential dialog option controlling password storage"
   },
   {
@@ -2840,7 +2954,7 @@
   {
     "term": "Remote images blocked: %1",
     "context": "Remote images blocked: %1",
-    "reference": "Modules/PreviewDocument.qml:66",
+    "reference": "Modules/PreviewDocument.qml:68",
     "comment": "preview warning, images on the web are not loaded to avoid network requests, %1 is how many"
   },
   {
@@ -2864,43 +2978,67 @@
   {
     "term": "Rename",
     "context": "Rename",
-    "reference": "Common/FileActions.qml:123, Modules/WindowDialogs.qml:294, Modules/WindowDialogs.qml:295",
+    "reference": "Common/FileActions.qml:123, Modules/BatchRenameDialog.qml:416, Modules/WindowDialogs.qml:298, Modules/WindowDialogs.qml:299",
     "comment": "rename dialog header"
+  },
+  {
+    "term": "Rename %1 items",
+    "context": "Rename %1 items",
+    "reference": "Modules/BatchRenameDialog.qml:218",
+    "comment": "bulk rename dialog header"
   },
   {
     "term": "Renamed",
     "context": "Renamed",
-    "reference": "Modules/JobLabels.qml:35",
+    "reference": "Modules/JobLabels.qml:35, Modules/JobLabels.qml:39",
     "comment": "toast after renaming a file"
   },
   {
     "term": "Renaming",
     "context": "Renaming",
-    "reference": "Modules/JobLabels.qml:34",
+    "reference": "Modules/JobLabels.qml:34, Modules/JobLabels.qml:38",
     "comment": "file operation in progress"
   },
   {
     "term": "Reopen the closed tab",
     "context": "Reopen the closed tab",
-    "reference": "Common/Shortcuts.qml:187, Modules/WindowMenus.qml:205",
+    "reference": "Common/Shortcuts.qml:187, Modules/WindowMenus.qml:206",
     "comment": "keyboard shortcut"
   },
   {
     "term": "Replace",
     "context": "Replace",
-    "reference": "Modules/ConflictDialog.qml:68, Modules/ChooserWindow.qml:912",
+    "reference": "Modules/ConflictDialog.qml:68, Modules/ChooserWindow.qml:917",
     "comment": "file conflict dialog button to overwrite the existing item"
+  },
+  {
+    "term": "Replace text",
+    "context": "Replace text",
+    "reference": "Modules/BatchRenameDialog.qml:28",
+    "comment": "bulk rename mode replacing part of every name"
+  },
+  {
+    "term": "Replace the name",
+    "context": "Replace the name",
+    "reference": "Modules/BatchRenameDialog.qml:48",
+    "comment": "bulk rename option dropping the current name"
+  },
+  {
+    "term": "Replace with",
+    "context": "Replace with",
+    "reference": "Modules/BatchRenameDialog.qml:315",
+    "comment": "bulk rename field holding the text put in place of the found text"
   },
   {
     "term": "Reset the view",
     "context": "Reset the view",
-    "reference": "Modules/PreviewOverlay.qml:676",
+    "reference": "Modules/PreviewOverlay.qml:699",
     "comment": "tooltip on the button restoring zoom and rotation"
   },
   {
     "term": "Reset this folder",
     "context": "Reset this folder",
-    "reference": "Modules/FilesTopbar.qml:84",
+    "reference": "Modules/FilesTopbar.qml:194",
     "comment": "view menu entry dropping this folder's own sort and view"
   },
   {
@@ -2936,7 +3074,7 @@
   {
     "term": "Restore",
     "context": "Restore",
-    "reference": "Common/FileActions.qml:180, Modules/TrashView.qml:31, Modules/FileOpenFlow.qml:244, Modules/WindowMenus.qml:256",
+    "reference": "Common/FileActions.qml:180, Modules/FileOpenFlow.qml:244, Modules/TrashView.qml:31, Modules/WindowMenus.qml:257",
     "comment": "trash action returning items to where they were deleted from | window menu entry returning a maximized window to its size"
   },
   {
@@ -2996,13 +3134,13 @@
   {
     "term": "Rotate left",
     "context": "Rotate left",
-    "reference": "Modules/PreviewOverlay.qml:682",
+    "reference": "Modules/PreviewOverlay.qml:705",
     "comment": "tooltip on the button turning the large preview left"
   },
   {
     "term": "Rotate right",
     "context": "Rotate right",
-    "reference": "Modules/PreviewOverlay.qml:688",
+    "reference": "Modules/PreviewOverlay.qml:711",
     "comment": "tooltip on the button turning the large preview right"
   },
   {
@@ -3014,8 +3152,14 @@
   {
     "term": "Rows %1–%2 of %3 · %4 columns",
     "context": "Rows %1–%2 of %3 · %4 columns",
-    "reference": "Modules/PreviewTable.qml:379",
+    "reference": "Modules/PreviewTable.qml:408",
     "comment": "table preview status line"
+  },
+  {
+    "term": "Rows %1–%2 of %3+ · %4 columns",
+    "context": "Rows %1–%2 of %3+ · %4 columns",
+    "reference": "Modules/PreviewTable.qml:407",
+    "comment": "table preview status line when the file has more rows than the preview reads, %3 is the number of rows read"
   },
   {
     "term": "Run",
@@ -3032,7 +3176,7 @@
   {
     "term": "Run this desktop file?",
     "context": "Run this desktop file?",
-    "reference": "Modules/WindowDialogs.qml:254",
+    "reference": "Modules/WindowDialogs.qml:258",
     "comment": "untrusted desktop file dialog header"
   },
   {
@@ -3056,31 +3200,31 @@
   {
     "term": "Save",
     "context": "Save",
-    "reference": "Modules/NameDialog.qml:8, Modules/ChooserWindow.qml:55",
+    "reference": "Modules/NameDialog.qml:8, Modules/ChooserWindow.qml:57",
     "comment": "dialog button to confirm a name | file browser save button"
   },
   {
     "term": "Save file",
     "context": "Save file",
-    "reference": "Modules/ChooserWindow.qml:65",
+    "reference": "Modules/ChooserWindow.qml:67",
     "comment": "file chooser default title when saving one file"
   },
   {
     "term": "Save files",
     "context": "Save files",
-    "reference": "Modules/ChooserWindow.qml:67",
+    "reference": "Modules/ChooserWindow.qml:69",
     "comment": "file chooser default title when saving several files into a folder"
   },
   {
     "term": "Save here",
     "context": "Save here",
-    "reference": "Modules/ChooserWindow.qml:57",
+    "reference": "Modules/ChooserWindow.qml:59",
     "comment": "file chooser accept button when several files go into the chosen folder"
   },
   {
     "term": "Saving %1 into the chosen folder",
     "context": "Saving %1 into the chosen folder",
-    "reference": "Modules/ChooserWindow.qml:742",
+    "reference": "Modules/ChooserWindow.qml:744",
     "comment": "file chooser footer listing the names an app wants to save"
   },
   {
@@ -3092,7 +3236,7 @@
   {
     "term": "Scripts and embedded content omitted: %1",
     "context": "Scripts and embedded content omitted: %1",
-    "reference": "Modules/PreviewDocument.qml:70",
+    "reference": "Modules/PreviewDocument.qml:72",
     "comment": "preview warning for html files, %1 is how many scripts, frames or embedded objects were left out"
   },
   {
@@ -3122,19 +3266,19 @@
   {
     "term": "Search in Files",
     "context": "Search in Files",
-    "reference": "Common/Shortcuts.qml:137, Modules/FilesTopbar.qml:435, Modules/FilesTopbar.qml:764, Modules/Settings/SettingsContent.qml:1409",
+    "reference": "Common/Shortcuts.qml:137, Modules/FilesTopbar.qml:147, Modules/Settings/SettingsContent.qml:1409",
     "comment": "placeholder in the search field"
   },
   {
     "term": "Search subfolders",
     "context": "Search subfolders",
-    "reference": "Modules/FilesPane.qml:811",
+    "reference": "Modules/FilesPane.qml:795",
     "comment": "chip that turns the folder filter into a recursive search"
   },
   {
     "term": "Search the disk",
     "context": "Search the disk",
-    "reference": "Modules/SearchChips.qml:171",
+    "reference": "Modules/SearchChips.qml:66",
     "comment": "search chip bypassing the danksearch index and walking the folder"
   },
   {
@@ -3170,7 +3314,7 @@
   {
     "term": "Select folder",
     "context": "Select folder",
-    "reference": "Modules/ChooserWindow.qml:70, Modules/Settings/SettingsContent.qml:624",
+    "reference": "Modules/ChooserWindow.qml:72, Modules/Settings/SettingsContent.qml:624",
     "comment": "file chooser default title when picking a folder | folder picker window title"
   },
   {
@@ -3178,6 +3322,12 @@
     "context": "Selection",
     "reference": "Common/Shortcuts.qml:594, Modules/SelectionToolbar.qml:54",
     "comment": "keyboard shortcut group"
+  },
+  {
+    "term": "Server not reachable",
+    "context": "Server not reachable",
+    "reference": "Modules/ConnectServerDialog.qml:83",
+    "comment": "reason a network share could not be connected automatically"
   },
   {
     "term": "Set as wallpaper",
@@ -3218,13 +3368,13 @@
   {
     "term": "Shares on %1",
     "context": "Shares on %1",
-    "reference": "Modules/ConnectServerDialog.qml:108",
+    "reference": "Modules/ConnectServerDialog.qml:138",
     "comment": "header above the shares of a browsed server, %1 is the server"
   },
   {
     "term": "Sheet %1",
     "context": "Sheet %1",
-    "reference": "Modules/PreviewTable.qml:208",
+    "reference": "Modules/PreviewTable.qml:235",
     "comment": "spreadsheet tab label when the sheet has no name, %1 is its position"
   },
   {
@@ -3252,12 +3402,6 @@
     "comment": "toast action revealing the extracted files"
   },
   {
-    "term": "Show all tabs",
-    "context": "Show all tabs",
-    "reference": "Modules/FilesTopbar.qml:454",
-    "comment": "tooltip on the button opening the tab overview"
-  },
-  {
     "term": "Show devices",
     "context": "Show devices",
     "reference": "Modules/Settings/SettingsContent.qml:1446",
@@ -3278,8 +3422,14 @@
   {
     "term": "Show hidden files",
     "context": "Show hidden files",
-    "reference": "Common/FileActions.qml:206, Modules/SearchChips.qml:163, Modules/Settings/SettingsContent.qml:802",
+    "reference": "Common/FileActions.qml:206, Modules/SearchChips.qml:56, Modules/Settings/SettingsContent.qml:802",
     "comment": "menu entry listing dot files"
+  },
+  {
+    "term": "Show more rows (%1 hidden)",
+    "context": "Show more rows (%1 hidden)",
+    "reference": "Modules/PreviewTableBlock.qml:129",
+    "comment": "link below a table in a previewed document that shows only its first rows, %1 is how many are hidden"
   },
   {
     "term": "Show network",
@@ -3290,13 +3440,13 @@
   {
     "term": "Show rendered view",
     "context": "Show rendered view",
-    "reference": "Modules/PreviewInline.qml:351, Modules/PreviewOverlay.qml:432",
+    "reference": "Modules/PreviewInline.qml:366, Modules/PreviewOverlay.qml:455",
     "comment": "tooltip on button switching from source back to rendered preview"
   },
   {
     "term": "Show source",
     "context": "Show source",
-    "reference": "Modules/PreviewInline.qml:352, Modules/PreviewOverlay.qml:433",
+    "reference": "Modules/PreviewInline.qml:367, Modules/PreviewOverlay.qml:456",
     "comment": "tooltip on button switching preview to raw source view"
   },
   {
@@ -3338,7 +3488,7 @@
   {
     "term": "Sign in",
     "context": "Sign in",
-    "reference": "Modules/CredentialDialog.qml:58, Modules/CredentialDialog.qml:145",
+    "reference": "Modules/CredentialDialog.qml:69, Modules/CredentialDialog.qml:173",
     "comment": "credential dialog header"
   },
   {
@@ -3368,13 +3518,13 @@
   {
     "term": "Slide %1",
     "context": "Slide %1",
-    "reference": "Modules/PreviewSlides.qml:98",
+    "reference": "Modules/PreviewSlides.qml:105",
     "comment": "slide outline entry when the slide has no title, %1 is its number"
   },
   {
     "term": "Slide %1 of %2",
     "context": "Slide %1 of %2",
-    "reference": "Modules/PreviewSlides.qml:279",
+    "reference": "Modules/PreviewSlides.qml:288",
     "comment": "slide counter in presentation preview"
   },
   {
@@ -3440,13 +3590,13 @@
   {
     "term": "Speaker notes",
     "context": "Speaker notes",
-    "reference": "Modules/PreviewSlides.qml:223",
+    "reference": "Modules/PreviewSlides.qml:232",
     "comment": "label above slide speaker notes in preview"
   },
   {
     "term": "Split view",
     "context": "Split view",
-    "reference": "Common/Shortcuts.qml:231, Modules/FilesTopbar.qml:400, Modules/FilesTopbar.qml:619",
+    "reference": "Common/Shortcuts.qml:231",
     "comment": "tooltip on the button showing a second pane"
   },
   {
@@ -3460,6 +3610,12 @@
     "context": "Square",
     "reference": "Modules/Settings/SettingsContent.qml:1092",
     "comment": "radius strength slider label at zero"
+  },
+  {
+    "term": "Start at",
+    "context": "Start at",
+    "reference": "Modules/BatchRenameDialog.qml:276",
+    "comment": "bulk rename field holding the first number"
   },
   {
     "term": "Startup folder",
@@ -3476,7 +3632,7 @@
   {
     "term": "Stop measuring",
     "context": "Stop measuring",
-    "reference": "Modules/PropertiesDialog.qml:210",
+    "reference": "Modules/PropertiesDialog.qml:211",
     "comment": "properties action halting the recursive size scan"
   },
   {
@@ -3534,6 +3690,12 @@
     "comment": "settings sidebar tab hint"
   },
   {
+    "term": "Text to add",
+    "context": "Text to add",
+    "reference": "Modules/BatchRenameDialog.qml:265, Modules/BatchRenameDialog.qml:332",
+    "comment": "bulk rename field holding the text added to every name"
+  },
+  {
     "term": "The %1 prefix of each game.",
     "context": "The %1 prefix of each game.",
     "reference": "Modules/Settings/SettingsContent.qml:1533",
@@ -3548,7 +3710,7 @@
   {
     "term": "The files themselves stay where they are.",
     "context": "The files themselves stay where they are.",
-    "reference": "Modules/WindowDialogs.qml:397",
+    "reference": "Modules/WindowDialogs.qml:409",
     "comment": "explanation under the clear recent confirmation"
   },
   {
@@ -3566,7 +3728,7 @@
   {
     "term": "The running operation will be stopped part way through.",
     "context": "The running operation will be stopped part way through.",
-    "reference": "Modules/WindowDialogs.qml:411",
+    "reference": "Modules/WindowDialogs.qml:423",
     "comment": "quit confirmation explanation for a single running file operation"
   },
   {
@@ -3608,7 +3770,7 @@
   {
     "term": "This file could not be opened",
     "context": "This file could not be opened",
-    "reference": "Modules/PreviewInline.qml:137, Modules/PreviewOverlay.qml:75, Modules/PreviewSlides.qml:49, Modules/PreviewTable.qml:73",
+    "reference": "Modules/PreviewInline.qml:137, Modules/PreviewOverlay.qml:75, Modules/PreviewSlides.qml:50, Modules/PreviewTable.qml:76",
     "comment": "large preview placeholder"
   },
   {
@@ -3620,7 +3782,7 @@
   {
     "term": "This folder is empty",
     "context": "This folder is empty",
-    "reference": "Modules/FilesPane.qml:629",
+    "reference": "Modules/FilesPane.qml:626",
     "comment": "empty directory placeholder"
   },
   {
@@ -3638,7 +3800,7 @@
   {
     "term": "This item already exists",
     "context": "This item already exists",
-    "reference": "Modules/ConflictDialog.qml:15, Modules/ChooserWindow.qml:910",
+    "reference": "Modules/ConflictDialog.qml:15, Modules/ChooserWindow.qml:915",
     "comment": "file conflict dialog header"
   },
   {
@@ -3650,13 +3812,13 @@
   {
     "term": "This server offers no shares",
     "context": "This server offers no shares",
-    "reference": "Modules/ConnectServerDialog.qml:116",
+    "reference": "Modules/ConnectServerDialog.qml:143",
     "comment": "connect dialog note when a browsed server lists nothing"
   },
   {
     "term": "This session",
     "context": "This session",
-    "reference": "Modules/CredentialDialog.qml:14",
+    "reference": "Modules/CredentialDialog.qml:15",
     "comment": "credential dialog option that keeps the password until logout"
   },
   {
@@ -3674,7 +3836,7 @@
   {
     "term": "Thumbnails",
     "context": "Thumbnails",
-    "reference": "Modules/Settings/SettingsContent.qml:1376, Modules/Settings/SettingsAboutPage.qml:32",
+    "reference": "Modules/Settings/SettingsAboutPage.qml:32, Modules/Settings/SettingsContent.qml:1376",
     "comment": "capability row on the about page"
   },
   {
@@ -3692,37 +3854,37 @@
   {
     "term": "Toggle outline",
     "context": "Toggle outline",
-    "reference": "Modules/PreviewInline.qml:342, Modules/PreviewOverlay.qml:424",
+    "reference": "Modules/PreviewInline.qml:357, Modules/PreviewOverlay.qml:447",
     "comment": "tooltip on button showing or hiding sections/outline"
   },
   {
     "term": "Toggle sidebar",
     "context": "Toggle sidebar",
-    "reference": "Common/Shortcuts.qml:245, Modules/MainWindow.qml:644, Modules/FilesTopbar.qml:285, Modules/WindowSidebarHost.qml:230",
+    "reference": "Common/Shortcuts.qml:245, Modules/WindowSidebarHost.qml:225, Modules/MainWindow.qml:705",
     "comment": "tooltip on the button showing or hiding the sidebar"
   },
   {
     "term": "Toggle speaker notes",
     "context": "Toggle speaker notes",
-    "reference": "Modules/PreviewSlides.qml:290",
+    "reference": "Modules/PreviewSlides.qml:299",
     "comment": "tooltip on button toggling speaker notes"
   },
   {
     "term": "Trash",
     "context": "Trash",
-    "reference": "Modules/TrashView.qml:17, Modules/BookmarksSection.qml:87, Modules/TabManager.qml:314, Modules/Settings/SettingsAboutPage.qml:28",
+    "reference": "Modules/BookmarksSection.qml:87, Modules/TabManager.qml:314, Modules/TrashView.qml:17, Modules/Settings/SettingsAboutPage.qml:28",
     "comment": "capability row on the about page | trash view header and sidebar entry"
   },
   {
     "term": "Trash is empty",
     "context": "Trash is empty",
-    "reference": "Modules/TrashView.qml:19, Modules/BookmarksSection.qml:96",
+    "reference": "Modules/BookmarksSection.qml:96, Modules/TrashView.qml:19",
     "comment": "trash view placeholder and sidebar tooltip when nothing is trashed"
   },
   {
     "term": "Trust and run",
     "context": "Trust and run",
-    "reference": "Modules/WindowDialogs.qml:256",
+    "reference": "Modules/WindowDialogs.qml:260",
     "comment": "untrusted desktop file dialog action"
   },
   {
@@ -3758,7 +3920,7 @@
   {
     "term": "Unavailable until its drive is mounted",
     "context": "Unavailable until its drive is mounted",
-    "reference": "Modules/GamesSection.qml:158",
+    "reference": "Modules/GamesSection.qml:163",
     "comment": "games sidebar row for a library on a drive that is not mounted"
   },
   {
@@ -3794,13 +3956,13 @@
   {
     "term": "Unlock",
     "context": "Unlock",
-    "reference": "Modules/UnlockDialog.qml:39, Modules/UnlockDialog.qml:54, Modules/ArchivePasswordDialog.qml:47, Modules/DevicesSection.qml:137",
+    "reference": "Modules/ArchivePasswordDialog.qml:47, Modules/DevicesSection.qml:137, Modules/UnlockDialog.qml:39, Modules/UnlockDialog.qml:54",
     "comment": "unlock dialog header for an encrypted device"
   },
   {
     "term": "Unlocking",
     "context": "Unlocking",
-    "reference": "Modules/JobLabels.qml:46",
+    "reference": "Modules/JobLabels.qml:50",
     "comment": "file operation in progress"
   },
   {
@@ -3824,7 +3986,7 @@
   {
     "term": "Untitled folder",
     "context": "Untitled folder",
-    "reference": "Modules/PaneActions.qml:63, Modules/WindowActions.qml:482",
+    "reference": "Modules/PaneActions.qml:63, Modules/WindowActions.qml:483",
     "comment": "default name for a new folder"
   },
   {
@@ -3860,19 +4022,19 @@
   {
     "term": "Use these settings for all folders",
     "context": "Use these settings for all folders",
-    "reference": "Modules/FilesTopbar.qml:83",
+    "reference": "Modules/FilesTopbar.qml:187",
     "comment": "view menu entry making this folder's sort and view the defaults"
   },
   {
     "term": "Use this folder",
     "context": "Use this folder",
-    "reference": "Modules/ChooserWindow.qml:59",
+    "reference": "Modules/ChooserWindow.qml:61",
     "comment": "file browser folder selection confirm button"
   },
   {
     "term": "Username",
     "context": "Username",
-    "reference": "Modules/CredentialDialog.qml:80",
+    "reference": "Modules/CredentialDialog.qml:91",
     "comment": "label for a user name input"
   },
   {
@@ -3902,7 +4064,7 @@
   {
     "term": "View",
     "context": "View",
-    "reference": "Common/Shortcuts.qml:590, Modules/FilesTopbar.qml:371, Modules/Settings/SettingsContent.qml:777",
+    "reference": "Common/Shortcuts.qml:590, Modules/Settings/SettingsContent.qml:777",
     "comment": "keyboard shortcut group"
   },
   {
@@ -3914,7 +4076,7 @@
   {
     "term": "Waiting",
     "context": "Waiting",
-    "reference": "Modules/JobRow.qml:35",
+    "reference": "Modules/JobRow.qml:42",
     "comment": "file operation is queued"
   },
   {
@@ -3950,7 +4112,7 @@
   {
     "term": "Working",
     "context": "Working",
-    "reference": "Modules/JobLabels.qml:84",
+    "reference": "Modules/JobLabels.qml:88",
     "comment": "file operation in progress"
   },
   {
@@ -3974,14 +4136,14 @@
   {
     "term": "Zoom in",
     "context": "Zoom in",
-    "reference": "Modules/PreviewInline.qml:330, Modules/PreviewOverlay.qml:670, Modules/FilesTopbar.qml:586",
-    "comment": "menu entry making the file view bigger | tooltip on the button zooming the large preview in"
+    "reference": "Modules/PreviewInline.qml:345, Modules/PreviewOverlay.qml:693",
+    "comment": "tooltip on the button zooming the large preview in"
   },
   {
     "term": "Zoom out",
     "context": "Zoom out",
-    "reference": "Modules/PreviewInline.qml:321, Modules/PreviewOverlay.qml:655, Modules/FilesTopbar.qml:593",
-    "comment": "menu entry making the file view smaller | tooltip on the button zooming the large preview out"
+    "reference": "Modules/PreviewInline.qml:336, Modules/PreviewOverlay.qml:678",
+    "comment": "tooltip on the button zooming the large preview out"
   },
   {
     "term": "accessibility animation disable",

@@ -9,9 +9,11 @@ Rectangle {
     property real maxWidth: 600
     property int maxRows: 40
     property bool bordered: true
+    property int extraRows: 0
 
     readonly property var headerCells: blockData?.headers ?? []
-    readonly property var bodyRows: (blockData?.rows ?? []).slice(0, maxRows)
+    readonly property var bodyRows: (blockData?.rows ?? []).slice(0, maxRows + extraRows)
+    readonly property int hiddenRows: (blockData?.rows ?? []).length - bodyRows.length
     readonly property int colCount: {
         let n = headerCells.length;
         for (let i = 0; i < bodyRows.length; i++)
@@ -26,13 +28,15 @@ Rectangle {
     readonly property bool needsHScroll: tableWidth > innerWidth + 1
 
     width: maxWidth
-    implicitHeight: tblCol.implicitHeight + Theme.spacingS * 2 + (needsHScroll ? Theme.spacingS + 6 : 0)
+    implicitHeight: tblFlick.height + Theme.spacingS * 2 + (hiddenRows > 0 ? moreRows.height : 0)
     height: implicitHeight
     radius: Theme.cornerRadiusS
     color: bordered ? Theme.surfaceContainer : Theme.surfaceContainerHigh
     border.width: bordered ? Theme.outlineWidth : 0
     border.color: Theme.outlineVariant
     clip: true
+
+    onBlockDataChanged: extraRows = 0
 
     DFlickable {
         id: tblFlick
@@ -104,6 +108,33 @@ Rectangle {
                     }
                 }
             }
+        }
+    }
+
+    Item {
+        id: moreRows
+
+        visible: root.hiddenRows > 0
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: Theme.spacingS
+        height: moreLabel.implicitHeight + Theme.spacingXS
+
+        StyledText {
+            id: moreLabel
+
+            anchors.left: parent.left
+            anchors.bottom: parent.bottom
+            text: I18n.tr("Show more rows (%1 hidden)", "link below a table in a previewed document that shows only its first rows, %1 is how many are hidden").arg(root.hiddenRows)
+            color: Theme.primary
+            font.pixelSize: Theme.fontSizeSmall
+        }
+
+        MouseArea {
+            anchors.fill: moreLabel
+            cursorShape: Qt.PointingHandCursor
+            onClicked: root.extraRows += 200
         }
     }
 }

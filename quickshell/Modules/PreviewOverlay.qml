@@ -178,6 +178,21 @@ FocusScope {
         overlay.forceActiveFocus();
     }
 
+    readonly property var scrollView: {
+        switch (effectiveKind) {
+        case "text":
+            return textView;
+        case "document":
+            return docView;
+        case "table":
+            return tableView;
+        case "slides":
+            return slidesView;
+        default:
+            return null;
+        }
+    }
+
     function stepSearch(delta) {
         if (effectiveKind === "pdf" && pageView) {
             if (delta > 0)
@@ -278,6 +293,8 @@ FocusScope {
                 docView?.scrollPage(-1);
             else if (effectiveKind === "text")
                 textView?.scrollPage(-1);
+            else if (effectiveKind === "table")
+                tableView?.scrollPage(-1);
             else
                 return;
             break;
@@ -290,6 +307,8 @@ FocusScope {
                 docView?.scrollPage(1);
             else if (effectiveKind === "text")
                 textView?.scrollPage(1);
+            else if (effectiveKind === "table")
+                tableView?.scrollPage(1);
             else
                 return;
             break;
@@ -342,6 +361,8 @@ FocusScope {
                 docView?.stepSection(-1);
             else if (effectiveKind === "image")
                 panTo(panX, panY + 48);
+            else if (scrollView)
+                scrollView.scrollStep(-1);
             else
                 return;
             break;
@@ -350,6 +371,8 @@ FocusScope {
                 docView?.stepSection(1);
             else if (effectiveKind === "image")
                 panTo(panX, panY - 48);
+            else if (scrollView)
+                scrollView.scrollStep(1);
             else
                 return;
             break;

@@ -13,6 +13,7 @@ Item {
     property string path: ""
     property string mime: ""
     property int revision: 0
+    property var files: DirectoryService
 
     property bool loading: false
     property string errorText: ""
@@ -28,6 +29,7 @@ Item {
     property int sortCol: -1
     property bool sortDesc: false
     property int requestId: 0
+    property bool scanCapped: false
 
     readonly property int pageSize: 500
     readonly property real colWidth: 160
@@ -46,11 +48,12 @@ Item {
         rowOffset = 0;
         totalRows = 0;
         hasMore = false;
+        scanCapped = false;
         sortCol = -1;
         sortDesc = false;
     }
 
-    function load(sheetIdx, offset) {
+    function load(sheetIdx, offset, keepView) {
         const req = ++requestId;
         if (path === "") {
             loading = false;
@@ -60,7 +63,7 @@ Item {
         }
         loading = true;
         errorText = "";
-        DirectoryService.previewRich(path, {
+        files.previewRich(path, {
             "mime": mime,
             "sheet": sheetIdx,
             "offset": Math.max(0, offset),
@@ -75,6 +78,9 @@ Item {
                 return;
             }
             const t = result.table;
+            const keep = keepView === true && (t.columns ?? []).length === root.columns.length;
+            const scrollX = rowList.contentX;
+            const scrollY = rowList.contentY - rowList.originY;
             root.sourceToggle = result.sourceToggle === true;
             root.sheets = t.sheets ?? [];
             root.activeSheet = t.activeSheet ?? 0;
@@ -83,11 +89,18 @@ Item {
             root.rowOffset = t.rowOffset ?? 0;
             root.totalRows = t.totalRows ?? root.rawRows.length;
             root.hasMore = t.hasMore === true;
-            root.sortCol = -1;
-            root.sortDesc = false;
-            root.displayRows = root.rawRows;
+            root.scanCapped = t.scanCapped === true;
+            if (!keep) {
+                root.sortCol = -1;
+                root.sortDesc = false;
+            }
+            root.applySort();
             rowList.positionViewAtBeginning();
-            rowList.contentX = 0;
+            rowList.contentX = keep ? scrollX : 0;
+            if (keep) {
+                rowList.forceLayout();
+                rowList.contentY = Math.max(rowList.originY, Math.min(rowList.maximumContentY, rowList.originY + scrollY));
+            }
         });
     }
 
@@ -109,6 +122,15 @@ Item {
         else {
             sortCol = colIdx;
             sortDesc = false;
+        }
+        applySort();
+    }
+
+    function applySort() {
+        const colIdx = sortCol;
+        if (colIdx < 0) {
+            displayRows = rawRows;
+            return;
         }
         const numeric = columns[colIdx]?.numeric === true;
         const copy = rawRows.slice();
@@ -153,9 +175,14 @@ Item {
         rowList.contentY = Math.max(rowList.originY, Math.min(rowList.maximumContentY, rowList.contentY + direction * rowList.height * 0.85));
     }
 
+    function scrollStep(direction) {
+        rowList.stopMomentum();
+        rowList.contentY = Math.max(rowList.originY, Math.min(rowList.maximumContentY, rowList.contentY + direction * rowHeight * 2));
+    }
+
     onPathChanged: reloadTimer.restart()
     onMimeChanged: reloadTimer.restart()
-    onRevisionChanged: load(activeSheet, rowOffset)
+    onRevisionChanged: load(activeSheet, rowOffset, !loading)
 
     Timer {
         id: reloadTimer
@@ -376,7 +403,9 @@ Item {
 
         StyledText {
             Layout.fillWidth: true
-            text: I18n.tr("Rows %1–%2 of %3 · %4 columns", "table preview status line")
+            text: (root.scanCapped
+                ? I18n.tr("Rows %1–%2 of %3+ · %4 columns", "table preview status line when the file has more rows than the preview reads, %3 is the number of rows read")
+                : I18n.tr("Rows %1–%2 of %3 · %4 columns", "table preview status line"))
                 .arg(root.totalRows === 0 ? 0 : root.rowOffset + 1)
                 .arg(root.rowOffset + root.displayRows.length)
                 .arg(root.totalRows)

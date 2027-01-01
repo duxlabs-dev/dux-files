@@ -6,6 +6,7 @@ import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
 import qs.DCommon.FileBrowser
+import "../Common/PreviewView.js" as PreviewView
 
 Item {
     id: root
@@ -70,6 +71,12 @@ Item {
         stepSlide(direction);
     }
 
+    function scrollStep(direction) {
+        slideScroll.stopMomentum();
+        const maxY = Math.max(0, slideScroll.contentHeight - slideScroll.height);
+        slideScroll.contentY = Math.max(0, Math.min(maxY, slideScroll.contentY + direction * Theme.fontSizeMedium * 4));
+    }
+
     onPathChanged: {
         currentSlide = 0;
         reloadTimer.restart();
@@ -123,6 +130,7 @@ Item {
             anchors.fill: parent
             anchors.margins: Theme.spacingM
             source: visible ? FilePaths.toFileUrl(root.activeSlide.blocks[0].src) : ""
+            sourceSize.width: PreviewView.decodeWidth(width, Screen.devicePixelRatio)
             fillMode: Image.PreserveAspectFit
             asynchronous: true
             smooth: true
@@ -176,10 +184,11 @@ Item {
                                 visible: blk.bType === "image" && (blk.modelData.src ?? "") !== ""
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 width: parent.width
-                                height: status === Image.Ready && sourceSize.width > 0
-                                    ? Math.min(Math.max(380, slideScroll.height * 0.85), sourceSize.height * (width / sourceSize.width))
+                                height: status === Image.Ready && implicitWidth > 0
+                                    ? Math.min(Math.max(380, slideScroll.height * 0.85), implicitHeight * (width / implicitWidth))
                                     : 0
                                 source: visible ? FilePaths.toFileUrl(blk.modelData.src) : ""
+                                sourceSize.width: PreviewView.decodeWidth(width, Screen.devicePixelRatio)
                                 fillMode: Image.PreserveAspectFit
                                 asynchronous: true
                                 smooth: true
