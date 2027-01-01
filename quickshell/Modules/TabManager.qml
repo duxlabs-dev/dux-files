@@ -213,6 +213,13 @@ QtObject {
         }
     }
 
+    function reloadAffectedDirs(dirs) {
+        for (const pane of panes) {
+            if (pane)
+                pane.reloadIfAffected(dirs);
+        }
+    }
+
     function closeMounts(mountPoints) {
         if (!Array.isArray(mountPoints) || mountPoints.length === 0 || tabs.length === 0)
             return;

@@ -429,6 +429,17 @@ FloatingWindow {
     }
 
     Connections {
+        target: FileOpsService
+
+        function onJobFinished(job) {
+            const dirs = FileOpsService.affectedDirs(job);
+            if (dirs.length === 0)
+                return;
+            tabManager.reloadAffectedDirs(dirs);
+        }
+    }
+
+    Connections {
         target: window.activePane?.selection
 
         function onPathsChanged() {

@@ -87,6 +87,7 @@ func TestRestoreReturnsFileAndDropsDirectorySize(t *testing.T) {
 	view := run(t, manager, bus, spec{kind: KindRestore, sources: []string{"docs"}, trashDir: trashDir})
 	require.Equal(t, StateDone, view.State)
 	require.Equal(t, "a", testfs.Read(t, filepath.Join(dir, "a.txt")))
+	require.Equal(t, []Created{{Path: dir, Dir: true}}, view.Created)
 	require.NoFileExists(t, filepath.Join(trashDir, "info", "docs.trashinfo"))
 	require.NoFileExists(t, filepath.Join(trashDir, "directorysizes"))
 }
