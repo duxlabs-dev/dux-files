@@ -99,6 +99,7 @@ func (r *runner) restore() error {
 		if err != nil {
 			return err
 		}
+		r.noteCreated(done.dst, done.dir)
 		os.Remove(filepath.Join(item.dst, "info", item.src+trashInfoExt))
 		dropDirectorySize(item.dst, item.src)
 		if done.undoable {

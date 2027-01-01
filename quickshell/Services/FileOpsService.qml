@@ -273,8 +273,8 @@ Singleton {
         if (!job)
             return [];
         const dirs = [];
-        const removes = job.kind === "move" || job.kind === "rename" || job.kind === "trash"
-            || job.kind === "delete" || job.kind === "undo" || job.kind === "redo" || job.kind === "restore";
+        const removes = job.kind === "move" || job.kind === "rename"
+            || job.kind === "trash" || job.kind === "delete";
         const addDir = path => {
             if (path && !dirs.includes(path))
                 dirs.push(path);

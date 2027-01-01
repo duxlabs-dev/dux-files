@@ -24,13 +24,14 @@ test("removing kinds collect source parents and destination", () => {
     const ctx = context();
     assert.deepEqual([...ctx.affectedDirs({ kind: "move", sources: ["/net/a/f"], dest: "/net/b" })], ["/net/a", "/net/b"]);
     assert.deepEqual([...ctx.affectedDirs({ kind: "trash", sources: ["/net/a/f"] })], ["/net/a"]);
-    assert.deepEqual([...ctx.affectedDirs({ kind: "undo", moved: [{ from: "/net/b/f", to: "/net/a/f" }] })], ["/net/b", "/net/a"]);
+    assert.deepEqual([...ctx.affectedDirs({ kind: "move", moved: [{ from: "/net/b/f", to: "/net/a/f" }] })], ["/net/b", "/net/a"]);
 });
 
 test("non-removing kinds only touch destination and created entries", () => {
     const ctx = context();
     assert.deepEqual([...ctx.affectedDirs({ kind: "copy", sources: ["/net/a/f"], dest: "/net/b" })], ["/net/b"]);
     assert.deepEqual([...ctx.affectedDirs({ kind: "extract", created: [{ path: "/net/z/inner/file" }], dest: "/net/z/inner" })], ["/net/z/inner"]);
+    assert.deepEqual([...ctx.affectedDirs({ kind: "restore", sources: ["docs"], created: [{ path: "/net/x/docs", dir: true }] })], ["/net/x"]);
 });
 
 test("dedupes and handles missing jobs", () => {
