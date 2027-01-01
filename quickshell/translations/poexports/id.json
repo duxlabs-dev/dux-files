@@ -1,4 +1,7 @@
 {
+  "# becomes the number, ## gives 01, 02, 03": {
+    "# becomes the number, ## gives 01, 02, 03": ""
+  },
   "%1 already exist in this folder. Do you want to overwrite them?": {
     "%1 already exist in this folder. Do you want to overwrite them?": "%1 sudah ada di folder ini. Apakah mau ditimpa?"
   },
@@ -35,8 +38,14 @@
   "%1 is encrypted. Enter its passphrase to unlock it.": {
     "%1 is encrypted. Enter its passphrase to unlock it.": "%1 ter-enkripsi. Masukkan frasa sandi untuk membukanya."
   },
+  "%1 is inside a folder that is also being renamed": {
+    "%1 is inside a folder that is also being renamed": ""
+  },
   "%1 is password protected.": {
     "%1 is password protected.": "%1 dilindungi kata sandi."
+  },
+  "%1 is too long for a name": {
+    "%1 is too long for a name": ""
   },
   "%1 items copied": {
     "%1 items copied": "%1 item disalin"
@@ -61,6 +70,9 @@
   },
   "%1 not detected, using the %2 preset.": {
     "%1 not detected, using the %2 preset.": "%1 tidak terdeteksi, memakai preset %2."
+  },
+  "%1 of %2 will be renamed": {
+    "%1 of %2 will be renamed": ""
   },
   "%1 px": {
     "%1 px": "%1 px"
@@ -110,6 +122,9 @@
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "? atau F1 di window utama."
   },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": ""
+  },
   "API": {
     "API": "API"
   },
@@ -124,6 +139,9 @@
   },
   "Add or remove the item under the cursor": {
     "Add or remove the item under the cursor": "Tambah atau hapus item yang berada di bawah kursor"
+  },
+  "Add text": {
+    "Add text": ""
   },
   "Add to bookmarks": {
     "Add to bookmarks": "Tambah ke bookmark"
@@ -142,6 +160,9 @@
   },
   "Administrator access is not available inside the sandbox": {
     "Administrator access is not available inside the sandbox": "Akses administrator tidak tersedia di dalam sandbox"
+  },
+  "After the name": {
+    "After the name": ""
   },
   "Already here": {
     "Already here": "Sudah ada di sini"
@@ -203,6 +224,9 @@
   "Auto": {
     "Auto": "Otomatis"
   },
+  "Autoconnect": {
+    "Autoconnect": ""
+  },
   "Automatic": {
     "Automatic": "Otomatis"
   },
@@ -238,6 +262,9 @@
   },
   "Balanced": {
     "Balanced": "Imbang"
+  },
+  "Before the name": {
+    "Before the name": ""
   },
   "Behaviour": {
     "Behaviour": "Perilaku"
@@ -536,9 +563,6 @@
   "Drives are unavailable because the sandbox cannot reach %1": {
     "Drives are unavailable because the sandbox cannot reach %1": "Drive tidak tersedia karena sandbox tidak bisa mengakses %1"
   },
-  "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": "Taruh di tab untuk memindahkan file ke sana"
-  },
   "Dropping without a modifier": {
     "Dropping without a modifier": "Taruh tanpa tombol modifier"
   },
@@ -632,6 +656,9 @@
   "Extract…": {
     "Extract…": "Ekstrak…"
   },
+  "Failed autoconnect": {
+    "Failed autoconnect": ""
+  },
   "Family": {
     "Family": "Famili"
   },
@@ -655,6 +682,12 @@
   },
   "Filter": {
     "Filter": "Filter"
+  },
+  "Filters": {
+    "Filters": ""
+  },
+  "Find": {
+    "Find": ""
   },
   "Finished": {
     "Finished": "Selesai"
@@ -920,6 +953,9 @@
   "More actions": {
     "More actions": "Tindakan lainnya"
   },
+  "More than one item would be named %1": {
+    "More than one item would be named %1": ""
+  },
   "Motion": {
     "Motion": "Pergerakan"
   },
@@ -940,6 +976,9 @@
   },
   "Move the tab right": {
     "Move the tab right": "Pindahkan tab ke kanan"
+  },
+  "Move this pane": {
+    "Move this pane": ""
   },
   "Move through the folder": {
     "Move through the folder": "Pindah-pindah folder"
@@ -1013,6 +1052,12 @@
   "New folder with selection": {
     "New folder with selection": "Folder baru dengan seleksi"
   },
+  "New name": {
+    "New name": ""
+  },
+  "New name #": {
+    "New name #": ""
+  },
   "New tab": {
     "New tab": "Tab baru"
   },
@@ -1030,6 +1075,9 @@
   },
   "No limit": {
     "No limit": "Tanpa batas"
+  },
+  "No names change": {
+    "No names change": ""
   },
   "No recent files": {
     "No recent files": "Tidak ada file terkini"
@@ -1060,6 +1108,9 @@
   },
   "Nothing is running": {
     "Nothing is running": "Tidak ada yang berjalan"
+  },
+  "Number": {
+    "Number": ""
   },
   "Octal": {
     "Octal": "Oktal"
@@ -1274,6 +1325,9 @@
   "Recommended": {
     "Recommended": "Direkomendasikan"
   },
+  "Reconnect": {
+    "Reconnect": ""
+  },
   "Red": {
     "Red": "Merah"
   },
@@ -1319,6 +1373,9 @@
   "Rename": {
     "Rename": "Ganti nama"
   },
+  "Rename %1 items": {
+    "Rename %1 items": ""
+  },
   "Renamed": {
     "Renamed": "Nama sudah diganti"
   },
@@ -1330,6 +1387,15 @@
   },
   "Replace": {
     "Replace": "Ganti"
+  },
+  "Replace text": {
+    "Replace text": ""
+  },
+  "Replace the name": {
+    "Replace the name": ""
+  },
+  "Replace with": {
+    "Replace with": ""
   },
   "Reset the view": {
     "Reset the view": "Reset tampilan"
@@ -1466,6 +1532,9 @@
   "Selection": {
     "Selection": "Seleksi"
   },
+  "Server not reachable": {
+    "Server not reachable": ""
+  },
   "Set as wallpaper": {
     "Set as wallpaper": "Setel sebagai wallpaper"
   },
@@ -1495,9 +1564,6 @@
   },
   "Show": {
     "Show": "Tampilkan"
-  },
-  "Show all tabs": {
-    "Show all tabs": "Tampilkan semua tab"
   },
   "Show devices": {
     "Show devices": "Tampilkan perangkat"
@@ -1583,6 +1649,9 @@
   "Square": {
     "Square": "Kotak"
   },
+  "Start at": {
+    "Start at": ""
+  },
   "Startup folder": {
     "Startup folder": "Folder yg tampil saat baru dibuka"
   },
@@ -1618,6 +1687,9 @@
   },
   "Terminal, drag and thumbnails": {
     "Terminal, drag and thumbnails": "Terminal, geser, dan thumbnail"
+  },
+  "Text to add": {
+    "Text to add": ""
   },
   "The %1 prefix of each game.": {
     "The %1 prefix of each game.": "Prefix %1 pada setiap permainan."

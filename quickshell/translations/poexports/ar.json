@@ -1,4 +1,7 @@
 {
+  "# becomes the number, ## gives 01, 02, 03": {
+    "# becomes the number, ## gives 01, 02, 03": ""
+  },
   "%1 already exist in this folder. Do you want to overwrite them?": {
     "%1 already exist in this folder. Do you want to overwrite them?": "%1 موجودة بالفعل في هذا المجلد. هل تريد الكتابة فوقها؟"
   },
@@ -35,8 +38,14 @@
   "%1 is encrypted. Enter its passphrase to unlock it.": {
     "%1 is encrypted. Enter its passphrase to unlock it.": "%1 مشفر. ادخل كلمة المرور الخاصة به لفتحه."
   },
+  "%1 is inside a folder that is also being renamed": {
+    "%1 is inside a folder that is also being renamed": ""
+  },
   "%1 is password protected.": {
     "%1 is password protected.": "%1 محمي بكلمة مرور."
+  },
+  "%1 is too long for a name": {
+    "%1 is too long for a name": ""
   },
   "%1 items copied": {
     "%1 items copied": "تم نسخ %1 عناصر"
@@ -61,6 +70,9 @@
   },
   "%1 not detected, using the %2 preset.": {
     "%1 not detected, using the %2 preset.": "لم يتم اكتشاف %1، تُستخدم لوحة %2 الجاهزة."
+  },
+  "%1 of %2 will be renamed": {
+    "%1 of %2 will be renamed": ""
   },
   "%1 px": {
     "%1 px": "%1 px"
@@ -110,6 +122,9 @@
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "? أو F1 في النافذة الرئيسية."
   },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": ""
+  },
   "API": {
     "API": "API"
   },
@@ -124,6 +139,9 @@
   },
   "Add or remove the item under the cursor": {
     "Add or remove the item under the cursor": "إضافة العنصر الموجود تحت المؤشر أو إزالته"
+  },
+  "Add text": {
+    "Add text": ""
   },
   "Add to bookmarks": {
     "Add to bookmarks": "إضافة إلى المرجعيات"
@@ -142,6 +160,9 @@
   },
   "Administrator access is not available inside the sandbox": {
     "Administrator access is not available inside the sandbox": "صلاحية المسؤول غير متاحة داخل البيئة المعزولة"
+  },
+  "After the name": {
+    "After the name": ""
   },
   "Already here": {
     "Already here": "موجود هنا بالفعل"
@@ -203,6 +224,9 @@
   "Auto": {
     "Auto": "تلقائي"
   },
+  "Autoconnect": {
+    "Autoconnect": ""
+  },
   "Automatic": {
     "Automatic": "تلقائي"
   },
@@ -238,6 +262,9 @@
   },
   "Balanced": {
     "Balanced": "متوازن"
+  },
+  "Before the name": {
+    "Before the name": ""
   },
   "Behaviour": {
     "Behaviour": "السلوك"
@@ -536,9 +563,6 @@
   "Drives are unavailable because the sandbox cannot reach %1": {
     "Drives are unavailable because the sandbox cannot reach %1": "الأقراص غير متاحة لأن البيئة المعزولة لا تستطيع الوصول إلى %1"
   },
-  "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": "أفلت على تبويب لنقل الملفات إليه"
-  },
   "Dropping without a modifier": {
     "Dropping without a modifier": "عند الإفلات دون مفتاح تعديل"
   },
@@ -632,6 +656,9 @@
   "Extract…": {
     "Extract…": ""
   },
+  "Failed autoconnect": {
+    "Failed autoconnect": ""
+  },
   "Family": {
     "Family": "عائلة الخط"
   },
@@ -655,6 +682,12 @@
   },
   "Filter": {
     "Filter": "تصفية"
+  },
+  "Filters": {
+    "Filters": ""
+  },
+  "Find": {
+    "Find": ""
   },
   "Finished": {
     "Finished": "اكتمل"
@@ -920,6 +953,9 @@
   "More actions": {
     "More actions": "المزيد من الإجراءات"
   },
+  "More than one item would be named %1": {
+    "More than one item would be named %1": ""
+  },
   "Motion": {
     "Motion": "الحركة"
   },
@@ -940,6 +976,9 @@
   },
   "Move the tab right": {
     "Move the tab right": "نقل التبويب لليمين"
+  },
+  "Move this pane": {
+    "Move this pane": ""
   },
   "Move through the folder": {
     "Move through the folder": "التنقل داخل المجلد"
@@ -1013,6 +1052,12 @@
   "New folder with selection": {
     "New folder with selection": "مجلد جديد يضم التحديد"
   },
+  "New name": {
+    "New name": ""
+  },
+  "New name #": {
+    "New name #": ""
+  },
   "New tab": {
     "New tab": "تبويب جديد"
   },
@@ -1030,6 +1075,9 @@
   },
   "No limit": {
     "No limit": "بلا حد"
+  },
+  "No names change": {
+    "No names change": ""
   },
   "No recent files": {
     "No recent files": "لا توجد ملفات أخيرة"
@@ -1060,6 +1108,9 @@
   },
   "Nothing is running": {
     "Nothing is running": "لا شيء قيد التشغيل"
+  },
+  "Number": {
+    "Number": ""
   },
   "Octal": {
     "Octal": "ثماني"
@@ -1274,6 +1325,9 @@
   "Recommended": {
     "Recommended": "موصى بها"
   },
+  "Reconnect": {
+    "Reconnect": ""
+  },
   "Red": {
     "Red": "أحمر"
   },
@@ -1319,6 +1373,9 @@
   "Rename": {
     "Rename": "إعادة تسمية"
   },
+  "Rename %1 items": {
+    "Rename %1 items": ""
+  },
   "Renamed": {
     "Renamed": "تمت إعادة التسمية"
   },
@@ -1330,6 +1387,15 @@
   },
   "Replace": {
     "Replace": "استبدال"
+  },
+  "Replace text": {
+    "Replace text": ""
+  },
+  "Replace the name": {
+    "Replace the name": ""
+  },
+  "Replace with": {
+    "Replace with": ""
   },
   "Reset the view": {
     "Reset the view": "إعادة ضبط العرض"
@@ -1466,6 +1532,9 @@
   "Selection": {
     "Selection": "التحديد"
   },
+  "Server not reachable": {
+    "Server not reachable": ""
+  },
   "Set as wallpaper": {
     "Set as wallpaper": ""
   },
@@ -1495,9 +1564,6 @@
   },
   "Show": {
     "Show": "إظهار"
-  },
-  "Show all tabs": {
-    "Show all tabs": "إظهار كل التبويبات"
   },
   "Show devices": {
     "Show devices": "إظهار الأجهزة"
@@ -1583,6 +1649,9 @@
   "Square": {
     "Square": "مربع"
   },
+  "Start at": {
+    "Start at": ""
+  },
   "Startup folder": {
     "Startup folder": "مجلد البدء"
   },
@@ -1618,6 +1687,9 @@
   },
   "Terminal, drag and thumbnails": {
     "Terminal, drag and thumbnails": "الطرفية والسحب والصور المصغّرة"
+  },
+  "Text to add": {
+    "Text to add": ""
   },
   "The %1 prefix of each game.": {
     "The %1 prefix of each game.": "بادئة %1 الخاصة بكل لعبة."

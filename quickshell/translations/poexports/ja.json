@@ -1,4 +1,7 @@
 {
+  "# becomes the number, ## gives 01, 02, 03": {
+    "# becomes the number, ## gives 01, 02, 03": ""
+  },
   "%1 already exist in this folder. Do you want to overwrite them?": {
     "%1 already exist in this folder. Do you want to overwrite them?": "このフォルダーには %1 が既に存在します。置き換えますか？"
   },
@@ -35,8 +38,14 @@
   "%1 is encrypted. Enter its passphrase to unlock it.": {
     "%1 is encrypted. Enter its passphrase to unlock it.": "%1 は暗号化されています。ロックを解除するにはパスフレーズを入力してください。"
   },
+  "%1 is inside a folder that is also being renamed": {
+    "%1 is inside a folder that is also being renamed": ""
+  },
   "%1 is password protected.": {
     "%1 is password protected.": "%1 はパスワードで保護されています。"
+  },
+  "%1 is too long for a name": {
+    "%1 is too long for a name": ""
   },
   "%1 items copied": {
     "%1 items copied": "%1 件をコピーしました"
@@ -61,6 +70,9 @@
   },
   "%1 not detected, using the %2 preset.": {
     "%1 not detected, using the %2 preset.": "%1 が検出されなかったため、%2 プリセットを使用しています。"
+  },
+  "%1 of %2 will be renamed": {
+    "%1 of %2 will be renamed": ""
   },
   "%1 px": {
     "%1 px": "%1 px"
@@ -110,6 +122,9 @@
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "メインウィンドウで ? または F1 キーを押します。"
   },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": ""
+  },
   "API": {
     "API": "API"
   },
@@ -124,6 +139,9 @@
   },
   "Add or remove the item under the cursor": {
     "Add or remove the item under the cursor": "カーソル位置の項目を選択または選択解除"
+  },
+  "Add text": {
+    "Add text": ""
   },
   "Add to bookmarks": {
     "Add to bookmarks": "ブックマークに追加"
@@ -142,6 +160,9 @@
   },
   "Administrator access is not available inside the sandbox": {
     "Administrator access is not available inside the sandbox": "サンドボックス内では管理者権限を使用できません"
+  },
+  "After the name": {
+    "After the name": ""
   },
   "Already here": {
     "Already here": "既存の項目"
@@ -203,6 +224,9 @@
   "Auto": {
     "Auto": "自動"
   },
+  "Autoconnect": {
+    "Autoconnect": ""
+  },
   "Automatic": {
     "Automatic": "自動"
   },
@@ -238,6 +262,9 @@
   },
   "Balanced": {
     "Balanced": "標準"
+  },
+  "Before the name": {
+    "Before the name": ""
   },
   "Behaviour": {
     "Behaviour": "動作"
@@ -536,9 +563,6 @@
   "Drives are unavailable because the sandbox cannot reach %1": {
     "Drives are unavailable because the sandbox cannot reach %1": "サンドボックスから %1 に接続できないため、ドライブを利用できません"
   },
-  "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": "タブにドロップするとファイルをそこに移動できます"
-  },
   "Dropping without a modifier": {
     "Dropping without a modifier": "修飾キーを押さずにドロップしたとき"
   },
@@ -632,6 +656,9 @@
   "Extract…": {
     "Extract…": "展開…"
   },
+  "Failed autoconnect": {
+    "Failed autoconnect": ""
+  },
   "Family": {
     "Family": "フォントファミリー"
   },
@@ -655,6 +682,12 @@
   },
   "Filter": {
     "Filter": "フィルター"
+  },
+  "Filters": {
+    "Filters": ""
+  },
+  "Find": {
+    "Find": ""
   },
   "Finished": {
     "Finished": "完了"
@@ -920,6 +953,9 @@
   "More actions": {
     "More actions": "その他の操作"
   },
+  "More than one item would be named %1": {
+    "More than one item would be named %1": ""
+  },
   "Motion": {
     "Motion": "動き"
   },
@@ -940,6 +976,9 @@
   },
   "Move the tab right": {
     "Move the tab right": "タブを右へ移動"
+  },
+  "Move this pane": {
+    "Move this pane": ""
   },
   "Move through the folder": {
     "Move through the folder": "フォルダー内を移動"
@@ -1013,6 +1052,12 @@
   "New folder with selection": {
     "New folder with selection": "選択項目から新しいフォルダーを作成"
   },
+  "New name": {
+    "New name": ""
+  },
+  "New name #": {
+    "New name #": ""
+  },
   "New tab": {
     "New tab": "新しいタブ"
   },
@@ -1030,6 +1075,9 @@
   },
   "No limit": {
     "No limit": "制限なし"
+  },
+  "No names change": {
+    "No names change": ""
   },
   "No recent files": {
     "No recent files": "最近使用したファイルはありません"
@@ -1060,6 +1108,9 @@
   },
   "Nothing is running": {
     "Nothing is running": "実行中の操作はありません"
+  },
+  "Number": {
+    "Number": ""
   },
   "Octal": {
     "Octal": "8 進数"
@@ -1274,6 +1325,9 @@
   "Recommended": {
     "Recommended": "推奨"
   },
+  "Reconnect": {
+    "Reconnect": ""
+  },
   "Red": {
     "Red": "レッド"
   },
@@ -1319,6 +1373,9 @@
   "Rename": {
     "Rename": "名前を変更"
   },
+  "Rename %1 items": {
+    "Rename %1 items": ""
+  },
   "Renamed": {
     "Renamed": "名前を変更しました"
   },
@@ -1330,6 +1387,15 @@
   },
   "Replace": {
     "Replace": "置き換え"
+  },
+  "Replace text": {
+    "Replace text": ""
+  },
+  "Replace the name": {
+    "Replace the name": ""
+  },
+  "Replace with": {
+    "Replace with": ""
   },
   "Reset the view": {
     "Reset the view": "表示をリセット"
@@ -1466,6 +1532,9 @@
   "Selection": {
     "Selection": "選択"
   },
+  "Server not reachable": {
+    "Server not reachable": ""
+  },
   "Set as wallpaper": {
     "Set as wallpaper": "壁紙に設定"
   },
@@ -1495,9 +1564,6 @@
   },
   "Show": {
     "Show": "表示"
-  },
-  "Show all tabs": {
-    "Show all tabs": "すべてのタブを表示"
   },
   "Show devices": {
     "Show devices": "デバイスを表示"
@@ -1583,6 +1649,9 @@
   "Square": {
     "Square": "四角"
   },
+  "Start at": {
+    "Start at": ""
+  },
   "Startup folder": {
     "Startup folder": "起動時に開くフォルダー"
   },
@@ -1618,6 +1687,9 @@
   },
   "Terminal, drag and thumbnails": {
     "Terminal, drag and thumbnails": "端末、ドラッグ＆ドロップ、サムネイル"
+  },
+  "Text to add": {
+    "Text to add": ""
   },
   "The %1 prefix of each game.": {
     "The %1 prefix of each game.": "各ゲームの %1 プレフィックス。"

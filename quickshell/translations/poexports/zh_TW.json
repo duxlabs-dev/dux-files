@@ -1,42 +1,51 @@
 {
+  "# becomes the number, ## gives 01, 02, 03": {
+    "# becomes the number, ## gives 01, 02, 03": ""
+  },
   "%1 already exist in this folder. Do you want to overwrite them?": {
-    "%1 already exist in this folder. Do you want to overwrite them?": "%1 已存在於此資料夾中。要覆寫它們嗎？"
+    "%1 already exist in this folder. Do you want to overwrite them?": "%1 已存在於該資料夾中。要覆寫它們嗎？"
   },
   "%1 already exists in this folder.": {
-    "%1 already exists in this folder.": "%1 已存在於此資料夾中。"
+    "%1 already exists in this folder.": "%1 已存在於該資料夾中。"
   },
   "%1 bookmarks imported": {
     "%1 bookmarks imported": "已匯入 %1 個書籤"
   },
   "%1 can be run as a program. Open it in an editor instead to read it first.": {
-    "%1 can be run as a program. Open it in an editor instead to read it first.": "%1 可以作為程式執行。建議先以編輯器開啟閱讀。"
+    "%1 can be run as a program. Open it in an editor instead to read it first.": "%1 可以作為程式執行。若要先閱讀內容，請用編輯器開啟。"
   },
   "%1 folders could not be read": {
     "%1 folders could not be read": "%1 個資料夾無法讀取"
   },
   "%1 follows the handler on your %2.": {
-    "%1 follows the handler on your %2.": ""
+    "%1 follows the handler on your %2.": "%1 會使用 %2 中的處理常式。"
   },
   "%1 from %2": {
-    "%1 from %2": ""
+    "%1 from %2": "%1 來自 %2"
   },
   "%1 h %2 min left": {
-    "%1 h %2 min left": "剩餘 %1 小時 %2 分鐘"
+    "%1 h %2 min left": "剩餘 %1 小時 %2 分"
   },
   "%1 has not been marked as trusted. Running it allows it to start any program.": {
-    "%1 has not been marked as trusted. Running it allows it to start any program.": "%1 尚未標記為受信任。執行它可能會啟動任意程式。"
+    "%1 has not been marked as trusted. Running it allows it to start any program.": "%1 尚未標記為受信任。執行它會讓它能夠啟動任意程式。"
   },
   "%1 hidden": {
     "%1 hidden": "已隱藏 %1 項"
   },
   "%1 holds it; Files takes over when it quits.": {
-    "%1 holds it; Files takes over when it quits.": "%1 正在佔用；它結束後由「檔案」接管。"
+    "%1 holds it; Files takes over when it quits.": "%1 正在佔用；它退出後由“檔案”接管。"
   },
   "%1 is encrypted. Enter its passphrase to unlock it.": {
-    "%1 is encrypted. Enter its passphrase to unlock it.": "%1 已加密。請輸入密碼短語解鎖。"
+    "%1 is encrypted. Enter its passphrase to unlock it.": "%1 已加密。請輸入通行碼解鎖。"
+  },
+  "%1 is inside a folder that is also being renamed": {
+    "%1 is inside a folder that is also being renamed": ""
   },
   "%1 is password protected.": {
     "%1 is password protected.": "%1 受密碼保護。"
+  },
+  "%1 is too long for a name": {
+    "%1 is too long for a name": ""
   },
   "%1 items copied": {
     "%1 items copied": "已複製 %1 項"
@@ -45,34 +54,37 @@
     "%1 items cut": "已剪下 %1 項"
   },
   "%1 keys": {
-    "%1 keys": ""
+    "%1 keys": "%1 鍵位"
   },
   "%1 levels deep": {
-    "%1 levels deep": "深入 %1 層"
+    "%1 levels deep": "向下 %1 層"
   },
   "%1 matching “%2”": {
-    "%1 matching “%2”": "%1 項符合「%2」"
+    "%1 matching “%2”": "%1 項匹配“%2”"
   },
   "%1 min left": {
     "%1 min left": "剩餘 %1 分鐘"
   },
   "%1 not detected, using %2.": {
-    "%1 not detected, using %2.": ""
+    "%1 not detected, using %2.": "未檢測到 %1，使用 %2。"
   },
   "%1 not detected, using the %2 preset.": {
-    "%1 not detected, using the %2 preset.": ""
+    "%1 not detected, using the %2 preset.": "未檢測到 %1，使用預設 %2。"
+  },
+  "%1 of %2 will be renamed": {
+    "%1 of %2 will be renamed": ""
   },
   "%1 px": {
-    "%1 px": "%1 像素"
+    "%1 px": "%1 畫素"
   },
   "%1 running operations will be stopped part way through.": {
-    "%1 running operations will be stopped part way through.": ""
+    "%1 running operations will be stopped part way through.": "%1 個正在執行的操作將被中途停止。"
   },
   "%1 s left": {
     "%1 s left": "剩餘 %1 秒"
   },
   "%1 selected": {
-    "%1 selected": ""
+    "%1 selected": "已選擇 %1 項"
   },
   "%1 used · %2 free · %3 total": {
     "%1 used · %2 free · %3 total": "已用 %1 · 可用 %2 · 共 %3"
@@ -81,10 +93,10 @@
     "%1 will be deleted permanently. This cannot be undone.": "%1 將被永久刪除，且無法復原。"
   },
   "%1 will be moved to the trash.": {
-    "%1 will be moved to the trash.": "%1 將被移到垃圾桶。"
+    "%1 will be moved to the trash.": "%1 將被移到回收桶。"
   },
   "%1 with seconds": {
-    "%1 with seconds": ""
+    "%1 with seconds": "精確到秒的 %1"
   },
   "%1 · %2": {
     "%1 · %2": "%1 · %2"
@@ -105,10 +117,13 @@
     "1 item cut": "已剪下 1 項"
   },
   "50 is the %1 default.": {
-    "50 is the %1 default.": ""
+    "50 is the %1 default.": "50 是 %1 的預設值。"
   },
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "在主視窗中按 ? 或 F1。"
+  },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": ""
   },
   "API": {
     "API": "API"
@@ -123,25 +138,31 @@
     "Add or remove one item": "新增或移除一項"
   },
   "Add or remove the item under the cursor": {
-    "Add or remove the item under the cursor": "新增或移除游標下的項目"
+    "Add or remove the item under the cursor": "新增或移除游標下的項"
+  },
+  "Add text": {
+    "Add text": ""
   },
   "Add to bookmarks": {
-    "Add to bookmarks": "加入書籤"
+    "Add to bookmarks": "新增到書籤"
   },
   "Address": {
     "Address": "位址"
   },
   "Administrator access is not available": {
-    "Administrator access is not available": "無法取得管理員權限"
+    "Administrator access is not available": "無法獲取管理員權限"
   },
   "Administrator access is not available because %1 is not installed": {
-    "Administrator access is not available because %1 is not installed": ""
+    "Administrator access is not available because %1 is not installed": "無法進行管理員存取，因為未安裝 %1"
   },
   "Administrator access is not available because the %1 policy is not installed": {
-    "Administrator access is not available because the %1 policy is not installed": ""
+    "Administrator access is not available because the %1 policy is not installed": "無法使用管理員權限，因為未安裝 %1 策略"
   },
   "Administrator access is not available inside the sandbox": {
-    "Administrator access is not available inside the sandbox": "沙箱內無法取得管理員權限"
+    "Administrator access is not available inside the sandbox": "沙盒內無法獲取管理員權限"
+  },
+  "After the name": {
+    "After the name": ""
   },
   "Already here": {
     "Already here": "已存在"
@@ -150,13 +171,13 @@
     "Always": "總是"
   },
   "Always use the dark theme.": {
-    "Always use the dark theme.": "一律使用深色主題。"
+    "Always use the dark theme.": "始終使用深色主題。"
   },
   "Always use the light theme.": {
-    "Always use the light theme.": "一律使用淺色主題。"
+    "Always use the light theme.": "始終使用淺色主題。"
   },
   "Always use this application": {
-    "Always use this application": "一律使用此應用程式"
+    "Always use this application": "始終使用此應用程式"
   },
   "Amber": {
     "Amber": "琥珀色"
@@ -174,19 +195,19 @@
     "Appearance": "外觀"
   },
   "Applies once the window is reopened": {
-    "Applies once the window is reopened": ""
+    "Applies once the window is reopened": "視窗重新開啟後生效"
   },
   "Apply": {
-    "Apply": "套用"
+    "Apply": "應用程式"
   },
   "Apply to everything inside": {
-    "Apply to everything inside": "套用到內部所有內容"
+    "Apply to everything inside": "套用到其中的所有內容"
   },
   "Archive": {
     "Archive": "壓縮檔"
   },
   "Archive created": {
-    "Archive created": "已建立壓縮檔"
+    "Archive created": "壓縮檔已建立"
   },
   "Archives": {
     "Archives": "壓縮檔"
@@ -203,17 +224,20 @@
   "Auto": {
     "Auto": "自動"
   },
+  "Autoconnect": {
+    "Autoconnect": ""
+  },
   "Automatic": {
     "Automatic": "自動"
   },
   "Automatic uses %1.": {
-    "Automatic uses %1.": ""
+    "Automatic uses %1.": "自動使用 %1。"
   },
   "Available": {
     "Available": "可用"
   },
   "Back": {
-    "Back": "上一頁"
+    "Back": "後退"
   },
   "Back to the files": {
     "Back to the files": "返回檔案"
@@ -225,19 +249,22 @@
     "Backend: not reachable, no activation file": "後端：無法連線，沒有啟用檔案"
   },
   "Backend: served by this instance": {
-    "Backend: served by this instance": "後端：由此執行個體提供服務"
+    "Backend: served by this instance": "後端：由此例項提供服務"
   },
   "Backend: started on demand through %1": {
-    "Backend: started on demand through %1": "後端：透過 %1 隨需啟動"
+    "Backend: started on demand through %1": "後端：透過 %1 按需啟動"
   },
   "Background blur": {
-    "Background blur": ""
+    "Background blur": "背景模糊"
   },
   "Badges": {
-    "Badges": ""
+    "Badges": "徽章"
   },
   "Balanced": {
     "Balanced": "平衡"
+  },
+  "Before the name": {
+    "Before the name": ""
   },
   "Behaviour": {
     "Behaviour": "行為"
@@ -249,19 +276,19 @@
     "Blue": "藍色"
   },
   "Blurs what shows through the window. Needs an opacity below 100%.": {
-    "Blurs what shows through the window. Needs an opacity below 100%.": ""
+    "Blurs what shows through the window. Needs an opacity below 100%.": "模糊透過視窗顯示的內容。需要不透明度低於 100%。"
   },
   "Bookmark this folder": {
     "Bookmark this folder": "將此資料夾加入書籤"
   },
   "Browse it": {
-    "Browse it": ""
+    "Browse it": "檢視內容"
   },
   "Browsing %1 without extracting it": {
-    "Browsing %1 without extracting it": ""
+    "Browsing %1 without extracting it": "正在瀏覽 %1（未解壓縮）"
   },
   "Browsing shows the contents like a folder without unpacking.": {
-    "Browsing shows the contents like a folder without unpacking.": ""
+    "Browsing shows the contents like a folder without unpacking.": "瀏覽時無需解壓縮即可像資料夾一樣檢視內容。"
   },
   "Cancel": {
     "Cancel": "取消"
@@ -279,40 +306,40 @@
     "Changing permissions": "正在變更權限"
   },
   "Choose a JSON color theme file.": {
-    "Choose a JSON color theme file.": "選擇一個 JSON 色彩主題檔案。"
+    "Choose a JSON color theme file.": "選擇 JSON 顏色主題檔案。"
   },
   "Choose a badge image": {
-    "Choose a badge image": ""
+    "Choose a badge image": "選擇徽章影像"
   },
   "Choose a folder": {
-    "Choose a folder": ""
+    "Choose a folder": "選擇一個資料夾"
   },
   "Choose a folder icon": {
-    "Choose a folder icon": ""
+    "Choose a folder icon": "選擇資料夾圖示"
   },
   "Choose folder…": {
-    "Choose folder…": ""
+    "Choose folder…": "選擇資料夾…"
   },
   "Clear": {
-    "Clear": ""
+    "Clear": "清除"
   },
   "Clear Recent": {
-    "Clear Recent": "清除最近項目"
+    "Clear Recent": "清除最近記錄"
   },
   "Clear the clipboard": {
     "Clear the clipboard": "清空剪貼簿"
   },
   "Clear the recent files list?": {
-    "Clear the recent files list?": "清除最近檔案清單？"
+    "Clear the recent files list?": "清除最近檔案列表？"
   },
   "Clear the selection": {
-    "Clear the selection": "取消選取"
+    "Clear the selection": "取消選擇"
   },
   "Close": {
     "Close": "關閉"
   },
   "Close Settings": {
-    "Close Settings": ""
+    "Close Settings": "關閉設定"
   },
   "Close behavior": {
     "Close behavior": "關閉行為"
@@ -327,28 +354,28 @@
     "Close tabs to the right": "關閉右側分頁"
   },
   "Close window": {
-    "Close window": ""
+    "Close window": "關閉視窗"
   },
   "Color source": {
-    "Color source": "色彩來源"
+    "Color source": "顏色來源"
   },
   "Column view": {
-    "Column view": "直欄檢視"
+    "Column view": "分欄檢視"
   },
   "Columns": {
-    "Columns": ""
+    "Columns": "列"
   },
   "Comfortable": {
-    "Comfortable": ""
+    "Comfortable": "舒適"
   },
   "Community": {
-    "Community": ""
+    "Community": "社群"
   },
   "Compact": {
-    "Compact": ""
+    "Compact": "緊湊"
   },
   "Compositor title bars": {
-    "Compositor title bars": ""
+    "Compositor title bars": "使用合成器標題列"
   },
   "Compress": {
     "Compress": "壓縮"
@@ -363,7 +390,7 @@
     "Confirm": "確認"
   },
   "Confirm before moving to the trash": {
-    "Confirm before moving to the trash": "移到垃圾桶前確認"
+    "Confirm before moving to the trash": "移到回收桶前確認"
   },
   "Connect": {
     "Connect": "連線"
@@ -381,13 +408,13 @@
     "Connected": "已連線"
   },
   "Connected, but the share has no local folder. The %1 service may not be running.": {
-    "Connected, but the share has no local folder. The %1 service may not be running.": ""
+    "Connected, but the share has no local folder. The %1 service may not be running.": "已連線，但該共用沒有本機資料夾。%1 服務可能未執行。"
   },
   "Contents": {
     "Contents": "內容"
   },
   "Context menu": {
-    "Context menu": ""
+    "Context menu": "右鍵選單"
   },
   "Copied": {
     "Copied": "已複製"
@@ -396,7 +423,7 @@
     "Copy": "複製"
   },
   "Copy URI": {
-    "Copy URI": ""
+    "Copy URI": "複製 URI"
   },
   "Copy location path": {
     "Copy location path": "複製位置路徑"
@@ -417,10 +444,10 @@
     "Coral": "珊瑚色"
   },
   "Could not read that file, expected a JSON color theme.": {
-    "Could not read that file, expected a JSON color theme.": "無法讀取該檔案，應為 JSON 色彩主題。"
+    "Could not read that file, expected a JSON color theme.": "無法讀取該檔案，應為 JSON 顏色主題。"
   },
   "Count items in folders": {
-    "Count items in folders": "計算資料夾中的項目數"
+    "Count items in folders": "統計資料夾中的項目數"
   },
   "Create": {
     "Create": "建立"
@@ -435,13 +462,13 @@
     "Ctrl copies, Alt asks.": "Ctrl 複製，Alt 詢問。"
   },
   "Ctrl+H toggles per window.": {
-    "Ctrl+H toggles per window.": "Ctrl+H 依視窗切換。"
+    "Ctrl+H toggles per window.": "Ctrl+H 按視窗切換。"
   },
   "Ctrl+Wheel resizes per window.": {
-    "Ctrl+Wheel resizes per window.": "Ctrl+滾輪依視窗調整大小。"
+    "Ctrl+Wheel resizes per window.": "Ctrl+滾輪按視窗調整大小。"
   },
   "Current folder": {
-    "Current folder": ""
+    "Current folder": "目前資料夾"
   },
   "Custom": {
     "Custom": "自訂"
@@ -456,13 +483,13 @@
     "Dark": "深色"
   },
   "Date format": {
-    "Date format": ""
+    "Date format": "日期格式"
   },
   "Default": {
-    "Default": ""
+    "Default": "預設"
   },
   "Default application": {
-    "Default application": ""
+    "Default application": "預設應用程式"
   },
   "Default applications": {
     "Default applications": "預設應用程式"
@@ -486,28 +513,28 @@
     "Deleting": "正在刪除"
   },
   "Dense": {
-    "Dense": ""
+    "Dense": "密集"
   },
   "Density": {
-    "Density": ""
+    "Density": "密度"
   },
   "Details": {
-    "Details": "詳細資料"
+    "Details": "詳情"
   },
   "Devices": {
     "Devices": "裝置"
   },
   "Devices in the sidebar": {
-    "Devices in the sidebar": ""
+    "Devices in the sidebar": "側邊欄中的裝置"
   },
   "Disconnect": {
     "Disconnect": "中斷連線"
   },
   "Display family": {
-    "Display family": ""
+    "Display family": "顯示字型族"
   },
   "Do this for the rest": {
-    "Do this for the rest": "對其餘項目執行相同操作"
+    "Do this for the rest": "對其餘項執行相同操作"
   },
   "Docs": {
     "Docs": "文件"
@@ -516,13 +543,13 @@
     "Documents": "文件"
   },
   "Domain": {
-    "Domain": "網域"
+    "Domain": "域"
   },
   "Double click": {
     "Double click": "按兩下"
   },
   "Downloads each file.": {
-    "Downloads each file.": "逐一下載每個檔案。"
+    "Downloads each file.": "每個檔案都會單獨下載。"
   },
   "Drag and drop": {
     "Drag and drop": "拖放"
@@ -531,13 +558,10 @@
     "Drives and mounting": "磁碟機與掛載"
   },
   "Drives are unavailable because %1 is not running": {
-    "Drives are unavailable because %1 is not running": ""
+    "Drives are unavailable because %1 is not running": "磁碟機不可用，因為 %1 未在執行"
   },
   "Drives are unavailable because the sandbox cannot reach %1": {
-    "Drives are unavailable because the sandbox cannot reach %1": ""
-  },
-  "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": ""
+    "Drives are unavailable because the sandbox cannot reach %1": "磁碟機不可用，因為沙盒無法存取 %1"
   },
   "Dropping without a modifier": {
     "Dropping without a modifier": "無修飾鍵拖放"
@@ -555,37 +579,37 @@
     "Duplicating": "正在建立副本"
   },
   "Duration": {
-    "Duration": "持續時間"
+    "Duration": "時長"
   },
   "Each launcher's own configuration folder.": {
-    "Each launcher's own configuration folder.": ""
+    "Each launcher's own configuration folder.": "每個啟動器自己的設定資料夾。"
   },
   "Eject": {
-    "Eject": "退出"
+    "Eject": "彈出"
   },
   "Empty Trash": {
-    "Empty Trash": "清空垃圾桶"
+    "Empty Trash": "清空回收桶"
   },
   "Empty area menu": {
-    "Empty area menu": ""
+    "Empty area menu": "空白區域選單"
   },
   "Empty file": {
-    "Empty file": "空白檔案"
+    "Empty file": "空檔案"
   },
   "Empty the trash?": {
-    "Empty the trash?": "清空垃圾桶？"
+    "Empty the trash?": "清空回收桶？"
   },
   "Emptying the trash": {
-    "Emptying the trash": "正在清空垃圾桶"
+    "Emptying the trash": "正在清空回收桶"
   },
   "Enter filename...": {
-    "Enter filename...": "輸入檔案名稱..."
+    "Enter filename...": "輸入檔名…"
   },
   "Estimating…": {
     "Estimating…": "正在估算…"
   },
   "Every folder goes back to the default sort and view.": {
-    "Every folder goes back to the default sort and view.": "所有資料夾都將恢復預設排序與檢視。"
+    "Every folder goes back to the default sort and view.": "所有資料夾都將恢復預設排序和檢視。"
   },
   "Everyone": {
     "Everyone": "其他使用者"
@@ -597,25 +621,25 @@
     "Execute": "執行"
   },
   "Extract": {
-    "Extract": ""
+    "Extract": "解壓縮"
   },
   "Extract all": {
-    "Extract all": ""
+    "Extract all": "解壓縮全部"
   },
   "Extract all…": {
-    "Extract all…": ""
+    "Extract all…": "解壓縮全部到…"
   },
   "Extract beside it": {
-    "Extract beside it": ""
+    "Extract beside it": "解壓縮到旁邊"
   },
   "Extract here": {
     "Extract here": "解壓縮到此處"
   },
   "Extract into a new folder": {
-    "Extract into a new folder": ""
+    "Extract into a new folder": "解壓縮到新的資料夾"
   },
   "Extract selected": {
-    "Extract selected": ""
+    "Extract selected": "解壓縮選取項"
   },
   "Extract to": {
     "Extract to": "解壓縮到"
@@ -630,16 +654,19 @@
     "Extracting": "正在解壓縮"
   },
   "Extract…": {
-    "Extract…": ""
+    "Extract…": "解壓縮到…"
+  },
+  "Failed autoconnect": {
+    "Failed autoconnect": ""
   },
   "Family": {
-    "Family": ""
+    "Family": "字型族"
   },
   "File and folder menu": {
-    "File and folder menu": ""
+    "File and folder menu": "檔案和資料夾選單"
   },
   "File name size": {
-    "File name size": ""
+    "File name size": "檔名大小"
   },
   "File operations": {
     "File operations": "檔案操作"
@@ -656,6 +683,12 @@
   "Filter": {
     "Filter": "篩選"
   },
+  "Filters": {
+    "Filters": ""
+  },
+  "Find": {
+    "Find": ""
+  },
   "Finished": {
     "Finished": "已完成"
   },
@@ -666,7 +699,7 @@
     "Focus the sidebar": "聚焦側邊欄"
   },
   "Folder appearance": {
-    "Folder appearance": ""
+    "Folder appearance": "資料夾外觀"
   },
   "Folders": {
     "Folders": "資料夾"
@@ -681,19 +714,19 @@
     "Folders open in new tabs, archives are extracted and other files open in their applications.": "資料夾將在新分頁中開啟，壓縮檔將被解壓縮，其他檔案將在其應用程式中開啟。"
   },
   "Folders to skip": {
-    "Folders to skip": "要略過的資料夾"
+    "Folders to skip": "要跳過的資料夾"
   },
   "Follow %1 colors, falling back to a preset.": {
-    "Follow %1 colors, falling back to a preset.": ""
+    "Follow %1 colors, falling back to a preset.": "跟隨 %1 顏色，改用預設。"
   },
   "Following the system color scheme (currently %1).": {
-    "Following the system color scheme (currently %1).": "跟隨系統色彩配置（目前為 %1）。"
+    "Following the system color scheme (currently %1).": "跟隨系統配色方案（目前為 %1）。"
   },
   "Font source": {
-    "Font source": ""
+    "Font source": "字型來源"
   },
   "Foreground layers": {
-    "Foreground layers": ""
+    "Foreground layers": "前景層"
   },
   "Forget": {
     "Forget": "忘記"
@@ -705,7 +738,7 @@
     "Forget all folder settings?": "忘記所有資料夾設定？"
   },
   "Forward": {
-    "Forward": "下一頁"
+    "Forward": "前進"
   },
   "From the index": {
     "From the index": "來自索引"
@@ -714,52 +747,52 @@
     "Fuzzy": "模糊"
   },
   "Games": {
-    "Games": ""
+    "Games": "遊戲"
   },
   "Games and prefixes %1 installed.": {
-    "Games and prefixes %1 installed.": ""
+    "Games and prefixes %1 installed.": "%1 安裝的遊戲和前綴。"
   },
   "Games folder": {
-    "Games folder": ""
+    "Games folder": "遊戲資料夾"
   },
   "Games folders": {
-    "Games folders": ""
+    "Games folders": "遊戲資料夾"
   },
   "Games in the sidebar": {
-    "Games in the sidebar": ""
+    "Games in the sidebar": "側邊欄中的遊戲"
   },
   "General": {
-    "General": "一般"
+    "General": "通用"
   },
   "Getting around": {
-    "Getting around": "瀏覽"
+    "Getting around": "導航"
   },
   "Go to that tab": {
-    "Go to that tab": "切換到該分頁"
+    "Go to that tab": "轉到該分頁"
   },
   "Go to the home folder": {
-    "Go to the home folder": "前往主資料夾"
+    "Go to the home folder": "轉到主資料夾"
   },
   "Go to the parent folder": {
-    "Go to the parent folder": "前往上層資料夾"
+    "Go to the parent folder": "轉到上級資料夾"
   },
   "Green": {
     "Green": "綠色"
   },
   "Grid icon size": {
-    "Grid icon size": "格狀檢視圖示大小"
+    "Grid icon size": "網格檢視圖示大小"
   },
   "Grid view": {
-    "Grid view": "格狀檢視"
+    "Grid view": "網格檢視"
   },
   "Group": {
-    "Group": "群組"
+    "Group": "所屬群組"
   },
   "Hidden files after other files": {
-    "Hidden files after other files": ""
+    "Hidden files after other files": "普通檔案優先於隱藏檔案"
   },
   "Hide items from right-click menus": {
-    "Hide items from right-click menus": ""
+    "Hide items from right-click menus": "從右鍵選單中隱藏項目"
   },
   "Home": {
     "Home": "主資料夾"
@@ -768,13 +801,13 @@
     "Host filesystem": "主機檔案系統"
   },
   "Icons": {
-    "Icons": ""
+    "Icons": "圖示"
   },
   "Image pasted": {
     "Image pasted": "已貼上圖片"
   },
   "Image web address": {
-    "Image web address": ""
+    "Image web address": "圖片網路位址"
   },
   "Images": {
     "Images": "圖片"
@@ -783,49 +816,49 @@
     "Import": "匯入"
   },
   "Import your %1 bookmarks?": {
-    "Import your %1 bookmarks?": ""
+    "Import your %1 bookmarks?": "匯入你的 %1 書籤？"
   },
   "Include hidden files": {
     "Include hidden files": "包含隱藏檔案"
   },
   "Include ignored": {
-    "Include ignored": "包含已忽略項目"
+    "Include ignored": "包含已忽略項"
   },
   "Index is still building, results may be incomplete": {
     "Index is still building, results may be incomplete": "索引仍在建立，結果可能不完整"
   },
   "Interface density": {
-    "Interface density": ""
+    "Interface density": "介面密度"
   },
   "Invert the selection": {
-    "Invert the selection": "反向選取"
+    "Invert the selection": "反向選擇"
   },
   "Items in the trash cannot be opened": {
-    "Items in the trash cannot be opened": "垃圾桶中的項目無法開啟"
+    "Items in the trash cannot be opened": "回收桶中的項目無法開啟"
   },
   "Jump to a folder you visited": {
-    "Jump to a folder you visited": "跳至造訪過的資料夾"
+    "Jump to a folder you visited": "跳轉到存取過的資料夾"
   },
   "Jump to a name or filter the folder with what you type": {
-    "Jump to a name or filter the folder with what you type": "跳至名稱，或依輸入內容篩選資料夾"
+    "Jump to a name or filter the folder with what you type": "跳轉到名稱，或按輸入內容篩選資料夾"
   },
   "Jump to name": {
-    "Jump to name": "跳至名稱"
+    "Jump to name": "跳轉到名稱"
   },
   "Jump to the start, the end or the next screen": {
-    "Jump to the start, the end or the next screen": "跳至開頭、結尾或下一頁"
+    "Jump to the start, the end or the next screen": "跳到開頭、結尾或下一屏"
   },
   "Keep a list of recent files": {
-    "Keep a list of recent files": "保留最近檔案清單"
+    "Keep a list of recent files": "保留最近檔案列表"
   },
   "Keep both": {
-    "Keep both": "兩者都保留"
+    "Keep both": "保留兩者"
   },
   "Keep running": {
     "Keep running": "保持執行"
   },
   "Keeps cards and panes solid when the window is see-through.": {
-    "Keeps cards and panes solid when the window is see-through.": ""
+    "Keeps cards and panes solid when the window is see-through.": "視窗透明時保持卡片和窗格不透明。"
   },
   "Keyboard": {
     "Keyboard": "鍵盤"
@@ -840,22 +873,22 @@
     "Larger icons": "放大圖示"
   },
   "Last used": {
-    "Last used": ""
+    "Last used": "上次使用"
   },
   "Layer opacity": {
-    "Layer opacity": ""
+    "Layer opacity": "前景層不透明度"
   },
   "Lets the desktop show through the window. Text and controls stay solid.": {
-    "Lets the desktop show through the window. Text and controls stay solid.": ""
+    "Lets the desktop show through the window. Text and controls stay solid.": "讓桌面透過視窗顯示。文字和控制元件保持不透明。"
   },
   "Libraries and %1 prefixes.": {
-    "Libraries and %1 prefixes.": ""
+    "Libraries and %1 prefixes.": "庫和 %1 前綴。"
   },
   "Library": {
-    "Library": ""
+    "Library": "庫"
   },
   "Library · %1": {
-    "Library · %1": ""
+    "Library · %1": "庫 · %1"
   },
   "Light": {
     "Light": "淺色"
@@ -870,13 +903,13 @@
     "Links to": "連結目標"
   },
   "List icon size": {
-    "List icon size": "清單檢視圖示大小"
+    "List icon size": "列表檢視圖示大小"
   },
   "List view": {
-    "List view": "清單檢視"
+    "List view": "列表檢視"
   },
   "Load colors from your own theme file.": {
-    "Load colors from your own theme file.": "從你自己的主題檔案載入色彩。"
+    "Load colors from your own theme file.": "從你自己的主題檔案載入顏色。"
   },
   "Location": {
     "Location": "位置"
@@ -885,19 +918,19 @@
     "Lock": "鎖定"
   },
   "Long": {
-    "Long": ""
+    "Long": "長"
   },
   "Longer": {
-    "Longer": ""
+    "Longer": "更長"
   },
   "MIT License": {
-    "MIT License": "MIT 授權條款"
+    "MIT License": "MIT 許可證"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "最大化"
   },
   "Medium": {
-    "Medium": ""
+    "Medium": "中等"
   },
   "Menu": {
     "Menu": "選單"
@@ -906,7 +939,7 @@
     "Merge": "合併"
   },
   "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
-    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": ""
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": "合併會保留資料夾原有的內容。替換會先刪除資料夾及其全部內容。"
   },
   "Modified": {
     "Modified": "修改時間"
@@ -915,22 +948,25 @@
     "Monochrome": "單色"
   },
   "Monospace family": {
-    "Monospace family": ""
+    "Monospace family": "等寬字型族"
   },
   "More actions": {
-    "More actions": "更多動作"
+    "More actions": "更多操作"
+  },
+  "More than one item would be named %1": {
+    "More than one item would be named %1": ""
   },
   "Motion": {
-    "Motion": "動態效果"
+    "Motion": "動效"
   },
   "Mount": {
     "Mount": "掛載"
   },
   "Mounted and removable drives.": {
-    "Mounted and removable drives.": ""
+    "Mounted and removable drives.": "已掛載的磁碟機和可移動磁碟機。"
   },
   "Mounted network locations and Connect to Server.": {
-    "Mounted network locations and Connect to Server.": ""
+    "Mounted network locations and Connect to Server.": "已掛載的網路位置和“連線到伺服器”。"
   },
   "Move": {
     "Move": "移動"
@@ -941,6 +977,9 @@
   "Move the tab right": {
     "Move the tab right": "將分頁右移"
   },
+  "Move this pane": {
+    "Move this pane": ""
+  },
   "Move through the folder": {
     "Move through the folder": "在資料夾中移動"
   },
@@ -948,16 +987,16 @@
     "Move through the sidebar": "在側邊欄中移動"
   },
   "Move to": {
-    "Move to": "移到"
+    "Move to": "移動到"
   },
   "Move to Trash": {
-    "Move to Trash": "移到垃圾桶"
+    "Move to Trash": "移到回收桶"
   },
   "Move to the search filters": {
     "Move to the search filters": "移到搜尋篩選器"
   },
   "Move to…": {
-    "Move to…": "移到…"
+    "Move to…": "移動到…"
   },
   "Move, copy across drives": {
     "Move, copy across drives": "移動，跨磁碟機複製"
@@ -966,13 +1005,13 @@
     "Moved": "已移動"
   },
   "Moved to trash": {
-    "Moved to trash": "已移到垃圾桶"
+    "Moved to trash": "已移到回收桶"
   },
   "Moving": {
     "Moving": "正在移動"
   },
   "Moving to trash": {
-    "Moving to trash": "正在移到垃圾桶"
+    "Moving to trash": "正在移到回收桶"
   },
   "Name": {
     "Name": "名稱"
@@ -981,55 +1020,64 @@
     "Name the host terminal to launch.": "指定要啟動的主機終端機。"
   },
   "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
-    "Named after the archive. Turn off to put the contents straight into the chosen folder.": ""
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": "以壓縮檔命名。關閉後會將內容直接放入所選資料夾。"
   },
   "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
-    "Names or paths, comma separated. Build and cache folders are skipped anyway.": "名稱或路徑，以逗號分隔。建置與快取資料夾本來就會略過。"
+    "Names or paths, comma separated. Build and cache folders are skipped anyway.": "名稱或路徑，以逗號分隔。構建和快取資料夾本來就會跳過。"
   },
   "Network": {
     "Network": "網路"
   },
   "Network entries in %1 that are not mounted.": {
-    "Network entries in %1 that are not mounted.": ""
+    "Network entries in %1 that are not mounted.": "%1 中未掛載的網路條目。"
   },
   "Network in the sidebar": {
-    "Network in the sidebar": ""
+    "Network in the sidebar": "側邊欄中的網路"
   },
   "Network locations are unavailable because %1 is not running": {
-    "Network locations are unavailable because %1 is not running": ""
+    "Network locations are unavailable because %1 is not running": "網路位置不可用，因為 %1 未在執行"
   },
   "Network locations are unavailable because the sandbox cannot reach %1": {
-    "Network locations are unavailable because the sandbox cannot reach %1": ""
+    "Network locations are unavailable because the sandbox cannot reach %1": "網路位置不可用，因為沙盒無法存取 %1"
   },
   "Never": {
     "Never": "從不"
   },
   "New document": {
-    "New document": "新增文件"
+    "New document": "新建文件"
   },
   "New folder": {
-    "New folder": "新增資料夾"
+    "New folder": "新建資料夾"
   },
   "New folder with selection": {
-    "New folder with selection": "將所選項目放入新資料夾"
+    "New folder with selection": "將所選內容放入新資料夾"
+  },
+  "New name": {
+    "New name": ""
+  },
+  "New name #": {
+    "New name #": ""
   },
   "New tab": {
-    "New tab": "新增分頁"
+    "New tab": "新建分頁"
   },
   "New tab folder": {
-    "New tab folder": ""
+    "New tab folder": "新建分頁開啟的資料夾"
   },
   "New window": {
-    "New window": "新增視窗"
+    "New window": "新建視窗"
   },
   "New window folder": {
-    "New window folder": ""
+    "New window folder": "新建視窗開啟的資料夾"
   },
   "Next tab": {
     "Next tab": "下一個分頁"
   },
   "No limit": {
-    "No limit": "無限制"
+    "No limit": "不限制"
+  },
+  "No names change": {
+    "No names change": ""
   },
   "No recent files": {
     "No recent files": "沒有最近檔案"
@@ -1044,25 +1092,28 @@
     "No theme file selected": "未選擇主題檔案"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "無標題列，按 Ctrl+Q 關閉"
   },
   "Not available": {
-    "Not available": "無法使用"
+    "Not available": "不可用"
   },
   "Not available because the sandbox cannot start programs on the host": {
-    "Not available because the sandbox cannot start programs on the host": "沙箱無法在主機上啟動程式，因此無法使用"
+    "Not available because the sandbox cannot start programs on the host": "沙盒無法在主機上啟動程式，因此不可用"
   },
   "Not available inside the sandbox": {
-    "Not available inside the sandbox": "沙箱內無法使用"
+    "Not available inside the sandbox": "沙盒內不可用"
   },
   "Not available without access to the host filesystem": {
-    "Not available without access to the host filesystem": "無法存取主機檔案系統，因此無法使用"
+    "Not available without access to the host filesystem": "無法存取主機檔案系統，因此不可用"
   },
   "Nothing is running": {
     "Nothing is running": "沒有正在執行的任務"
   },
+  "Number": {
+    "Number": ""
+  },
   "Octal": {
-    "Octal": "八進位"
+    "Octal": "八進位制"
   },
   "Off": {
     "Off": "關閉"
@@ -1074,22 +1125,22 @@
     "Offline": "離線"
   },
   "Only launchers with an installed game are listed.": {
-    "Only launchers with an installed game are listed.": ""
+    "Only launchers with an installed game are listed.": "只列出了已安裝遊戲的啟動器。"
   },
   "Only the window process serves the portal": {
-    "Only the window process serves the portal": "只有視窗程序提供入口服務"
+    "Only the window process serves the portal": "只有視窗行程提供門戶服務"
   },
   "Opacity": {
-    "Opacity": ""
+    "Opacity": "不透明度"
   },
   "Open": {
     "Open": "開啟"
   },
   "Open %1 items?": {
-    "Open %1 items?": "開啟 %1 個項目？"
+    "Open %1 items?": "開啟 %1 項？"
   },
   "Open and save dialogs": {
-    "Open and save dialogs": "開啟與儲存對話框"
+    "Open and save dialogs": "開啟和儲存對話方塊"
   },
   "Open file": {
     "Open file": "開啟檔案"
@@ -1098,16 +1149,16 @@
     "Open files": "開啟檔案"
   },
   "Open files with": {
-    "Open files with": ""
+    "Open files with": "開啟方式"
   },
   "Open folders from other apps in a new tab": {
-    "Open folders from other apps in a new tab": "從其他應用程式開啟資料夾時使用新分頁"
+    "Open folders from other apps in a new tab": "其他應用程式開啟資料夾時使用新分頁"
   },
   "Open in editor": {
-    "Open in editor": "以編輯器開啟"
+    "Open in editor": "在編輯器中開啟"
   },
   "Open in its application": {
-    "Open in its application": ""
+    "Open in its application": "用預設應用程式開啟"
   },
   "Open in new tab": {
     "Open in new tab": "在新分頁中開啟"
@@ -1116,7 +1167,7 @@
     "Open in new window": "在新視窗中開啟"
   },
   "Open in split view": {
-    "Open in split view": ""
+    "Open in split view": "在分割檢視中開啟"
   },
   "Open in terminal": {
     "Open in terminal": "在終端機中開啟"
@@ -1128,28 +1179,28 @@
     "Open the containing folder": "開啟所在資料夾"
   },
   "Open the context menu": {
-    "Open the context menu": "開啟內容選單"
+    "Open the context menu": "開啟右鍵選單"
   },
   "Open the place": {
     "Open the place": "開啟位置"
   },
   "Open the preview in a large view": {
-    "Open the preview in a large view": ""
+    "Open the preview in a large view": "在大檢視中開啟預覽"
   },
   "Open unmounted drives on click": {
-    "Open unmounted drives on click": "按一下時開啟未掛載的磁碟機"
+    "Open unmounted drives on click": "點選時開啟未掛載的磁碟機"
   },
   "Open with": {
     "Open with": "開啟方式"
   },
   "Opening an archive": {
-    "Opening an archive": ""
+    "Opening an archive": "壓縮檔開啟方式"
   },
   "Opens on any system. Can be protected with a password.": {
-    "Opens on any system. Can be protected with a password.": ""
+    "Opens on any system. Can be protected with a password.": "任意系統都能開啟。可以使用密碼保護。"
   },
   "Orange": {
-    "Orange": "橘色"
+    "Orange": "橙色"
   },
   "Other applications": {
     "Other applications": "其他應用程式"
@@ -1164,13 +1215,13 @@
     "Owner": "擁有者"
   },
   "PDF preview is not available. Install %1 support to view this file.": {
-    "PDF preview is not available. Install %1 support to view this file.": ""
+    "PDF preview is not available. Install %1 support to view this file.": "PDF 預覽不可用。請安裝 %1 支援元件以檢視此檔案。"
   },
   "Palette: %1": {
-    "Palette: %1": "調色盤：%1"
+    "Palette: %1": "配色方案：%1"
   },
   "Passphrase": {
-    "Passphrase": "密碼短語"
+    "Passphrase": "通行碼"
   },
   "Password": {
     "Password": "密碼"
@@ -1197,7 +1248,7 @@
     "Permissions": "權限"
   },
   "Pink": {
-    "Pink": "粉紅色"
+    "Pink": "粉色"
   },
   "Places": {
     "Places": "位置"
@@ -1206,25 +1257,25 @@
     "Playful": "活潑"
   },
   "Portal file: %1": {
-    "Portal file: %1": "入口檔案：%1"
+    "Portal file: %1": "門戶檔案：%1"
   },
   "Portal file: not installed": {
-    "Portal file: not installed": "入口檔案：未安裝"
+    "Portal file: not installed": "門戶檔案：未安裝"
   },
   "Preference: %1 is used": {
     "Preference: %1 is used": "偏好設定：正在使用 %1"
   },
   "Preference: %2 names %1": {
-    "Preference: %2 names %1": ""
+    "Preference: %2 names %1": "偏好設定：%2 指定了 %1"
   },
   "Preference: no file chooser backend configured": {
-    "Preference: no file chooser backend configured": "偏好設定：未設定檔案選擇器後端"
+    "Preference: no file chooser backend configured": "偏好設定：未設定檔選擇器後端"
   },
   "Prefix · %1": {
-    "Prefix · %1": ""
+    "Prefix · %1": "Wine 前綴 · %1"
   },
   "Prefixes": {
-    "Prefixes": ""
+    "Prefixes": "Wine 前綴"
   },
   "Preset": {
     "Preset": "預設"
@@ -1233,7 +1284,7 @@
     "Preview": "預覽"
   },
   "Preview the next or previous selected item": {
-    "Preview the next or previous selected item": "預覽下一個或上一個選取項目"
+    "Preview the next or previous selected item": "預覽下一個或上一個選取項"
   },
   "Previous tab": {
     "Previous tab": "上一個分頁"
@@ -1251,13 +1302,13 @@
     "Purple": "紫色"
   },
   "Quick to make and to open. Keeps permissions and links.": {
-    "Quick to make and to open. Keeps permissions and links.": ""
+    "Quick to make and to open. Keeps permissions and links.": "建立和開啟都很快。會保留權限和連結。"
   },
   "Quit": {
-    "Quit": "結束"
+    "Quit": "退出"
   },
   "Quit while file operations are running?": {
-    "Quit while file operations are running?": ""
+    "Quit while file operations are running?": "在檔案操作進行時退出？"
   },
   "Radius strength": {
     "Radius strength": "圓角強度"
@@ -1272,7 +1323,10 @@
     "Recently used": "最近使用"
   },
   "Recommended": {
-    "Recommended": "建議"
+    "Recommended": "推薦"
+  },
+  "Reconnect": {
+    "Reconnect": ""
   },
   "Red": {
     "Red": "紅色"
@@ -1284,19 +1338,19 @@
     "Redone": "已重做"
   },
   "Reduce motion": {
-    "Reduce motion": "減少動態效果"
+    "Reduce motion": "減少動效"
   },
   "Regex": {
-    "Regex": ""
+    "Regex": "正規表示式"
   },
   "Register as the session file manager": {
     "Register as the session file manager": "註冊為工作階段檔案管理員"
   },
   "Relative": {
-    "Relative": ""
+    "Relative": "相對日期"
   },
   "Relevance": {
-    "Relevance": "關聯性"
+    "Relevance": "相關度"
   },
   "Reload": {
     "Reload": "重新載入"
@@ -1305,19 +1359,22 @@
     "Remember password": "記住密碼"
   },
   "Remember view and sort per folder": {
-    "Remember view and sort per folder": "依資料夾記住檢視與排序"
+    "Remember view and sort per folder": "按資料夾記住檢視和排序"
   },
   "Remove bookmark": {
     "Remove bookmark": "移除書籤"
   },
   "Remove from Recent": {
-    "Remove from Recent": "從最近項目中移除"
+    "Remove from Recent": "從最近記錄中移除"
   },
   "Remove the bookmark or eject the drive": {
-    "Remove the bookmark or eject the drive": "移除書籤或退出磁碟機"
+    "Remove the bookmark or eject the drive": "移除書籤或彈出磁碟機"
   },
   "Rename": {
     "Rename": "重新命名"
+  },
+  "Rename %1 items": {
+    "Rename %1 items": ""
   },
   "Renamed": {
     "Renamed": "已重新命名"
@@ -1329,10 +1386,19 @@
     "Reopen the closed tab": "重新開啟已關閉的分頁"
   },
   "Replace": {
-    "Replace": "取代"
+    "Replace": "替換"
+  },
+  "Replace text": {
+    "Replace text": ""
+  },
+  "Replace the name": {
+    "Replace the name": ""
+  },
+  "Replace with": {
+    "Replace with": ""
   },
   "Reset the view": {
-    "Reset the view": ""
+    "Reset the view": "重設檢視"
   },
   "Reset this folder": {
     "Reset this folder": "重設此資料夾"
@@ -1347,16 +1413,16 @@
     "Restart": "重新啟動"
   },
   "Restart the portal service": {
-    "Restart the portal service": "重新啟動入口服務"
+    "Restart the portal service": "重新啟動門戶服務"
   },
   "Restart the portal service?": {
-    "Restart the portal service?": "重新啟動入口服務？"
+    "Restart the portal service?": "重新啟動門戶服務？"
   },
   "Restore": {
     "Restore": "還原"
   },
   "Restore default": {
-    "Restore default": ""
+    "Restore default": "恢復預設"
   },
   "Restored": {
     "Restored": "已還原"
@@ -1365,7 +1431,7 @@
     "Restoring": "正在還原"
   },
   "Results for “%1” in %2": {
-    "Results for “%1” in %2": "在 %2 中搜尋「%1」的結果"
+    "Results for “%1” in %2": "“%1”在 %2 中的結果"
   },
   "Results in %1": {
     "Results in %1": "在 %1 中的結果"
@@ -1377,22 +1443,22 @@
     "Reverse the sort order": "反轉排序順序"
   },
   "Revision": {
-    "Revision": ""
+    "Revision": "修訂版本"
   },
   "Ripple effects": {
-    "Ripple effects": "波紋效果"
+    "Ripple effects": "漣漪效果"
   },
   "Rotate left": {
-    "Rotate left": ""
+    "Rotate left": "向左旋轉"
   },
   "Rotate right": {
-    "Rotate right": ""
+    "Rotate right": "向右旋轉"
   },
   "Run": {
     "Run": "執行"
   },
   "Run programs": {
-    "Run programs": "執行程序"
+    "Run programs": "執行程式"
   },
   "Run this desktop file?": {
     "Run this desktop file?": "執行此桌面檔案？"
@@ -1401,10 +1467,10 @@
     "Run this file?": "執行此檔案？"
   },
   "Runtime": {
-    "Runtime": ""
+    "Runtime": "執行時"
   },
   "Sandbox": {
-    "Sandbox": "沙箱"
+    "Sandbox": "沙盒"
   },
   "Save": {
     "Save": "儲存"
@@ -1431,10 +1497,10 @@
     "Search applications": "搜尋應用程式"
   },
   "Search icon": {
-    "Search icon": ""
+    "Search icon": "搜尋圖示"
   },
   "Search icons": {
-    "Search icons": ""
+    "Search icons": "搜尋圖示"
   },
   "Search in Files": {
     "Search in Files": "在檔案中搜尋"
@@ -1446,7 +1512,7 @@
     "Search the disk": "搜尋磁碟"
   },
   "Search with the %1 index": {
-    "Search with the %1 index": ""
+    "Search with the %1 index": "使用 %1 索引搜尋"
   },
   "Search your home folder": {
     "Search your home folder": "搜尋主資料夾"
@@ -1455,7 +1521,7 @@
     "Searching…": "正在搜尋…"
   },
   "Select a range": {
-    "Select a range": "選取範圍"
+    "Select a range": "選擇範圍"
   },
   "Select all": {
     "Select all": "全選"
@@ -1464,19 +1530,22 @@
     "Select folder": "選擇資料夾"
   },
   "Selection": {
-    "Selection": "選取"
+    "Selection": "選擇"
+  },
+  "Server not reachable": {
+    "Server not reachable": ""
   },
   "Set as wallpaper": {
-    "Set as wallpaper": ""
+    "Set as wallpaper": "設為桌布"
   },
   "Settings": {
     "Settings": "設定"
   },
   "Settings folder": {
-    "Settings folder": ""
+    "Settings folder": "設定資料夾"
   },
   "Settings folders": {
-    "Settings folders": ""
+    "Settings folders": "設定資料夾"
   },
   "Shape": {
     "Shape": "形狀"
@@ -1485,34 +1554,31 @@
     "Shared with other apps.": "與其他應用程式共用。"
   },
   "Shares on %1": {
-    "Shares on %1": ""
+    "Shares on %1": "%1 上的共用"
   },
   "Short": {
-    "Short": ""
+    "Short": "短"
   },
   "Shorter": {
-    "Shorter": ""
+    "Shorter": "更短"
   },
   "Show": {
     "Show": "顯示"
   },
-  "Show all tabs": {
-    "Show all tabs": ""
-  },
   "Show devices": {
-    "Show devices": ""
+    "Show devices": "顯示裝置"
   },
   "Show file extensions": {
-    "Show file extensions": ""
+    "Show file extensions": "顯示副檔名"
   },
   "Show games": {
-    "Show games": ""
+    "Show games": "顯示遊戲"
   },
   "Show hidden files": {
     "Show hidden files": "顯示隱藏檔案"
   },
   "Show network": {
-    "Show network": ""
+    "Show network": "顯示網路"
   },
   "Show system partitions": {
     "Show system partitions": "顯示系統分割區"
@@ -1521,13 +1587,13 @@
     "Show thumbnails": "顯示縮圖"
   },
   "Show unmounted network mounts": {
-    "Show unmounted network mounts": ""
+    "Show unmounted network mounts": "顯示未掛載的網路掛載點"
   },
   "Showing the first %1 results": {
     "Showing the first %1 results": "僅顯示前 %1 個結果"
   },
   "Shown in the size column.": {
-    "Shown in the size column.": "顯示於大小欄中。"
+    "Shown in the size column.": "顯示在大小列中。"
   },
   "Sidebar": {
     "Sidebar": "側邊欄"
@@ -1536,19 +1602,19 @@
     "Sign in": "登入"
   },
   "Single click": {
-    "Single click": "按一下"
+    "Single click": "點選"
   },
   "Size": {
     "Size": "大小"
   },
   "Skip": {
-    "Skip": "略過"
+    "Skip": "跳過"
   },
   "Skip images larger than": {
-    "Skip images larger than": "略過大於此大小的圖片"
+    "Skip images larger than": "跳過大於此大小的圖片"
   },
   "Small files, slow to make. Keeps permissions and links.": {
-    "Small files, slow to make. Keeps permissions and links.": ""
+    "Small files, slow to make. Keeps permissions and links.": "檔案體積小，但建立較慢。會保留權限和連結。"
   },
   "Smaller icons": {
     "Smaller icons": "縮小圖示"
@@ -1560,58 +1626,61 @@
     "Socket": "通訊端"
   },
   "Some matches may be missing": {
-    "Some matches may be missing": "部分相符項目可能遺漏"
+    "Some matches may be missing": "部分匹配項可能缺失"
   },
   "Sort by": {
     "Sort by": "排序方式"
   },
   "Sort by the next column": {
-    "Sort by the next column": "依下一個欄位排序"
+    "Sort by the next column": "按下一列排序"
   },
   "Sort descending": {
-    "Sort descending": "遞減排序"
+    "Sort descending": "降序排序"
   },
   "Spacious": {
-    "Spacious": ""
+    "Spacious": "寬鬆"
   },
   "Split view": {
     "Split view": "分割檢視"
   },
   "Spring": {
-    "Spring": "彈簧"
+    "Spring": "彈性"
   },
   "Square": {
     "Square": "直角"
   },
+  "Start at": {
+    "Start at": ""
+  },
   "Startup folder": {
-    "Startup folder": ""
+    "Startup folder": "啟動資料夾"
   },
   "Status": {
     "Status": "狀態"
   },
   "Stop measuring": {
-    "Stop measuring": "停止計算"
+    "Stop measuring": "停止統計"
   },
   "Such as a separate %1.": {
-    "Such as a separate %1.": ""
+    "Such as a separate %1.": "例如單獨的 %1。"
   },
   "Support %1": {
-    "Support %1": ""
+    "Support %1": "支援 %1"
   },
   "Switch pane": {
     "Switch pane": "切換窗格"
   },
   "System": {
-    "System": ""
+    "System": "系統"
   },
   "System default": {
     "System default": "系統預設"
   },
   "System locale": {
-    "System locale": ""
+    "System locale": "系統地區設定"
   },
   "System preference unavailable, using dark.": {
-    "System preference unavailable, using dark.": "系統偏好設定無法使用，使用深色。"
+    "System preference unavailable, using dark.": "系統偏好不可用，使用深色。"
   },
   "Terminal": {
     "Terminal": "終端機"
@@ -1619,68 +1688,71 @@
   "Terminal, drag and thumbnails": {
     "Terminal, drag and thumbnails": "終端機、拖放與縮圖"
   },
+  "Text to add": {
+    "Text to add": ""
+  },
   "The %1 prefix of each game.": {
-    "The %1 prefix of each game.": ""
+    "The %1 prefix of each game.": "每個遊戲的 %1 前綴。"
   },
   "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": {
-    "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": ""
+    "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": "變更在 %1 重新啟動後生效。其他應用程式已開啟的開啟和儲存對話方塊將被關閉。"
   },
   "The files themselves stay where they are.": {
     "The files themselves stay where they are.": "檔案本身仍保留在原處。"
   },
   "The location stopped responding": {
-    "The location stopped responding": ""
+    "The location stopped responding": "該位置停止了響應。"
   },
   "The portal list is managed by the system.": {
-    "The portal list is managed by the system.": "入口清單由系統管理。"
+    "The portal list is managed by the system.": "門戶列表由系統管理。"
   },
   "The running operation will be stopped part way through.": {
-    "The running operation will be stopped part way through.": ""
+    "The running operation will be stopped part way through.": "進行中的操作將被中途停止。"
   },
   "The session bus refused it.": {
-    "The session bus refused it.": "工作階段匯流排拒絕了該要求。"
+    "The session bus refused it.": "工作階段匯流排拒絕了該請求。"
   },
   "The system application chooser opens instead": {
     "The system application chooser opens instead": "將改為開啟系統應用程式選擇器"
   },
   "The usual choice on Linux. Keeps permissions and links.": {
-    "The usual choice on Linux. Keeps permissions and links.": ""
+    "The usual choice on Linux. Keeps permissions and links.": "Linux 上的常用選擇。會保留權限和連結。"
   },
   "Theme": {
     "Theme": "主題"
   },
   "Theme, shape and motion": {
-    "Theme, shape and motion": "主題、形狀與動態效果"
+    "Theme, shape and motion": "主題、形狀與動效"
   },
   "Thickness": {
     "Thickness": "粗細"
   },
   "This file could not be opened": {
-    "This file could not be opened": ""
+    "This file could not be opened": "無法開啟此檔案"
   },
   "This folder": {
     "This folder": "此資料夾"
   },
   "This folder is empty": {
-    "This folder is empty": "此資料夾是空的"
+    "This folder is empty": "此資料夾為空"
   },
   "This instance cannot reach the session bus.": {
-    "This instance cannot reach the session bus.": "此執行個體無法連線至工作階段匯流排。"
+    "This instance cannot reach the session bus.": "此例項無法連線工作階段匯流排。"
   },
   "This is not a valid regular expression": {
-    "This is not a valid regular expression": ""
+    "This is not a valid regular expression": "這不是有效的正規表示式"
   },
   "This item already exists": {
-    "This item already exists": "此項目已存在"
+    "This item already exists": "此項已存在"
   },
   "This month": {
     "This month": "本月"
   },
   "This server offers no shares": {
-    "This server offers no shares": ""
+    "This server offers no shares": "該伺服器沒有共用。"
   },
   "This session": {
-    "This session": "此次工作階段"
+    "This session": "本次工作階段"
   },
   "This step cannot be retried as administrator": {
     "This step cannot be retried as administrator": "此步驟無法以管理員身分重試"
@@ -1701,10 +1773,10 @@
     "Toggle sidebar": "切換側邊欄"
   },
   "Trash": {
-    "Trash": "垃圾桶"
+    "Trash": "回收桶"
   },
   "Trash is empty": {
-    "Trash is empty": "垃圾桶是空的"
+    "Trash is empty": "回收桶為空"
   },
   "Trust and run": {
     "Trust and run": "信任並執行"
@@ -1719,16 +1791,16 @@
     "Type a location": "輸入位置"
   },
   "Typing in the file list": {
-    "Typing in the file list": "在檔案清單中輸入"
+    "Typing in the file list": "在檔案列表中輸入"
   },
   "Typography": {
     "Typography": "字型排版"
   },
   "Unavailable until its drive is mounted": {
-    "Unavailable until its drive is mounted": ""
+    "Unavailable until its drive is mounted": "所在磁碟機未掛載時不可用"
   },
   "Unavailable while compositor title bars are on": {
-    "Unavailable while compositor title bars are on": ""
+    "Unavailable while compositor title bars are on": "啟用合成器標題列時不可用"
   },
   "Under 1 MB": {
     "Under 1 MB": "小於 1 MB"
@@ -1746,31 +1818,31 @@
     "Unlock": "解鎖"
   },
   "Unlocking": {
-    "Unlocking": ""
+    "Unlocking": "正在解鎖"
   },
   "Unmount": {
-    "Unmount": "卸載"
+    "Unmount": "解除安裝"
   },
   "Untitled document": {
-    "Untitled document": "未命名文件"
+    "Untitled document": "無標題文件"
   },
   "Untitled folder": {
-    "Untitled folder": "未命名資料夾"
+    "Untitled folder": "無標題資料夾"
   },
   "Use": {
-    "Use": ""
+    "Use": "使用"
   },
   "Use %1 for open and save dialogs": {
-    "Use %1 for open and save dialogs": ""
+    "Use %1 for open and save dialogs": "使用 %1 處理開啟和儲存對話方塊"
   },
   "Use a bundled color palette.": {
-    "Use a bundled color palette.": "使用內建調色盤。"
+    "Use a bundled color palette.": "使用內建配色方案。"
   },
   "Use an image from a web address": {
-    "Use an image from a web address": ""
+    "Use an image from a web address": "從網路位址選擇圖片"
   },
   "Use an image from this computer": {
-    "Use an image from this computer": ""
+    "Use an image from this computer": "從本機選擇圖片"
   },
   "Use these settings for all folders": {
     "Use these settings for all folders": "對所有資料夾使用這些設定"
@@ -1782,7 +1854,7 @@
     "Username": "使用者名稱"
   },
   "Using %1 dynamic colors.": {
-    "Using %1 dynamic colors.": ""
+    "Using %1 dynamic colors.": "正在使用 %1 動態顏色。"
   },
   "Version": {
     "Version": "版本"
@@ -1806,13 +1878,13 @@
     "Weight": "字重"
   },
   "Where the launcher keeps the games.": {
-    "Where the launcher keeps the games.": ""
+    "Where the launcher keeps the games.": "該啟動器存放遊戲的位置。"
   },
   "Window": {
     "Window": "視窗"
   },
   "Window layout": {
-    "Window layout": ""
+    "Window layout": "視窗佈局"
   },
   "Windows": {
     "Windows": "視窗"
@@ -1827,76 +1899,76 @@
     "Wrong password": "密碼錯誤"
   },
   "Your compositor does not support background blur.": {
-    "Your compositor does not support background blur.": ""
+    "Your compositor does not support background blur.": "你的合成器不支援背景模糊。"
   },
   "Zoom in": {
-    "Zoom in": ""
+    "Zoom in": "放大"
   },
   "Zoom out": {
-    "Zoom out": ""
+    "Zoom out": "縮小"
   },
   "accessibility animation disable": {
     "accessibility animation disable": "無障礙 動畫 停用"
   },
   "animation click feedback": {
-    "animation click feedback": "動畫 點擊 回饋"
+    "animation click feedback": "動畫 點選 回饋"
   },
   "animation speed motion": {
-    "animation speed motion": "動畫 速度 動態效果"
+    "animation speed motion": "動畫 速度 動效"
   },
   "bounce animation motion": {
-    "bounce animation motion": "彈跳 動畫 動態效果"
+    "bounce animation motion": "彈跳 動畫 動效"
   },
   "capability available sandbox": {
-    "capability available sandbox": "功能 可用 沙箱"
+    "capability available sandbox": "功能 可用 沙盒"
   },
   "cards panes contrast glass": {
-    "cards panes contrast glass": ""
+    "cards panes contrast glass": "卡片 面板 窗格 欄 對比度 玻璃"
   },
   "config folder launcher wine prefix": {
-    "config folder launcher wine prefix": ""
+    "config folder launcher wine prefix": "設定 資料夾 目錄 啟動器 Wine 前綴 相容層"
   },
   "console emulator shell command line": {
-    "console emulator shell command line": "主控台 終端機 命令 命令列"
+    "console emulator shell command line": "主控台 終端機 模擬器 命令 命令列"
   },
   "context menu hide show right click": {
-    "context menu hide show right click": ""
+    "context menu hide show right click": "上下文選單 右鍵選單 上下文 選單 右鍵 點選 隱藏 顯示"
   },
   "corners rounding shape square": {
     "corners rounding shape square": "圓角 形狀 直角"
   },
   "custom theme json file": {
-    "custom theme json file": "自訂 主題 json 檔案"
+    "custom theme json file": "自訂 主題 JSON 檔案"
   },
   "daemon connected offline socket": {
-    "daemon connected offline socket": "常駐程式 已連線 離線 通訊端"
+    "daemon connected offline socket": "守護行程 已連線 離線 通訊端"
   },
   "daemon path unix": {
-    "daemon path unix": "常駐程式 路徑 unix"
+    "daemon path unix": "守護行程 路徑 unix"
   },
   "daemon protocol": {
-    "daemon protocol": "常駐程式 協定"
+    "daemon protocol": "守護行程 協定"
   },
   "daemon release build": {
-    "daemon release build": "常駐程式 發行 建置"
+    "daemon release build": "守護行程 釋出 構建"
   },
   "dark": {
     "dark": "深色"
   },
   "decorations csd ssd window header": {
-    "decorations csd ssd window header": ""
+    "decorations csd ssd window header": "裝飾 修飾 CSD 用戶端側裝飾 SSD 伺服器側裝飾 視窗 邊框 標題列"
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "預設 檔案管理員 dbus 顯示"
   },
   "default folder directory start open home": {
-    "default folder directory start open home": ""
+    "default folder directory start open home": "預設 資料夾 目錄 起始 開始 開啟 主資料夾 主目錄"
   },
   "delete confirmation prompt": {
     "delete confirmation prompt": "刪除 確認 提示"
   },
   "density compact dense spacious comfortable spacing padding rows": {
-    "density compact dense spacious comfortable spacing padding rows": ""
+    "density compact dense spacious comfortable spacing padding rows": "密度 緊湊 密集 寬鬆 舒適 間距 內邊距 行"
   },
   "directories first sort": {
     "directories first sort": "資料夾優先 排序"
@@ -1905,189 +1977,189 @@
     "documentation help manual": "文件 說明 手冊"
   },
   "dotfiles invisible": {
-    "dotfiles invisible": "隱藏檔案 不可見"
+    "dotfiles invisible": "點檔案 隱藏檔案 不可見"
   },
   "dotfiles sort last bottom": {
-    "dotfiles sort last bottom": ""
+    "dotfiles sort last bottom": "點檔案 隱藏檔案 設定檔 排序 最後 底部"
   },
   "drag drop copy move ask default action": {
-    "drag drop copy move ask default action": "拖放 複製 移動 詢問 預設動作"
+    "drag drop copy move ask default action": "拖放 複製 移動 詢問 預設操作"
   },
   "drives usb volumes sidebar hide": {
-    "drives usb volumes sidebar hide": ""
+    "drives usb volumes sidebar hide": "磁碟機 USB 卷 側邊欄 隱藏"
   },
   "flatpak app id": {
-    "flatpak app id": "flatpak 應用程式 id"
+    "flatpak app id": "Flatpak 應用程式 ID"
   },
   "focus ring width outline": {
-    "focus ring width outline": "焦點環 寬度 外框"
+    "focus ring width outline": "焦點環 寬度 輪廓"
   },
   "folder memory per-folder remember": {
-    "folder memory per-folder remember": "資料夾記憶 依資料夾 記住"
+    "folder memory per-folder remember": "資料夾記憶 按資料夾 記住"
   },
   "font bold typography": {
     "font bold typography": "字型 粗體 排版"
   },
   "font family typeface dms system qt": {
-    "font family typeface dms system qt": ""
+    "font family typeface dms system qt": "字型 字型族 字型 字形 Dux 系統 Qt"
   },
   "font size text zoom typography": {
     "font size text zoom typography": "字型大小 文字 縮放 排版"
   },
   "font text names icons tiles rows": {
-    "font text names icons tiles rows": ""
+    "font text names icons tiles rows": "字型 文字 名稱 圖示 圖塊 行"
   },
   "font typeface": {
-    "font typeface": ""
+    "font typeface": "字型 字形 字型"
   },
   "font typeface code mono": {
-    "font typeface code mono": ""
+    "font typeface code mono": "字型 字形 字型 程式設計 程式碼 等寬"
   },
   "font typeface headline title": {
-    "font typeface headline title": ""
+    "font typeface headline title": "字型 字型 字形 標題 大標題"
   },
   "frosted glass compositor": {
-    "frosted glass compositor": ""
+    "frosted glass compositor": "磨砂 玻璃 合成器"
   },
   "fstab cifs nfs sshfs automount sidebar hide": {
-    "fstab cifs nfs sshfs automount sidebar hide": ""
+    "fstab cifs nfs sshfs automount sidebar hide": "fstab CIFS NFS SSHFS 自動掛載 側邊欄 隱藏"
   },
   "games library steamapps common": {
-    "games library steamapps common": ""
+    "games library steamapps common": "遊戲 庫 Steam steamapps common"
   },
   "gvfs smb sftp remote servers sidebar hide": {
-    "gvfs smb sftp remote servers sidebar hide": ""
+    "gvfs smb sftp remote servers sidebar hide": "gvfs SMB SFTP 遠端伺服器 側邊欄 隱藏"
   },
   "h j k l move, / searches and letters run commands instead of jumping to a name.": {
-    "h j k l move, / searches and letters run commands instead of jumping to a name.": "h j k l 移動，/ 搜尋，字母執行命令而非跳至名稱。"
+    "h j k l move, / searches and letters run commands instead of jumping to a name.": "h j k l 移動，/ 搜尋，字母執行命令而不是跳轉到名稱。"
   },
   "h j k l move, / searches.": {
     "h j k l move, / searches.": "h j k l 移動，/ 搜尋。"
   },
   "heroic epic gog amazon": {
-    "heroic epic gog amazon": ""
+    "heroic epic gog amazon": "Heroic Epic GOG Amazon 遊戲 庫 啟動器 前綴"
   },
   "history recently used opened sidebar": {
-    "history recently used opened sidebar": "歷程 最近使用 已開啟 側邊欄"
+    "history recently used opened sidebar": "歷史 最近使用 已開啟 側邊欄"
   },
   "hjkl keyboard navigation modal": {
-    "hjkl keyboard navigation modal": "hjkl 鍵盤 導覽 模態"
+    "hjkl keyboard navigation modal": "hjkl 鍵盤 導航 模態"
   },
   "internal drives udisks home boot": {
-    "internal drives udisks home boot": "內部磁碟機 udisks 主目錄 開機"
+    "internal drives udisks home boot": "內部磁碟機 udisks 主目錄 啟動"
   },
   "keyboard outline accessibility": {
-    "keyboard outline accessibility": "鍵盤 外框 無障礙"
+    "keyboard outline accessibility": "鍵盤 輪廓 無障礙"
   },
   "keys bindings hotkeys F1": {
-    "keys bindings hotkeys F1": "按鍵 繫結 快速鍵 F1"
+    "keys bindings hotkeys F1": "按鍵 繫結 熱鍵 F1"
   },
   "light": {
     "light": "淺色"
   },
   "light dark mode system color scheme": {
-    "light dark mode system color scheme": "淺色 深色 模式 系統 色彩配置"
+    "light dark mode system color scheme": "淺色 深色 模式 系統 配色方案"
   },
   "list grid columns icons tiles": {
-    "list grid columns icons tiles": "清單 格狀 欄 圖示 磚塊"
+    "list grid columns icons tiles": "列表 網格 列 圖示 圖塊"
   },
   "locale translation interface": {
     "locale translation interface": "地區設定 翻譯 介面"
   },
   "lutris wine prefix": {
-    "lutris wine prefix": ""
+    "lutris wine prefix": "Lutris Wine 前綴 相容層 遊戲 啟動器"
   },
   "mount usb removable sidebar": {
-    "mount usb removable sidebar": "掛載 usb 可移除 側邊欄"
+    "mount usb removable sidebar": "掛載 USB 可移動 側邊欄"
   },
   "order direction ascending reverse": {
-    "order direction ascending reverse": "順序 方向 遞增 反轉"
+    "order direction ascending reverse": "順序 方向 升序 反轉"
   },
   "order name size modified type date": {
     "order name size modified type date": "排序 名稱 大小 修改 類型 日期"
   },
   "palette dms preset custom accent": {
-    "palette dms preset custom accent": "調色盤 dms 預設 自訂 強調色"
+    "palette dms preset custom accent": "調色盤 Dux 預設 自訂 強調色"
   },
   "portal file chooser picker xdg": {
-    "portal file chooser picker xdg": "入口 檔案選擇器 選擇器 xdg"
+    "portal file chooser picker xdg": "門戶 檔案選擇器 選擇器 xdg"
   },
   "preset palette swatch colors": {
-    "preset palette swatch colors": "預設 調色盤 色票 色彩"
+    "preset palette swatch colors": "預設 調色盤 色塊 顏色"
   },
   "previews images video pdf": {
-    "previews images video pdf": "預覽 圖片 影片 pdf"
+    "previews images video pdf": "預覽 圖片 影片 PDF"
   },
   "quit exit hide daemon keep running": {
-    "quit exit hide daemon keep running": "結束 隱藏 常駐程式 保持執行"
+    "quit exit hide daemon keep running": "退出 隱藏 守護行程 保持執行"
   },
   "reddit subreddit forum": {
-    "reddit subreddit forum": ""
+    "reddit subreddit forum": "Reddit 社群 論壇 子版塊 子論壇"
   },
   "remote sftp smb previews": {
-    "remote sftp smb previews": "遠端 sftp smb 預覽"
+    "remote sftp smb previews": "遠端 SFTP SMB 預覽"
   },
   "reset clear per-folder memory": {
-    "reset clear per-folder memory": "重設 清除 依資料夾 記憶"
+    "reset clear per-folder memory": "重設 清除 按資料夾 記憶"
   },
   "search dotfiles recursive": {
-    "search dotfiles recursive": "搜尋 隱藏檔案 遞迴"
+    "search dotfiles recursive": "搜尋 點檔案 隱藏檔案 遞迴"
   },
   "search exclude ignore": {
     "search exclude ignore": "搜尋 排除 忽略"
   },
   "single double click activate": {
-    "single double click activate": "按一下 按兩下 啟用"
+    "single double click activate": "點選 按兩下 啟用"
   },
   "size column entries": {
-    "size column entries": "大小 欄 項目數"
+    "size column entries": "大小 列 項目數"
   },
   "source code repository issues": {
     "source code repository issues": "原始碼 儲存庫 問題"
   },
   "steam heroic lutris proton games sidebar hide": {
-    "steam heroic lutris proton games sidebar hide": ""
+    "steam heroic lutris proton games sidebar hide": "Steam Heroic Lutris Proton 遊戲 側邊欄 隱藏"
   },
   "steam proton valve": {
-    "steam proton valve": ""
+    "steam proton valve": "Steam Proton Valve 遊戲 庫 前綴"
   },
   "suffix type filename": {
-    "suffix type filename": ""
+    "suffix type filename": "後綴 副檔名 類型 檔名"
   },
   "tabs external open location": {
     "tabs external open location": "分頁 外部 開啟 位置"
   },
   "thumbnail size limit cap megabytes": {
-    "thumbnail size limit cap megabytes": "縮圖 大小 限制 上限 百萬位元組"
+    "thumbnail size limit cap megabytes": "縮圖 大小 限制 上限 兆位元組"
   },
   "time modified timestamp iso relative seconds": {
-    "time modified timestamp iso relative seconds": ""
+    "time modified timestamp iso relative seconds": "時間 修改 時間戳 ISO 相對 秒"
   },
   "title bar header handle hidden buttons chrome": {
-    "title bar header handle hidden buttons chrome": ""
+    "title bar header handle hidden buttons chrome": "標題列 頭部 把手 隱藏 按鈕 視窗裝飾"
   },
   "transparency translucent glass see-through": {
-    "transparency translucent glass see-through": ""
+    "transparency translucent glass see-through": "透明 半透明 透光 玻璃"
   },
   "type-ahead jump filter search keyboard": {
-    "type-ahead jump filter search keyboard": "輸入即跳 跳至 篩選 搜尋 鍵盤"
+    "type-ahead jump filter search keyboard": "鍵入 即時輸入 跳轉 篩選 搜尋 鍵盤"
   },
   "wine prefix proton compatdata": {
-    "wine prefix proton compatdata": ""
+    "wine prefix proton compatdata": "Wine 前綴 Proton compatdata 相容層"
   },
   "xdg-desktop-portal": {
     "xdg-desktop-portal": "xdg-desktop-portal"
   },
   "xdg-open handlr mimeo opener default application launch": {
-    "xdg-open handlr mimeo opener default application launch": ""
+    "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo opener 預設應用程式 預設程式 啟動 開啟 檔案關聯"
   },
   "zip tar unpack compressed extract browse": {
-    "zip tar unpack compressed extract browse": ""
+    "zip tar unpack compressed extract browse": "ZIP TAR 解包 壓縮 壓縮檔案 解壓縮 提取 瀏覽"
   },
   "zoom rows": {
-    "zoom rows": "縮放 列"
+    "zoom rows": "縮放 行"
   },
   "zoom thumbnails tiles": {
-    "zoom thumbnails tiles": "縮放 縮圖 磚塊"
+    "zoom thumbnails tiles": "縮放 縮圖 圖塊"
   }
 }

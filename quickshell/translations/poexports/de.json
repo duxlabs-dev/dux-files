@@ -1,4 +1,7 @@
 {
+  "# becomes the number, ## gives 01, 02, 03": {
+    "# becomes the number, ## gives 01, 02, 03": ""
+  },
   "%1 already exist in this folder. Do you want to overwrite them?": {
     "%1 already exist in this folder. Do you want to overwrite them?": "%1 existiert bereits in diesem Ordner. Möchten Sie die diese überschreiben?"
   },
@@ -35,8 +38,14 @@
   "%1 is encrypted. Enter its passphrase to unlock it.": {
     "%1 is encrypted. Enter its passphrase to unlock it.": "%1 ist verschlüsselt. Geben Sie die Passphrase ein, um dies zu entsperren."
   },
+  "%1 is inside a folder that is also being renamed": {
+    "%1 is inside a folder that is also being renamed": ""
+  },
   "%1 is password protected.": {
     "%1 is password protected.": "%1 ist passwortgeschützt."
+  },
+  "%1 is too long for a name": {
+    "%1 is too long for a name": ""
   },
   "%1 items copied": {
     "%1 items copied": "%1 Elemente kopiert"
@@ -51,7 +60,7 @@
     "%1 levels deep": "%1 Ebenen tief"
   },
   "%1 matching “%2”": {
-    "%1 matching “%2”": "%1 übereinstimmend “%2”"
+    "%1 matching “%2”": "%1 übereinstimmend mit “%2”"
   },
   "%1 min left": {
     "%1 min left": "%1 Min. verbleibend"
@@ -60,7 +69,10 @@
     "%1 not detected, using %2.": "%1 nicht erkannt, verwendet wird %2."
   },
   "%1 not detected, using the %2 preset.": {
-    "%1 not detected, using the %2 preset.": "%1 nicht erkannt, verwendet wird das %2 Preset."
+    "%1 not detected, using the %2 preset.": "%1 nicht erkannt, verwendet wird das Preset \"%2\"."
+  },
+  "%1 of %2 will be renamed": {
+    "%1 of %2 will be renamed": ""
   },
   "%1 px": {
     "%1 px": "%1 px"
@@ -110,6 +122,9 @@
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "? oder F1 im Hauptfenster."
   },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": ""
+  },
   "API": {
     "API": "API"
   },
@@ -124,6 +139,9 @@
   },
   "Add or remove the item under the cursor": {
     "Add or remove the item under the cursor": "Das Element unter dem Cursor hinzufügen oder entfernen"
+  },
+  "Add text": {
+    "Add text": ""
   },
   "Add to bookmarks": {
     "Add to bookmarks": "Zu Lesezeichen hinzufügen"
@@ -142,6 +160,9 @@
   },
   "Administrator access is not available inside the sandbox": {
     "Administrator access is not available inside the sandbox": "Administratorzugriff ist innerhalb der Sandbox nicht verfügbar"
+  },
+  "After the name": {
+    "After the name": ""
   },
   "Already here": {
     "Already here": "Existiert bereits"
@@ -203,6 +224,9 @@
   "Auto": {
     "Auto": "Auto"
   },
+  "Autoconnect": {
+    "Autoconnect": ""
+  },
   "Automatic": {
     "Automatic": "Automatisch"
   },
@@ -238,6 +262,9 @@
   },
   "Balanced": {
     "Balanced": "Ausgewogen"
+  },
+  "Before the name": {
+    "Before the name": ""
   },
   "Behaviour": {
     "Behaviour": "Verhalten"
@@ -536,9 +563,6 @@
   "Drives are unavailable because the sandbox cannot reach %1": {
     "Drives are unavailable because the sandbox cannot reach %1": "Laufwerke sind nicht verfügbar, da die Sandbox %1 nicht erreichen kann"
   },
-  "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": "Auf einem Tab ablegen, um Dateien dorthin zu verschieben"
-  },
   "Dropping without a modifier": {
     "Dropping without a modifier": "Ablegen ohne einen Modifikator"
   },
@@ -615,7 +639,7 @@
     "Extract into a new folder": "In einen neuen Ordner entpacken"
   },
   "Extract selected": {
-    "Extract selected": "Ausgewählte entpacken"
+    "Extract selected": "Ausgewähltes entpacken"
   },
   "Extract to": {
     "Extract to": "Entpacken nach"
@@ -631,6 +655,9 @@
   },
   "Extract…": {
     "Extract…": "Entpacken …"
+  },
+  "Failed autoconnect": {
+    "Failed autoconnect": ""
   },
   "Family": {
     "Family": "Familie"
@@ -655,6 +682,12 @@
   },
   "Filter": {
     "Filter": "Filtern"
+  },
+  "Filters": {
+    "Filters": ""
+  },
+  "Find": {
+    "Find": ""
   },
   "Finished": {
     "Finished": "Fertiggestellt"
@@ -687,10 +720,10 @@
     "Follow %1 colors, falling back to a preset.": "%1-Farben folgen, andernfalls auf ein Preset zurückgreifend."
   },
   "Following the system color scheme (currently %1).": {
-    "Following the system color scheme (currently %1).": "Dem Farbschema des Systems folgend (derzeit %1)."
+    "Following the system color scheme (currently %1).": "Dem Systemfarbschema folgend (derzeit \"%1\")."
   },
   "Font source": {
-    "Font source": "Schriftartquelle"
+    "Font source": "Schriftquelle"
   },
   "Foreground layers": {
     "Foreground layers": "Vordergrundebenen"
@@ -920,6 +953,9 @@
   "More actions": {
     "More actions": "Weitere Aktionen"
   },
+  "More than one item would be named %1": {
+    "More than one item would be named %1": ""
+  },
   "Motion": {
     "Motion": "Bewegung"
   },
@@ -940,6 +976,9 @@
   },
   "Move the tab right": {
     "Move the tab right": "Tab nach rechts verschieben"
+  },
+  "Move this pane": {
+    "Move this pane": ""
   },
   "Move through the folder": {
     "Move through the folder": "Durch den Ordner navigieren"
@@ -1013,6 +1052,12 @@
   "New folder with selection": {
     "New folder with selection": "Neuer Ordner mit Auswahl"
   },
+  "New name": {
+    "New name": ""
+  },
+  "New name #": {
+    "New name #": ""
+  },
   "New tab": {
     "New tab": "Neuer Tab"
   },
@@ -1030,6 +1075,9 @@
   },
   "No limit": {
     "No limit": "Kein Limit"
+  },
+  "No names change": {
+    "No names change": ""
   },
   "No recent files": {
     "No recent files": "Keine zuletzt verwendeten Dateien"
@@ -1060,6 +1108,9 @@
   },
   "Nothing is running": {
     "Nothing is running": "Nichts wird ausgeführt"
+  },
+  "Number": {
+    "Number": ""
   },
   "Octal": {
     "Octal": "Oktal"
@@ -1274,6 +1325,9 @@
   "Recommended": {
     "Recommended": "Empfohlen"
   },
+  "Reconnect": {
+    "Reconnect": ""
+  },
   "Red": {
     "Red": "Rot"
   },
@@ -1281,7 +1335,7 @@
     "Redo": "Wiederherstellen"
   },
   "Redone": {
-    "Redone": "Wiederholt"
+    "Redone": "Nochmals getan"
   },
   "Reduce motion": {
     "Reduce motion": "Bewegung reduzieren"
@@ -1319,6 +1373,9 @@
   "Rename": {
     "Rename": "Umbenennen"
   },
+  "Rename %1 items": {
+    "Rename %1 items": ""
+  },
   "Renamed": {
     "Renamed": "Umbenannt"
   },
@@ -1330,6 +1387,15 @@
   },
   "Replace": {
     "Replace": "Ersetzen"
+  },
+  "Replace text": {
+    "Replace text": ""
+  },
+  "Replace the name": {
+    "Replace the name": ""
+  },
+  "Replace with": {
+    "Replace with": ""
   },
   "Reset the view": {
     "Reset the view": "Ansicht zurücksetzen"
@@ -1466,6 +1532,9 @@
   "Selection": {
     "Selection": "Auswahl"
   },
+  "Server not reachable": {
+    "Server not reachable": ""
+  },
   "Set as wallpaper": {
     "Set as wallpaper": "Als Hintergrundbild festlegen"
   },
@@ -1496,9 +1565,6 @@
   "Show": {
     "Show": "Anzeigen"
   },
-  "Show all tabs": {
-    "Show all tabs": "Alle Tabs zeigen"
-  },
   "Show devices": {
     "Show devices": "Geräte zeigen"
   },
@@ -1524,7 +1590,7 @@
     "Show unmounted network mounts": "Nicht eingehängte Netzwerk-Einbindungen zeigen"
   },
   "Showing the first %1 results": {
-    "Showing the first %1 results": "Die ersten %1 Ergebnisse werden angezeigt"
+    "Showing the first %1 results": "Es werden die ersten %1 Ergebnisse angezeigt"
   },
   "Shown in the size column.": {
     "Shown in the size column.": "Wird in der Spalte \"Größe\" angezeigt."
@@ -1583,6 +1649,9 @@
   "Square": {
     "Square": "Quadratisch"
   },
+  "Start at": {
+    "Start at": ""
+  },
   "Startup folder": {
     "Startup folder": "Startordner"
   },
@@ -1618,6 +1687,9 @@
   },
   "Terminal, drag and thumbnails": {
     "Terminal, drag and thumbnails": "Terminal, Ziehen und Thumbnails"
+  },
+  "Text to add": {
+    "Text to add": ""
   },
   "The %1 prefix of each game.": {
     "The %1 prefix of each game.": "Das %1-Präfix jedes Spiels."
@@ -1764,7 +1836,7 @@
     "Use %1 for open and save dialogs": "%1 für Öffnen- und Speichern-Dialoge verwenden"
   },
   "Use a bundled color palette.": {
-    "Use a bundled color palette.": "Eine gebundelte Farbpalette verwenden"
+    "Use a bundled color palette.": "Eine gebundelte Farbpalette verwenden."
   },
   "Use an image from a web address": {
     "Use an image from a web address": "Ein Bild von einer Webadresse verwenden"
@@ -1782,7 +1854,7 @@
     "Username": "Benutzername"
   },
   "Using %1 dynamic colors.": {
-    "Using %1 dynamic colors.": "Unter Verwendung von %1 dynamischen Farben."
+    "Using %1 dynamic colors.": "Unter Verwendung der dynamischen Farben der %1."
   },
   "Version": {
     "Version": "Version"
@@ -2082,7 +2154,7 @@
     "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo Öffner vorgegeben Vorgabeanwendung Start"
   },
   "zip tar unpack compressed extract browse": {
-    "zip tar unpack compressed extract browse": "zip tar entpacken komprimiert extrahieren durchsuchen"
+    "zip tar unpack compressed extract browse": "zip tar entpacken komprimiert extrahieren entpacken durchsuchen"
   },
   "zoom rows": {
     "zoom rows": "Reihen zoomen"
