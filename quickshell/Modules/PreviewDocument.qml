@@ -129,6 +129,8 @@ Item {
         const item = blockRepeater.itemAt(localIdx);
         if (!item)
             return;
+        // Right after a part change the blocks have no position yet.
+        docColumn.forceLayout();
         docFlick.stopMomentum();
         const maxY = Math.max(0, docFlick.contentHeight - docFlick.height);
         docFlick.contentY = Math.max(0, Math.min(maxY, item.y));

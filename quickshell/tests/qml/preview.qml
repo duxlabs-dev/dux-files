@@ -658,6 +658,7 @@ ShellRoot {
             compare([doc.blocks.length, doc.blockPage, scroller.contentY], [701, 1, 900]);
             doc.jumpToAnchor("#last-part");
             tryCompare(doc, "blockPage", 2);
+            tryVerify(() => scroller.contentY > 500);
             total = 10;
             doc.revision++;
             compare([doc.blockPage, scroller.contentY], [0, 0]);
