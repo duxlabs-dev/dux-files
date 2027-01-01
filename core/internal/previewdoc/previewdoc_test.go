@@ -404,7 +404,7 @@ func TestDOCXTextBoxNotDuplicated(t *testing.T) {
 	res, err := Inspect(context.Background(), p, "", Options{})
 	require.NoError(t, err)
 	require.Len(t, res.Blocks, 1)
-	assert.Equal(t, "Sum: Total", runsPlainText(res.Blocks[0].Runs))
+	assert.Equal(t, "Sum: \nTotal", runsPlainText(res.Blocks[0].Runs))
 	for _, r := range res.Blocks[0].Runs {
 		assert.False(t, r.Bold, "text box formatting leaked into %q", r.Text)
 	}

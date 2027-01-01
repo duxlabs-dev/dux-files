@@ -166,28 +166,39 @@ func resolveLocalAsset(docDir, ref string) (string, assetDecision) {
 	return targetReal, assetAllowed
 }
 
+// uniqueSlug follows GitHub's heading anchors, so the links of a README table
+// of contents find their heading.
 func uniqueSlug(seen map[string]int, text string) string {
 	var b strings.Builder
-	prevDash := false
 	for _, r := range strings.ToLower(strings.TrimSpace(text)) {
-		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+		switch {
+		case unicode.IsLetter(r), unicode.IsDigit(r), unicode.IsMark(r), r == '-', r == '_':
 			b.WriteRune(r)
-			prevDash = false
-		} else if !prevDash && b.Len() > 0 {
+		case unicode.IsSpace(r):
 			b.WriteByte('-')
-			prevDash = true
 		}
 	}
-	base := strings.Trim(b.String(), "-")
+	base := b.String()
 	if base == "" {
 		base = "section"
 	}
-	count := seen[base]
-	seen[base] = count + 1
-	if count == 0 {
-		return base
+	return claimSlug(seen, base)
+}
+
+func claimSlug(seen map[string]int, base string) string {
+	slug := base
+	for n := seen[base]; ; n++ {
+		if n > 0 {
+			slug = base + "-" + strconv.Itoa(n)
+		}
+		if _, taken := seen[slug]; !taken {
+			seen[base] = n + 1
+			if slug != base {
+				seen[slug] = 1
+			}
+			return slug
+		}
 	}
-	return base + "-" + strconv.Itoa(count+1)
 }
 
 var errZipBudget = errors.New("zip decompression budget exhausted")

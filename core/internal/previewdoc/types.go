@@ -89,6 +89,8 @@ type TableData struct {
 	RowOffset   int          `json:"rowOffset"`
 	TotalRows   int          `json:"totalRows"`
 	HasMore     bool         `json:"hasMore"`
+	// ScanCapped means TotalRows stopped at a read limit, not at the end.
+	ScanCapped bool `json:"scanCapped,omitempty"`
 }
 
 // Slide holds the blocks and speaker notes for a single slide. Title is empty

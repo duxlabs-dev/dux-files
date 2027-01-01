@@ -12,6 +12,8 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"golang.org/x/text/transform"
 )
 
 const (
@@ -26,10 +28,18 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 	}
 	defer f.Close()
 
+	legacy, err := delimitedDecoder(f, maxCSVScanBytes)
+	if err != nil {
+		return Result{}, err
+	}
 	// A stray quote or a file with no newlines is buffered as one record.
 	limited := &io.LimitedReader{R: f, N: maxCSVScanBytes}
 	byteCapped := func() bool { return limited.N <= 0 && info.Size() > maxCSVScanBytes }
-	br := bufio.NewReaderSize(limited, 32*1024)
+	var text io.Reader = limited
+	if legacy != nil {
+		text = transform.NewReader(limited, legacy)
+	}
+	br := bufio.NewReaderSize(text, 32*1024)
 	if bom, _ := br.Peek(3); string(bom) == "\uFEFF" {
 		_, _ = br.Discard(3)
 	}
@@ -149,6 +159,7 @@ func inspectCSV(ctx context.Context, path string, opts Options) (Result, error) 
 			RowOffset:   rowOffset,
 			TotalRows:   totalRows,
 			HasMore:     hasMore,
+			ScanCapped:  scanCapped,
 		},
 	}, nil
 }
@@ -242,12 +253,17 @@ func inspectXLSX(ctx context.Context, p string, opts Options) (Result, error) {
 	}
 	type sheetDef struct{ name, target string }
 	var defs []sheetDef
+	var date1904 bool
 	for {
 		tok, err := dec.Token()
 		if err != nil {
 			break
 		}
 		se, ok := tok.(xml.StartElement)
+		if ok && se.Name.Local == "workbookPr" {
+			v := xmlAttr(se, "date1904")
+			date1904 = v == "1" || strings.EqualFold(v, "true")
+		}
 		if !ok || se.Name.Local != "sheet" {
 			continue
 		}
@@ -263,7 +279,7 @@ func inspectXLSX(ctx context.Context, p string, opts Options) (Result, error) {
 	if active < 0 || active >= len(defs) {
 		active = 0
 	}
-	shared := parseXLSXSharedStrings(sz)
+	cells := &xlsxCells{shared: parseXLSXSharedStrings(sz), formats: parseXLSXFormats(sz), date1904: date1904}
 	sheetDec, sheetFile, err := sz.StreamXML(defs[active].target)
 	if err != nil {
 		return Result{}, err
@@ -271,7 +287,7 @@ func inspectXLSX(ctx context.Context, p string, opts Options) (Result, error) {
 	defer sheetFile.Close()
 
 	rowOffset, rowLimit := normalizeTableWindow(opts)
-	cols, rows, totalRows, hasMore, colCapped, scanCapped, err := parseXLSXSheet(ctx, sheetDec, shared, rowOffset, rowLimit)
+	cols, rows, totalRows, hasMore, colCapped, scanCapped, err := parseXLSXSheet(ctx, sheetDec, cells, rowOffset, rowLimit)
 	if err != nil {
 		return Result{}, err
 	}
@@ -301,6 +317,7 @@ func inspectXLSX(ctx context.Context, p string, opts Options) (Result, error) {
 			RowOffset:   rowOffset,
 			TotalRows:   totalRows,
 			HasMore:     hasMore,
+			ScanCapped:  scanCapped,
 		},
 	}, nil
 }
@@ -358,7 +375,7 @@ func parseXLSXSharedStrings(sz *safeZip) []string {
 	return out
 }
 
-func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, shared []string, rowOffset, rowLimit int) (
+func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, cells *xlsxCells, rowOffset, rowLimit int) (
 	cols []ColumnInfo, rows [][]string, totalRows int, hasMore, colCapped, scanCapped bool, err error,
 ) {
 	var headerSet, pageFull bool
@@ -395,7 +412,7 @@ func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, shared []string, rowO
 		if !ok || se.Name.Local != "row" {
 			continue
 		}
-		vals, nCols, rCap, rowErr := parseXLSXRow(dec, shared)
+		vals, nCols, rCap, rowErr := parseXLSXRow(dec, cells)
 		if errors.Is(rowErr, errZipBudget) {
 			scanCapped = true
 			break
@@ -447,7 +464,7 @@ func parseXLSXSheet(ctx context.Context, dec *xml.Decoder, shared []string, rowO
 	return cols, rows, totalRows, hasMore, colCapped, scanCapped, nil
 }
 
-func parseXLSXRow(dec *xml.Decoder, shared []string) ([]string, int, bool, error) {
+func parseXLSXRow(dec *xml.Decoder, cells *xlsxCells) ([]string, int, bool, error) {
 	var vals []string
 	var capped bool
 	nextCol, depth := 0, 1
@@ -468,7 +485,7 @@ func parseXLSXRow(dec *xml.Decoder, shared []string) ([]string, int, bool, error
 					colIdx = parsed
 				}
 				nextCol = colIdx + 1
-				rawVal, cellErr := parseXLSXCell(dec, xmlAttr(v, "t"), shared)
+				rawVal, cellErr := parseXLSXCell(dec, xmlAttr(v, "t"), xmlAttr(v, "s"), cells)
 				if cellErr != nil {
 					return nil, 0, false, cellErr
 				}
@@ -498,7 +515,7 @@ func parseXLSXRow(dec *xml.Decoder, shared []string) ([]string, int, bool, error
 	return vals, len(vals), capped, nil
 }
 
-func parseXLSXCell(dec *xml.Decoder, cellType string, shared []string) (string, error) {
+func parseXLSXCell(dec *xml.Decoder, cellType, style string, cells *xlsxCells) (string, error) {
 	var valBuf, inlBuf strings.Builder
 	inV, inT, depth := false, false, 1
 	for depth > 0 {
@@ -544,8 +561,8 @@ func parseXLSXCell(dec *xml.Decoder, cellType string, shared []string) (string, 
 	case "inlineStr":
 		return inlBuf.String(), nil
 	case "s":
-		if idx, err := strconv.Atoi(strings.TrimSpace(valBuf.String())); err == nil && idx >= 0 && idx < len(shared) {
-			return shared[idx], nil
+		if idx, err := strconv.Atoi(strings.TrimSpace(valBuf.String())); err == nil && idx >= 0 && idx < len(cells.shared) {
+			return cells.shared[idx], nil
 		}
 		return "", nil
 	case "b":
@@ -553,6 +570,8 @@ func parseXLSXCell(dec *xml.Decoder, cellType string, shared []string) (string, 
 			return "TRUE", nil
 		}
 		return "FALSE", nil
+	case "", "n":
+		return cells.number(valBuf.String(), style), nil
 	default:
 		return valBuf.String(), nil
 	}
@@ -621,6 +640,7 @@ func inspectODS(ctx context.Context, p string, opts Options) (Result, error) {
 			RowOffset:   rowOffset,
 			TotalRows:   totalRows,
 			HasMore:     hasMore,
+			ScanCapped:  scanCapped,
 		},
 	}, nil
 }

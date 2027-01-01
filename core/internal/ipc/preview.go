@@ -45,6 +45,8 @@ type previewResult struct {
 	HasMore    bool   `json:"hasMore,omitempty"`
 	// ScanCapped means TotalLines stopped at the scan cap, not at the end.
 	ScanCapped bool `json:"scanCapped,omitempty"`
+	// LineCut means a line longer than the page was shown only in part.
+	LineCut bool `json:"lineCut,omitempty"`
 }
 
 type imageSizeResult struct {
@@ -266,6 +268,7 @@ func readPreviewPage(ctx context.Context, path string, lineOffset, lineLimit, ma
 		pageCapped bool
 		hasMore    bool
 		scanCapped bool
+		lineCut    bool
 	)
 	for {
 		if ctx.Err() != nil {
@@ -291,7 +294,7 @@ func readPreviewPage(ctx context.Context, path string, lineOffset, lineLimit, ma
 			if len(line) > maxBytes {
 				line = trimPartialRune(line[:maxBytes])
 				pageCapped = true
-				hasMore = true
+				lineCut = true
 			}
 			buf.Write(line)
 			lineCount++
@@ -319,5 +322,6 @@ func readPreviewPage(ctx context.Context, path string, lineOffset, lineLimit, ma
 		Truncated:  hasMore || pageCapped || lineOffset > 0,
 		HasMore:    hasMore,
 		ScanCapped: scanCapped,
+		LineCut:    lineCut,
 	}, nil
 }

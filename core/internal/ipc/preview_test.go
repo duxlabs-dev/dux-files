@@ -148,6 +148,13 @@ func TestPreviewPageHugeSingleLineIsBounded(t *testing.T) {
 	require.NoError(t, err)
 	assert.Len(t, res.Text, 1024)
 	assert.Equal(t, 1, res.Lines)
+	assert.True(t, res.LineCut)
+	assert.False(t, res.HasMore)
+
+	require.NoError(t, os.WriteFile(path, []byte(strings.Repeat("x", 4096)+"\nlast\n"), 0o644))
+	res, err = readPreviewPage(context.Background(), path, 0, 10, 1024)
+	require.NoError(t, err)
+	assert.True(t, res.LineCut)
 	assert.True(t, res.HasMore)
 }
 

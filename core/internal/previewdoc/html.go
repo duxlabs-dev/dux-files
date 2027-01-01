@@ -25,7 +25,7 @@ func inspectHTML(path string) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
-	doc, err := xhtml.Parse(bytes.NewReader(raw))
+	doc, err := xhtml.Parse(bytes.NewReader(decodeHTML(raw)))
 	if err != nil {
 		return Result{}, err
 	}
@@ -33,6 +33,7 @@ func inspectHTML(path string) (Result, error) {
 	w := &htmlWalker{
 		docDir: filepath.Dir(path),
 		slugs:  make(map[string]int),
+		limit:  maxBlocks,
 	}
 	w.walk(doc, 0)
 
@@ -52,6 +53,13 @@ func inspectHTML(path string) (Result, error) {
 			Code:    "remote_image_blocked",
 			Count:   w.remoteImages,
 			Message: fmt.Sprintf("Blocked %d remote image(s) to avoid network requests.", w.remoteImages),
+		})
+	}
+	if w.escapedImages > 0 {
+		warnings = append(warnings, Warning{
+			Code:    "asset_escape_blocked",
+			Count:   w.escapedImages,
+			Message: fmt.Sprintf("Skipped %d image path(s) outside the document folder.", w.escapedImages),
 		})
 	}
 	if w.capped {
@@ -78,17 +86,33 @@ type htmlWalker struct {
 	pageTitle     string
 	omittedActive int
 	remoteImages  int
+	escapedImages int
+	limit         int
 	capped        bool
 }
 
 func (w *htmlWalker) addBlock(b Block) bool {
-	if len(w.blocks) >= maxBlocks {
+	if len(w.blocks) >= w.limit {
 		w.capped = true
 		return false
 	}
 	b.Runs = tidyRuns(b.Runs)
 	w.blocks = append(w.blocks, b)
 	return true
+}
+
+func (w *htmlWalker) addBlocks(bs []Block) {
+	for _, b := range bs {
+		w.addBlock(b)
+	}
+}
+
+// headingID prefers the author's id: it is what the #links of the page name.
+func (w *htmlWalker) headingID(n *xhtml.Node, title string) string {
+	if id := strings.TrimSpace(htmlAttr(n, "id")); id != "" {
+		return claimSlug(w.slugs, id)
+	}
+	return uniqueSlug(w.slugs, title)
 }
 
 func (w *htmlWalker) walk(n *xhtml.Node, depth int) {
@@ -112,25 +136,25 @@ func (w *htmlWalker) walk(n *xhtml.Node, depth int) {
 		switch tag {
 		case "h1", "h2", "h3", "h4", "h5", "h6":
 			lvl := int(tag[1] - '0')
-			runs := w.collectInline(n, htmlInline{}, depth+1, nil)
+			var imgs []Block
+			runs := tidyRuns(w.collectInline(n, htmlInline{}, depth+1, &imgs))
 			title := strings.TrimSpace(runsPlainText(runs))
 			if title != "" {
-				id := uniqueSlug(w.slugs, title)
+				id := w.headingID(n, title)
 				idx := len(w.blocks)
 				if w.addBlock(Block{Type: "heading", ID: id, Level: lvl, Runs: runs}) {
 					w.outline = append(w.outline, OutlineItem{ID: id, Title: title, Level: lvl, Target: idx})
 				}
 			}
+			w.addBlocks(imgs)
 			return
 		case "p":
 			var imgs []Block
-			runs := w.collectInline(n, htmlInline{}, depth+1, &imgs)
+			runs := tidyRuns(w.collectInline(n, htmlInline{}, depth+1, &imgs))
 			if strings.TrimSpace(runsPlainText(runs)) != "" {
 				w.addBlock(Block{Type: "paragraph", Runs: runs})
 			}
-			for _, img := range imgs {
-				w.addBlock(img)
-			}
+			w.addBlocks(imgs)
 			return
 		case "pre":
 			code := strings.TrimRight(htmlPreText(n), "\n")
@@ -139,16 +163,20 @@ func (w *htmlWalker) walk(n *xhtml.Node, depth int) {
 			}
 			return
 		case "blockquote":
-			runs := w.collectInline(n, htmlInline{}, depth+1, nil)
+			var imgs []Block
+			runs := tidyRuns(w.collectInline(n, htmlInline{}, depth+1, &imgs))
 			if strings.TrimSpace(runsPlainText(runs)) != "" {
 				w.addBlock(Block{Type: "blockquote", Runs: runs})
 			}
+			w.addBlocks(imgs)
 			return
 		case "ul", "ol":
-			items := w.collectList(n, 0, depth+1)
+			var imgs []Block
+			items := w.collectList(n, 0, depth+1, &imgs)
 			if len(items) > 0 {
 				w.addBlock(Block{Type: "list", Ordered: tag == "ol", Items: items})
 			}
+			w.addBlocks(imgs)
 			return
 		case "table":
 			w.emitTable(n, depth+1)
@@ -178,6 +206,20 @@ var htmlInlineTags = map[string]bool{
 	"font": true, "big": true, "tt": true, "var": true, "time": true, "img": true,
 }
 
+// htmlBreakTags start and end a line when they are flattened into a list item
+// or a quote.
+var htmlBreakTags = map[string]bool{
+	"p": true, "div": true, "pre": true, "blockquote": true, "ul": true, "ol": true,
+	"li": true, "dl": true, "dt": true, "dd": true, "table": true, "tr": true,
+	"h1": true, "h2": true, "h3": true, "h4": true, "h5": true, "h6": true,
+	"section": true, "article": true, "header": true, "footer": true, "figure": true,
+	"figcaption": true, "details": true, "summary": true,
+}
+
+// lineBreakMark is a line break tidyRuns drops at the edges of a block and
+// folds with its neighbours. The HTML parser never returns a NUL in text.
+const lineBreakMark = "\x00"
+
 func isInlineNode(c *xhtml.Node) bool {
 	switch c.Type {
 	case xhtml.TextNode:
@@ -201,12 +243,11 @@ func (w *htmlWalker) walkMixed(n *xhtml.Node, depth int) {
 		for ; c != nil && isInlineNode(c); c = c.NextSibling {
 			runs = append(runs, w.collectNode(c, htmlInline{}, depth+1, &imgs)...)
 		}
+		runs = tidyRuns(runs)
 		if strings.TrimSpace(runsPlainText(runs)) != "" {
 			w.addBlock(Block{Type: "paragraph", Runs: runs})
 		}
-		for _, img := range imgs {
-			w.addBlock(img)
-		}
+		w.addBlocks(imgs)
 	}
 }
 
@@ -263,18 +304,41 @@ func (w *htmlWalker) collectNode(c *xhtml.Node, st htmlInline, depth int, imgs *
 			if dec == assetAllowed && imgs != nil {
 				*imgs = append(*imgs, Block{Type: "image", Src: resolved, Alt: alt})
 			} else {
-				if dec == assetBlockedRemote {
-					w.remoteImages++
-				}
+				w.countBlocked(dec)
 				if alt != "" {
 					runs = append(runs, Run{Text: "[" + alt + "]", Italic: true})
 				}
 			}
 			return runs
 		}
-		runs = append(runs, w.collectInline(c, next, depth+1, imgs)...)
+		if tag == "pre" {
+			if code := strings.TrimRight(strings.TrimPrefix(htmlPreText(c), "\n"), "\n"); code != "" {
+				runs = append(runs, Run{Text: lineBreakMark}, Run{Text: code, Code: true}, Run{Text: lineBreakMark})
+			}
+			return runs
+		}
+		inner := w.collectInline(c, next, depth+1, imgs)
+		switch {
+		case htmlBreakTags[tag]:
+			runs = append(runs, Run{Text: lineBreakMark})
+			runs = append(runs, inner...)
+			runs = append(runs, Run{Text: lineBreakMark})
+		case tag == "td" || tag == "th":
+			runs = append(append(runs, inner...), Run{Text: " "})
+		default:
+			runs = append(runs, inner...)
+		}
 	}
 	return runs
+}
+
+func (w *htmlWalker) countBlocked(dec assetDecision) {
+	switch dec {
+	case assetBlockedRemote:
+		w.remoteImages++
+	case assetBlockedEscape:
+		w.escapedImages++
+	}
 }
 
 func (w *htmlWalker) emitStandaloneImg(n *xhtml.Node) {
@@ -285,15 +349,13 @@ func (w *htmlWalker) emitStandaloneImg(n *xhtml.Node) {
 		w.addBlock(Block{Type: "image", Src: resolved, Alt: alt})
 		return
 	}
-	if dec == assetBlockedRemote {
-		w.remoteImages++
-	}
+	w.countBlocked(dec)
 	if alt != "" {
 		w.addBlock(Block{Type: "paragraph", Runs: []Run{{Text: "[" + alt + "]", Italic: true}}})
 	}
 }
 
-func (w *htmlWalker) collectList(listNode *xhtml.Node, listDepth, domDepth int) []ListItem {
+func (w *htmlWalker) collectList(listNode *xhtml.Node, listDepth, domDepth int, imgs *[]Block) []ListItem {
 	if domDepth > 64 {
 		return nil
 	}
@@ -322,16 +384,18 @@ func (w *htmlWalker) collectList(listNode *xhtml.Node, listDepth, domDepth int) 
 		numbered := false
 		for gc := c.FirstChild; gc != nil; gc = gc.NextSibling {
 			if gc.Type == xhtml.ElementNode && (strings.EqualFold(gc.Data, "ul") || strings.EqualFold(gc.Data, "ol")) {
+				runs = tidyRuns(runs)
 				if strings.TrimSpace(runsPlainText(runs)) != "" {
 					addItem(runs)
 					numbered = true
 					runs = nil
 				}
-				items = append(items, w.collectList(gc, listDepth+1, domDepth+1)...)
+				items = append(items, w.collectList(gc, listDepth+1, domDepth+1, imgs)...)
 				continue
 			}
-			runs = append(runs, w.collectNode(gc, htmlInline{}, domDepth+1, nil)...)
+			runs = append(runs, w.collectNode(gc, htmlInline{}, domDepth+1, imgs)...)
 		}
+		runs = tidyRuns(runs)
 		if strings.TrimSpace(runsPlainText(runs)) != "" {
 			if numbered {
 				// Text after a nested list continues the same <li>.
@@ -449,20 +513,25 @@ func htmlExtractText(n *xhtml.Node) string {
 	return sb.String()
 }
 
+func isHTMLSpace(r rune) bool {
+	return r == ' ' || r == '\t' || r == '\n' || r == '\r' || r == '\f'
+}
+
+// collapseWS folds HTML white space, which excludes the non-breaking space.
 func collapseWS(s string) string {
-	fields := strings.Fields(s)
+	if s == "" {
+		return ""
+	}
+	fields := strings.FieldsFunc(s, isHTMLSpace)
 	if len(fields) == 0 {
-		if s == "" {
-			return ""
-		}
 		return " "
 	}
 	out := strings.Join(fields, " ")
-	if strings.HasPrefix(s, " ") || strings.HasPrefix(s, "\t") || strings.HasPrefix(s, "\n") {
+	if isHTMLSpace(rune(s[0])) {
 		out = " " + out
 	}
-	if strings.HasSuffix(s, " ") || strings.HasSuffix(s, "\t") || strings.HasSuffix(s, "\n") {
-		out = out + " "
+	if isHTMLSpace(rune(s[len(s)-1])) {
+		out += " "
 	}
 	return out
 }
@@ -471,7 +540,14 @@ func tidyRuns(runs []Run) []Run {
 	out := runs[:0]
 	atBreak := true
 	for _, r := range runs {
-		if atBreak {
+		if r.Text == lineBreakMark {
+			if len(out) == 0 || strings.HasSuffix(out[len(out)-1].Text, "\n") {
+				continue
+			}
+			r = Run{Text: "\n"}
+		}
+		// Code keeps its indentation.
+		if atBreak && !r.Code {
 			r.Text = strings.TrimLeft(r.Text, " ")
 		}
 		if r.Text == "" {
@@ -482,7 +558,7 @@ func tidyRuns(runs []Run) []Run {
 	}
 	for len(out) > 0 {
 		last := &out[len(out)-1]
-		last.Text = strings.TrimRight(last.Text, " ")
+		last.Text = strings.TrimRight(last.Text, " \n")
 		if last.Text != "" {
 			break
 		}

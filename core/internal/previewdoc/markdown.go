@@ -1,6 +1,7 @@
 package previewdoc
 
 import (
+	"bytes"
 	"fmt"
 	"path/filepath"
 	"regexp"
@@ -12,6 +13,7 @@ import (
 	east "github.com/yuin/goldmark/extension/ast"
 	"github.com/yuin/goldmark/text"
 	"github.com/yuin/goldmark/util"
+	xhtml "golang.org/x/net/html"
 )
 
 const maxMarkdownDepth = 64
@@ -20,6 +22,7 @@ var (
 	mdRawImgRe  = regexp.MustCompile(`(?i)<img\b[^>]*>`)
 	mdSrcAttrRe = regexp.MustCompile(`(?i)\bsrc\s*=\s*["']([^"']+)["']`)
 	mdAltAttrRe = regexp.MustCompile(`(?i)\balt\s*=\s*["']([^"']*)["']`)
+	mdYAMLKeyRe = regexp.MustCompile(`^["']?[\p{L}\p{N}_][^:]*:(\s|$)`)
 	mdBrRe      = regexp.MustCompile(`(?i)^<br\s*/?>$`)
 
 	mdEngine = goldmark.New(goldmark.WithExtensions(extension.Table, extension.Strikethrough, extension.TaskList, extension.Linkify))
@@ -30,6 +33,7 @@ func inspectMarkdown(path string) (Result, error) {
 	if err != nil {
 		return Result{}, err
 	}
+	raw = stripFrontMatter(raw)
 	p := &mdParser{
 		src:    raw,
 		docDir: filepath.Dir(path),
@@ -55,6 +59,13 @@ func inspectMarkdown(path string) (Result, error) {
 			Message: fmt.Sprintf("Skipped %d image path(s) outside the document folder.", p.escapedImgs),
 		})
 	}
+	if p.omittedActive > 0 {
+		warnings = append(warnings, Warning{
+			Code:    "unsafe_content_omitted",
+			Count:   p.omittedActive,
+			Message: fmt.Sprintf("Omitted %d active or embedded element(s).", p.omittedActive),
+		})
+	}
 	if p.capped {
 		warnings = append(warnings, Warning{Code: "blocks_capped", Message: "Block limit reached."})
 	}
@@ -70,15 +81,43 @@ func inspectMarkdown(path string) (Result, error) {
 	}, nil
 }
 
+// stripFrontMatter drops the YAML header of Obsidian, Hugo and Jekyll notes.
+// A rule at the top of the file is kept: the header has to open with a key.
+func stripFrontMatter(raw []byte) []byte {
+	raw = bytes.TrimPrefix(raw, []byte("\uFEFF"))
+	first, rest, ok := bytes.Cut(raw, []byte("\n"))
+	if !ok || string(bytes.TrimRight(first, " \t\r")) != "---" {
+		return raw
+	}
+	keySeen := false
+	for len(rest) > 0 {
+		var line []byte
+		line, rest, _ = bytes.Cut(rest, []byte("\n"))
+		line = bytes.TrimRight(line, " \t\r")
+		if s := string(line); s == "---" || s == "..." {
+			return rest
+		}
+		if keySeen || len(line) == 0 || line[0] == '#' {
+			continue
+		}
+		if !mdYAMLKeyRe.Match(line) {
+			return raw
+		}
+		keySeen = true
+	}
+	return raw
+}
+
 type mdParser struct {
-	src         []byte
-	docDir      string
-	slugs       map[string]int
-	blocks      []Block
-	outline     []OutlineItem
-	remoteImgs  int
-	escapedImgs int
-	capped      bool
+	src           []byte
+	docDir        string
+	slugs         map[string]int
+	blocks        []Block
+	outline       []OutlineItem
+	remoteImgs    int
+	escapedImgs   int
+	omittedActive int
+	capped        bool
 }
 
 type mdStyle struct {
@@ -149,18 +188,35 @@ func (p *mdParser) walkBlock(n ast.Node, depth int) {
 		}
 		p.addBlocks(imgs)
 	case *east.Table:
-		p.addTable(v, depth)
+		p.addBlock(p.tableBlock(v, depth))
 	case *ast.HTMLBlock:
-		var runs []Run
-		var imgs []Block
-		p.rawHTMLImages(p.linesText(v), &runs, &imgs)
-		if len(runs) > 0 {
-			p.addBlock(Block{Type: "paragraph", Runs: runs})
+		blocks, outline := p.htmlBlocks(v)
+		for _, item := range outline {
+			item.Target += len(p.blocks)
+			p.outline = append(p.outline, item)
 		}
-		p.addBlocks(imgs)
+		p.addBlocks(blocks)
 	default:
 		p.walkBlocks(n, depth+1)
 	}
+}
+
+func (p *mdParser) htmlBlocks(v *ast.HTMLBlock) ([]Block, []OutlineItem) {
+	raw := p.linesText(v)
+	if v.HasClosure() {
+		raw += "\n" + string(v.ClosureLine.Value(p.src))
+	}
+	doc, err := xhtml.Parse(strings.NewReader(raw))
+	if err != nil {
+		return nil, nil
+	}
+	w := &htmlWalker{docDir: p.docDir, slugs: p.slugs, limit: maxBlocks - len(p.blocks)}
+	w.walk(doc, 0)
+	p.remoteImgs += w.remoteImages
+	p.escapedImgs += w.escapedImages
+	p.omittedActive += w.omittedActive
+	p.capped = p.capped || w.capped
+	return w.blocks, w.outline
 }
 
 func (p *mdParser) linesText(n ast.Node) string {
@@ -182,7 +238,12 @@ func (p *mdParser) quoteRuns(q *ast.Blockquote, depth int) ([]Run, []Block) {
 			return
 		}
 		for c := parent.FirstChild(); c != nil; c = c.NextSibling() {
-			switch c.(type) {
+			switch v := c.(type) {
+			case *ast.HTMLBlock:
+				blocks, _ := p.htmlBlocks(v)
+				imgs = append(imgs, blocks...)
+			case *east.Table:
+				imgs = append(imgs, p.tableBlock(v, d))
 			case *ast.Paragraph, *ast.TextBlock, *ast.Heading:
 				r, im := p.inlineRuns(c, d)
 				if len(runs) > 0 && len(r) > 0 {
@@ -235,7 +296,22 @@ func (p *mdParser) listItems(list *ast.List, level, depth int, imgs *[]Block) []
 				runs = append(runs, r...)
 				*imgs = append(*imgs, im...)
 			case *ast.FencedCodeBlock, *ast.CodeBlock:
+				if len(runs) > 0 {
+					runs = append(runs, Run{Text: "\n"})
+				}
 				runs = append(runs, Run{Text: p.linesText(c), Code: true})
+			case *ast.Blockquote:
+				r, im := p.quoteRuns(v, depth+1)
+				if len(runs) > 0 && len(r) > 0 {
+					runs = append(runs, Run{Text: "\n"})
+				}
+				runs = append(runs, r...)
+				*imgs = append(*imgs, im...)
+			case *east.Table:
+				*imgs = append(*imgs, p.tableBlock(v, depth+1))
+			case *ast.HTMLBlock:
+				blocks, _ := p.htmlBlocks(v)
+				*imgs = append(*imgs, blocks...)
 			}
 		}
 		if strings.TrimSpace(runsPlainText(runs)) != "" || checked != nil {
@@ -251,7 +327,7 @@ func (p *mdParser) listItems(list *ast.List, level, depth int, imgs *[]Block) []
 	return items
 }
 
-func (p *mdParser) addTable(t *east.Table, depth int) {
+func (p *mdParser) tableBlock(t *east.Table, depth int) Block {
 	var headers []string
 	var rows [][]string
 	for r := t.FirstChild(); r != nil; r = r.NextSibling() {
@@ -266,7 +342,7 @@ func (p *mdParser) addTable(t *east.Table, depth int) {
 		}
 		rows = append(rows, cells)
 	}
-	p.addBlock(Block{Type: "table", Headers: headers, Rows: rows})
+	return Block{Type: "table", Headers: headers, Rows: rows}
 }
 
 func (p *mdParser) inlineRuns(n ast.Node, depth int) ([]Run, []Block) {

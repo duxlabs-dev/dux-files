@@ -10,6 +10,9 @@ import (
 	"strings"
 	"unicode/utf16"
 	"unicode/utf8"
+
+	"golang.org/x/text/encoding"
+	"golang.org/x/text/encoding/charmap"
 )
 
 type relEntry struct {
@@ -120,6 +123,8 @@ type docxStyle struct {
 	name         string
 	headingLevel int
 	isQuote      bool
+	numID        string
+	numLevel     int
 }
 
 func inspectDOCX(ctx context.Context, path string) (Result, error) {
@@ -135,7 +140,7 @@ func inspectDOCX(ctx context.Context, path string) (Result, error) {
 	styles := parseDocxStyles(sz)
 	rels := parseRels(sz, "word/_rels/document.xml.rels")
 
-	p := &docxParser{sz: sz, docPath: path, styles: styles, rels: rels, slugs: map[string]int{}, pageNum: 1}
+	p := &docxParser{sz: sz, docPath: path, styles: styles, rels: rels, numbering: parseDocxNumbering(sz), slugs: map[string]int{}, pageNum: 1}
 	if err := p.parse(ctx, docXML); err != nil {
 		return Result{}, err
 	}
@@ -188,6 +193,12 @@ func parseDocxStyles(sz *safeZip) map[string]docxStyle {
 					if n, err := strconv.Atoi(xmlAttr(v, "val")); err == nil && n >= 0 && n <= 5 {
 						st.headingLevel = n + 1
 					}
+				case "numId":
+					st.numID = xmlAttr(v, "val")
+				case "ilvl":
+					if n, err := strconv.Atoi(xmlAttr(v, "val")); err == nil && n >= 0 {
+						st.numLevel = n
+					}
 				}
 			case xml.EndElement:
 				depth--
@@ -232,6 +243,7 @@ type docxParser struct {
 	docPath       string
 	styles        map[string]docxStyle
 	rels          map[string]relEntry
+	numbering     *docxNumbering
 	slugs         map[string]int
 	blocks        []Block
 	outline       []OutlineItem
@@ -256,7 +268,7 @@ func (p *docxParser) flushList() {
 	}
 	items := p.pendingList
 	p.pendingList = nil
-	p.addBlock(Block{Type: "list", Items: items})
+	p.addBlock(Block{Type: "list", Ordered: items[0].Ordered, Items: items})
 }
 
 func (p *docxParser) parse(ctx context.Context, data []byte) error {
@@ -303,8 +315,8 @@ func (p *docxParser) parse(ctx context.Context, data []byte) error {
 func (p *docxParser) parseParagraph(dec *xml.Decoder) {
 	var (
 		styleID            string
-		isList             bool
-		listDepth          int
+		numID              string
+		listDepth          = -1
 		pbBefore, pbInside bool
 		runs               []Run
 		imgs               []Block
@@ -322,8 +334,8 @@ func (p *docxParser) parseParagraph(dec *xml.Decoder) {
 			switch v.Name.Local {
 			case "pStyle":
 				styleID = xmlAttr(v, "val")
-			case "numPr":
-				isList = true
+			case "numId":
+				numID = xmlAttr(v, "val")
 			case "ilvl":
 				if n, err := strconv.Atoi(xmlAttr(v, "val")); err == nil && n >= 0 {
 					listDepth = n
@@ -343,12 +355,18 @@ func (p *docxParser) parseParagraph(dec *xml.Decoder) {
 				if len(hrefStack) > 0 {
 					curHref = hrefStack[len(hrefStack)-1]
 				}
-				run, pb, img := p.parseRun(dec, curHref)
+				run, pb, boxed, img := p.parseRun(dec, curHref)
 				depth--
 				if pb {
 					pbInside = true
 				}
 				if run.Text != "" {
+					if boxed {
+						if len(runs) > 0 && !strings.HasSuffix(runs[len(runs)-1].Text, "\n") {
+							runs = append(runs, Run{Text: "\n"})
+						}
+						run.Text += "\n"
+					}
 					runs = append(runs, run)
 				}
 				if img != nil {
@@ -367,8 +385,19 @@ func (p *docxParser) parseParagraph(dec *xml.Decoder) {
 		p.pageNum++
 		p.addBlock(Block{Type: "page_break", Page: p.pageNum})
 	}
+	if n := len(runs) - 1; n >= 0 {
+		runs[n].Text = strings.TrimRight(runs[n].Text, "\n")
+	}
 	txt := strings.TrimSpace(runsPlainText(runs))
 	st := p.styles[styleID]
+	if numID == "" {
+		numID = st.numID
+	}
+	if listDepth < 0 {
+		listDepth = st.numLevel
+	}
+	// numId 0 takes a paragraph out of the list its style puts it in.
+	isList := numID != "" && numID != "0"
 	lvl := st.headingLevel
 	if lvl == 0 && styleID != "" {
 		lvl = inferHeadingLevel(styleID, "")
@@ -381,11 +410,13 @@ func (p *docxParser) parseParagraph(dec *xml.Decoder) {
 		if p.addBlock(Block{Type: "heading", ID: id, Level: lvl, Runs: runs}) {
 			p.outline = append(p.outline, OutlineItem{ID: id, Title: txt, Level: lvl, Target: idx})
 		}
-	case isList && txt != "":
-		if listDepth > 8 {
-			listDepth = 8
+	case isList:
+		listDepth = min(listDepth, 8)
+		// Word numbers empty paragraphs too.
+		number, ordered := p.numbering.next(numID, listDepth)
+		if txt != "" {
+			p.pendingList = append(p.pendingList, ListItem{Depth: listDepth, Runs: runs, Ordered: ordered, Number: number})
 		}
-		p.pendingList = append(p.pendingList, ListItem{Depth: listDepth, Runs: runs})
 	case st.isQuote && txt != "":
 		p.flushList()
 		p.addBlock(Block{Type: "blockquote", Runs: runs})
@@ -404,7 +435,7 @@ func (p *docxParser) parseParagraph(dec *xml.Decoder) {
 	}
 }
 
-func (p *docxParser) parseRun(dec *xml.Decoder, href string) (Run, bool, *Block) {
+func (p *docxParser) parseRun(dec *xml.Decoder, href string) (run Run, pageBreak, boxed bool, image *Block) {
 	var bold, italic, underline, strike, pb, inT bool
 	var sb strings.Builder
 	var img *Block
@@ -464,13 +495,24 @@ func (p *docxParser) parseRun(dec *xml.Decoder, href string) (Run, bool, *Block)
 				sb.Write(v)
 			}
 		case xml.EndElement:
-			if v.Name.Local == "t" {
+			switch v.Name.Local {
+			case "t":
 				inT = false
+			case "p":
+				// A paragraph of a text box anchored in this run.
+				boxed = true
+				if sb.Len() > 0 {
+					sb.WriteByte('\n')
+				}
 			}
 			depth--
 		}
 	}
-	return Run{Text: sb.String(), Bold: bold, Italic: italic, Underline: underline, Strike: strike, Href: href}, pb, img
+	text := sb.String()
+	if boxed {
+		text = strings.TrimRight(text, "\n")
+	}
+	return Run{Text: text, Bold: bold, Italic: italic, Underline: underline, Strike: strike, Href: href}, pb, boxed, img
 }
 
 func (p *docxParser) extractImgRel(rid string) *Block {
@@ -619,6 +661,30 @@ func inspectODT(ctx context.Context, path string) (Result, error) {
 		blocks = append(blocks, b)
 		return true
 	}
+	addHeading := func(se xml.StartElement) {
+		lvl, _ := strconv.Atoi(xmlAttr(se, "outline-level"))
+		if lvl < 1 || lvl > 6 {
+			lvl = 1
+		}
+		runs, im := collectODTInline(dec, sz, path, &imgs)
+		title := strings.TrimSpace(runsPlainText(runs))
+		if title != "" {
+			id := uniqueSlug(slugs, title)
+			idx := len(blocks)
+			if add(Block{Type: "heading", ID: id, Level: lvl, Runs: runs}) {
+				outline = append(outline, OutlineItem{ID: id, Title: title, Level: lvl, Target: idx})
+			}
+		}
+		for _, b := range im {
+			add(b)
+		}
+	}
+	lists := &odtListReader{
+		dec: dec, styles: parseODTListStyles(sz, data), last: map[string]int{},
+		inline:  func() ([]Run, []Block) { return collectODTInline(dec, sz, path, &imgs) },
+		heading: addHeading,
+		add:     add,
+	}
 	for !capped {
 		if ctx.Err() != nil {
 			return Result{}, ctx.Err()
@@ -636,22 +702,7 @@ func inspectODT(ctx context.Context, path string) (Result, error) {
 				}
 			case "h":
 				if inText {
-					lvl, _ := strconv.Atoi(xmlAttr(se, "outline-level"))
-					if lvl < 1 || lvl > 6 {
-						lvl = 1
-					}
-					runs, im := collectODTInline(dec, sz, path, &imgs)
-					title := strings.TrimSpace(runsPlainText(runs))
-					if title != "" {
-						id := uniqueSlug(slugs, title)
-						idx := len(blocks)
-						if add(Block{Type: "heading", ID: id, Level: lvl, Runs: runs}) {
-							outline = append(outline, OutlineItem{ID: id, Title: title, Level: lvl, Target: idx})
-						}
-					}
-					for _, b := range im {
-						add(b)
-					}
+					addHeading(se)
 				}
 			case "p":
 				if inText {
@@ -665,10 +716,12 @@ func inspectODT(ctx context.Context, path string) (Result, error) {
 				}
 			case "list":
 				if inText {
-					if items := parseODTList(dec, sz, path, &imgs, 0); len(items) > 0 {
-						add(Block{Type: "list", Items: items})
-					}
+					lists.read(se, "", 0)
+					lists.flush()
 				}
+			case "tracked-changes":
+				// Deleted text, kept for the change history.
+				_ = skipElement(dec)
 			case "table":
 				if inText {
 					if tbl := parseODTTable(dec); tbl != nil {
@@ -746,39 +799,6 @@ func collectODTInline(dec *xml.Decoder, sz *safeZip, docPath string, imgCount *i
 	return runs, imgs
 }
 
-func parseODTList(dec *xml.Decoder, sz *safeZip, docPath string, imgs *int, listDepth int) []ListItem {
-	if listDepth > 8 {
-		listDepth = 8
-	}
-	var items []ListItem
-	depth := 1
-	for depth > 0 {
-		tok, err := dec.Token()
-		if err != nil {
-			break
-		}
-		switch v := tok.(type) {
-		case xml.StartElement:
-			depth++
-			switch v.Name.Local {
-			case "p":
-				runs, _ := collectODTInline(dec, sz, docPath, imgs)
-				depth--
-				if strings.TrimSpace(runsPlainText(runs)) != "" {
-					items = append(items, ListItem{Depth: listDepth, Runs: runs})
-				}
-			case "list":
-				sub := parseODTList(dec, sz, docPath, imgs, listDepth+1)
-				depth--
-				items = append(items, sub...)
-			}
-		case xml.EndElement:
-			depth--
-		}
-	}
-	return items
-}
-
 func parseODTTable(dec *xml.Decoder) *Block {
 	var all [][]string
 	depth := 1
@@ -824,11 +844,9 @@ var rtfSkip = map[string]bool{
 	"tc": true, "rxe": true, "listtable": true, "generator": true,
 }
 
-var cp1252 = [32]rune{
-	0x20AC, 0x0081, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021,
-	0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0x008D, 0x017D, 0x008F,
-	0x0090, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014,
-	0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0x009D, 0x017E, 0x0178,
+var rtfSymbols = map[string]rune{
+	"lquote": 0x2018, "rquote": 0x2019, "ldblquote": 0x201C, "rdblquote": 0x201D,
+	"endash": 0x2013, "emdash": 0x2014, "bullet": 0x2022, "emspace": 0x2003, "enspace": 0x2002,
 }
 
 func inspectRTF(path string) (Result, error) {
@@ -841,9 +859,11 @@ func inspectRTF(path string) (Result, error) {
 	}
 	type st struct {
 		b, i, u, s, skip bool
-		uc               int
+		fonts            bool
+		uc, font         int
 	}
-	stack := []st{{uc: 1}}
+	const noFont = -1
+	stack := []st{{uc: 1, font: noFont}}
 	cur := func() *st { return &stack[len(stack)-1] }
 	var blocks []Block
 	var curRuns []Run
@@ -851,14 +871,36 @@ func inspectRTF(path string) (Result, error) {
 	pageNum, skipChars := 1, 0
 	var pendingHi rune
 	capped := false
-	flushPendingHi := func() {
+	// Bytes of one \'xx stretch: East Asian code pages take two per character.
+	var codeBytes []byte
+	var docEnc encoding.Encoding = charmap.Windows1252
+	byteEnc := docEnc
+	fontEnc := map[int]encoding.Encoding{}
+	tableFont, defaultFont := 0, 0
+	curEnc := func() encoding.Encoding {
+		font := cur().font
+		if font == noFont {
+			font = defaultFont
+		}
+		if enc := fontEnc[font]; enc != nil {
+			return enc
+		}
+		return docEnc
+	}
+	flushPending := func() {
+		if len(codeBytes) > 0 {
+			if text, err := byteEnc.NewDecoder().Bytes(codeBytes); err == nil {
+				buf.Write(text)
+			}
+			codeBytes = codeBytes[:0]
+		}
 		if pendingHi != 0 {
 			buf.WriteRune(utf8.RuneError)
 			pendingHi = 0
 		}
 	}
 	flushRun := func() {
-		flushPendingHi()
+		flushPending()
 		if buf.Len() == 0 {
 			return
 		}
@@ -907,8 +949,18 @@ func inspectRTF(path string) (Result, error) {
 					if skipChars > 0 {
 						skipChars--
 					} else {
-						flushPendingHi()
+						flushPending()
 						buf.WriteByte(nx)
+					}
+				}
+			case '~', '_':
+				i++
+				if !cur().skip {
+					if skipChars > 0 {
+						skipChars--
+					} else {
+						flushPending()
+						buf.WriteRune(map[byte]rune{'~': 0x00A0, '_': 0x2011}[nx])
 					}
 				}
 			case '*':
@@ -922,12 +974,11 @@ func inspectRTF(path string) (Result, error) {
 						if skipChars > 0 {
 							skipChars--
 						} else {
-							flushPendingHi()
-							if v >= 0x80 && v <= 0x9F {
-								buf.WriteRune(cp1252[v-0x80])
-							} else {
-								buf.WriteRune(rune(v))
+							if enc := curEnc(); pendingHi != 0 || enc != byteEnc {
+								flushPending()
+								byteEnc = enc
 							}
+							codeBytes = append(codeBytes, byte(v))
 						}
 					}
 				} else {
@@ -960,12 +1011,48 @@ func inspectRTF(path string) (Result, error) {
 					i = j - 1
 					if rtfSkip[word] {
 						cur().skip = true
+						cur().fonts = word == "fonttbl"
+						continue
+					}
+					if cur().fonts {
+						switch word {
+						case "f":
+							tableFont = param
+						case "fcharset":
+							if enc := codePages[rtfCharsets[param]]; enc != nil {
+								fontEnc[tableFont] = enc
+							}
+						}
 						continue
 					}
 					if cur().skip {
 						continue
 					}
+					if r, ok := rtfSymbols[word]; ok {
+						if skipChars > 0 {
+							skipChars--
+							continue
+						}
+						flushPending()
+						buf.WriteRune(r)
+						continue
+					}
 					switch word {
+					case "ansicpg":
+						if enc := codePages[param]; enc != nil {
+							docEnc = enc
+						}
+					case "mac":
+						docEnc = charmap.Macintosh
+					case "pc":
+						docEnc = charmap.CodePage437
+					case "pca":
+						docEnc = charmap.CodePage850
+					case "deff":
+						defaultFont = param
+					case "f":
+						flushPending()
+						cur().font = param
 					case "par":
 						flushPara()
 					case "page":
@@ -977,10 +1064,10 @@ func inspectRTF(path string) (Result, error) {
 							capped = true
 						}
 					case "line":
-						flushPendingHi()
+						flushPending()
 						buf.WriteByte('\n')
 					case "tab", "cell":
-						flushPendingHi()
+						flushPending()
 						buf.WriteByte('\t')
 					case "row":
 						flushPara()
@@ -1002,6 +1089,7 @@ func inspectRTF(path string) (Result, error) {
 					case "plain":
 						flushRun()
 						cur().b, cur().i, cur().u, cur().s = false, false, false, false
+						cur().font = noFont
 					case "uc":
 						if hasP && param >= 0 {
 							cur().uc = param
@@ -1014,17 +1102,18 @@ func inspectRTF(path string) (Result, error) {
 							}
 							switch {
 							case cp >= 0xD800 && cp <= 0xDBFF:
-								flushPendingHi()
+								flushPending()
 								pendingHi = rune(cp)
 							case cp >= 0xDC00 && cp <= 0xDFFF:
 								if pendingHi != 0 {
 									buf.WriteRune(utf16.DecodeRune(pendingHi, rune(cp)))
 									pendingHi = 0
 								} else {
+									flushPending()
 									buf.WriteRune(utf8.RuneError)
 								}
 							default:
-								flushPendingHi()
+								flushPending()
 								buf.WriteRune(rune(cp))
 							}
 							skipChars = cur().uc
@@ -1039,7 +1128,7 @@ func inspectRTF(path string) (Result, error) {
 				if skipChars > 0 {
 					skipChars--
 				} else {
-					flushPendingHi()
+					flushPending()
 					buf.WriteByte(ch)
 				}
 			}
@@ -1134,7 +1223,7 @@ func parsePPTXSlide(data []byte, sz *safeZip, docPath, member string, rels map[s
 	if err != nil {
 		return "", nil
 	}
-	var title string
+	var title, fallback string
 	var blocks []Block
 	for {
 		tok, err := dec.Token()
@@ -1157,8 +1246,8 @@ func parsePPTXSlide(data []byte, sz *safeZip, docPath, member string, rels map[s
 					title = txt
 					blocks = append(blocks, Block{Type: "heading", Level: 1, Runs: runs})
 				} else {
-					if title == "" {
-						title = txt
+					if fallback == "" {
+						fallback = txt
 					}
 					blocks = append(blocks, Block{Type: "paragraph", Runs: runs})
 				}
@@ -1182,6 +1271,10 @@ func parsePPTXSlide(data []byte, sz *safeZip, docPath, member string, rels map[s
 				}
 			}
 		}
+	}
+	// Shapes come in stacking order, so the title may follow other text.
+	if title == "" {
+		title = fallback
 	}
 	return title, blocks
 }
@@ -1455,7 +1548,7 @@ func inspectODP(ctx context.Context, path string, opts Options) (Result, error) 
 }
 
 func parseODPPage(dec *xml.Decoder, idx int, pageName string, sz *safeZip, docPath string, imgCount *int) Slide {
-	var title string
+	var title, fallback string
 	var blocks []Block
 	var notes []string
 	inNotes, isTitleFrm := false, false
@@ -1485,8 +1578,8 @@ func parseODPPage(dec *xml.Decoder, idx int, pageName string, sz *safeZip, docPa
 					title = txt
 					blocks = append(blocks, Block{Type: "heading", Level: 1, Runs: []Run{{Text: txt}}})
 				} else {
-					if title == "" {
-						title = txt
+					if fallback == "" {
+						fallback = txt
 					}
 					blocks = append(blocks, Block{Type: "paragraph", Runs: []Run{{Text: txt}}})
 				}
@@ -1511,6 +1604,9 @@ func parseODPPage(dec *xml.Decoder, idx int, pageName string, sz *safeZip, docPa
 			}
 			depth--
 		}
+	}
+	if title == "" {
+		title = fallback
 	}
 	if title == "" {
 		title = pageName
