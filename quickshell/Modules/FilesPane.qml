@@ -10,7 +10,6 @@ FocusScope {
     id: pane
 
     property bool active: true
-    property bool showActiveOutline: false
     property bool showHidden: false
     property string sortKey: SessionData.lastUsed("sortKey", SettingsData.defaultSort)
     property bool sortDescending: SessionData.lastUsed("sortDescending", SettingsData.defaultSortDescending)
@@ -32,6 +31,7 @@ FocusScope {
     property bool framed: true
     property bool internalPreview: true
     property Item pathBarHost: null
+    property bool pathBarShown: true
     property int connectRequest: 0
     property point gridResize: Qt.point(0, 0)
     property real bottomInset: 0
@@ -43,6 +43,18 @@ FocusScope {
     readonly property alias editingPath: browser.editingPath
     readonly property alias searchModel: searchModel
     readonly property bool resultsActive: searchModel.active
+    readonly property string searchRoot: searchRootFor(results.chips.scope)
+    readonly property var searchOptions: SearchFilters.options(results.chips.filterState)
+    readonly property int zoomLevel: {
+        switch (viewMode) {
+        case "grid":
+            return SessionData.gridZoom;
+        case "columns":
+            return SessionData.columnZoom;
+        default:
+            return SessionData.listZoom;
+        }
+    }
     readonly property bool trashActive: !resultsActive && TrashService.filesPath !== "" && browser.path === TrashService.filesPath
     readonly property bool recentActive: !resultsActive && browser.path === RecentService.path
     readonly property bool virtualActive: trashActive || recentActive
@@ -76,27 +88,11 @@ FocusScope {
     readonly property string placeTitle: overlay && !editingPath ? overlay.title : ""
     // A string, so a mount event that changes none of this leaves the path bar's pills alone.
     readonly property string mountRootsJson: JSON.stringify(NetworkService.gvfsMounts.map(mount => ({
-                    "path": mount.path,
-                    "name": mount.name,
-                    "uri": mount.uri,
-                    "icon": FileFormat.glyphFor(mount.iconName ?? "")
-                })))
-    readonly property var loneEntry: selection.count === 1 ? selectedEntries[0] ?? null : null
-    readonly property string loneFolder: loneEntry?.isDir ? loneEntry.path : ""
-    property int loneFolderCount: -1
-    readonly property string selectionHint: {
-        if (!loneEntry)
-            return "";
-        const name = FileFormat.shownName(loneEntry.displayName ?? "", loneEntry.name, loneEntry.isDir ?? false);
-        const detail = FileColumns.value("size", loneEntry, loneFolderCount);
-        return detail === "" ? name : `${name} · ${detail}`;
-    }
-
-    onLoneFolderChanged: {
-        loneFolderCount = body.childCounts?.[loneFolder] ?? -1;
-        if (loneFolder !== "" && loneFolderCount < 0)
-            loneFolderSettle.restart();
-    }
+                "path": mount.path,
+                "name": mount.name,
+                "uri": mount.uri,
+                "icon": FileFormat.glyphFor(mount.iconName ?? "")
+            })))
     readonly property real thumbnailSizeLimit: SettingsData.thumbnailSizeLimitMb > 0 ? SettingsData.thumbnailSizeLimitMb * 1000000 : -1
 
     signal activateRequested(var entry)
@@ -283,18 +279,6 @@ FocusScope {
         browser.dismissPathEditor(x, y);
     }
 
-    function countLoneFolder() {
-        const path = loneFolder;
-        if (path === "")
-            return;
-        DirectoryService.count([path], showHidden, result => {
-            const counted = result.counts?.[path];
-            if (path !== pane.loneFolder || !counted || counted.code)
-                return;
-            pane.loneFolderCount = counted.count;
-        });
-    }
-
     function focusBody() {
         if (resultsActive) {
             results.focusBody();
@@ -349,15 +333,28 @@ FocusScope {
         return Qt.rect(point.x, point.y, rect.width, rect.height);
     }
 
+    function searchRootFor(scope) {
+        return scope === "folder" ? path : Paths.strip(Paths.home);
+    }
+
     function startSearch(query, filterState) {
         if (path === "" || virtualActive || archiveActive)
             return;
         const state = filterState ?? results.chips.filterState;
-        searchModel.rootPath = state.scope === "folder" ? path : Paths.strip(Paths.home);
+        searchModel.rootPath = searchRootFor(state.scope);
         searchModel.query = query;
         searchModel.options = SearchFilters.options(state);
         searchModel.start();
-        results.focusBody();
+        if (!results.chips.menuOpen)
+            results.focusBody();
+    }
+
+    function openMatch(entry) {
+        if (entry.isDir) {
+            navigate(entry.path);
+            return;
+        }
+        reveal([entry.path]);
     }
 
     function setSearchScope(scope) {
@@ -372,7 +369,7 @@ FocusScope {
     function closeSearch() {
         if (resultsActive)
             searchModel.clear();
-        results.chips.resetScope();
+        results.chips.reset();
         nameFilter = "";
     }
 
@@ -492,13 +489,6 @@ FocusScope {
     }
 
     Timer {
-        id: loneFolderSettle
-
-        interval: FileBrowserMetrics.settleInterval
-        onTriggered: pane.countLoneFolder()
-    }
-
-    Timer {
         id: refocus
 
         interval: 0
@@ -583,7 +573,7 @@ FocusScope {
         anchors.fill: parent
         visible: pane.browserShown
         focus: pane.browserShown
-        showPathBar: pane.browserShown
+        showPathBar: pane.browserShown && pane.pathBarShown
         showSidebar: false
         showNavigation: false
         showHidden: pane.showHidden
@@ -626,7 +616,6 @@ FocusScope {
                 return filterHeader;
             return pane.archiveActive && pane.archiveBanner ? archiveHeader : null;
         }
-        pathBarTrailing: pane.framed ? paneStatus : null
         pathBarHost: pane.pathBarHost
         pathBarColor: Theme.toolbarFieldSurface
         emptyText: {
@@ -639,8 +628,6 @@ FocusScope {
         paneColor: pane.surfaceColor
         paneRadius: FilesMetrics.paneRadius
         paneMargin: FilesMetrics.paneBodyMargin
-        paneBorderWidth: pane.showActiveOutline && pane.active ? Theme.outlineWidthFocused : 0
-        paneBorderColor: Theme.primary
         onNavigating: target => pane.resolveFolder(target, pane.restoringView ?? pane.browsingView)
         onActivateRequested: entry => pane.activateRequested(entry)
         onItemMenuRequested: (index, pointX, pointY, modifiers) => pane.requestItemMenu(index, pointX, pointY, modifiers)
@@ -703,17 +690,6 @@ FocusScope {
             host: pane
             onRemoveRequested: pane.removeFromRecentRequested()
             onClearRequested: pane.clearRecentRequested()
-        }
-    }
-
-    Component {
-        id: paneStatus
-
-        PaneStatus {
-            total: browser.directory.total
-            hidden: pane.showHidden ? 0 : browser.directory.hiddenCount
-            compact: pane.width < Theme.smallBreakpoint
-            showClipboard: pane.active
         }
     }
 

@@ -47,12 +47,7 @@ ShellRoot {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            hostsPath: true
-            compact: true
-            showViewControls: false
-            showSidebarToggle: false
-            flatNavigation: true
-            showTabOverview: true
+            showSplit: true
             currentPath: "/tmp"
         }
 
@@ -88,25 +83,25 @@ ShellRoot {
             return null;
         }
 
-        function openedPopup(search, popup) {
+        function openedPopup(bar, popup) {
             topbar.focusSearch();
             tryVerify(() => popup.opened);
-            compare(topbar.searchTakesAll, true);
-            verify(search.width < FileBrowserMetrics.suggestionMinWidth);
-            compare(popup.width, FileBrowserMetrics.suggestionMinWidth);
-            const left = search.x + popup.x;
+            verify(popup.width >= FileBrowserMetrics.suggestionMinWidth);
+            const left = bar.x + popup.x;
             verify(left >= 0 && left + popup.width <= topbar.width, "popup stays inside the topbar");
-            verify(left <= search.x && left + popup.width >= search.x + search.width, "popup covers the field");
+            verify(left <= bar.x && left + popup.width >= bar.x + bar.width, "popup covers the field");
             return left;
         }
 
         function test_narrowSearch() {
-            const search = findIn(topbar, DSearchField);
-            const popup = topbar.data.find(child => child instanceof PathSuggestions);
-            tryVerify(() => topbar.searchCollapsed);
-            compare(search.visible, false);
+            const bar = findIn(topbar, PathSearchBar);
+            const search = findIn(bar, DSearchField);
+            const popup = bar.data.find(child => child instanceof PathSuggestions);
+            tryVerify(() => topbar.folded);
+            compare([search.visible, bar.pathSlot.visible], [false, true]);
 
-            const openLeft = openedPopup(search, popup);
+            const openLeft = openedPopup(bar, popup);
+            compare([search.visible, bar.pathSlot.visible], [true, false]);
             const list = findIn(popup.contentItem, DListView);
             compare(list.count, 3);
             for (let i = 0; i < list.count; i++) {
@@ -116,9 +111,9 @@ ShellRoot {
 
             elsewhere.forceActiveFocus();
             compare(topbar.searchFocused, false);
-            compare([popup.visible, search.visible, search.x + popup.x], [true, true, openLeft]);
+            compare([popup.visible, search.visible, bar.x + popup.x], [true, true, openLeft]);
             tryVerify(() => !popup.visible);
-            tryVerify(() => topbar.searchCollapsed);
+            compare([search.visible, bar.pathSlot.visible], [false, true]);
 
             topbar.openFilter("report");
             compare([search.visible, popup.visible], [true, false]);
@@ -127,12 +122,12 @@ ShellRoot {
             compare(searchSpy.signalArguments[0][0], "report");
             topbar.clearSearch();
             elsewhere.forceActiveFocus();
-            tryVerify(() => topbar.searchCollapsed);
+            tryVerify(() => !search.visible);
 
             SettingsData.language = "ar";
-            openedPopup(search, popup);
+            openedPopup(bar, popup);
             elsewhere.forceActiveFocus();
-            tryVerify(() => topbar.searchCollapsed);
+            tryVerify(() => !search.visible);
             SettingsData.language = "en";
             root.log.info("FIXTURE PASS");
         }

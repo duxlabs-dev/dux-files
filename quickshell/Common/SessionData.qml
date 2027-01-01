@@ -12,6 +12,8 @@ Singleton {
     property bool maximized: false
     property bool splitView: false
     property real splitRatio: 0.5
+    property bool splitStacked: false
+    property bool splitFlipped: false
     property int currentTab: 0
     property var tabs: []
     property int gridZoom: FilesMetrics.defaultGridZoom
@@ -28,6 +30,8 @@ Singleton {
             "maximized": maximized,
             "splitView": splitView,
             "splitRatio": splitRatio,
+            "splitStacked": splitStacked,
+            "splitFlipped": splitFlipped,
             "currentTab": currentTab,
             "tabs": tabs,
             "gridZoom": gridZoom,

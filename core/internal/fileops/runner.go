@@ -78,6 +78,8 @@ func execute(j *job) error {
 		return r.transferAll(true)
 	case KindRename:
 		return r.rename()
+	case KindRenameMany:
+		return r.renameMany()
 	case KindNewFolder:
 		return r.newFolder()
 	case KindNewFile:

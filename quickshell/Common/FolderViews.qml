@@ -72,19 +72,19 @@ Singleton {
         return false;
     }
 
-    function renameKeys(table, from, to) {
+    function renameKeys(table, moves) {
         const next = ({});
-        const prefix = from + "/";
-        const under = key => key === from || key.startsWith(prefix);
+        const renamed = ({});
         for (const key in table) {
-            if (!under(key))
+            const move = moves.find(({
+                    from
+                }) => key === from || key.startsWith(from + "/"));
+            if (move)
+                renamed[move.to + key.slice(move.from.length)] = table[key];
+            else
                 next[key] = table[key];
         }
-        for (const key in table) {
-            if (under(key))
-                next[to + key.slice(from.length)] = table[key];
-        }
-        return next;
+        return Object.assign(next, renamed);
     }
 
     function stripMatching(table, values) {
@@ -155,16 +155,13 @@ Singleton {
     }
 
     function moved(pairs) {
-        let next = entries;
-        for (const pair of pairs) {
-            const from = key(pair.from);
-            if (!hasKeysUnder(next, from))
-                continue;
-            next = renameKeys(next, from, key(pair.to));
-        }
-        if (next === entries)
+        const moves = pairs.map(pair => ({
+                    "from": key(pair.from),
+                    "to": key(pair.to)
+                })).filter(move => hasKeysUnder(entries, move.from));
+        if (moves.length === 0)
             return;
-        _commit(next, "");
+        _commit(renameKeys(entries, moves), "");
     }
 
     function _commit(next, key) {

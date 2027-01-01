@@ -29,6 +29,7 @@ const (
 	KindCopy           Kind = "copy"
 	KindMove           Kind = "move"
 	KindRename         Kind = "rename"
+	KindRenameMany     Kind = "renameMany"
 	KindNewFolder      Kind = "newFolder"
 	KindNewFile        Kind = "newFile"
 	KindLink           Kind = "link"
@@ -268,7 +269,7 @@ func (j *job) movedLocked() []Moved {
 		return nil
 	}
 	switch j.record.kind {
-	case KindMove, KindNewFolderWith:
+	case KindMove, KindRenameMany, KindNewFolderWith:
 	default:
 		return nil
 	}

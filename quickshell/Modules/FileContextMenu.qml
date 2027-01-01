@@ -85,7 +85,7 @@ DMenu {
             "enabled": hasClipboard,
             "visible": singleFolder
         }), FileActions.row("rename", {
-            "visible": selectionCount === 1
+            "visible": selectionCount === 1 || (selectionCount > 1 && !forPicker)
         }), FileActions.row("duplicate", {
             "enabled": selectionCount > 0,
             "visible": !crossFolder

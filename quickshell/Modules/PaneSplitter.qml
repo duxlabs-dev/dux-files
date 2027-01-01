@@ -6,15 +6,18 @@ import qs.Common
 Item {
     id: splitter
 
+    property bool vertical: false
+
     signal moved(real delta)
     signal reset
 
-    width: FilesMetrics.splitterWidth
+    implicitWidth: FilesMetrics.splitterWidth
+    implicitHeight: FilesMetrics.splitterWidth
 
     Rectangle {
         anchors.centerIn: parent
-        width: Theme.spacingXXS
-        height: FilesMetrics.splitterHandleHeight
+        width: splitter.vertical ? FilesMetrics.splitterHandleHeight : Theme.spacingXXS
+        height: splitter.vertical ? Theme.spacingXXS : FilesMetrics.splitterHandleHeight
         radius: Theme.cornerRadiusFull
         color: handle.containsMouse || handle.pressed ? Theme.primary : Theme.outlineVariant
         opacity: handle.containsMouse || handle.pressed ? 1 : Theme.pendingOpacity
@@ -32,17 +35,21 @@ Item {
     MouseArea {
         id: handle
 
-        property real pressX: 0
+        property point origin
 
         anchors.fill: parent
         hoverEnabled: true
-        cursorShape: Qt.SplitHCursor
+        cursorShape: splitter.vertical ? Qt.SplitVCursor : Qt.SplitHCursor
         acceptedButtons: Qt.LeftButton
-        onPressed: mouse => pressX = mouse.x
+        onPressed: mouse => origin = Qt.point(mouse.x, mouse.y)
         onPositionChanged: mouse => {
             if (!pressed)
                 return;
-            splitter.moved(I18n.isRtl ? pressX - mouse.x : mouse.x - pressX);
+            if (splitter.vertical) {
+                splitter.moved(mouse.y - origin.y);
+                return;
+            }
+            splitter.moved(I18n.isRtl ? origin.x - mouse.x : mouse.x - origin.x);
         }
         onDoubleClicked: splitter.reset()
     }

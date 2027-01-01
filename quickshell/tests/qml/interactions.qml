@@ -359,9 +359,7 @@ ShellRoot {
                 return null;
             }
             const topbarJobs = findIn(win.topbar, JobsButton);
-            const sidebarJobs = findIn(surface, SidebarJobs);
             verify(topbarJobs !== null);
-            verify(sidebarJobs !== null);
             FileOpsService.jobs = [
                 {
                     id: "j1",
@@ -376,27 +374,29 @@ ShellRoot {
                     }
                 }
             ];
-            tryCompare(sidebarJobs, "visible", true);
-            check(topbarJobs.visible, false);
+            tryCompare(topbarJobs, "visible", true);
             FileOpsService.jobs = [];
+            tryCompare(topbarJobs, "visible", false);
 
             const host = win.sidebar;
             const splitter = findIn(host, DSidebarSplitter);
             function sidebarsIn(item) {
                 return (item instanceof Sidebar ? [item] : []).concat(...item.children.map(sidebarsIn));
             }
-            const drawer = sidebarsIn(host).find(item => item !== sidebar);
-            check([host.docked, splitter.visible, drawer.visible], [true, true, false]);
+            function drawerVisible() {
+                return sidebarsIn(host).find(item => item !== sidebar)?.visible ?? false;
+            }
+            check([host.docked, splitter.visible, drawerVisible()], [true, true, false]);
             SettingsData.motionDuration = 2;
             const grip = splitter.mapToItem(host, splitter.width / 2, splitter.height / 2);
             const startWidth = host.dockedWidth;
             mousePress(host, grip.x, grip.y);
             for (let step = 1; step <= 4; step++) {
                 mouseMove(host, grip.x + step * Theme.spacingXL, grip.y);
-                check(drawer.visible, false);
+                check(drawerVisible(), false);
             }
             mouseRelease(host, grip.x + 4 * Theme.spacingXL, grip.y);
-            check([host.dockedWidth, drawer.visible], [startWidth + 4 * Theme.spacingXL, false]);
+            check([host.dockedWidth, drawerVisible()], [startWidth + 4 * Theme.spacingXL, false]);
             splitter.reset();
             SettingsData.motionDuration = -1;
             check(host.dockedWidth, startWidth);
@@ -422,11 +422,13 @@ ShellRoot {
             dialogs.openSettings();
             check(dialogs.settingsOpen, false);
             dialogs.openSettings();
-            win.openLocations([{
+            win.openLocations([
+                {
                     kind: "folder",
                     path: "/tmp",
                     select: []
-                }], true);
+                }
+            ], true);
             check([dialogs.settingsOpen, pane.path], [false, "/tmp"]);
             SettingsData.settingsWindow = "window";
             root.log.info("FIXTURE PASS");

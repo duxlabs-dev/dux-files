@@ -64,6 +64,7 @@ Singleton {
         switch (job.kind) {
         case "move":
         case "rename":
+        case "renameMany":
         case "newFolderWith":
         case "trash":
         case "delete":

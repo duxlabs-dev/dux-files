@@ -126,8 +126,10 @@ FilePlaceSection {
             Item {
                 id: placesBox
 
+                readonly property bool isExpanded: section.expanded(group.modelData.key)
+
                 width: group.width
-                height: section.expanded(group.modelData.key) ? placesList.height : 0
+                height: isExpanded ? (placesLoader.item?.height ?? 0) : 0
                 clip: true
 
                 Behavior on height {
@@ -138,30 +140,34 @@ FilePlaceSection {
                     }
                 }
 
-                Column {
-                    id: placesList
+                Loader {
+                    id: placesLoader
 
                     width: placesBox.width
-                    spacing: FileBrowserMetrics.sidebarRowGap
+                    active: placesBox.isExpanded || placesBox.height > 0
+                    sourceComponent: Column {
+                        width: placesLoader.width
+                        spacing: FileBrowserMetrics.sidebarRowGap
 
-                    Repeater {
-                        model: group.modelData.places
+                        Repeater {
+                            model: group.modelData.places
 
-                        FilePlaceRow {
-                            required property var modelData
+                            FilePlaceRow {
+                                required property var modelData
 
-                            visible: section.expanded(group.modelData.key)
-                            label: section.placeTitle(modelData)
-                            iconName: "folder"
-                            preferGlyph: true
-                            enabled: !modelData.missing
-                            tooltipText: modelData.missing ? I18n.tr("Unavailable until its drive is mounted", "games sidebar row for a library on a drive that is not mounted") : modelData.path
-                            selected: !modelData.missing && section.currentPath === modelData.path
-                            dropPath: modelData.missing ? "" : modelData.path
-                            onClicked: section.navigateRequested(modelData.path)
-                            onMiddleClicked: section.tabRequested(modelData.path)
-                            onDropped: drop => section.dropRequested(modelData.path, drop)
-                            onSpringLoaded: section.navigateRequested(modelData.path)
+                                visible: placesBox.isExpanded
+                                label: section.placeTitle(modelData)
+                                iconName: "folder"
+                                preferGlyph: true
+                                enabled: !modelData.missing
+                                tooltipText: modelData.missing ? I18n.tr("Unavailable until its drive is mounted", "games sidebar row for a library on a drive that is not mounted") : modelData.path
+                                selected: !modelData.missing && section.currentPath === modelData.path
+                                dropPath: modelData.missing ? "" : modelData.path
+                                onClicked: section.navigateRequested(modelData.path)
+                                onMiddleClicked: section.tabRequested(modelData.path)
+                                onDropped: drop => section.dropRequested(modelData.path, drop)
+                                onSpringLoaded: section.navigateRequested(modelData.path)
+                            }
                         }
                     }
                 }

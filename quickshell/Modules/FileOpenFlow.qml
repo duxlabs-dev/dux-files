@@ -282,6 +282,7 @@ QtObject {
                 mainWindow.paneActions.revealCreated(job);
                 return;
             case "duplicate":
+            case "renameMany":
             case "pasteImage":
                 flow.revealNew(job);
                 break;

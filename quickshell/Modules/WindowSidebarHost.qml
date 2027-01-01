@@ -12,6 +12,7 @@ Item {
     required property var mainWindow
     property Item focusItem: null
     property bool overlayOpen: false
+    property bool overlayLoaded: false
     property bool focusPending: false
     property real contentMinWidth: FilesMetrics.windowMinWidth
     property real dockedTop: 0
@@ -19,10 +20,15 @@ Item {
     readonly property bool compact: width < FilesMetrics.sidebarOverlayBreakpoint
     readonly property bool docked: !compact
     readonly property bool dockedOpen: docked && !SettingsData.sidebarCollapsed
-    readonly property bool focused: ItemTree.isInside(focusItem, dockedSidebar) || ItemTree.isInside(focusItem, overlaySidebar)
+    readonly property bool focused: ItemTree.isInside(focusItem, dockedSidebar) || (overlaySidebarLoader.item !== null && ItemTree.isInside(focusItem, overlaySidebarLoader.item))
     readonly property alias dockedWidth: sidebarSlot.width
     readonly property alias dockedFullWidth: sidebarSlot.expandedWidth
     readonly property alias sliding: slideAnimation.running
+
+    onOverlayOpenChanged: {
+        if (overlayOpen)
+            overlayLoaded = true;
+    }
 
     onCompactChanged: {
         if (!compact)
@@ -42,9 +48,9 @@ Item {
             overlayOpen = true;
         else
             SettingsData.sidebarCollapsed = false;
-        const sidebar = compact ? overlaySidebar : dockedSidebar;
-        const shown = compact ? sidebarOverlay.visible : dockedSidebar.visible;
-        if (!shown) {
+        const sidebar = compact ? overlaySidebarLoader.item : dockedSidebar;
+        const shown = compact ? (overlaySidebarLoader.item?.visible ?? false) : dockedSidebar.visible;
+        if (!sidebar || !shown) {
             focusPending = true;
             return;
         }
@@ -132,21 +138,10 @@ Item {
             id: dockedSidebar
 
             anchors.top: parent.top
-            anchors.bottom: dockedJobs.top
-            anchors.left: parent.left
-            anchors.bottomMargin: dockedJobs.visible ? FilesMetrics.sidebarSectionSpacing : 0
-            width: Math.max(0, parent.expandedWidth - FilesMetrics.sidebarPadding * 2)
-            visible: parent.width > 0
-        }
-
-        SidebarJobs {
-            id: dockedJobs
-
             anchors.bottom: parent.bottom
             anchors.left: parent.left
-            anchors.margins: FilesMetrics.sidebarPadding
-            width: dockedSidebar.width
-            maximumHeight: parent.height * FilesMetrics.sidebarJobsShare
+            width: Math.max(0, parent.expandedWidth - FilesMetrics.sidebarPadding * 2)
+            visible: parent.width > 0
         }
     }
 
@@ -231,11 +226,20 @@ Item {
             onClicked: host.overlayOpen = false
         }
 
-        WindowSidebar {
-            id: overlaySidebar
+        Loader {
+            id: overlaySidebarLoader
 
             anchors.fill: parent
+            anchors.margins: FilesMetrics.sidebarPadding
             anchors.topMargin: overlayToggle.y + overlayToggle.height + FilesMetrics.sidebarPadding
+            active: host.overlayLoaded
+            onLoaded: {
+                if (!item.visible)
+                    return;
+                DevicesService.refreshUsage(false);
+                host.focusIfPending(item);
+            }
+            sourceComponent: WindowSidebar {}
         }
     }
 }

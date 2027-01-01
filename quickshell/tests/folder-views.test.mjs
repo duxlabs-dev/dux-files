@@ -72,7 +72,7 @@ test("renaming a folder carries its entry and the entries below it", () => {
         "uuid:u:/old": { viewMode: "grid" },
         "uuid:u:/old/x": { viewMode: "list" }
     };
-    assert.deepEqual(plain(ctx.renameKeys(table, "/a/old", "/b/new")), {
+    assert.deepEqual(plain(ctx.renameKeys(table, [{ from: "/a/old", to: "/b/new" }])), {
         "/b/new": { viewMode: "grid" },
         "/b/new/sub": { sortKey: "size" },
         "/a/older": { sortKey: "type" },
@@ -82,7 +82,7 @@ test("renaming a folder carries its entry and the entries below it", () => {
     assert.equal(ctx.hasKeysUnder(table, "/a/old"), true);
     assert.equal(ctx.hasKeysUnder(table, "/a/ol"), false);
     assert.equal(ctx.hasKeysUnder(table, "/zzz"), false);
-    assert.deepEqual([...Object.keys(ctx.renameKeys(table, "uuid:u:/old", "/home/me/old")).sort()], ["/a/old", "/a/old/sub", "/a/older", "/home/me/old", "/home/me/old/x"]);
+    assert.deepEqual([...Object.keys(ctx.renameKeys(table, [{ from: "uuid:u:/old", to: "/home/me/old" }])).sort()], ["/a/old", "/a/old/sub", "/a/older", "/home/me/old", "/home/me/old/x"]);
 });
 
 test("making a folder's values the default drops the entries that now match", () => {

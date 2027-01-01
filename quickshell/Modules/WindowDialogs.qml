@@ -15,7 +15,7 @@ Item {
     readonly property bool settingsInline: SettingsData.settingsWindow === "inline"
     readonly property bool inlineSettingsOpen: settingsOpen && settingsInline
 
-    readonly property bool anyOpen: conflictDialog.visible || errorDialog.visible || archivePasswordDialog.visible || mainWindow.paneActions.trashDialogOpen || confirmLoader.open || openConfirmLoader.open || openWithLoader.open || executableLoader.open || trustLoader.open || unlockLoader.open || connectLoader.open || credentialLoader.open || propertiesLoader.open || appearanceLoader.open || shortcutsLoader.open || compressLoader.open || extractLoader.open || renameLoader.open || emptyTrashLoader.open || clearRecentLoader.open || quitLoader.open || (extractPickerLoader.item?.visible ?? false) || (transferPickerLoader.item?.visible ?? false) || (badgePickerLoader.item?.visible ?? false)
+    readonly property bool anyOpen: conflictDialog.visible || errorDialog.visible || archivePasswordDialog.visible || mainWindow.paneActions.trashDialogOpen || confirmLoader.open || openConfirmLoader.open || openWithLoader.open || executableLoader.open || trustLoader.open || unlockLoader.open || connectLoader.open || credentialLoader.open || propertiesLoader.open || appearanceLoader.open || shortcutsLoader.open || compressLoader.open || extractLoader.open || renameLoader.open || batchRenameLoader.open || emptyTrashLoader.open || clearRecentLoader.open || quitLoader.open || (extractPickerLoader.item?.visible ?? false) || (transferPickerLoader.item?.visible ?? false) || (badgePickerLoader.item?.visible ?? false)
 
     function dialog(loader) {
         loader.asynchronous = false;
@@ -52,6 +52,10 @@ Item {
         nameDialog.path = "";
         nameDialog.shareId = mount.id;
         nameDialog.ask(mount.name);
+    }
+
+    function askRenameMany(body) {
+        dialog(batchRenameLoader).ask(body);
     }
 
     function showProperties(entries) {
@@ -300,6 +304,14 @@ Item {
                 }
                 BookmarksService.rename(path, name);
             }
+        }
+    }
+
+    DialogLoader {
+        id: batchRenameLoader
+
+        BatchRenameDialog {
+            onSubmitted: (paths, names) => FileOpsService.renameMany(paths, names, dialogs.mainWindow.opScope)
         }
     }
 
