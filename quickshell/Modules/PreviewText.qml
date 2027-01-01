@@ -5,7 +5,6 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
-import "../Common/PreviewView.js" as PreviewView
 
 Item {
     id: root
@@ -164,53 +163,9 @@ Item {
         flick.contentY = Math.max(0, Math.min(maxY, flick.contentY + direction * Theme.fontSizeMedium * 4));
     }
 
-    function selectAll() {
-        if (binary || contentText === "")
-            return;
-        editor.forceActiveFocus();
-        editor.selectAll();
-    }
-
-    function copyAllText() {
-        if (binary || path === "")
-            return;
-        const notice = I18n.tr("Copied all text", "toast after copying the whole text of a previewed file");
-        if (lineOffset === 0 && !hasMore) {
-            PreviewHooks.copyText(contentText, notice);
-            return;
-        }
-        files.previewWhole(path, result => {
-            if (!root || result.error || result.binary === true)
-                return;
-            PreviewHooks.copyText(result.text ?? "", result.truncated === true ? I18n.tr("Copied the beginning of the text", "toast after copying a previewed text file too large to copy whole") : notice);
-        });
-    }
-
-    function copySelectionOrAll() {
-        if (!PreviewHooks.copyText(editor.selectedText, I18n.tr("Copied", "toast after copying files")))
-            copyAllText();
-    }
-
-    function openMenu(source, pointX, pointY) {
-        const rows = ctxMenu.contextRows({
-            "selection": PreviewView.cleanSelectedText(editor.selectedText)
-        });
-        rows.push(ctxMenu.selectAllRow(root));
-        rows.push({
-            "label": I18n.tr("Copy all text", "context menu entry copying the whole text of a previewed file"),
-            "icon": "content_copy",
-            "action": () => root.copyAllText()
-        });
-        ctxMenu.present(source, pointX, pointY, rows);
-    }
-
     onPathChanged: loadPage(0, false)
     onRevisionChanged: loadPage(loadedPath === path ? lineOffset : 0, true)
     onSearchQueryChanged: recomputeMatches(false, -1)
-
-    PreviewMenu {
-        id: ctxMenu
-    }
 
     Loader {
         id: highlighterLoader
@@ -258,19 +213,6 @@ Item {
             rightPadding: Theme.spacingS
             topPadding: Theme.spacingXS
             bottomPadding: Theme.spacingXS
-
-            Keys.onPressed: event => {
-                if (!event.matches(StandardKey.Copy))
-                    return;
-                root.copySelectionOrAll();
-                event.accepted = true;
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                acceptedButtons: Qt.RightButton
-                onPressed: mouse => root.openMenu(editor, mouse.x, mouse.y)
-            }
         }
     }
 

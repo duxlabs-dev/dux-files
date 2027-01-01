@@ -215,16 +215,6 @@ FocusScope {
             event.accepted = true;
             return;
         }
-        if (event.matches(StandardKey.SelectAll) && content.canCopyText) {
-            content.selectAll();
-            event.accepted = true;
-            return;
-        }
-        if (event.matches(StandardKey.Copy) && content.canCopyText) {
-            content.copySelectionOrAll();
-            event.accepted = true;
-            return;
-        }
         if (ctrl && event.key === Qt.Key_O && entry && canOpen) {
             openRequested(entry);
             event.accepted = true;
@@ -245,8 +235,6 @@ FocusScope {
         case Qt.Key_Escape:
             if (findOpen)
                 closeFind();
-            else if (content.hasPdfSelection)
-                pageView.clearSelection();
             else
                 dismiss();
             break;
@@ -474,20 +462,6 @@ FocusScope {
                 iconName: "search"
                 tooltipText: I18n.tr("Find in preview", "tooltip on button opening the preview search bar")
                 onClicked: overlay.findOpen ? overlay.closeFind() : overlay.openFind()
-            }
-
-            DActionButton {
-                visible: content.canCopyText
-                iconName: "select_all"
-                tooltipText: I18n.tr("Select all", "menu entry selecting every item in the folder")
-                onClicked: content.selectAll()
-            }
-
-            DActionButton {
-                visible: content.canCopyText
-                iconName: "content_copy"
-                tooltipText: I18n.tr("Copy all text", "context menu entry copying the whole text of a previewed file")
-                onClicked: content.copyAllText()
             }
 
             DActionButton {
@@ -742,12 +716,7 @@ FocusScope {
         Shortcut {
             sequences: ["Escape"]
             enabled: overlay.open && !overlay.findOpen
-            onActivated: {
-                if (content.hasPdfSelection)
-                    overlay.pageView.clearSelection();
-                else
-                    overlay.dismiss();
-            }
+            onActivated: overlay.dismiss()
         }
     }
 }

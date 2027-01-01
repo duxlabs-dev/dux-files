@@ -1,7 +1,6 @@
 import QtQuick
 import qs.Common
 import qs.DCommon.Widgets
-import "../Common/PreviewView.js" as PreviewView
 
 Rectangle {
     id: root
@@ -11,9 +10,6 @@ Rectangle {
     property int maxRows: 40
     property bool bordered: true
     property int extraRows: 0
-    property var host: null
-
-    readonly property bool allSelected: host?.allSelected === true
 
     readonly property var headerCells: blockData?.headers ?? []
     readonly property var bodyRows: (blockData?.rows ?? []).slice(0, maxRows + extraRows)
@@ -35,9 +31,9 @@ Rectangle {
     implicitHeight: tblFlick.height + Theme.spacingS * 2 + (hiddenRows > 0 ? moreRows.height : 0)
     height: implicitHeight
     radius: Theme.cornerRadiusS
-    color: allSelected ? Theme.primaryContainer : bordered ? Theme.surfaceContainer : Theme.surfaceContainerHigh
-    border.width: bordered || allSelected ? Theme.outlineWidth : 0
-    border.color: allSelected ? Theme.primary : Theme.outlineVariant
+    color: bordered ? Theme.surfaceContainer : Theme.surfaceContainerHigh
+    border.width: bordered ? Theme.outlineWidth : 0
+    border.color: Theme.outlineVariant
     clip: true
 
     onBlockDataChanged: extraRows = 0
@@ -78,7 +74,7 @@ Rectangle {
 
                         width: root.colWidth
                         text: modelData
-                        color: root.allSelected ? Theme.onPrimaryContainer : Theme.surfaceText
+                        color: Theme.surfaceText
                         font.pixelSize: Theme.fontSizeSmall
                         font.weight: Theme.shiftedFontWeight(Font.Bold)
                         wrapMode: Text.Wrap
@@ -105,29 +101,13 @@ Rectangle {
 
                             width: root.colWidth
                             text: modelData
-                            color: root.allSelected ? Theme.onPrimaryContainer : Theme.surfaceVariantText
+                            color: Theme.surfaceVariantText
                             font.pixelSize: Theme.fontSizeSmall
                             wrapMode: Text.Wrap
                         }
                     }
                 }
             }
-        }
-    }
-
-    MouseArea {
-        anchors.fill: parent
-        acceptedButtons: Qt.LeftButton | Qt.RightButton
-        enabled: root.host !== null
-        onPressed: mouse => {
-            if (mouse.button !== Qt.RightButton) {
-                root.host.allSelected = false;
-                mouse.accepted = false;
-                return;
-            }
-            root.host.openMenu(root, mouse.x, mouse.y, {
-                "table": PreviewView.tableToTSV(root.blockData?.headers, root.blockData?.rows)
-            });
         }
     }
 

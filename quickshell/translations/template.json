@@ -777,13 +777,6 @@
     "comment": ""
   },
   {
-    "term": "Clear selection",
-    "translation": "",
-    "context": "context menu entry dropping the text selection in a previewed PDF",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Clear the clipboard",
     "translation": "",
     "context": "tooltip on the button dropping the copied or cut items",
@@ -1015,20 +1008,6 @@
     "comment": ""
   },
   {
-    "term": "Copied all text",
-    "translation": "",
-    "context": "toast after copying the whole text of a previewed file",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copied the beginning of the text",
-    "translation": "",
-    "context": "toast after copying a previewed text file too large to copy whole",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Copy",
     "translation": "",
     "context": "context menu entry copying the selection",
@@ -1043,48 +1022,6 @@
     "comment": ""
   },
   {
-    "term": "Copy all pages",
-    "translation": "",
-    "context": "context menu entry copying the text of every page of a PDF",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copy all slides",
-    "translation": "",
-    "context": "context menu entry copying the text of every slide",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copy all text",
-    "translation": "",
-    "context": "context menu entry copying the whole text of a previewed file",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copy cell",
-    "translation": "",
-    "context": "context menu entry copying the table cell under the pointer",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copy image file",
-    "translation": "",
-    "context": "context menu entry copying the image under the pointer in a previewed document as a file",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copy link",
-    "translation": "",
-    "context": "context menu entry copying the address of the link under the pointer",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Copy location path",
     "translation": "",
     "context": "menu entry copying the current path to the clipboard",
@@ -1095,34 +1032,6 @@
     "term": "Copy name",
     "translation": "",
     "context": "context menu entry copying the selected item names to the clipboard",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copy page text",
-    "translation": "",
-    "context": "context menu entry copying the text of the PDF page on screen",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copy row",
-    "translation": "",
-    "context": "context menu entry copying the table row under the pointer as tab-separated text",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copy slide text",
-    "translation": "",
-    "context": "context menu entry copying the text and notes of the slide on screen",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Copy table",
-    "translation": "",
-    "context": "context menu entry copying the table under the pointer as tab-separated text",
     "reference": "",
     "comment": ""
   },
@@ -3010,13 +2919,6 @@
     "comment": ""
   },
   {
-    "term": "Open link",
-    "translation": "",
-    "context": "context menu entry opening the link under the pointer in a previewed document",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Open the containing folder",
     "translation": "",
     "context": "keyboard shortcut",
@@ -4494,13 +4396,6 @@
     "comment": ""
   },
   {
-    "term": "This document has no text to copy",
-    "translation": "",
-    "context": "toast when copying the text of a scanned or image-only PDF",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "This file could not be opened",
     "translation": "",
     "context": "large preview placeholder",
@@ -4546,13 +4441,6 @@
     "term": "This month",
     "translation": "",
     "context": "search filter chip for files changed in the last thirty days",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "This page has no text to copy",
-    "translation": "",
-    "context": "toast when copying the text of a scanned or image-only PDF page",
     "reference": "",
     "comment": ""
   },

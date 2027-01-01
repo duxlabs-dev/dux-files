@@ -27,7 +27,6 @@ import (
 const (
 	previewDefaultBytes = 16 * 1024
 	previewMaxBytes     = 256 * 1024
-	previewWholeBytes   = 2 * 1024 * 1024
 	previewDefaultLines = 500
 	previewMaxLines     = 2000
 	previewMaxScanLines = 200000
@@ -88,8 +87,6 @@ func HandlePreview(ctx context.Context, w *ConnWriter, req Request) {
 	}
 	limit := params.IntOpt(req.Params, "maxBytes", 0)
 	switch {
-	case params.BoolLoose(req.Params, "whole"):
-		limit = previewWholeBytes
 	case limit <= 0:
 		limit = previewDefaultBytes
 	case limit > previewMaxBytes:

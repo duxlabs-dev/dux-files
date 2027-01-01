@@ -5,7 +5,7 @@ import { source } from "./qml-script.mjs";
 
 const ctx = vm.createContext({});
 vm.runInContext(source("../Common/PreviewView.js").replace(/^\.pragma.*$/gm, ""), ctx);
-const view = vm.runInContext("({kindFor, isAnimatedImage, inlineSupports, clampZoom, steppedZoom, canZoom, normalizeAngle, panLimit, clampPan, formatTime, runsToRichText, decodeWidth, anchorTarget, cleanSelectedText, rowToTSV, tableToTSV, blocksToPlainText, slideToPlainText, slidesToPlainText})", ctx);
+const view = vm.runInContext("({kindFor, isAnimatedImage, inlineSupports, clampZoom, steppedZoom, canZoom, normalizeAngle, panLimit, clampPan, formatTime, runsToRichText, decodeWidth, anchorTarget})", ctx);
 
 test("kindFor classifies media, documents, tables, slides, code and unsupported binaries", () => {
     assert.equal(view.kindFor("application/pdf"), "pdf");
@@ -105,51 +105,4 @@ test("canZoom is false at the zoom limits", () => {
     assert.equal(view.canZoom(8, -1), true);
     assert.equal(view.canZoom(0.25, -1), false);
     assert.equal(view.canZoom(1, 1), true);
-});
-
-test("a copied selection uses plain newlines", () => {
-    assert.equal(view.cleanSelectedText("one\u2029two\u2028three\u200b"), "one\ntwo\nthree");
-    assert.equal(view.cleanSelectedText(null), "");
-});
-
-test("tables copy as TSV with cells kept on one line", () => {
-    assert.equal(view.rowToTSV(["a\tb", "c\nd", null]), "a b\tc d\t");
-    assert.equal(view.tableToTSV(["Name", "Qty"], [["Pen", "2"], ["Ink", "10"]]), "Name\tQty\nPen\t2\nInk\t10");
-    assert.equal(view.tableToTSV([], [["only"]]), "only");
-    assert.equal(view.tableToTSV([], []), "");
-});
-
-test("a document copies as plain text in reading order", () => {
-    const text = view.blocksToPlainText([
-        { "type": "heading", "level": 1, "runs": [{ "text": "Title" }] },
-        { "type": "paragraph", "runs": [{ "text": "Some " }, { "text": "bold", "bold": true }, { "text": " text" }] },
-        { "type": "blockquote", "runs": [{ "text": "first\nsecond" }] },
-        { "type": "code", "text": "x := 1\n" },
-        { "type": "list", "items": [
-            { "ordered": true, "number": 3, "runs": [{ "text": "third" }] },
-            { "depth": 1, "runs": [{ "text": "nested" }] },
-            { "checked": true, "runs": [{ "text": "done" }] },
-            { "checked": false, "runs": [{ "text": "todo" }] },
-            { "runs": [{ "text": "  " }] }
-        ] },
-        { "type": "image", "src": "/tmp/a.png" },
-        { "type": "table", "headers": ["A", "B"], "rows": [["1", "2"]] },
-        { "type": "thematic_break" },
-        { "type": "paragraph", "runs": [] }
-    ]);
-    assert.equal(text, ["Title", "Some bold text", "> first\n> second", "x := 1\n", "3. third\n  • nested\n[x] done\n[ ] todo", "A\tB\n1\t2", "---"].join("\n\n"));
-    assert.equal(view.blocksToPlainText(null), "");
-});
-
-test("slides copy with their notes and a label per slide", () => {
-    const slides = [
-        { "blocks": [{ "type": "heading", "runs": [{ "text": "Intro" }] }], "notes": " say hello " },
-        { "blocks": [], "notes": "" },
-        { "blocks": [{ "type": "paragraph", "runs": [{ "text": "End" }] }] }
-    ];
-    const label = index => `Slide ${index + 1}`;
-    assert.equal(view.slideToPlainText(slides[0]), "Intro\n\nsay hello");
-    assert.equal(view.slidesToPlainText(slides, label), "--- Slide 1 ---\nIntro\n\nsay hello\n\n--- Slide 3 ---\nEnd");
-    assert.equal(view.slidesToPlainText([slides[2]], label), "End");
-    assert.equal(view.slidesToPlainText([], label), "");
 });

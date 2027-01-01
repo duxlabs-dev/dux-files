@@ -28,42 +28,8 @@ Item {
     readonly property bool pdfFailed: pdfLoader.status === Loader.Error || pageView?.failed === true
     readonly property bool mediaFailed: mediaLoader.status === Loader.Error || mediaView?.failed === true
 
-    readonly property var textSource: {
-        switch (kind) {
-        case "pdf":
-            return pageView?.ready === true ? pageView : null;
-        case "text":
-            return textView && !textView.binary && textView.contentText !== "" ? textView : null;
-        case "document":
-            return (docView?.blocks?.length ?? 0) > 0 ? docView : null;
-        case "table":
-            return (tableView?.displayRows?.length ?? 0) > 0 ? tableView : null;
-        case "slides":
-            return slidesView?.activeSlide ? slidesView : null;
-        default:
-            return null;
-        }
-    }
-    readonly property bool canCopyText: textSource !== null
-    readonly property bool hasPdfSelection: kind === "pdf" && (pageView?.selectedText ?? "") !== ""
-
     signal mediaVolumeEdited(real volume)
     signal mediaMutedEdited(bool muted)
-
-    function selectAll() {
-        textSource?.selectAll();
-    }
-
-    function copySelectionOrAll() {
-        textSource?.copySelectionOrAll();
-    }
-
-    function copyAllText() {
-        if (kind === "pdf")
-            pageView?.copyAllPages();
-        else
-            textSource?.copyAllText();
-    }
 
     Loader {
         id: pdfLoader

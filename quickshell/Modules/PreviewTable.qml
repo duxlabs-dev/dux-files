@@ -6,7 +6,6 @@ import QtQuick.Layouts
 import qs.Common
 import qs.Services
 import qs.DCommon.Widgets
-import "../Common/PreviewView.js" as PreviewView
 
 Item {
     id: root
@@ -31,10 +30,7 @@ Item {
     property bool sortDesc: false
     property int requestId: 0
     property bool scanCapped: false
-    property bool allSelected: false
 
-    readonly property var headerNames: columns.map((column, index) => column.name || I18n.tr("Column %1", "table header when the column has no name, %1 is its position").arg(index + 1))
-    readonly property string copiedNotice: I18n.tr("Copied", "toast after copying files")
     readonly property int pageSize: 500
     readonly property real colWidth: 160
     readonly property real indexWidth: 56
@@ -59,7 +55,6 @@ Item {
 
     function load(sheetIdx, offset, keepView) {
         const req = ++requestId;
-        allSelected = false;
         if (path === "") {
             loading = false;
             errorText = "";
@@ -185,54 +180,9 @@ Item {
         rowList.contentY = Math.max(rowList.originY, Math.min(rowList.maximumContentY, rowList.contentY + direction * rowHeight * 2));
     }
 
-    function selectAll() {
-        if (displayRows.length > 0)
-            allSelected = true;
-    }
-
-    function copyAllText() {
-        PreviewHooks.copyText(PreviewView.tableToTSV(headerNames, displayRows), copiedNotice);
-    }
-
-    function copySelectionOrAll() {
-        copyAllText();
-    }
-
-    function openMenu(source, pointX, pointY, row, column) {
-        const rows = [];
-        const cell = String(row?.[column] ?? "");
-        if (cell !== "")
-            rows.push({
-                "label": I18n.tr("Copy cell", "context menu entry copying the table cell under the pointer"),
-                "icon": "content_copy",
-                "action": () => PreviewHooks.copyText(cell, root.copiedNotice)
-            });
-        if (row)
-            rows.push({
-                "label": I18n.tr("Copy row", "context menu entry copying the table row under the pointer as tab-separated text"),
-                "icon": "table_rows",
-                "action": () => PreviewHooks.copyText(PreviewView.rowToTSV(row), root.copiedNotice)
-            });
-        if (rows.length > 0)
-            rows.push({
-                "separator": true
-            });
-        rows.push(ctxMenu.selectAllRow(root));
-        rows.push({
-            "label": I18n.tr("Copy table", "context menu entry copying the table under the pointer as tab-separated text"),
-            "icon": "table_chart",
-            "action": () => root.copyAllText()
-        });
-        ctxMenu.present(source, pointX, pointY, rows);
-    }
-
     onPathChanged: reloadTimer.restart()
     onMimeChanged: reloadTimer.restart()
     onRevisionChanged: load(activeSheet, rowOffset, !loading)
-
-    PreviewMenu {
-        id: ctxMenu
-    }
 
     Timer {
         id: reloadTimer
@@ -362,7 +312,7 @@ Item {
                             anchors.leftMargin: Theme.spacingS
                             anchors.rightMargin: Theme.spacingS
                             text: {
-                                const name = root.headerNames[colHeader.index] ?? "";
+                                const name = colHeader.modelData.name || I18n.tr("Column %1", "table header when the column has no name, %1 is its position").arg(colHeader.index + 1);
                                 if (root.sortCol !== colHeader.index)
                                     return name;
                                 return name + (root.sortDesc ? " ↓" : " ↑");
@@ -395,7 +345,7 @@ Item {
 
             width: root.tableWidth
             height: root.rowHeight
-            color: root.allSelected ? Theme.primaryContainer : index % 2 === 1 ? Theme.surfaceContainer : "transparent"
+            color: index % 2 === 1 ? Theme.surfaceContainer : "transparent"
 
             Row {
                 anchors.fill: parent
@@ -423,25 +373,12 @@ Item {
                         leftPadding: Theme.spacingS
                         rightPadding: Theme.spacingS
                         text: modelData
-                        color: root.allSelected ? Theme.onPrimaryContainer : Theme.surfaceText
+                        color: Theme.surfaceText
                         font.pixelSize: Theme.fontSizeSmall
                         horizontalAlignment: (root.columns[index]?.numeric === true) ? Text.AlignRight : Text.AlignLeft
                         verticalAlignment: Text.AlignVCenter
                         elide: Text.ElideRight
                     }
-                }
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                acceptedButtons: Qt.LeftButton | Qt.RightButton
-                onPressed: mouse => {
-                    if (mouse.button !== Qt.RightButton) {
-                        root.allSelected = false;
-                        mouse.accepted = false;
-                        return;
-                    }
-                    root.openMenu(dataRow, mouse.x, mouse.y, dataRow.modelData, Math.floor((mouse.x - root.indexWidth) / root.colWidth));
                 }
             }
         }

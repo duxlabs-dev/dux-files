@@ -87,13 +87,6 @@ Singleton {
         }, callback);
     }
 
-    function previewWhole(path, callback) {
-        DuxFilesService.call("files.preview", {
-            "path": path,
-            "whole": true
-        }, callback);
-    }
-
     function previewPage(path, lineOffset, lineLimit, maxBytes, callback) {
         DuxFilesService.call("files.preview", {
             "path": path,
