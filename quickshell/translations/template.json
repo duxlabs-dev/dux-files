@@ -1,5 +1,12 @@
 [
   {
+    "term": "# becomes the number, ## gives 01, 02, 03",
+    "translation": "",
+    "context": "bulk rename hint under the name field",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1 already exist in this folder. Do you want to overwrite them?",
     "translation": "",
     "context": "file chooser overwrite dialog message, %1 lists the file names",
@@ -84,9 +91,23 @@
     "comment": ""
   },
   {
+    "term": "%1 is inside a folder that is also being renamed",
+    "translation": "",
+    "context": "bulk rename problem, %1 is the current name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "%1 is password protected.",
     "translation": "",
     "context": "archive password dialog explanation",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 is too long for a name",
+    "translation": "",
+    "context": "bulk rename problem, %1 is the new name",
     "reference": "",
     "comment": ""
   },
@@ -143,6 +164,13 @@
     "term": "%1 not detected, using the %2 preset.",
     "translation": "",
     "context": "auto color source status when the shell is missing, %1 is Dux Shell, %2 is a preset name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "%1 of %2 will be renamed",
+    "translation": "",
+    "context": "bulk rename summary, %1 is how many names change, %2 is how many items are selected",
     "reference": "",
     "comment": ""
   },
@@ -205,7 +233,7 @@
   {
     "term": "%1 · %2",
     "translation": "",
-    "context": "folder status: item count then hidden count | games sidebar row for the proton prefixes of a steam library, %1 is Proton, %2 is the library | properties size row: bytes then item count | transfer speed then time left",
+    "context": "games sidebar row for the proton prefixes of a steam library, %1 is Proton, %2 is the library | properties size row: bytes then item count | transfer speed then time left",
     "reference": "",
     "comment": ""
   },
@@ -259,6 +287,13 @@
     "comment": ""
   },
   {
+    "term": "A name cannot be empty or contain a slash",
+    "translation": "",
+    "context": "inline rename validation message",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "API",
     "translation": "",
     "context": "about page daemon api version column label",
@@ -290,6 +325,13 @@
     "term": "Add or remove the item under the cursor",
     "translation": "",
     "context": "keyboard shortcut",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Add text",
+    "translation": "",
+    "context": "bulk rename mode adding text to every name",
     "reference": "",
     "comment": ""
   },
@@ -332,6 +374,13 @@
     "term": "Administrator access is not available inside the sandbox",
     "translation": "",
     "context": "file operation error dialog explanation",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "After the name",
+    "translation": "",
+    "context": "bulk rename option putting the text behind the current name",
     "reference": "",
     "comment": ""
   },
@@ -476,6 +525,13 @@
     "comment": ""
   },
   {
+    "term": "Autoconnect",
+    "translation": "",
+    "context": "option that connects a network share automatically at login and when the network comes back",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Automatic",
     "translation": "",
     "context": "terminal dropdown option following $TERMINAL and the installed emulators",
@@ -556,6 +612,13 @@
     "term": "Balanced",
     "translation": "",
     "context": "spring bounce option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Before the name",
+    "translation": "",
+    "context": "bulk rename option putting the text in front of the current name",
     "reference": "",
     "comment": ""
   },
@@ -1253,13 +1316,6 @@
     "comment": ""
   },
   {
-    "term": "Drop on a tab to move files there",
-    "translation": "",
-    "context": "tab overview hint shown while files are dragged",
-    "reference": "",
-    "comment": ""
-  },
-  {
     "term": "Dropping without a modifier",
     "translation": "",
     "context": "drag default action setting label",
@@ -1477,6 +1533,13 @@
     "comment": ""
   },
   {
+    "term": "Failed autoconnect",
+    "translation": "",
+    "context": "header above network shares that could not be connected automatically",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Family",
     "translation": "",
     "context": "font family dropdown label",
@@ -1529,6 +1592,20 @@
     "term": "Filter",
     "translation": "",
     "context": "typing in the file list option",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Filters",
+    "translation": "",
+    "context": "search chip opening the menu with the date, size and matching filters",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Find",
+    "translation": "",
+    "context": "bulk rename field holding the text to look for in every name",
     "reference": "",
     "comment": ""
   },
@@ -1731,7 +1808,7 @@
   {
     "term": "Go to the parent folder",
     "translation": "",
-    "context": "keyboard shortcut | tooltip on the button going up to the parent folder",
+    "context": "keyboard shortcut",
     "reference": "",
     "comment": ""
   },
@@ -2149,6 +2226,13 @@
     "comment": ""
   },
   {
+    "term": "More than one item would be named %1",
+    "translation": "",
+    "context": "bulk rename problem, %1 is the new name",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Motion",
     "translation": "",
     "context": "appearance settings section label",
@@ -2194,6 +2278,13 @@
     "term": "Move the tab right",
     "translation": "",
     "context": "keyboard shortcut moving the tab toward the end of the tab row",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Move this pane",
+    "translation": "",
+    "context": "accessible name of the bar on top of a split pane that moves it to another side",
     "reference": "",
     "comment": ""
   },
@@ -2354,7 +2445,7 @@
   {
     "term": "New folder",
     "translation": "",
-    "context": "file browser toolbar button creating a folder | new folder dialog header",
+    "context": "new folder dialog header",
     "reference": "",
     "comment": ""
   },
@@ -2362,6 +2453,20 @@
     "term": "New folder with selection",
     "translation": "",
     "context": "context menu entry moving the selection into a new folder",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "New name",
+    "translation": "",
+    "context": "bulk rename field holding the name every item gets",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "New name #",
+    "translation": "",
+    "context": "bulk rename starting text, # stands for the number and has to stay",
     "reference": "",
     "comment": ""
   },
@@ -2404,6 +2509,13 @@
     "term": "No limit",
     "translation": "",
     "context": "thumbnail size cap slider label at zero",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "No names change",
+    "translation": "",
+    "context": "bulk rename note when the current settings leave every name as it is",
     "reference": "",
     "comment": ""
   },
@@ -2474,6 +2586,13 @@
     "term": "Nothing is running",
     "translation": "",
     "context": "jobs popover empty state",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Number",
+    "translation": "",
+    "context": "bulk rename mode giving every item a name with a number",
     "reference": "",
     "comment": ""
   },
@@ -2746,7 +2865,7 @@
   {
     "term": "Password required",
     "translation": "",
-    "context": "archive password dialog header",
+    "context": "archive password dialog header | reason a network share could not be connected automatically",
     "reference": "",
     "comment": ""
   },
@@ -2975,6 +3094,13 @@
     "comment": ""
   },
   {
+    "term": "Reconnect",
+    "translation": "",
+    "context": "action that connects a failed network share again",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Red",
     "translation": "",
     "context": "color palette name",
@@ -3080,6 +3206,13 @@
     "comment": ""
   },
   {
+    "term": "Rename %1 items",
+    "translation": "",
+    "context": "bulk rename dialog header",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Renamed",
     "translation": "",
     "context": "toast after renaming a file",
@@ -3104,6 +3237,27 @@
     "term": "Replace",
     "translation": "",
     "context": "file conflict dialog button to overwrite the existing item",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Replace text",
+    "translation": "",
+    "context": "bulk rename mode replacing part of every name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Replace the name",
+    "translation": "",
+    "context": "bulk rename option dropping the current name",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Replace with",
+    "translation": "",
+    "context": "bulk rename field holding the text put in place of the found text",
     "reference": "",
     "comment": ""
   },
@@ -3423,6 +3577,13 @@
     "comment": ""
   },
   {
+    "term": "Server not reachable",
+    "translation": "",
+    "context": "reason a network share could not be connected automatically",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Set as wallpaper",
     "translation": "",
     "context": "context menu entry setting the selected image as desktop wallpaper",
@@ -3489,13 +3650,6 @@
     "term": "Show",
     "translation": "",
     "context": "toast action revealing the extracted files",
-    "reference": "",
-    "comment": ""
-  },
-  {
-    "term": "Show all tabs",
-    "translation": "",
-    "context": "tooltip on the button opening the tab overview",
     "reference": "",
     "comment": ""
   },
@@ -3696,6 +3850,13 @@
     "comment": ""
   },
   {
+    "term": "Start at",
+    "translation": "",
+    "context": "bulk rename field holding the first number",
+    "reference": "",
+    "comment": ""
+  },
+  {
     "term": "Startup folder",
     "translation": "",
     "context": "setting label for the folder shown when the app opens",
@@ -3776,6 +3937,13 @@
     "term": "Terminal, drag and thumbnails",
     "translation": "",
     "context": "settings sidebar tab hint",
+    "reference": "",
+    "comment": ""
+  },
+  {
+    "term": "Text to add",
+    "translation": "",
+    "context": "bulk rename field holding the text added to every name",
     "reference": "",
     "comment": ""
   },
@@ -4272,14 +4440,14 @@
   {
     "term": "Zoom in",
     "translation": "",
-    "context": "menu entry making the file view bigger | tooltip on the button zooming the large preview in",
+    "context": "tooltip on the button zooming the large preview in",
     "reference": "",
     "comment": ""
   },
   {
     "term": "Zoom out",
     "translation": "",
-    "context": "menu entry making the file view smaller | tooltip on the button zooming the large preview out",
+    "context": "tooltip on the button zooming the large preview out",
     "reference": "",
     "comment": ""
   },

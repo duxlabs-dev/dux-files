@@ -1,4 +1,7 @@
 {
+  "# becomes the number, ## gives 01, 02, 03": {
+    "# becomes the number, ## gives 01, 02, 03": ""
+  },
   "%1 already exist in this folder. Do you want to overwrite them?": {
     "%1 already exist in this folder. Do you want to overwrite them?": "%1 esistono già in questa cartella. Vuoi sovrascriverli?"
   },
@@ -35,8 +38,14 @@
   "%1 is encrypted. Enter its passphrase to unlock it.": {
     "%1 is encrypted. Enter its passphrase to unlock it.": "%1 è crittografato. Inserisci la passphrase per sbloccarlo."
   },
+  "%1 is inside a folder that is also being renamed": {
+    "%1 is inside a folder that is also being renamed": ""
+  },
   "%1 is password protected.": {
     "%1 is password protected.": "%1 è protetto da password."
+  },
+  "%1 is too long for a name": {
+    "%1 is too long for a name": ""
   },
   "%1 items copied": {
     "%1 items copied": "%1 elementi copiati"
@@ -61,6 +70,9 @@
   },
   "%1 not detected, using the %2 preset.": {
     "%1 not detected, using the %2 preset.": "%1 non rilevato, uso la preimpostazione %2."
+  },
+  "%1 of %2 will be renamed": {
+    "%1 of %2 will be renamed": ""
   },
   "%1 px": {
     "%1 px": "%1 px"
@@ -110,6 +122,9 @@
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "? o F1 nella finestra principale."
   },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": ""
+  },
   "API": {
     "API": "API"
   },
@@ -124,6 +139,9 @@
   },
   "Add or remove the item under the cursor": {
     "Add or remove the item under the cursor": "Aggiungi o rimuovi l'elemento sotto il cursore"
+  },
+  "Add text": {
+    "Add text": ""
   },
   "Add to bookmarks": {
     "Add to bookmarks": "Aggiungi ai segnalibri"
@@ -142,6 +160,9 @@
   },
   "Administrator access is not available inside the sandbox": {
     "Administrator access is not available inside the sandbox": "L'accesso come amministratore non è disponibile all'interno della sandbox"
+  },
+  "After the name": {
+    "After the name": ""
   },
   "Already here": {
     "Already here": "Già presente"
@@ -203,6 +224,9 @@
   "Auto": {
     "Auto": "Automatico"
   },
+  "Autoconnect": {
+    "Autoconnect": ""
+  },
   "Automatic": {
     "Automatic": "Automatico"
   },
@@ -238,6 +262,9 @@
   },
   "Balanced": {
     "Balanced": "Bilanciato"
+  },
+  "Before the name": {
+    "Before the name": ""
   },
   "Behaviour": {
     "Behaviour": "Comportamento"
@@ -536,9 +563,6 @@
   "Drives are unavailable because the sandbox cannot reach %1": {
     "Drives are unavailable because the sandbox cannot reach %1": "I dischi non sono disponibili perché la sandbox non può raggiungere %1"
   },
-  "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": "Rilascia su una scheda per spostarci i file"
-  },
   "Dropping without a modifier": {
     "Dropping without a modifier": "Rilascio senza modificatore"
   },
@@ -632,6 +656,9 @@
   "Extract…": {
     "Extract…": "Estrai…"
   },
+  "Failed autoconnect": {
+    "Failed autoconnect": ""
+  },
   "Family": {
     "Family": "Famiglia"
   },
@@ -655,6 +682,12 @@
   },
   "Filter": {
     "Filter": "Filtro"
+  },
+  "Filters": {
+    "Filters": ""
+  },
+  "Find": {
+    "Find": ""
   },
   "Finished": {
     "Finished": "Completato"
@@ -920,6 +953,9 @@
   "More actions": {
     "More actions": "Altre azioni"
   },
+  "More than one item would be named %1": {
+    "More than one item would be named %1": ""
+  },
   "Motion": {
     "Motion": "Movimento"
   },
@@ -940,6 +976,9 @@
   },
   "Move the tab right": {
     "Move the tab right": "Sposta la scheda a destra"
+  },
+  "Move this pane": {
+    "Move this pane": ""
   },
   "Move through the folder": {
     "Move through the folder": "Spostati nella cartella"
@@ -1013,6 +1052,12 @@
   "New folder with selection": {
     "New folder with selection": "Nuova cartella con la selezione"
   },
+  "New name": {
+    "New name": ""
+  },
+  "New name #": {
+    "New name #": ""
+  },
   "New tab": {
     "New tab": "Nuova scheda"
   },
@@ -1030,6 +1075,9 @@
   },
   "No limit": {
     "No limit": "Nessun limite"
+  },
+  "No names change": {
+    "No names change": ""
   },
   "No recent files": {
     "No recent files": "Nessun file recente"
@@ -1060,6 +1108,9 @@
   },
   "Nothing is running": {
     "Nothing is running": "Nulla in esecuzione"
+  },
+  "Number": {
+    "Number": ""
   },
   "Octal": {
     "Octal": "Ottale"
@@ -1274,6 +1325,9 @@
   "Recommended": {
     "Recommended": "Consigliate"
   },
+  "Reconnect": {
+    "Reconnect": ""
+  },
   "Red": {
     "Red": "Rosso"
   },
@@ -1319,6 +1373,9 @@
   "Rename": {
     "Rename": "Rinomina"
   },
+  "Rename %1 items": {
+    "Rename %1 items": ""
+  },
   "Renamed": {
     "Renamed": "Rinominato"
   },
@@ -1330,6 +1387,15 @@
   },
   "Replace": {
     "Replace": "Sostituisci"
+  },
+  "Replace text": {
+    "Replace text": ""
+  },
+  "Replace the name": {
+    "Replace the name": ""
+  },
+  "Replace with": {
+    "Replace with": ""
   },
   "Reset the view": {
     "Reset the view": "Reimposta la vista"
@@ -1466,6 +1532,9 @@
   "Selection": {
     "Selection": "Selezione"
   },
+  "Server not reachable": {
+    "Server not reachable": ""
+  },
   "Set as wallpaper": {
     "Set as wallpaper": "Imposta come sfondo"
   },
@@ -1495,9 +1564,6 @@
   },
   "Show": {
     "Show": "Mostra"
-  },
-  "Show all tabs": {
-    "Show all tabs": "Mostra tutte le schede"
   },
   "Show devices": {
     "Show devices": "Mostra dispositivi"
@@ -1583,6 +1649,9 @@
   "Square": {
     "Square": "Squadrato"
   },
+  "Start at": {
+    "Start at": ""
+  },
   "Startup folder": {
     "Startup folder": "Cartella di avvio"
   },
@@ -1618,6 +1687,9 @@
   },
   "Terminal, drag and thumbnails": {
     "Terminal, drag and thumbnails": "Terminale, trascinamento e miniature"
+  },
+  "Text to add": {
+    "Text to add": ""
   },
   "The %1 prefix of each game.": {
     "The %1 prefix of each game.": "Il prefisso %1 di ogni gioco."

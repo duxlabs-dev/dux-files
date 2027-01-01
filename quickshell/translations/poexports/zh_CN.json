@@ -1,4 +1,7 @@
 {
+  "# becomes the number, ## gives 01, 02, 03": {
+    "# becomes the number, ## gives 01, 02, 03": ""
+  },
   "%1 already exist in this folder. Do you want to overwrite them?": {
     "%1 already exist in this folder. Do you want to overwrite them?": "%1 已存在于该文件夹中。要覆盖它们吗？"
   },
@@ -9,7 +12,7 @@
     "%1 bookmarks imported": "已导入 %1 个书签"
   },
   "%1 can be run as a program. Open it in an editor instead to read it first.": {
-    "%1 can be run as a program. Open it in an editor instead to read it first.": "%1 可以作为程序运行。建议先用编辑器打开阅读。"
+    "%1 can be run as a program. Open it in an editor instead to read it first.": "%1 可以作为程序运行。若要先阅读内容，请用编辑器打开。"
   },
   "%1 folders could not be read": {
     "%1 folders could not be read": "%1 个文件夹无法读取"
@@ -18,13 +21,13 @@
     "%1 follows the handler on your %2.": "%1 会使用 %2 中的处理程序。"
   },
   "%1 from %2": {
-    "%1 from %2": "%1来自%2"
+    "%1 from %2": "%1 来自 %2"
   },
   "%1 h %2 min left": {
     "%1 h %2 min left": "剩余 %1 小时 %2 分"
   },
   "%1 has not been marked as trusted. Running it allows it to start any program.": {
-    "%1 has not been marked as trusted. Running it allows it to start any program.": "%1 尚未标记为受信任。运行它可能会启动任意程序。"
+    "%1 has not been marked as trusted. Running it allows it to start any program.": "%1 尚未标记为受信任。运行它会让它能够启动任意程序。"
   },
   "%1 hidden": {
     "%1 hidden": "已隐藏 %1 项"
@@ -35,8 +38,14 @@
   "%1 is encrypted. Enter its passphrase to unlock it.": {
     "%1 is encrypted. Enter its passphrase to unlock it.": "%1 已加密。请输入口令解锁。"
   },
+  "%1 is inside a folder that is also being renamed": {
+    "%1 is inside a folder that is also being renamed": ""
+  },
   "%1 is password protected.": {
     "%1 is password protected.": "%1 受密码保护。"
+  },
+  "%1 is too long for a name": {
+    "%1 is too long for a name": ""
   },
   "%1 items copied": {
     "%1 items copied": "已复制 %1 项"
@@ -48,7 +57,7 @@
     "%1 keys": "%1 键位"
   },
   "%1 levels deep": {
-    "%1 levels deep": "深入 %1 层"
+    "%1 levels deep": "向下 %1 层"
   },
   "%1 matching “%2”": {
     "%1 matching “%2”": "%1 项匹配“%2”"
@@ -57,22 +66,25 @@
     "%1 min left": "剩余 %1 分钟"
   },
   "%1 not detected, using %2.": {
-    "%1 not detected, using %2.": "未检测到%1，使用%2。"
+    "%1 not detected, using %2.": "未检测到 %1，使用 %2。"
   },
   "%1 not detected, using the %2 preset.": {
-    "%1 not detected, using the %2 preset.": "未检测到%1，使用预设%2。"
+    "%1 not detected, using the %2 preset.": "未检测到 %1，使用预设 %2。"
+  },
+  "%1 of %2 will be renamed": {
+    "%1 of %2 will be renamed": ""
   },
   "%1 px": {
     "%1 px": "%1 像素"
   },
   "%1 running operations will be stopped part way through.": {
-    "%1 running operations will be stopped part way through.": "运行中的操作%1将被中途停止。"
+    "%1 running operations will be stopped part way through.": "%1 个正在运行的操作将被中途停止。"
   },
   "%1 s left": {
     "%1 s left": "剩余 %1 秒"
   },
   "%1 selected": {
-    "%1 selected": "已选择%1"
+    "%1 selected": "已选择 %1 项"
   },
   "%1 used · %2 free · %3 total": {
     "%1 used · %2 free · %3 total": "已用 %1 · 可用 %2 · 共 %3"
@@ -110,6 +122,9 @@
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "在主窗口中按 ? 或 F1。"
   },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": ""
+  },
   "API": {
     "API": "API"
   },
@@ -125,6 +140,9 @@
   "Add or remove the item under the cursor": {
     "Add or remove the item under the cursor": "添加或移除光标下的项"
   },
+  "Add text": {
+    "Add text": ""
+  },
   "Add to bookmarks": {
     "Add to bookmarks": "添加到书签"
   },
@@ -135,13 +153,16 @@
     "Administrator access is not available": "无法获取管理员权限"
   },
   "Administrator access is not available because %1 is not installed": {
-    "Administrator access is not available because %1 is not installed": "无法进行管理员访问，因为未安装%1"
+    "Administrator access is not available because %1 is not installed": "无法使用管理员权限，因为未安装 %1"
   },
   "Administrator access is not available because the %1 policy is not installed": {
-    "Administrator access is not available because the %1 policy is not installed": ""
+    "Administrator access is not available because the %1 policy is not installed": "无法使用管理员权限，因为未安装 %1 策略"
   },
   "Administrator access is not available inside the sandbox": {
     "Administrator access is not available inside the sandbox": "沙箱内无法获取管理员权限"
+  },
+  "After the name": {
+    "After the name": ""
   },
   "Already here": {
     "Already here": "已存在"
@@ -174,22 +195,22 @@
     "Appearance": "外观"
   },
   "Applies once the window is reopened": {
-    "Applies once the window is reopened": "下一次打开窗口时应用"
+    "Applies once the window is reopened": "窗口重新打开后生效"
   },
   "Apply": {
     "Apply": "应用"
   },
   "Apply to everything inside": {
-    "Apply to everything inside": "应用到内部所有内容"
+    "Apply to everything inside": "应用到其中的所有内容"
   },
   "Archive": {
-    "Archive": "归档"
+    "Archive": "压缩包"
   },
   "Archive created": {
-    "Archive created": "归档已创建"
+    "Archive created": "压缩包已创建"
   },
   "Archives": {
-    "Archives": "归档"
+    "Archives": "压缩包"
   },
   "Ask": {
     "Ask": "询问"
@@ -203,11 +224,14 @@
   "Auto": {
     "Auto": "自动"
   },
+  "Autoconnect": {
+    "Autoconnect": ""
+  },
   "Automatic": {
     "Automatic": "自动"
   },
   "Automatic uses %1.": {
-    "Automatic uses %1.": "自动使用 %1"
+    "Automatic uses %1.": "自动使用 %1。"
   },
   "Available": {
     "Available": "可用"
@@ -234,10 +258,13 @@
     "Background blur": "背景模糊"
   },
   "Badges": {
-    "Badges": "徽标"
+    "Badges": "徽章"
   },
   "Balanced": {
     "Balanced": "平衡"
+  },
+  "Before the name": {
+    "Before the name": ""
   },
   "Behaviour": {
     "Behaviour": "行为"
@@ -249,7 +276,7 @@
     "Blue": "蓝色"
   },
   "Blurs what shows through the window. Needs an opacity below 100%.": {
-    "Blurs what shows through the window. Needs an opacity below 100%.": "让穿过窗口的画面模糊。需要透明度低于100%。"
+    "Blurs what shows through the window. Needs an opacity below 100%.": "模糊透过窗口显示的内容。需要不透明度低于 100%。"
   },
   "Bookmark this folder": {
     "Bookmark this folder": "将此文件夹加入书签"
@@ -258,10 +285,10 @@
     "Browse it": "查看内容"
   },
   "Browsing %1 without extracting it": {
-    "Browsing %1 without extracting it": "浏览%1中，未解压"
+    "Browsing %1 without extracting it": "正在浏览 %1（未解压）"
   },
   "Browsing shows the contents like a folder without unpacking.": {
-    "Browsing shows the contents like a folder without unpacking.": ""
+    "Browsing shows the contents like a folder without unpacking.": "浏览时无需解压即可像文件夹一样查看内容。"
   },
   "Cancel": {
     "Cancel": "取消"
@@ -279,10 +306,10 @@
     "Changing permissions": "正在更改权限"
   },
   "Choose a JSON color theme file.": {
-    "Choose a JSON color theme file.": "选择一个 JSON 颜色主题文件。"
+    "Choose a JSON color theme file.": "选择 JSON 颜色主题文件。"
   },
   "Choose a badge image": {
-    "Choose a badge image": "选择一个标记图像"
+    "Choose a badge image": "选择徽章图像"
   },
   "Choose a folder": {
     "Choose a folder": "选择一个文件夹"
@@ -381,7 +408,7 @@
     "Connected": "已连接"
   },
   "Connected, but the share has no local folder. The %1 service may not be running.": {
-    "Connected, but the share has no local folder. The %1 service may not be running.": ""
+    "Connected, but the share has no local folder. The %1 service may not be running.": "已连接，但该共享没有本地文件夹。%1 服务可能未运行。"
   },
   "Contents": {
     "Contents": "内容"
@@ -462,7 +489,7 @@
     "Default": "默认"
   },
   "Default application": {
-    "Default application": "缺省应用"
+    "Default application": "默认应用"
   },
   "Default applications": {
     "Default applications": "默认应用"
@@ -492,7 +519,7 @@
     "Density": "密度"
   },
   "Details": {
-    "Details": "详细信息"
+    "Details": "详情"
   },
   "Devices": {
     "Devices": "设备"
@@ -522,7 +549,7 @@
     "Double click": "双击"
   },
   "Downloads each file.": {
-    "Downloads each file.": "逐个下载每个文件。"
+    "Downloads each file.": "每个文件都会单独下载。"
   },
   "Drag and drop": {
     "Drag and drop": "拖放"
@@ -531,13 +558,10 @@
     "Drives and mounting": "驱动器与挂载"
   },
   "Drives are unavailable because %1 is not running": {
-    "Drives are unavailable because %1 is not running": "无法访问储存，因为%1未在运行"
+    "Drives are unavailable because %1 is not running": "驱动器不可用，因为 %1 未在运行"
   },
   "Drives are unavailable because the sandbox cannot reach %1": {
-    "Drives are unavailable because the sandbox cannot reach %1": "无法访问储存，因为沙盒不能访问%1"
-  },
-  "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": "在标签页上放开以将文件移动到该标签页"
+    "Drives are unavailable because the sandbox cannot reach %1": "驱动器不可用，因为沙箱无法访问 %1"
   },
   "Dropping without a modifier": {
     "Dropping without a modifier": "无修饰键拖放"
@@ -555,7 +579,7 @@
     "Duplicating": "正在创建副本"
   },
   "Duration": {
-    "Duration": "持续时间"
+    "Duration": "时长"
   },
   "Each launcher's own configuration folder.": {
     "Each launcher's own configuration folder.": "每个启动器自己的配置文件夹。"
@@ -579,7 +603,7 @@
     "Emptying the trash": "正在清空回收站"
   },
   "Enter filename...": {
-    "Enter filename...": "输入文件名..."
+    "Enter filename...": "输入文件名…"
   },
   "Estimating…": {
     "Estimating…": "正在估算…"
@@ -603,10 +627,10 @@
     "Extract all": "解压全部"
   },
   "Extract all…": {
-    "Extract all…": "解压全部到…"
+    "Extract all…": "解压全部…"
   },
   "Extract beside it": {
-    "Extract beside it": "解压"
+    "Extract beside it": "解压到旁边"
   },
   "Extract here": {
     "Extract here": "解压到此处"
@@ -632,6 +656,9 @@
   "Extract…": {
     "Extract…": "解压到…"
   },
+  "Failed autoconnect": {
+    "Failed autoconnect": ""
+  },
   "Family": {
     "Family": "字体族"
   },
@@ -656,6 +683,12 @@
   "Filter": {
     "Filter": "筛选"
   },
+  "Filters": {
+    "Filters": ""
+  },
+  "Find": {
+    "Find": ""
+  },
   "Finished": {
     "Finished": "已完成"
   },
@@ -678,13 +711,13 @@
     "Folders open in new tabs and files open in their applications.": "文件夹将在新标签页中打开，文件将在其应用中打开。"
   },
   "Folders open in new tabs, archives are extracted and other files open in their applications.": {
-    "Folders open in new tabs, archives are extracted and other files open in their applications.": "文件夹将在新标签页中打开，归档将被解压，其他文件将在其应用中打开。"
+    "Folders open in new tabs, archives are extracted and other files open in their applications.": "文件夹将在新标签页中打开，压缩包将被解压，其他文件将在其应用中打开。"
   },
   "Folders to skip": {
     "Folders to skip": "要跳过的文件夹"
   },
   "Follow %1 colors, falling back to a preset.": {
-    "Follow %1 colors, falling back to a preset.": "跟随%1颜色，回退到一个预设。"
+    "Follow %1 colors, falling back to a preset.": "跟随 %1 颜色，回退到预设。"
   },
   "Following the system color scheme (currently %1).": {
     "Following the system color scheme (currently %1).": "跟随系统配色方案（当前为 %1）。"
@@ -729,7 +762,7 @@
     "Games in the sidebar": "侧边栏中的游戏"
   },
   "General": {
-    "General": "常规"
+    "General": "通用"
   },
   "Getting around": {
     "Getting around": "导航"
@@ -774,7 +807,7 @@
     "Image pasted": "已粘贴图片"
   },
   "Image web address": {
-    "Image web address": "图像网络地址"
+    "Image web address": "图片网络地址"
   },
   "Images": {
     "Images": "图片"
@@ -783,7 +816,7 @@
     "Import": "导入"
   },
   "Import your %1 bookmarks?": {
-    "Import your %1 bookmarks?": "导入你的%1书签？"
+    "Import your %1 bookmarks?": "导入你的 %1 书签？"
   },
   "Include hidden files": {
     "Include hidden files": "包含隐藏文件"
@@ -795,7 +828,7 @@
     "Index is still building, results may be incomplete": "索引仍在建立，结果可能不完整"
   },
   "Interface density": {
-    "Interface density": "界面排版密度"
+    "Interface density": "界面密度"
   },
   "Invert the selection": {
     "Invert the selection": "反向选择"
@@ -825,7 +858,7 @@
     "Keep running": "保持运行"
   },
   "Keeps cards and panes solid when the window is see-through.": {
-    "Keeps cards and panes solid when the window is see-through.": "窗口透明时，保持卡片和面板不透明。"
+    "Keeps cards and panes solid when the window is see-through.": "窗口透明时保持卡片和窗格不透明。"
   },
   "Keyboard": {
     "Keyboard": "键盘"
@@ -840,22 +873,22 @@
     "Larger icons": "放大图标"
   },
   "Last used": {
-    "Last used": "上次访问的文件夹"
+    "Last used": "上次使用"
   },
   "Layer opacity": {
     "Layer opacity": "前景层不透明度"
   },
   "Lets the desktop show through the window. Text and controls stay solid.": {
-    "Lets the desktop show through the window. Text and controls stay solid.": "使桌面透过窗口显示出来。文字和控件保持不透明。"
+    "Lets the desktop show through the window. Text and controls stay solid.": "让桌面透过窗口显示。文字和控件保持不透明。"
   },
   "Libraries and %1 prefixes.": {
-    "Libraries and %1 prefixes.": "库和%1前缀"
+    "Libraries and %1 prefixes.": "库和 %1 前缀。"
   },
   "Library": {
     "Library": "库"
   },
   "Library · %1": {
-    "Library · %1": "库・%1"
+    "Library · %1": "库 · %1"
   },
   "Light": {
     "Light": "浅色"
@@ -894,7 +927,7 @@
     "MIT License": "MIT 许可证"
   },
   "Maximize": {
-    "Maximize": ""
+    "Maximize": "最大化"
   },
   "Medium": {
     "Medium": "中等"
@@ -906,7 +939,7 @@
     "Merge": "合并"
   },
   "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": {
-    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": "合并会保持文件夹原有的内容。替换会先删除文件夹和其全部内容。"
+    "Merge keeps what is already in the folder. Replace deletes the folder and everything in it first.": "合并会保留文件夹原有的内容。替换会先删除文件夹及其全部内容。"
   },
   "Modified": {
     "Modified": "修改时间"
@@ -920,6 +953,9 @@
   "More actions": {
     "More actions": "更多操作"
   },
+  "More than one item would be named %1": {
+    "More than one item would be named %1": ""
+  },
   "Motion": {
     "Motion": "动效"
   },
@@ -927,10 +963,10 @@
     "Mount": "挂载"
   },
   "Mounted and removable drives.": {
-    "Mounted and removable drives.": ""
+    "Mounted and removable drives.": "已挂载的驱动器和可移动驱动器。"
   },
   "Mounted network locations and Connect to Server.": {
-    "Mounted network locations and Connect to Server.": "已挂载网络地址和连接到服务器。"
+    "Mounted network locations and Connect to Server.": "已挂载的网络位置和“连接到服务器”。"
   },
   "Move": {
     "Move": "移动"
@@ -940,6 +976,9 @@
   },
   "Move the tab right": {
     "Move the tab right": "将标签页右移"
+  },
+  "Move this pane": {
+    "Move this pane": ""
   },
   "Move through the folder": {
     "Move through the folder": "在文件夹中移动"
@@ -981,7 +1020,7 @@
     "Name the host terminal to launch.": "指定要启动的主机终端。"
   },
   "Named after the archive. Turn off to put the contents straight into the chosen folder.": {
-    "Named after the archive. Turn off to put the contents straight into the chosen folder.": "以压缩包命名。关闭以将内容直接放入选择的文件夹。"
+    "Named after the archive. Turn off to put the contents straight into the chosen folder.": "以压缩包命名。关闭后会将内容直接放入所选文件夹。"
   },
   "Names or paths, comma separated. Build and cache folders are skipped anyway.": {
     "Names or paths, comma separated. Build and cache folders are skipped anyway.": "名称或路径，以逗号分隔。构建和缓存文件夹本来就会跳过。"
@@ -990,16 +1029,16 @@
     "Network": "网络"
   },
   "Network entries in %1 that are not mounted.": {
-    "Network entries in %1 that are not mounted.": ""
+    "Network entries in %1 that are not mounted.": "%1 中未挂载的网络条目。"
   },
   "Network in the sidebar": {
     "Network in the sidebar": "侧边栏中的网络"
   },
   "Network locations are unavailable because %1 is not running": {
-    "Network locations are unavailable because %1 is not running": "无法访问网络地址，因为%1未在运行"
+    "Network locations are unavailable because %1 is not running": "网络位置不可用，因为 %1 未在运行"
   },
   "Network locations are unavailable because the sandbox cannot reach %1": {
-    "Network locations are unavailable because the sandbox cannot reach %1": ""
+    "Network locations are unavailable because the sandbox cannot reach %1": "网络位置不可用，因为沙箱无法访问 %1"
   },
   "Never": {
     "Never": "从不"
@@ -1013,23 +1052,32 @@
   "New folder with selection": {
     "New folder with selection": "将所选内容放入新文件夹"
   },
+  "New name": {
+    "New name": ""
+  },
+  "New name #": {
+    "New name #": ""
+  },
   "New tab": {
     "New tab": "新建标签页"
   },
   "New tab folder": {
-    "New tab folder": "新建标签页时启动的文件夹"
+    "New tab folder": "新建标签页打开的文件夹"
   },
   "New window": {
     "New window": "新建窗口"
   },
   "New window folder": {
-    "New window folder": "新建窗口时启动的文件夹"
+    "New window folder": "新建窗口打开的文件夹"
   },
   "Next tab": {
     "Next tab": "下一个标签页"
   },
   "No limit": {
     "No limit": "不限制"
+  },
+  "No names change": {
+    "No names change": ""
   },
   "No recent files": {
     "No recent files": "没有最近文件"
@@ -1044,7 +1092,7 @@
     "No theme file selected": "未选择主题文件"
   },
   "No title area, close with Ctrl+Q": {
-    "No title area, close with Ctrl+Q": ""
+    "No title area, close with Ctrl+Q": "无标题栏，按 Ctrl+Q 关闭"
   },
   "Not available": {
     "Not available": "不可用"
@@ -1060,6 +1108,9 @@
   },
   "Nothing is running": {
     "Nothing is running": "没有正在运行的任务"
+  },
+  "Number": {
+    "Number": ""
   },
   "Octal": {
     "Octal": "八进制"
@@ -1080,7 +1131,7 @@
     "Only the window process serves the portal": "只有窗口进程提供门户服务"
   },
   "Opacity": {
-    "Opacity": "透明度"
+    "Opacity": "不透明度"
   },
   "Open": {
     "Open": "打开"
@@ -1101,13 +1152,13 @@
     "Open files with": "打开方式"
   },
   "Open folders from other apps in a new tab": {
-    "Open folders from other apps in a new tab": "在其他应用中打开文件夹时使用新标签页"
+    "Open folders from other apps in a new tab": "其他应用打开文件夹时使用新标签页"
   },
   "Open in editor": {
     "Open in editor": "在编辑器中打开"
   },
   "Open in its application": {
-    "Open in its application": "在其他软件中打开"
+    "Open in its application": "用默认应用打开"
   },
   "Open in new tab": {
     "Open in new tab": "在新标签页中打开"
@@ -1128,13 +1179,13 @@
     "Open the containing folder": "打开所在文件夹"
   },
   "Open the context menu": {
-    "Open the context menu": "打开上下文菜单"
+    "Open the context menu": "打开右键菜单"
   },
   "Open the place": {
     "Open the place": "打开位置"
   },
   "Open the preview in a large view": {
-    "Open the preview in a large view": "以大视图打开预览"
+    "Open the preview in a large view": "在大视图中打开预览"
   },
   "Open unmounted drives on click": {
     "Open unmounted drives on click": "单击时打开未挂载的驱动器"
@@ -1146,7 +1197,7 @@
     "Opening an archive": "压缩包打开方式"
   },
   "Opens on any system. Can be protected with a password.": {
-    "Opens on any system. Can be protected with a password.": "任意系统都能打开。可以使用口令保护。"
+    "Opens on any system. Can be protected with a password.": "任意系统都能打开。可以使用密码保护。"
   },
   "Orange": {
     "Orange": "橙色"
@@ -1164,10 +1215,10 @@
     "Owner": "所有者"
   },
   "PDF preview is not available. Install %1 support to view this file.": {
-    "PDF preview is not available. Install %1 support to view this file.": "PDF预览不可用。安装%1支持以观看此文件。"
+    "PDF preview is not available. Install %1 support to view this file.": "PDF 预览不可用。请安装 %1 支持组件以查看此文件。"
   },
   "Palette: %1": {
-    "Palette: %1": "调色板：%1"
+    "Palette: %1": "配色方案：%1"
   },
   "Passphrase": {
     "Passphrase": "口令"
@@ -1221,10 +1272,10 @@
     "Preference: no file chooser backend configured": "首选项：未配置文件选择器后端"
   },
   "Prefix · %1": {
-    "Prefix · %1": "wine前缀・%1"
+    "Prefix · %1": "Wine 前缀 · %1"
   },
   "Prefixes": {
-    "Prefixes": "wine前缀"
+    "Prefixes": "Wine 前缀"
   },
   "Preset": {
     "Preset": "预设"
@@ -1251,7 +1302,7 @@
     "Purple": "紫色"
   },
   "Quick to make and to open. Keeps permissions and links.": {
-    "Quick to make and to open. Keeps permissions and links.": "生成和打开快速。会保持权限和链接。"
+    "Quick to make and to open. Keeps permissions and links.": "创建和打开都很快。会保留权限和链接。"
   },
   "Quit": {
     "Quit": "退出"
@@ -1273,6 +1324,9 @@
   },
   "Recommended": {
     "Recommended": "推荐"
+  },
+  "Reconnect": {
+    "Reconnect": ""
   },
   "Red": {
     "Red": "红色"
@@ -1319,6 +1373,9 @@
   "Rename": {
     "Rename": "重命名"
   },
+  "Rename %1 items": {
+    "Rename %1 items": ""
+  },
   "Renamed": {
     "Renamed": "已重命名"
   },
@@ -1330,6 +1387,15 @@
   },
   "Replace": {
     "Replace": "替换"
+  },
+  "Replace text": {
+    "Replace text": ""
+  },
+  "Replace the name": {
+    "Replace the name": ""
+  },
+  "Replace with": {
+    "Replace with": ""
   },
   "Reset the view": {
     "Reset the view": "重置视图"
@@ -1356,7 +1422,7 @@
     "Restore": "还原"
   },
   "Restore default": {
-    "Restore default": ""
+    "Restore default": "恢复默认"
   },
   "Restored": {
     "Restored": "已还原"
@@ -1377,10 +1443,10 @@
     "Reverse the sort order": "反转排序顺序"
   },
   "Revision": {
-    "Revision": ""
+    "Revision": "修订版本"
   },
   "Ripple effects": {
-    "Ripple effects": "波纹效果"
+    "Ripple effects": "涟漪效果"
   },
   "Rotate left": {
     "Rotate left": "向左旋转"
@@ -1446,7 +1512,7 @@
     "Search the disk": "搜索磁盘"
   },
   "Search with the %1 index": {
-    "Search with the %1 index": "使用%1搜索"
+    "Search with the %1 index": "使用 %1 索引搜索"
   },
   "Search your home folder": {
     "Search your home folder": "搜索主文件夹"
@@ -1465,6 +1531,9 @@
   },
   "Selection": {
     "Selection": "选择"
+  },
+  "Server not reachable": {
+    "Server not reachable": ""
   },
   "Set as wallpaper": {
     "Set as wallpaper": "设为壁纸"
@@ -1485,7 +1554,7 @@
     "Shared with other apps.": "与其他应用共享。"
   },
   "Shares on %1": {
-    "Shares on %1": "%1上的共享"
+    "Shares on %1": "%1 上的共享"
   },
   "Short": {
     "Short": "短"
@@ -1496,17 +1565,14 @@
   "Show": {
     "Show": "显示"
   },
-  "Show all tabs": {
-    "Show all tabs": "显示所有标签页"
-  },
   "Show devices": {
     "Show devices": "显示设备"
   },
   "Show file extensions": {
-    "Show file extensions": "显示文件后缀名"
+    "Show file extensions": "显示文件扩展名"
   },
   "Show games": {
-    "Show games": ""
+    "Show games": "显示游戏"
   },
   "Show hidden files": {
     "Show hidden files": "显示隐藏文件"
@@ -1521,7 +1587,7 @@
     "Show thumbnails": "显示缩略图"
   },
   "Show unmounted network mounts": {
-    "Show unmounted network mounts": ""
+    "Show unmounted network mounts": "显示未挂载的网络挂载点"
   },
   "Showing the first %1 results": {
     "Showing the first %1 results": "仅显示前 %1 个结果"
@@ -1548,7 +1614,7 @@
     "Skip images larger than": "跳过大于此大小的图片"
   },
   "Small files, slow to make. Keeps permissions and links.": {
-    "Small files, slow to make. Keeps permissions and links.": "生成的文件小，生成速度慢。会保持权限和链接。"
+    "Small files, slow to make. Keeps permissions and links.": "文件体积小，但创建较慢。会保留权限和链接。"
   },
   "Smaller icons": {
     "Smaller icons": "缩小图标"
@@ -1575,7 +1641,7 @@
     "Spacious": "宽松"
   },
   "Split view": {
-    "Split view": "分栏视图"
+    "Split view": "分屏视图"
   },
   "Spring": {
     "Spring": "弹性"
@@ -1583,8 +1649,11 @@
   "Square": {
     "Square": "直角"
   },
+  "Start at": {
+    "Start at": ""
+  },
   "Startup folder": {
-    "Startup folder": "首页"
+    "Startup folder": "启动文件夹"
   },
   "Status": {
     "Status": "状态"
@@ -1593,10 +1662,10 @@
     "Stop measuring": "停止统计"
   },
   "Such as a separate %1.": {
-    "Such as a separate %1.": ""
+    "Such as a separate %1.": "例如单独的 %1。"
   },
   "Support %1": {
-    "Support %1": "支持%1"
+    "Support %1": "支持 %1"
   },
   "Switch pane": {
     "Switch pane": "切换窗格"
@@ -1608,7 +1677,7 @@
     "System default": "系统默认"
   },
   "System locale": {
-    "System locale": "跟随系统"
+    "System locale": "系统区域设置"
   },
   "System preference unavailable, using dark.": {
     "System preference unavailable, using dark.": "系统偏好不可用，使用深色。"
@@ -1619,11 +1688,14 @@
   "Terminal, drag and thumbnails": {
     "Terminal, drag and thumbnails": "终端、拖放与缩略图"
   },
+  "Text to add": {
+    "Text to add": ""
+  },
   "The %1 prefix of each game.": {
-    "The %1 prefix of each game.": "每个游戏的%1前缀"
+    "The %1 prefix of each game.": "每个游戏的 %1 前缀。"
   },
   "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": {
-    "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": "更改在%1重启后生效。其他应用打开的“打开和保存”对话框将被关闭。"
+    "The change takes effect after %1 restarts. Open and save dialogs other apps have open will close.": "更改在 %1 重启后生效。其他应用已打开的打开和保存对话框将被关闭。"
   },
   "The files themselves stay where they are.": {
     "The files themselves stay where they are.": "文件本身仍保留在原处。"
@@ -1644,7 +1716,7 @@
     "The system application chooser opens instead": "将改为打开系统应用选择器"
   },
   "The usual choice on Linux. Keeps permissions and links.": {
-    "The usual choice on Linux. Keeps permissions and links.": "Linux上的通常选择。会保持权限和链接。"
+    "The usual choice on Linux. Keeps permissions and links.": "Linux 上的常用选择。会保留权限和链接。"
   },
   "Theme": {
     "Theme": "主题"
@@ -1668,7 +1740,7 @@
     "This instance cannot reach the session bus.": "此实例无法连接会话总线。"
   },
   "This is not a valid regular expression": {
-    "This is not a valid regular expression": "这不是一个有效正则表达式"
+    "This is not a valid regular expression": "这不是有效的正则表达式"
   },
   "This item already exists": {
     "This item already exists": "此项已存在"
@@ -1677,7 +1749,7 @@
     "This month": "本月"
   },
   "This server offers no shares": {
-    "This server offers no shares": "该服务器未共享文件。"
+    "This server offers no shares": "该服务器没有共享。"
   },
   "This session": {
     "This session": "本次会话"
@@ -1725,10 +1797,10 @@
     "Typography": "字体排版"
   },
   "Unavailable until its drive is mounted": {
-    "Unavailable until its drive is mounted": "不可访问直至所在储存被挂载"
+    "Unavailable until its drive is mounted": "所在驱动器未挂载时不可用"
   },
   "Unavailable while compositor title bars are on": {
-    "Unavailable while compositor title bars are on": ""
+    "Unavailable while compositor title bars are on": "启用合成器标题栏时不可用"
   },
   "Under 1 MB": {
     "Under 1 MB": "小于 1 MB"
@@ -1761,10 +1833,10 @@
     "Use": "使用"
   },
   "Use %1 for open and save dialogs": {
-    "Use %1 for open and save dialogs": "将%1用于“打开和保存”对话框"
+    "Use %1 for open and save dialogs": "使用 %1 处理打开和保存对话框"
   },
   "Use a bundled color palette.": {
-    "Use a bundled color palette.": "使用内置调色板。"
+    "Use a bundled color palette.": "使用内置配色方案。"
   },
   "Use an image from a web address": {
     "Use an image from a web address": "从网络地址选择图片"
@@ -1782,7 +1854,7 @@
     "Username": "用户名"
   },
   "Using %1 dynamic colors.": {
-    "Using %1 dynamic colors.": "正在使用 %1 动态颜色"
+    "Using %1 dynamic colors.": "正在使用 %1 动态颜色。"
   },
   "Version": {
     "Version": "版本"
@@ -1806,7 +1878,7 @@
     "Weight": "字重"
   },
   "Where the launcher keeps the games.": {
-    "Where the launcher keeps the games.": "该启动器存放游戏的地方。"
+    "Where the launcher keeps the games.": "该启动器存放游戏的位置。"
   },
   "Window": {
     "Window": "窗口"
@@ -1827,7 +1899,7 @@
     "Wrong password": "密码错误"
   },
   "Your compositor does not support background blur.": {
-    "Your compositor does not support background blur.": "您的合成器不支持背景模糊。"
+    "Your compositor does not support background blur.": "你的合成器不支持背景模糊。"
   },
   "Zoom in": {
     "Zoom in": "放大"
@@ -1854,19 +1926,19 @@
     "cards panes contrast glass": "卡片 面板 窗格 栏 对比度 玻璃"
   },
   "config folder launcher wine prefix": {
-    "config folder launcher wine prefix": "配置 文件夹 目录 启动器 wine prefix 前缀"
+    "config folder launcher wine prefix": "配置 文件夹 目录 启动器 Wine 前缀 兼容层"
   },
   "console emulator shell command line": {
-    "console emulator shell command line": "控制台 终端 命令 命令行"
+    "console emulator shell command line": "控制台 终端 模拟器 命令 命令行"
   },
   "context menu hide show right click": {
-    "context menu hide show right click": "上下文 菜单 隐藏 显示 右键 点击"
+    "context menu hide show right click": "上下文菜单 右键菜单 上下文 菜单 右键 点击 隐藏 显示"
   },
   "corners rounding shape square": {
     "corners rounding shape square": "圆角 形状 直角"
   },
   "custom theme json file": {
-    "custom theme json file": "自定义 主题 json 文件"
+    "custom theme json file": "自定义 主题 JSON 文件"
   },
   "daemon connected offline socket": {
     "daemon connected offline socket": "守护进程 已连接 离线 套接字"
@@ -1884,13 +1956,13 @@
     "dark": "深色"
   },
   "decorations csd ssd window header": {
-    "decorations csd ssd window header": "装饰 修饰 客户端侧装饰 服务器侧装饰 窗口 边框 标题栏"
+    "decorations csd ssd window header": "装饰 修饰 CSD 客户端侧装饰 SSD 服务器侧装饰 窗口 边框 标题栏"
   },
   "default file manager dbus reveal": {
     "default file manager dbus reveal": "默认 文件管理器 dbus 显示"
   },
   "default folder directory start open home": {
-    "default folder directory start open home": "缺省 默认 文件夹 目录 开始 打开 家 主页"
+    "default folder directory start open home": "默认 文件夹 目录 起始 开始 打开 主文件夹 主目录"
   },
   "delete confirmation prompt": {
     "delete confirmation prompt": "删除 确认 提示"
@@ -1905,10 +1977,10 @@
     "documentation help manual": "文档 帮助 手册"
   },
   "dotfiles invisible": {
-    "dotfiles invisible": "隐藏文件 不可见"
+    "dotfiles invisible": "点文件 隐藏文件 不可见"
   },
   "dotfiles sort last bottom": {
-    "dotfiles sort last bottom": "点文件 配置文件 排序 最后 底部"
+    "dotfiles sort last bottom": "点文件 隐藏文件 配置文件 排序 最后 底部"
   },
   "drag drop copy move ask default action": {
     "drag drop copy move ask default action": "拖放 复制 移动 询问 默认操作"
@@ -1917,7 +1989,7 @@
     "drives usb volumes sidebar hide": "驱动器 USB 卷 侧边栏 隐藏"
   },
   "flatpak app id": {
-    "flatpak app id": "flatpak 应用 id"
+    "flatpak app id": "Flatpak 应用 ID"
   },
   "focus ring width outline": {
     "focus ring width outline": "焦点环 宽度 轮廓"
@@ -1929,13 +2001,13 @@
     "font bold typography": "字体 粗体 排版"
   },
   "font family typeface dms system qt": {
-    "font family typeface dms system qt": "字体 字体族 字型 字形 dms 系统 qt"
+    "font family typeface dms system qt": "字体 字体族 字型 字形 Dux 系统 Qt"
   },
   "font size text zoom typography": {
     "font size text zoom typography": "字体大小 文本 缩放 排版"
   },
   "font text names icons tiles rows": {
-    "font text names icons tiles rows": "字体 文本 名 图标 徽标 标识 瓷砖 方砖 格子 行 列 排"
+    "font text names icons tiles rows": "字体 文本 名称 图标 图块 行"
   },
   "font typeface": {
     "font typeface": "字体 字形 字型"
@@ -1944,7 +2016,7 @@
     "font typeface code mono": "字体 字形 字型 编程 代码 等宽"
   },
   "font typeface headline title": {
-    "font typeface headline title": "字体 字型 字形 标题 题目"
+    "font typeface headline title": "字体 字型 字形 标题 大标题"
   },
   "frosted glass compositor": {
     "frosted glass compositor": "磨砂 玻璃 合成器"
@@ -1953,7 +2025,7 @@
     "fstab cifs nfs sshfs automount sidebar hide": "fstab CIFS NFS SSHFS 自动挂载 侧边栏 隐藏"
   },
   "games library steamapps common": {
-    "games library steamapps common": "游戏 库 steam应用 common"
+    "games library steamapps common": "游戏 库 Steam steamapps common"
   },
   "gvfs smb sftp remote servers sidebar hide": {
     "gvfs smb sftp remote servers sidebar hide": "gvfs SMB SFTP 远程服务器 侧边栏 隐藏"
@@ -1965,7 +2037,7 @@
     "h j k l move, / searches.": "h j k l 移动，/ 搜索。"
   },
   "heroic epic gog amazon": {
-    "heroic epic gog amazon": ""
+    "heroic epic gog amazon": "Heroic Epic GOG Amazon 游戏 库 启动器 前缀"
   },
   "history recently used opened sidebar": {
     "history recently used opened sidebar": "历史 最近使用 已打开 侧边栏"
@@ -1995,10 +2067,10 @@
     "locale translation interface": "区域设置 翻译 界面"
   },
   "lutris wine prefix": {
-    "lutris wine prefix": ""
+    "lutris wine prefix": "Lutris Wine 前缀 兼容层 游戏 启动器"
   },
   "mount usb removable sidebar": {
-    "mount usb removable sidebar": "挂载 usb 可移动 侧边栏"
+    "mount usb removable sidebar": "挂载 USB 可移动 侧边栏"
   },
   "order direction ascending reverse": {
     "order direction ascending reverse": "顺序 方向 升序 反转"
@@ -2007,7 +2079,7 @@
     "order name size modified type date": "排序 名称 大小 修改 类型 日期"
   },
   "palette dms preset custom accent": {
-    "palette dms preset custom accent": "调色板 dms 预设 自定义 强调色"
+    "palette dms preset custom accent": "调色板 Dux 预设 自定义 强调色"
   },
   "portal file chooser picker xdg": {
     "portal file chooser picker xdg": "门户 文件选择器 选择器 xdg"
@@ -2016,22 +2088,22 @@
     "preset palette swatch colors": "预设 调色板 色块 颜色"
   },
   "previews images video pdf": {
-    "previews images video pdf": "预览 图片 视频 pdf"
+    "previews images video pdf": "预览 图片 视频 PDF"
   },
   "quit exit hide daemon keep running": {
     "quit exit hide daemon keep running": "退出 隐藏 守护进程 保持运行"
   },
   "reddit subreddit forum": {
-    "reddit subreddit forum": ""
+    "reddit subreddit forum": "Reddit 社区 论坛 子版块 子论坛"
   },
   "remote sftp smb previews": {
-    "remote sftp smb previews": "远程 sftp smb 预览"
+    "remote sftp smb previews": "远程 SFTP SMB 预览"
   },
   "reset clear per-folder memory": {
     "reset clear per-folder memory": "重置 清除 按文件夹 记忆"
   },
   "search dotfiles recursive": {
-    "search dotfiles recursive": "搜索 隐藏文件 递归"
+    "search dotfiles recursive": "搜索 点文件 隐藏文件 递归"
   },
   "search exclude ignore": {
     "search exclude ignore": "搜索 排除 忽略"
@@ -2049,10 +2121,10 @@
     "steam heroic lutris proton games sidebar hide": "Steam Heroic Lutris Proton 游戏 侧边栏 隐藏"
   },
   "steam proton valve": {
-    "steam proton valve": ""
+    "steam proton valve": "Steam Proton Valve 游戏 库 前缀"
   },
   "suffix type filename": {
-    "suffix type filename": "后缀 类型 文件名"
+    "suffix type filename": "后缀 扩展名 类型 文件名"
   },
   "tabs external open location": {
     "tabs external open location": "标签页 外部 打开 位置"
@@ -2061,28 +2133,28 @@
     "thumbnail size limit cap megabytes": "缩略图 大小 限制 上限 兆字节"
   },
   "time modified timestamp iso relative seconds": {
-    "time modified timestamp iso relative seconds": "时间 修改 时间戳 iso 相对 秒"
+    "time modified timestamp iso relative seconds": "时间 修改 时间戳 ISO 相对 秒"
   },
   "title bar header handle hidden buttons chrome": {
-    "title bar header handle hidden buttons chrome": ""
+    "title bar header handle hidden buttons chrome": "标题栏 头部 把手 隐藏 按钮 窗口装饰"
   },
   "transparency translucent glass see-through": {
     "transparency translucent glass see-through": "透明 半透明 透光 玻璃"
   },
   "type-ahead jump filter search keyboard": {
-    "type-ahead jump filter search keyboard": "即时输入 跳转 筛选 搜索 键盘"
+    "type-ahead jump filter search keyboard": "键入 即时输入 跳转 筛选 搜索 键盘"
   },
   "wine prefix proton compatdata": {
-    "wine prefix proton compatdata": ""
+    "wine prefix proton compatdata": "Wine 前缀 Proton compatdata 兼容层"
   },
   "xdg-desktop-portal": {
     "xdg-desktop-portal": "xdg-desktop-portal"
   },
   "xdg-open handlr mimeo opener default application launch": {
-    "xdg-open handlr mimeo opener default application launch": ""
+    "xdg-open handlr mimeo opener default application launch": "xdg-open handlr mimeo opener 默认应用 默认程序 启动 打开 文件关联"
   },
   "zip tar unpack compressed extract browse": {
-    "zip tar unpack compressed extract browse": "ZIP TAR 加压 压缩文件 解压 浏览"
+    "zip tar unpack compressed extract browse": "ZIP TAR 解包 压缩 压缩文件 解压 提取 浏览"
   },
   "zoom rows": {
     "zoom rows": "缩放 行"

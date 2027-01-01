@@ -1,4 +1,7 @@
 {
+  "# becomes the number, ## gives 01, 02, 03": {
+    "# becomes the number, ## gives 01, 02, 03": ""
+  },
   "%1 already exist in this folder. Do you want to overwrite them?": {
     "%1 already exist in this folder. Do you want to overwrite them?": "%1 bestaan al in deze map. Wil je ze overschrijven?"
   },
@@ -35,8 +38,14 @@
   "%1 is encrypted. Enter its passphrase to unlock it.": {
     "%1 is encrypted. Enter its passphrase to unlock it.": "%1 is versleuteld. Voer de wachtwoordzin in om het te ontgrendelen."
   },
+  "%1 is inside a folder that is also being renamed": {
+    "%1 is inside a folder that is also being renamed": ""
+  },
   "%1 is password protected.": {
     "%1 is password protected.": "%1 is beveiligd met een wachtwoord."
+  },
+  "%1 is too long for a name": {
+    "%1 is too long for a name": ""
   },
   "%1 items copied": {
     "%1 items copied": "%1 items gekopieerd"
@@ -61,6 +70,9 @@
   },
   "%1 not detected, using the %2 preset.": {
     "%1 not detected, using the %2 preset.": "%1 niet gevonden, voorinstelling %2 wordt gebruikt."
+  },
+  "%1 of %2 will be renamed": {
+    "%1 of %2 will be renamed": ""
   },
   "%1 px": {
     "%1 px": "%1 px"
@@ -110,6 +122,9 @@
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "? of F1 in het hoofdvenster."
   },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": ""
+  },
   "API": {
     "API": "API"
   },
@@ -124,6 +139,9 @@
   },
   "Add or remove the item under the cursor": {
     "Add or remove the item under the cursor": "Item onder de cursor toevoegen of verwijderen"
+  },
+  "Add text": {
+    "Add text": ""
   },
   "Add to bookmarks": {
     "Add to bookmarks": "Aan bladwijzers toevoegen"
@@ -142,6 +160,9 @@
   },
   "Administrator access is not available inside the sandbox": {
     "Administrator access is not available inside the sandbox": "Beheerderstoegang is niet beschikbaar binnen de sandbox"
+  },
+  "After the name": {
+    "After the name": ""
   },
   "Already here": {
     "Already here": "Al aanwezig"
@@ -203,6 +224,9 @@
   "Auto": {
     "Auto": "Auto"
   },
+  "Autoconnect": {
+    "Autoconnect": ""
+  },
   "Automatic": {
     "Automatic": "Automatisch"
   },
@@ -238,6 +262,9 @@
   },
   "Balanced": {
     "Balanced": "Gebalanceerd"
+  },
+  "Before the name": {
+    "Before the name": ""
   },
   "Behaviour": {
     "Behaviour": "Gedrag"
@@ -536,9 +563,6 @@
   "Drives are unavailable because the sandbox cannot reach %1": {
     "Drives are unavailable because the sandbox cannot reach %1": "Stations zijn niet beschikbaar omdat de sandbox %1 niet kan bereiken"
   },
-  "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": "Zet neer op een tabblad om bestanden daarheen te verplaatsen"
-  },
   "Dropping without a modifier": {
     "Dropping without a modifier": "Neerzetten zonder modificatietoets"
   },
@@ -632,6 +656,9 @@
   "Extract…": {
     "Extract…": "Uitpakken…"
   },
+  "Failed autoconnect": {
+    "Failed autoconnect": ""
+  },
   "Family": {
     "Family": "Familie"
   },
@@ -655,6 +682,12 @@
   },
   "Filter": {
     "Filter": "Filteren"
+  },
+  "Filters": {
+    "Filters": ""
+  },
+  "Find": {
+    "Find": ""
   },
   "Finished": {
     "Finished": "Voltooid"
@@ -920,6 +953,9 @@
   "More actions": {
     "More actions": "Meer acties"
   },
+  "More than one item would be named %1": {
+    "More than one item would be named %1": ""
+  },
   "Motion": {
     "Motion": "Beweging"
   },
@@ -940,6 +976,9 @@
   },
   "Move the tab right": {
     "Move the tab right": "Tabblad naar rechts verplaatsen"
+  },
+  "Move this pane": {
+    "Move this pane": ""
   },
   "Move through the folder": {
     "Move through the folder": "Door de map navigeren"
@@ -1013,6 +1052,12 @@
   "New folder with selection": {
     "New folder with selection": "Nieuwe map met selectie"
   },
+  "New name": {
+    "New name": ""
+  },
+  "New name #": {
+    "New name #": ""
+  },
   "New tab": {
     "New tab": "Nieuw tabblad"
   },
@@ -1030,6 +1075,9 @@
   },
   "No limit": {
     "No limit": "Geen limiet"
+  },
+  "No names change": {
+    "No names change": ""
   },
   "No recent files": {
     "No recent files": "Geen recente bestanden"
@@ -1060,6 +1108,9 @@
   },
   "Nothing is running": {
     "Nothing is running": "Er loopt niets"
+  },
+  "Number": {
+    "Number": ""
   },
   "Octal": {
     "Octal": "Octaal"
@@ -1274,6 +1325,9 @@
   "Recommended": {
     "Recommended": "Aanbevolen"
   },
+  "Reconnect": {
+    "Reconnect": ""
+  },
   "Red": {
     "Red": "Rood"
   },
@@ -1319,6 +1373,9 @@
   "Rename": {
     "Rename": "Hernoemen"
   },
+  "Rename %1 items": {
+    "Rename %1 items": ""
+  },
   "Renamed": {
     "Renamed": "Hernoemd"
   },
@@ -1330,6 +1387,15 @@
   },
   "Replace": {
     "Replace": "Vervangen"
+  },
+  "Replace text": {
+    "Replace text": ""
+  },
+  "Replace the name": {
+    "Replace the name": ""
+  },
+  "Replace with": {
+    "Replace with": ""
   },
   "Reset the view": {
     "Reset the view": "Weergave herstellen"
@@ -1466,6 +1532,9 @@
   "Selection": {
     "Selection": "Selectie"
   },
+  "Server not reachable": {
+    "Server not reachable": ""
+  },
   "Set as wallpaper": {
     "Set as wallpaper": "Instellen als achtergrond"
   },
@@ -1495,9 +1564,6 @@
   },
   "Show": {
     "Show": "Tonen"
-  },
-  "Show all tabs": {
-    "Show all tabs": "Alle tabbladen tonen"
   },
   "Show devices": {
     "Show devices": "Apparaten tonen"
@@ -1583,6 +1649,9 @@
   "Square": {
     "Square": "Vierkant"
   },
+  "Start at": {
+    "Start at": ""
+  },
   "Startup folder": {
     "Startup folder": "Opstartmap"
   },
@@ -1618,6 +1687,9 @@
   },
   "Terminal, drag and thumbnails": {
     "Terminal, drag and thumbnails": "Terminal, slepen en miniaturen"
+  },
+  "Text to add": {
+    "Text to add": ""
   },
   "The %1 prefix of each game.": {
     "The %1 prefix of each game.": "De %1-prefix van elk spel."

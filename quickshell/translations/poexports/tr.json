@@ -1,4 +1,7 @@
 {
+  "# becomes the number, ## gives 01, 02, 03": {
+    "# becomes the number, ## gives 01, 02, 03": ""
+  },
   "%1 already exist in this folder. Do you want to overwrite them?": {
     "%1 already exist in this folder. Do you want to overwrite them?": "%1 bu klasörde zaten var. Üzerine yazmak istiyor musunuz?"
   },
@@ -35,8 +38,14 @@
   "%1 is encrypted. Enter its passphrase to unlock it.": {
     "%1 is encrypted. Enter its passphrase to unlock it.": "%1 şifreli. Kilidini açmak için parola tümcesini girin."
   },
+  "%1 is inside a folder that is also being renamed": {
+    "%1 is inside a folder that is also being renamed": ""
+  },
   "%1 is password protected.": {
     "%1 is password protected.": "%1 parola korumalı."
+  },
+  "%1 is too long for a name": {
+    "%1 is too long for a name": ""
   },
   "%1 items copied": {
     "%1 items copied": "%1 öge kopyalandı"
@@ -61,6 +70,9 @@
   },
   "%1 not detected, using the %2 preset.": {
     "%1 not detected, using the %2 preset.": "%1 algılanamadı, %2 ön ayarı kullanılıyor."
+  },
+  "%1 of %2 will be renamed": {
+    "%1 of %2 will be renamed": ""
   },
   "%1 px": {
     "%1 px": "%1 px"
@@ -110,6 +122,9 @@
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "Ana pencerede ? veya F1."
   },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": ""
+  },
   "API": {
     "API": "API"
   },
@@ -124,6 +139,9 @@
   },
   "Add or remove the item under the cursor": {
     "Add or remove the item under the cursor": "İmlecin altındaki ögeyi ekle veya kaldır"
+  },
+  "Add text": {
+    "Add text": ""
   },
   "Add to bookmarks": {
     "Add to bookmarks": "Yer imlerine ekle"
@@ -142,6 +160,9 @@
   },
   "Administrator access is not available inside the sandbox": {
     "Administrator access is not available inside the sandbox": "Kum havuzu içinde yönetici erişimi kullanılamıyor"
+  },
+  "After the name": {
+    "After the name": ""
   },
   "Already here": {
     "Already here": "Zaten burada"
@@ -203,6 +224,9 @@
   "Auto": {
     "Auto": "Oto"
   },
+  "Autoconnect": {
+    "Autoconnect": ""
+  },
   "Automatic": {
     "Automatic": "Otomatik"
   },
@@ -238,6 +262,9 @@
   },
   "Balanced": {
     "Balanced": "Dengeli"
+  },
+  "Before the name": {
+    "Before the name": ""
   },
   "Behaviour": {
     "Behaviour": "Davranış"
@@ -536,9 +563,6 @@
   "Drives are unavailable because the sandbox cannot reach %1": {
     "Drives are unavailable because the sandbox cannot reach %1": "Kum havuzu %1 servisine ulaşamadığı için sürücüler kullanılamıyor"
   },
-  "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": "Dosyaları taşımak için bir sekmenin üzerine bırakın"
-  },
   "Dropping without a modifier": {
     "Dropping without a modifier": "Değiştirici tuş olmadan bırakma"
   },
@@ -632,6 +656,9 @@
   "Extract…": {
     "Extract…": "Çıkar…"
   },
+  "Failed autoconnect": {
+    "Failed autoconnect": ""
+  },
   "Family": {
     "Family": "Aile"
   },
@@ -655,6 +682,12 @@
   },
   "Filter": {
     "Filter": "Filtrele"
+  },
+  "Filters": {
+    "Filters": ""
+  },
+  "Find": {
+    "Find": ""
   },
   "Finished": {
     "Finished": "Tamamlandı"
@@ -920,6 +953,9 @@
   "More actions": {
     "More actions": "Daha fazla işlem"
   },
+  "More than one item would be named %1": {
+    "More than one item would be named %1": ""
+  },
   "Motion": {
     "Motion": "Hareket"
   },
@@ -940,6 +976,9 @@
   },
   "Move the tab right": {
     "Move the tab right": "Sekmeyi sağa taşı"
+  },
+  "Move this pane": {
+    "Move this pane": ""
   },
   "Move through the folder": {
     "Move through the folder": "Klasörde gezin"
@@ -1013,6 +1052,12 @@
   "New folder with selection": {
     "New folder with selection": "Seçimle yeni klasör"
   },
+  "New name": {
+    "New name": ""
+  },
+  "New name #": {
+    "New name #": ""
+  },
   "New tab": {
     "New tab": "Yeni sekme"
   },
@@ -1030,6 +1075,9 @@
   },
   "No limit": {
     "No limit": "Sınır yok"
+  },
+  "No names change": {
+    "No names change": ""
   },
   "No recent files": {
     "No recent files": "Son kullanılan dosya yok"
@@ -1060,6 +1108,9 @@
   },
   "Nothing is running": {
     "Nothing is running": "Çalışan bir şey yok"
+  },
+  "Number": {
+    "Number": ""
   },
   "Octal": {
     "Octal": "Sekizlik"
@@ -1274,6 +1325,9 @@
   "Recommended": {
     "Recommended": "Önerilen"
   },
+  "Reconnect": {
+    "Reconnect": ""
+  },
   "Red": {
     "Red": "Kırmızı"
   },
@@ -1319,6 +1373,9 @@
   "Rename": {
     "Rename": "Yeniden Adlandır"
   },
+  "Rename %1 items": {
+    "Rename %1 items": ""
+  },
   "Renamed": {
     "Renamed": "Yeniden adlandırıldı"
   },
@@ -1330,6 +1387,15 @@
   },
   "Replace": {
     "Replace": "Değiştir"
+  },
+  "Replace text": {
+    "Replace text": ""
+  },
+  "Replace the name": {
+    "Replace the name": ""
+  },
+  "Replace with": {
+    "Replace with": ""
   },
   "Reset the view": {
     "Reset the view": "Görünümü sıfırla"
@@ -1466,6 +1532,9 @@
   "Selection": {
     "Selection": "Seçim"
   },
+  "Server not reachable": {
+    "Server not reachable": ""
+  },
   "Set as wallpaper": {
     "Set as wallpaper": "Duvar kağıdı yap"
   },
@@ -1495,9 +1564,6 @@
   },
   "Show": {
     "Show": "Göster"
-  },
-  "Show all tabs": {
-    "Show all tabs": "Tüm sekmeleri göster"
   },
   "Show devices": {
     "Show devices": "Aygıtları göster"
@@ -1583,6 +1649,9 @@
   "Square": {
     "Square": "Kare"
   },
+  "Start at": {
+    "Start at": ""
+  },
   "Startup folder": {
     "Startup folder": "Başlangıç klasörü"
   },
@@ -1618,6 +1687,9 @@
   },
   "Terminal, drag and thumbnails": {
     "Terminal, drag and thumbnails": "Uçbirim, sürükleme ve küçük resimler"
+  },
+  "Text to add": {
+    "Text to add": ""
   },
   "The %1 prefix of each game.": {
     "The %1 prefix of each game.": "Her oyunun %1 öneki."

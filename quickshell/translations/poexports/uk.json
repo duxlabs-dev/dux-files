@@ -1,4 +1,7 @@
 {
+  "# becomes the number, ## gives 01, 02, 03": {
+    "# becomes the number, ## gives 01, 02, 03": ""
+  },
   "%1 already exist in this folder. Do you want to overwrite them?": {
     "%1 already exist in this folder. Do you want to overwrite them?": "%1 вже існує в цій теці. Бажаєте перезаписати їх?"
   },
@@ -35,8 +38,14 @@
   "%1 is encrypted. Enter its passphrase to unlock it.": {
     "%1 is encrypted. Enter its passphrase to unlock it.": "%1 зашифровано. Введіть пароль, щоб розблокувати його"
   },
+  "%1 is inside a folder that is also being renamed": {
+    "%1 is inside a folder that is also being renamed": ""
+  },
   "%1 is password protected.": {
     "%1 is password protected.": "%1 захищено паролем"
+  },
+  "%1 is too long for a name": {
+    "%1 is too long for a name": ""
   },
   "%1 items copied": {
     "%1 items copied": "Скопійовано %1 елементів"
@@ -61,6 +70,9 @@
   },
   "%1 not detected, using the %2 preset.": {
     "%1 not detected, using the %2 preset.": "%1 не виявлено, використовується набір налаштувань %2"
+  },
+  "%1 of %2 will be renamed": {
+    "%1 of %2 will be renamed": ""
   },
   "%1 px": {
     "%1 px": "%1 пкс"
@@ -110,6 +122,9 @@
   "? or F1 in the main window.": {
     "? or F1 in the main window.": "? або F1 у головному вікні"
   },
+  "A name cannot be empty or contain a slash": {
+    "A name cannot be empty or contain a slash": ""
+  },
   "API": {
     "API": "API"
   },
@@ -124,6 +139,9 @@
   },
   "Add or remove the item under the cursor": {
     "Add or remove the item under the cursor": "Додати або видалити елемент під курсором"
+  },
+  "Add text": {
+    "Add text": ""
   },
   "Add to bookmarks": {
     "Add to bookmarks": "Додати до закладок"
@@ -142,6 +160,9 @@
   },
   "Administrator access is not available inside the sandbox": {
     "Administrator access is not available inside the sandbox": "Доступ адміністратора неможливий всередині пісочниці"
+  },
+  "After the name": {
+    "After the name": ""
   },
   "Already here": {
     "Already here": "Вже тут"
@@ -203,6 +224,9 @@
   "Auto": {
     "Auto": "Авто"
   },
+  "Autoconnect": {
+    "Autoconnect": ""
+  },
   "Automatic": {
     "Automatic": "Автоматично"
   },
@@ -238,6 +262,9 @@
   },
   "Balanced": {
     "Balanced": "Збалансований"
+  },
+  "Before the name": {
+    "Before the name": ""
   },
   "Behaviour": {
     "Behaviour": "Поведінка"
@@ -536,9 +563,6 @@
   "Drives are unavailable because the sandbox cannot reach %1": {
     "Drives are unavailable because the sandbox cannot reach %1": "Диски недоступні, оскільки пісочниця не може отримати доступ до %1"
   },
-  "Drop on a tab to move files there": {
-    "Drop on a tab to move files there": "Перетягніть на вкладку, щоб перемістити туди файли"
-  },
   "Dropping without a modifier": {
     "Dropping without a modifier": "Перетягування без модифікатора"
   },
@@ -632,6 +656,9 @@
   "Extract…": {
     "Extract…": "Розпакувати…"
   },
+  "Failed autoconnect": {
+    "Failed autoconnect": ""
+  },
   "Family": {
     "Family": "Сімейство"
   },
@@ -655,6 +682,12 @@
   },
   "Filter": {
     "Filter": "Фільтр"
+  },
+  "Filters": {
+    "Filters": ""
+  },
+  "Find": {
+    "Find": ""
   },
   "Finished": {
     "Finished": "Завершено"
@@ -920,6 +953,9 @@
   "More actions": {
     "More actions": "Більше дій"
   },
+  "More than one item would be named %1": {
+    "More than one item would be named %1": ""
+  },
   "Motion": {
     "Motion": "Рух"
   },
@@ -940,6 +976,9 @@
   },
   "Move the tab right": {
     "Move the tab right": "Перемістити вкладку праворуч"
+  },
+  "Move this pane": {
+    "Move this pane": ""
   },
   "Move through the folder": {
     "Move through the folder": "Переміщатися по теці"
@@ -1013,6 +1052,12 @@
   "New folder with selection": {
     "New folder with selection": "Нова тека з виділенням"
   },
+  "New name": {
+    "New name": ""
+  },
+  "New name #": {
+    "New name #": ""
+  },
   "New tab": {
     "New tab": "Нова вкладка"
   },
@@ -1030,6 +1075,9 @@
   },
   "No limit": {
     "No limit": "Без обмежень"
+  },
+  "No names change": {
+    "No names change": ""
   },
   "No recent files": {
     "No recent files": "Нещодавні файли відсутні"
@@ -1060,6 +1108,9 @@
   },
   "Nothing is running": {
     "Nothing is running": "Нічого не запущено"
+  },
+  "Number": {
+    "Number": ""
   },
   "Octal": {
     "Octal": "Вісімковий"
@@ -1274,6 +1325,9 @@
   "Recommended": {
     "Recommended": "Рекомендовано"
   },
+  "Reconnect": {
+    "Reconnect": ""
+  },
   "Red": {
     "Red": "Червоний"
   },
@@ -1319,6 +1373,9 @@
   "Rename": {
     "Rename": "Перейменувати"
   },
+  "Rename %1 items": {
+    "Rename %1 items": ""
+  },
   "Renamed": {
     "Renamed": "Перейменовано"
   },
@@ -1330,6 +1387,15 @@
   },
   "Replace": {
     "Replace": "Замінити"
+  },
+  "Replace text": {
+    "Replace text": ""
+  },
+  "Replace the name": {
+    "Replace the name": ""
+  },
+  "Replace with": {
+    "Replace with": ""
   },
   "Reset the view": {
     "Reset the view": "Скинути вигляд"
@@ -1466,6 +1532,9 @@
   "Selection": {
     "Selection": "Виділення"
   },
+  "Server not reachable": {
+    "Server not reachable": ""
+  },
   "Set as wallpaper": {
     "Set as wallpaper": "Встановити як шпалери"
   },
@@ -1495,9 +1564,6 @@
   },
   "Show": {
     "Show": "Показати"
-  },
-  "Show all tabs": {
-    "Show all tabs": "Показати всі вкладки"
   },
   "Show devices": {
     "Show devices": "Показувати пристрої"
@@ -1583,6 +1649,9 @@
   "Square": {
     "Square": "Квадратний"
   },
+  "Start at": {
+    "Start at": ""
+  },
   "Startup folder": {
     "Startup folder": "Початкова тека"
   },
@@ -1618,6 +1687,9 @@
   },
   "Terminal, drag and thumbnails": {
     "Terminal, drag and thumbnails": "Термінал, перетягування та мініатюри"
+  },
+  "Text to add": {
+    "Text to add": ""
   },
   "The %1 prefix of each game.": {
     "The %1 prefix of each game.": "Префікс %1 кожної гри"

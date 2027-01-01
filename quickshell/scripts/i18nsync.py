@@ -38,6 +38,7 @@ LANGUAGES = {
     "pt-br": "pt.json",
     "es": "es.json",
     "tr": "tr.json",
+    "ru": "ru.json",
 }
 
 
