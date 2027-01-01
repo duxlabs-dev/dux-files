@@ -33,6 +33,7 @@ Item {
     readonly property var visibleBlocks: blocks.slice(blockPage * blockPageSize, (blockPage + 1) * blockPageSize)
     readonly property bool hasOutline: outline.length > 0
     readonly property int sectionCount: outline.length
+    readonly property bool hasSelection: allSelected || blockArea.active
 
     function componentFor(bType) {
         switch (bType) {
@@ -219,14 +220,21 @@ Item {
         PreviewHooks.copyText(PreviewView.blocksToPlainText(blocks), I18n.tr("Copied all text", "toast after copying the whole text of a previewed file"));
     }
 
+    function clearSelection() {
+        allSelected = false;
+        blockArea.clear();
+    }
+
     function copySelectionOrAll(selection) {
-        if (!allSelected && PreviewHooks.copyText(selection ?? "", I18n.tr("Copied", "toast after copying files")))
+        if (!allSelected && PreviewHooks.copyText(selection ?? blockArea.selectedText(), I18n.tr("Copied", "toast after copying files")))
             return;
         copyAllText();
     }
 
     function openMenu(source, pointX, pointY, context) {
-        const rows = ctxMenu.contextRows(allSelected ? null : context);
+        const rows = ctxMenu.contextRows(allSelected ? null : Object.assign({}, context, {
+            "selection": context?.selection || blockArea.selectedText()
+        }));
         if (rows.length > 0)
             rows.push({
                 "separator": true
@@ -240,6 +248,7 @@ Item {
         ctxMenu.present(source, pointX, pointY, rows);
     }
 
+    onVisibleBlocksChanged: blockArea.clear()
     onPathChanged: reloadTimer.restart()
     onMimeChanged: reloadTimer.restart()
     onRevisionChanged: load(!loading)
@@ -268,6 +277,7 @@ Item {
 
             width: maxWidth
             host: root
+            blockSelection: blockArea
             runs: blockData?.runs
             onAnchorActivated: link => root.jumpToAnchor(link)
             font.pixelSize: {
@@ -322,6 +332,8 @@ Item {
                 anchors.rightMargin: Theme.spacingS
                 anchors.topMargin: Theme.spacingS
                 host: root
+                blockSelection: blockArea
+                linePrefix: "> "
                 runs: quoteBox.blockData?.runs
                 onAnchorActivated: link => root.jumpToAnchor(link)
                 color: Theme.surfaceVariantText
@@ -358,6 +370,7 @@ Item {
                 anchors.rightMargin: Theme.spacingM
                 anchors.topMargin: Theme.spacingM
                 host: root
+                blockSelection: blockArea
                 textFormat: TextEdit.PlainText
                 wrapMode: TextEdit.WrapAtWordBoundaryOrAnywhere
                 text: codeBox.blockData?.text ?? ""
@@ -407,6 +420,9 @@ Item {
                     PreviewRichText {
                         width: Math.max(1, listRow.width - listRow.leftPadding - 28)
                         host: root
+                        blockSelection: blockArea
+                        copyGroup: listCol
+                        copyPrefix: PreviewView.listItemPrefix(listRow.modelData)
                         runs: listRow.modelData.runs
                         onAnchorActivated: link => root.jumpToAnchor(link)
                         font.pixelSize: Theme.fontSizeMedium
@@ -421,6 +437,7 @@ Item {
 
         PreviewTableBlock {
             host: root
+            blockSelection: blockArea
         }
     }
 
@@ -603,6 +620,15 @@ Item {
                         }
                     }
                 }
+            }
+
+            PreviewBlockSelection {
+                id: blockArea
+
+                width: docFlick.width
+                height: Math.max(docFlick.height, docFlick.contentHeight)
+                host: root
+                flickable: docFlick
             }
         }
 

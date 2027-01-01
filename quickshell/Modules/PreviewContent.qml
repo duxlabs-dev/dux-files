@@ -45,10 +45,18 @@ Item {
         }
     }
     readonly property bool canCopyText: textSource !== null
-    readonly property bool hasPdfSelection: kind === "pdf" && (pageView?.selectedText ?? "") !== ""
+    readonly property bool hasSelection: {
+        if (kind === "pdf")
+            return (pageView?.selectedText ?? "") !== "";
+        return textSource?.hasSelection === true;
+    }
 
     signal mediaVolumeEdited(real volume)
     signal mediaMutedEdited(bool muted)
+
+    function clearSelection() {
+        textSource?.clearSelection();
+    }
 
     function selectAll() {
         textSource?.selectAll();

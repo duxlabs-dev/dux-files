@@ -12,8 +12,12 @@ Rectangle {
     property bool bordered: true
     property int extraRows: 0
     property var host: null
+    property var blockSelection: null
+    property bool blockSelected: false
+    property var copyGroup: root
 
-    readonly property bool allSelected: host?.allSelected === true
+    readonly property bool highlighted: blockSelected || host?.allSelected === true
+    readonly property int unitLength: 1000
 
     readonly property var headerCells: blockData?.headers ?? []
     readonly property var bodyRows: (blockData?.rows ?? []).slice(0, maxRows + extraRows)
@@ -35,12 +39,43 @@ Rectangle {
     implicitHeight: tblFlick.height + Theme.spacingS * 2 + (hiddenRows > 0 ? moreRows.height : 0)
     height: implicitHeight
     radius: Theme.cornerRadiusS
-    color: allSelected ? Theme.primaryContainer : bordered ? Theme.surfaceContainer : Theme.surfaceContainerHigh
-    border.width: bordered || allSelected ? Theme.outlineWidth : 0
-    border.color: allSelected ? Theme.primary : Theme.outlineVariant
+    color: highlighted ? Theme.primaryContainer : bordered ? Theme.surfaceContainer : Theme.surfaceContainerHigh
+    border.width: bordered || highlighted ? Theme.outlineWidth : 0
+    border.color: highlighted ? Theme.primary : Theme.outlineVariant
     clip: true
 
+    // A table is selected whole.
+    function positionNear(x, y) {
+        return Math.round(Math.max(0, Math.min(1, y / Math.max(1, height))) * unitLength);
+    }
+
+    function selectBetween(start, end) {
+        blockSelected = end > start;
+    }
+
+    function wordAt(position) {
+        return null;
+    }
+
+    function linkNear(x, y) {
+        return "";
+    }
+
+    function claimsPress(point) {
+        return point.y > tblFlick.y + tblCol.height && (hiddenRows > 0 || needsHScroll);
+    }
+
+    function cursorNear(point) {
+        return hiddenRows > 0 && point.y >= moreRows.y ? Qt.PointingHandCursor : Qt.ArrowCursor;
+    }
+
+    function copyText() {
+        return blockSelected ? PreviewView.tableToTSV(blockData?.headers, blockData?.rows) : "";
+    }
+
     onBlockDataChanged: extraRows = 0
+    Component.onCompleted: blockSelection?.add(root)
+    Component.onDestruction: blockSelection?.remove(root)
 
     DFlickable {
         id: tblFlick
@@ -78,7 +113,7 @@ Rectangle {
 
                         width: root.colWidth
                         text: modelData
-                        color: root.allSelected ? Theme.onPrimaryContainer : Theme.surfaceText
+                        color: root.highlighted ? Theme.onPrimaryContainer : Theme.surfaceText
                         font.pixelSize: Theme.fontSizeSmall
                         font.weight: Theme.shiftedFontWeight(Font.Bold)
                         wrapMode: Text.Wrap
@@ -105,7 +140,7 @@ Rectangle {
 
                             width: root.colWidth
                             text: modelData
-                            color: root.allSelected ? Theme.onPrimaryContainer : Theme.surfaceVariantText
+                            color: root.highlighted ? Theme.onPrimaryContainer : Theme.surfaceVariantText
                             font.pixelSize: Theme.fontSizeSmall
                             wrapMode: Text.Wrap
                         }

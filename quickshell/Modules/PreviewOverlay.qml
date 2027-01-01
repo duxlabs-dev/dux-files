@@ -245,8 +245,8 @@ FocusScope {
         case Qt.Key_Escape:
             if (findOpen)
                 closeFind();
-            else if (content.hasPdfSelection)
-                pageView.clearSelection();
+            else if (content.hasSelection)
+                content.clearSelection();
             else
                 dismiss();
             break;
@@ -743,8 +743,8 @@ FocusScope {
             sequences: ["Escape"]
             enabled: overlay.open && !overlay.findOpen
             onActivated: {
-                if (content.hasPdfSelection)
-                    overlay.pageView.clearSelection();
+                if (content.hasSelection)
+                    content.clearSelection();
                 else
                     overlay.dismiss();
             }
