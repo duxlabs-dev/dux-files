@@ -46,7 +46,7 @@ ShellRoot {
         id: fieldDialog
 
         OverlayDialog {
-            title: I18n.tr("Field focus fixture", "test dialog title")
+            title: "Field focus fixture"
 
             TextField {
                 text: "ab"
@@ -54,7 +54,7 @@ ShellRoot {
 
             actions: [
                 DButton {
-                    text: I18n.tr("OK", "test dialog confirm button")
+                    text: "OK"
                 }
             ]
         }
