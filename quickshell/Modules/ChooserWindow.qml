@@ -442,6 +442,8 @@ FloatingWindow {
         }
 
         Keys.onPressed: event => {
+            if (chooserPreview.open)
+                return;
             switch (event.key) {
             case Qt.Key_Escape:
                 if (!window.escapeBack())
@@ -973,6 +975,14 @@ FloatingWindow {
             opScope: window.opScope
         }
 
+        PreviewOverlay {
+            id: chooserPreview
+
+            anchors.fill: parent
+            canOpen: false
+            onClosed: pane.focusBody()
+        }
+
         Toast {
             x: content.x + listSegment.x
             y: content.y + listSegment.y
@@ -988,9 +998,19 @@ FloatingWindow {
         Shortcut {
             required property var modelData
 
-            enabled: !window.dialogOpen && (modelData.scope === "path" || !window.textEditing)
+            enabled: !window.dialogOpen && !chooserPreview.open && (modelData.scope === "path" || !window.textEditing)
             sequences: window.textEditing ? modelData.keys.filter(key => key.length > 1) : modelData.keys
             onActivated: menus.runAction(modelData.id)
+        }
+    }
+
+    Connections {
+        target: WindowService
+
+        function onPreviewExpandRequested(entry, backingWindow) {
+            if (backingWindow !== surface.Window.window)
+                return;
+            chooserPreview.present(entry);
         }
     }
 

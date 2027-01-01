@@ -417,6 +417,18 @@ FloatingWindow {
     }
 
     Connections {
+        target: WindowService
+
+        function onPreviewExpandRequested(entry, backingWindow) {
+            if (backingWindow && surface.backingWindow !== backingWindow)
+                return;
+            if (!backingWindow && !window.lastActive)
+                return;
+            window.preview.present(entry);
+        }
+    }
+
+    Connections {
         target: NetworkService
 
         function onMountsAdded(paths) {
@@ -479,7 +491,7 @@ FloatingWindow {
         previewOpen: window.previewOpen
         pathBarHost: topbar.pathSlot
         pathBarShown: window.activePane === pane
-        bottomInset: active && window.selectionBarShown ? FilesMetrics.selectionBarRoom : 0
+        bottomInset: active && window.selectionBarShown && !selectionBar.reserveRow ? FilesMetrics.selectionBarRoom : 0
         gridResize: {
             if (!sidebarHost.sliding || pane.viewMode !== "grid")
                 return Qt.point(0, 0);
@@ -506,7 +518,13 @@ FloatingWindow {
                 pane.focusBody();
         }
         onPreviewToggleRequested: window.actions.runAction("togglePreview")
-        onPreviewKeyRequested: (action, step) => previewDrawer.handleKey(action, step)
+        onPreviewKeyRequested: (action, step) => {
+            if (action === "scroll" && window.activePane.body.columnsMode) {
+                window.activePane.body.view?.scrollPreview?.(step);
+                return;
+            }
+            previewDrawer.handleKey(action, step);
+        }
         onServerDialogRequested: window.dialogs.askServer()
         onConnectFailed: (uri, result) => window.dialogs.presentServer(uri, result)
         onRestoreRequested: window.actions.runAction("restore")
@@ -536,7 +554,8 @@ FloatingWindow {
 
         x: area.x
         y: area.y
-        width: area.width
+        // The selection toolbar sets the height of panesRow from this width, so it can't come from area
+        width: panesRow.paneWidth(paneIndex)
         height: area.height
         radius: FilesMetrics.paneRadius
         color: window.splitView ? bodySegment.color : "transparent"
@@ -580,6 +599,7 @@ FloatingWindow {
         visible: !window.dialogs.inlineSettingsOpen
         readonly property bool isFloatingWindowSurface: true
         readonly property color surfaceColor: window.color
+        readonly property var backingWindow: Window.window
         readonly property bool windowActive: Window.active
         readonly property Item focusItem: Window.activeFocusItem
 
@@ -631,7 +651,7 @@ FloatingWindow {
         }
 
         Keys.onPressed: event => {
-            if (window.textEditing)
+            if (window.textEditing || window.preview.open)
                 return;
             if (!window.sidebarFocused && !ItemTree.isInside(surface.focusItem, window.activePane)) {
                 window.activePane.handleStrayKey(event);
@@ -893,6 +913,7 @@ FloatingWindow {
                     }
 
                     anchors.fill: parent
+                    anchors.bottomMargin: selectionBar.reserveRow ? FilesMetrics.selectionBarRoom : 0
 
                     function leads(index) {
                         return (index === 0) !== window.splitFlipped;
@@ -902,6 +923,12 @@ FloatingWindow {
                         if (!window.splitView || window.splitStacked)
                             return 1;
                         return leads(index) ? window.splitRatio : 1 - window.splitRatio;
+                    }
+
+                    function paneWidth(index) {
+                        if (!window.splitView || window.splitStacked)
+                            return width;
+                        return leads(index) ? firstSpan : usableSpan - firstSpan;
                     }
 
                     function placed(start, length) {
@@ -988,12 +1015,22 @@ FloatingWindow {
                     Loader {
                         id: selectionBar
 
-                        readonly property rect paneArea: panesRow.paneRect(window.activePane === primaryPane ? 0 : 1)
+                        readonly property Item pane: window.activePane === primaryPane ? primaryPane : splitLoader
+                        readonly property rect paneArea: panesRow.paneRect(pane === primaryPane ? 0 : 1)
+                        readonly property FileColumnsView columns: {
+                            const view = window.activePane.body.view;
+                            return window.previewOpen && view instanceof FileColumnsView && view.trailingPane ? view : null;
+                        }
+                        // Keep the bar over the file columns, or below both panes when it would spill into a preview.
+                        readonly property real previewWidth: columns ? Math.max(0, columns.trailingWidth) : 0
+                        readonly property real filesWidth: columns ? pane.width - 2 * FilesMetrics.paneBodyMarginH - previewWidth : pane.width
+                        readonly property bool reserveRow: active && window.previewOpen && filesWidth < width
+                        readonly property real paneCenter: paneArea.x + paneArea.width / 2
+                        readonly property real offset: reserveRow || !columns ? 0 : (columns.mirrored ? previewWidth : -previewWidth) / 2
                         property real fade: 0
 
-                        // Centered on the active pane but kept inside the row, so a narrow split pane cannot clip it.
-                        x: Math.max(0, Math.min(panesRow.width - width, paneArea.x + (paneArea.width - width) / 2))
-                        y: paneArea.y + paneArea.height - height - FilesMetrics.selectionBarMargin
+                        x: Math.max(0, Math.min(panesRow.width - width, paneCenter + offset - width / 2))
+                        y: (reserveRow ? card.height : paneArea.y + paneArea.height) - height - FilesMetrics.selectionBarMargin
                         active: window.selectionBarShown || fade > 0
                         sourceComponent: SelectionToolbar {
                             shown: window.selectionBarShown
@@ -1090,7 +1127,34 @@ FloatingWindow {
             id: previewOverlay
 
             anchors.fill: parent
+            canStepEntries: true
             onClosed: window.activePane.focusBody()
+            onOpenRequested: target => {
+                previewOverlay.dismiss();
+                window.openFlow.openEntries([target]);
+            }
+            onStepEntryRequested: delta => {
+                const body = window.activePane?.body;
+                if (!body)
+                    return;
+                // Skip unsupported entries; at the edge, stay on the current file.
+                const start = body.cursorIndex();
+                let previous = start;
+                for (let i = 0; i < 1000; i++) {
+                    body.moveCursor(delta, Qt.NoModifier);
+                    const index = body.cursorIndex();
+                    if (index === previous)
+                        break;
+                    const next = window.previewTarget;
+                    if (next && previewOverlay.supports(next)) {
+                        previewOverlay.present(next);
+                        return;
+                    }
+                    previous = index;
+                }
+                if (start >= 0 && body.cursorIndex() !== start)
+                    body.jumpTo(start, Qt.NoModifier);
+            }
         }
     }
 
