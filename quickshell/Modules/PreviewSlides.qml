@@ -32,8 +32,6 @@ Item {
         return b.length === 1 && b[0].type === "image" && (b[0].src ?? "") !== "";
     }
 
-    readonly property bool hasSelection: allSelected || blockArea.active
-
     function slideLabel(index) {
         return I18n.tr("Slide %1", "slide outline entry when the slide has no title, %1 is its number").arg(index + 1);
     }
@@ -98,21 +96,14 @@ Item {
         PreviewHooks.copyText(PreviewView.slidesToPlainText(slides, slideLabel), I18n.tr("Copied all text", "toast after copying the whole text of a previewed file"));
     }
 
-    function clearSelection() {
-        allSelected = false;
-        blockArea.clear();
-    }
-
     function copySelectionOrAll(selection) {
-        if (!allSelected && PreviewHooks.copyText(selection ?? blockArea.selectedText(), I18n.tr("Copied", "toast after copying files")))
+        if (!allSelected && PreviewHooks.copyText(selection ?? "", I18n.tr("Copied", "toast after copying files")))
             return;
         copyAllText();
     }
 
     function openMenu(source, pointX, pointY, context) {
-        const rows = ctxMenu.contextRows(allSelected ? null : Object.assign({}, context, {
-            "selection": context?.selection || blockArea.selectedText()
-        }));
+        const rows = ctxMenu.contextRows(allSelected ? null : context);
         if (rows.length > 0)
             rows.push({
                 "separator": true
@@ -132,7 +123,7 @@ Item {
         ctxMenu.present(source, pointX, pointY, rows);
     }
 
-    onActiveSlideChanged: clearSelection()
+    onCurrentSlideChanged: allSelected = false
     onPathChanged: {
         currentSlide = 0;
         reloadTimer.restart();
@@ -259,7 +250,6 @@ Item {
                                 visible: blk.bType === "heading" || blk.bType === "paragraph"
                                 width: parent.width
                                 host: root
-                                blockSelection: blockArea
                                 runs: blk.modelData.runs
                                 font.pixelSize: blk.bType === "heading" ? Theme.fontSizeXLarge : Theme.fontSizeMedium
                                 font.weight: blk.bType === "heading" ? Theme.shiftedFontWeight(Font.Bold) : Theme.fontWeight
@@ -296,21 +286,11 @@ Item {
                                 maxRows: 25
                                 bordered: false
                                 host: root
-                                blockSelection: blockArea
                                 blockData: blk.bType === "table" ? blk.modelData : ({})
                             }
                         }
                     }
                 }
-            }
-
-            PreviewBlockSelection {
-                id: blockArea
-
-                width: slideScroll.width
-                height: Math.max(slideScroll.height, slideScroll.contentHeight)
-                host: root
-                flickable: slideScroll
             }
         }
     }

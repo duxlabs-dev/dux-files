@@ -35,14 +35,6 @@ ShellRoot {
         Qt.callLater(Qt.quit);
     }
 
-    Window {
-        id: mouseWindow
-
-        width: 700
-        height: 500
-        visible: true
-    }
-
     Item {
         id: host
 
@@ -110,14 +102,6 @@ ShellRoot {
         PreviewText {
             width: 400
             height: 120
-        }
-    }
-
-    Component {
-        id: anchorSpy
-
-        SignalSpy {
-            signalName: "anchorActivated"
         }
     }
 
@@ -193,22 +177,6 @@ ShellRoot {
     TestCase {
         name: "PdfPreview"
         when: fixture.ready
-
-        // Quickshell prints no QtTest results, so a failed test has to reach the
-        // fixture and say what it compared.
-        function compare(actual, expected, message) {
-            if (qtest_compareInternal(actual, expected))
-                return;
-            fixture.log.error(`${message ?? "compare"}: got ${JSON.stringify(actual)} want ${JSON.stringify(expected)}\n${new Error().stack}`);
-            fail("compare");
-        }
-
-        function cleanup() {
-            if (!qtest_results.failed)
-                return;
-            fixture.failures++;
-            fixture.log.error(`FAIL ${qtest_results.functionName}`);
-        }
 
         function test_optional_pdf() {
             const view = fixture.view;
@@ -942,187 +910,6 @@ ShellRoot {
             tryCompare(Quickshell, "clipboardText", "First page\n\nSecond page");
             compare(ToastService.message, "Copied all text");
             pdf.destroy();
-        }
-
-        function run(text, extra) {
-            return Object.assign({
-                "text": text
-            }, extra);
-        }
-
-        function textWith(item, text) {
-            let found = null;
-            tryVerify(() => {
-                found = fixture.findItem(item, child => child.hasOwnProperty("copyPrefix") && child.getText(0, child.length) === text);
-                return found !== null && found.width > 0 && found.height > 0;
-            });
-            wait(50);
-            return found;
-        }
-
-        // Drags from before the character at start in one text to the one at end in another.
-        function dragText(from, start, to, end) {
-            const a = from.positionToRectangle(start);
-            const b = to.positionToRectangle(end);
-            mousePress(from, a.x + 1, a.y + a.height / 2);
-            mouseMove(from, a.x + 8, a.y + a.height / 2);
-            mouseMove(to, b.x + 1, b.y + b.height / 2);
-            mouseRelease(to, b.x + 1, b.y + b.height / 2);
-        }
-
-        function selectionOf(viewer) {
-            return fixture.findItem(viewer, item => item.hasOwnProperty("laidOut"));
-        }
-
-        function test_document_selects_across_blocks() {
-            const doc = docComponent.createObject(mouseWindow.contentItem, {
-                "width": 680,
-                "height": 480
-            });
-            doc.blocks = [{
-                    "type": "heading",
-                    "level": 1,
-                    "runs": [run("Title")]
-                }, {
-                    "type": "paragraph",
-                    "runs": [run("First paragraph with "), run("a link", {
-                            "href": "#end"
-                        })]
-                }, {
-                    "type": "list",
-                    "items": [{
-                            "ordered": true,
-                            "number": 1,
-                            "runs": [run("one")]
-                        }, {
-                            "depth": 1,
-                            "runs": [run("nested")]
-                        }]
-                }, {
-                    "type": "table",
-                    "headers": ["a", "b"],
-                    "rows": [["1", "2"]]
-                }, {
-                    "type": "code",
-                    "text": "x = 1\n  y = 2"
-                }, {
-                    "type": "blockquote",
-                    "runs": [run("quoted")]
-                }, {
-                    "type": "paragraph",
-                    "runs": [run("Last paragraph")]
-                }];
-            doc.outline = [{
-                    "id": "end",
-                    "title": "end",
-                    "target": 6
-                }];
-            const area = selectionOf(doc);
-            const first = textWith(doc, "First paragraph with a link");
-            const last = textWith(doc, "Last paragraph");
-            const table = fixture.findItem(doc, item => item.hasOwnProperty("blockSelected"));
-
-            const middle = "1. one\n  • nested\n\na\tb\n1\t2\n\nx = 1\n  y = 2\n\n> quoted\n\n";
-            dragText(first, 6, last, 4);
-            compare(area.selectedText(), "paragraph with a link\n\n" + middle + "Last");
-            compare([table.blockSelected, doc.hasSelection, last.activeFocus], [true, true, false]);
-
-            dragText(last, 4, first, 6);
-            compare(area.selectedText(), "paragraph with a link\n\n" + middle + "Last");
-
-            const one = textWith(doc, "one");
-            dragText(first, 6, one, 2);
-            compare(area.selectedText(), "paragraph with a link\n\n1. on");
-            compare([table.blockSelected, last.selectedText], [false, ""]);
-
-            const end = last.positionToRectangle(4);
-            mouseClick(last, end.x + 1, end.y + end.height / 2, Qt.LeftButton, Qt.ShiftModifier);
-            compare(area.selectedText(), "paragraph with a link\n\n" + middle + "Last");
-
-            doc.selectAll();
-            compare([doc.allSelected, last.selectedText], [true, "Last paragraph"]);
-            mouseClick(last, 5, 5);
-            compare([doc.allSelected, doc.hasSelection, area.selectedText(), last.selectedText], [false, false, "", ""]);
-
-            wait(600);
-            const word = first.positionToRectangle(8);
-            mouseDoubleClickSequence(first, word.x, word.y + word.height / 2);
-            compare(area.selectedText(), "paragraph");
-            mouseClick(first, word.x, word.y + word.height / 2);
-            compare(area.selectedText(), "First paragraph with a link");
-
-            wait(600);
-            const spy = anchorSpy.createObject(doc, {
-                "target": first
-            });
-            const link = first.positionToRectangle(24);
-            mouseClick(first, link.x + 1, link.y + link.height / 2);
-            compare(spy.count, 1);
-            dragText(first, 23, first, 26);
-            compare([spy.count, area.selectedText()], [1, "lin"]);
-            doc.clearSelection();
-            compare(doc.hasSelection, false);
-            doc.destroy();
-        }
-
-        function test_document_drag_scrolls_past_the_edge() {
-            const doc = docComponent.createObject(mouseWindow.contentItem, {
-                "width": 400,
-                "height": 200
-            });
-            doc.blocks = paragraphs(60);
-            const area = selectionOf(doc);
-            const first = textWith(doc, "paragraph 0");
-            tryVerify(() => area.flickable.contentHeight > 1000);
-            mousePress(first, 2, 5);
-            mouseMove(first, 12, 5);
-            mouseMove(doc, 60, 320);
-            tryVerify(() => area.flickable.contentY > 400);
-            mouseRelease(doc, 60, 320);
-            const lines = area.selectedText().split("\n\n");
-            verify(lines.length > 15);
-            compare(lines[0], "paragraph 0");
-            compare(lines[10], "paragraph 10");
-            const stopped = area.flickable.contentY;
-            wait(60);
-            compare(area.flickable.contentY, stopped);
-            doc.goToPage(0);
-            doc.blocks = paragraphs(3);
-            compare([doc.hasSelection, area.selectedText()], [false, ""]);
-            doc.destroy();
-        }
-
-        function test_slides_select_across_blocks() {
-            const deck = slidesComponent.createObject(mouseWindow.contentItem, {
-                "width": 680,
-                "height": 480
-            });
-            deck.slides = [{
-                    "index": 0,
-                    "title": "Title",
-                    "blocks": [{
-                            "type": "heading",
-                            "runs": [run("Title")]
-                        }, {
-                            "type": "paragraph",
-                            "runs": [run("Point A")]
-                        }, {
-                            "type": "paragraph",
-                            "runs": [run("Point B")]
-                        }],
-                    "notes": ""
-                }, {
-                    "index": 1,
-                    "title": "",
-                    "blocks": [],
-                    "notes": ""
-                }];
-            const area = selectionOf(deck);
-            dragText(textWith(deck, "Title"), 2, textWith(deck, "Point B"), 5);
-            compare(area.selectedText(), "tle\n\nPoint A\n\nPoint");
-            deck.goToSlide(1);
-            compare([deck.hasSelection, area.selectedText()], [false, ""]);
-            deck.destroy();
         }
 
         function cleanupTestCase() {

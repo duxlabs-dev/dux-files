@@ -192,23 +192,19 @@ function tableToTSV(headers, rows) {
     return lines.join("\n");
 }
 
-function listItemPrefix(item) {
-    const indent = "  ".repeat(Math.min(item.depth || 0, 6));
-    switch (item.checked) {
-    case true:
-        return `${indent}[x] `;
-    case false:
-        return `${indent}[ ] `;
-    default:
-        return item.ordered === true ? `${indent}${item.number || 0}. ` : `${indent}• `;
-    }
-}
-
 function listItemToPlainText(item) {
     const text = runsToPlainText(item.runs).trim();
     if (text === "")
         return "";
-    return listItemPrefix(item) + text;
+    const indent = "  ".repeat(Math.min(item.depth || 0, 6));
+    switch (item.checked) {
+    case true:
+        return `${indent}[x] ${text}`;
+    case false:
+        return `${indent}[ ] ${text}`;
+    default:
+        return item.ordered === true ? `${indent}${item.number || 0}. ${text}` : `${indent}• ${text}`;
+    }
 }
 
 function blockToPlainText(block) {

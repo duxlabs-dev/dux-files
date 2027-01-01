@@ -866,13 +866,13 @@
   {
     "term": "Copied",
     "context": "Copied",
-    "reference": "Modules/JobLabels.qml:11, Modules/PreviewMenu.qml:15, Modules/PreviewPdf.qml:136, Modules/PreviewPdf.qml:171, Modules/PreviewTable.qml:37, Modules/PreviewText.qml:190, Modules/PreviewDocument.qml:229, Modules/PreviewSlides.qml:94, Modules/PreviewSlides.qml:107",
+    "reference": "Modules/JobLabels.qml:11, Modules/PreviewDocument.qml:223, Modules/PreviewMenu.qml:15, Modules/PreviewPdf.qml:136, Modules/PreviewPdf.qml:171, Modules/PreviewSlides.qml:92, Modules/PreviewSlides.qml:100, Modules/PreviewTable.qml:37, Modules/PreviewText.qml:190",
     "comment": "toast after copying files"
   },
   {
     "term": "Copied all text",
     "context": "Copied all text",
-    "reference": "Modules/PreviewPdf.qml:163, Modules/PreviewText.qml:177, Modules/PreviewDocument.qml:220, Modules/PreviewSlides.qml:98",
+    "reference": "Modules/PreviewDocument.qml:219, Modules/PreviewPdf.qml:163, Modules/PreviewSlides.qml:96, Modules/PreviewText.qml:177",
     "comment": "toast after copying the whole text of a previewed file"
   },
   {
@@ -902,13 +902,13 @@
   {
     "term": "Copy all slides",
     "context": "Copy all slides",
-    "reference": "Modules/PreviewSlides.qml:128",
+    "reference": "Modules/PreviewSlides.qml:119",
     "comment": "context menu entry copying the text of every slide"
   },
   {
     "term": "Copy all text",
     "context": "Copy all text",
-    "reference": "Modules/PreviewText.qml:200, Modules/PreviewDocument.qml:244, Modules/PreviewOverlay.qml:489",
+    "reference": "Modules/PreviewDocument.qml:236, Modules/PreviewOverlay.qml:489, Modules/PreviewText.qml:200",
     "comment": "context menu entry copying the whole text of a previewed file"
   },
   {
@@ -956,7 +956,7 @@
   {
     "term": "Copy slide text",
     "context": "Copy slide text",
-    "reference": "Modules/PreviewSlides.qml:122",
+    "reference": "Modules/PreviewSlides.qml:113",
     "comment": "context menu entry copying the text and notes of the slide on screen"
   },
   {
@@ -1508,7 +1508,7 @@
   {
     "term": "First slide",
     "context": "First slide",
-    "reference": "Modules/PreviewSlides.qml:377",
+    "reference": "Modules/PreviewSlides.qml:357",
     "comment": "tooltip on button jumping to first slide"
   },
   {
@@ -1754,7 +1754,7 @@
   {
     "term": "Images outside the document folder skipped: %1",
     "context": "Images outside the document folder skipped: %1",
-    "reference": "Modules/PreviewDocument.qml:72",
+    "reference": "Modules/PreviewDocument.qml:71",
     "comment": "preview warning, %1 is how many images point outside the folder of the document"
   },
   {
@@ -1886,7 +1886,7 @@
   {
     "term": "Last slide",
     "context": "Last slide",
-    "reference": "Modules/PreviewSlides.qml:419",
+    "reference": "Modules/PreviewSlides.qml:399",
     "comment": "tooltip on button jumping to last slide"
   },
   {
@@ -2348,13 +2348,13 @@
   {
     "term": "Next section",
     "context": "Next section",
-    "reference": "Modules/PreviewDocument.qml:663",
+    "reference": "Modules/PreviewDocument.qml:637",
     "comment": "tooltip on button loading next section of a long document"
   },
   {
     "term": "Next slide",
     "context": "Next slide",
-    "reference": "Modules/PreviewSlides.qml:411",
+    "reference": "Modules/PreviewSlides.qml:391",
     "comment": "tooltip on button going to next slide"
   },
   {
@@ -2480,7 +2480,7 @@
   {
     "term": "Only the beginning of this document is shown",
     "context": "Only the beginning of this document is shown",
-    "reference": "Modules/PreviewDocument.qml:66",
+    "reference": "Modules/PreviewDocument.qml:65",
     "comment": "preview warning when a document is too large to read whole"
   },
   {
@@ -2672,7 +2672,7 @@
   {
     "term": "Page %1",
     "context": "Page %1",
-    "reference": "Modules/PreviewDocument.qml:490",
+    "reference": "Modules/PreviewDocument.qml:473",
     "comment": "page break label inside document preview"
   },
   {
@@ -2690,7 +2690,7 @@
   {
     "term": "Part %1 of %2",
     "context": "Part %1 of %2",
-    "reference": "Modules/PreviewDocument.qml:653",
+    "reference": "Modules/PreviewDocument.qml:627",
     "comment": "page indicator for very long documents in preview"
   },
   {
@@ -2834,7 +2834,7 @@
   {
     "term": "Preview stops at the block limit",
     "context": "Preview stops at the block limit",
-    "reference": "Modules/PreviewDocument.qml:68",
+    "reference": "Modules/PreviewDocument.qml:67",
     "comment": "preview warning when a document has more paragraphs, headings or tables than the preview shows"
   },
   {
@@ -2876,13 +2876,13 @@
   {
     "term": "Previous section",
     "context": "Previous section",
-    "reference": "Modules/PreviewDocument.qml:647",
+    "reference": "Modules/PreviewDocument.qml:621",
     "comment": "tooltip on button loading previous section of a long document"
   },
   {
     "term": "Previous slide",
     "context": "Previous slide",
-    "reference": "Modules/PreviewSlides.qml:384",
+    "reference": "Modules/PreviewSlides.qml:364",
     "comment": "tooltip on button going to previous slide"
   },
   {
@@ -3038,7 +3038,7 @@
   {
     "term": "Remote images blocked: %1",
     "context": "Remote images blocked: %1",
-    "reference": "Modules/PreviewDocument.qml:70",
+    "reference": "Modules/PreviewDocument.qml:69",
     "comment": "preview warning, images on the web are not loaded to avoid network requests, %1 is how many"
   },
   {
@@ -3320,7 +3320,7 @@
   {
     "term": "Scripts and embedded content omitted: %1",
     "context": "Scripts and embedded content omitted: %1",
-    "reference": "Modules/PreviewDocument.qml:74",
+    "reference": "Modules/PreviewDocument.qml:73",
     "comment": "preview warning for html files, %1 is how many scripts, frames or embedded objects were left out"
   },
   {
@@ -3512,7 +3512,7 @@
   {
     "term": "Show more rows (%1 hidden)",
     "context": "Show more rows (%1 hidden)",
-    "reference": "Modules/PreviewTableBlock.qml:184",
+    "reference": "Modules/PreviewTableBlock.qml:149",
     "comment": "link below a table in a previewed document that shows only its first rows, %1 is how many are hidden"
   },
   {
@@ -3602,13 +3602,13 @@
   {
     "term": "Slide %1",
     "context": "Slide %1",
-    "reference": "Modules/PreviewSlides.qml:38",
+    "reference": "Modules/PreviewSlides.qml:36",
     "comment": "slide outline entry when the slide has no title, %1 is its number"
   },
   {
     "term": "Slide %1 of %2",
     "context": "Slide %1 of %2",
-    "reference": "Modules/PreviewSlides.qml:393",
+    "reference": "Modules/PreviewSlides.qml:373",
     "comment": "slide counter in presentation preview"
   },
   {
@@ -3674,7 +3674,7 @@
   {
     "term": "Speaker notes",
     "context": "Speaker notes",
-    "reference": "Modules/PreviewSlides.qml:338",
+    "reference": "Modules/PreviewSlides.qml:318",
     "comment": "label above slide speaker notes in preview"
   },
   {
@@ -3860,7 +3860,7 @@
   {
     "term": "This file could not be opened",
     "context": "This file could not be opened",
-    "reference": "Modules/PreviewInline.qml:137, Modules/PreviewTable.qml:81, Modules/PreviewOverlay.qml:75, Modules/PreviewSlides.qml:58",
+    "reference": "Modules/PreviewInline.qml:137, Modules/PreviewOverlay.qml:75, Modules/PreviewSlides.qml:56, Modules/PreviewTable.qml:81",
     "comment": "large preview placeholder"
   },
   {
@@ -3962,7 +3962,7 @@
   {
     "term": "Toggle speaker notes",
     "context": "Toggle speaker notes",
-    "reference": "Modules/PreviewSlides.qml:404",
+    "reference": "Modules/PreviewSlides.qml:384",
     "comment": "tooltip on button toggling speaker notes"
   },
   {
