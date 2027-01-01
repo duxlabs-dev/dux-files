@@ -34,6 +34,12 @@ test("non-removing kinds only touch destination and created entries", () => {
     assert.deepEqual([...ctx.affectedDirs({ kind: "restore", sources: ["docs"], created: [{ path: "/net/x/docs", dir: true }] })], ["/net/x"]);
 });
 
+test("undoing newFolderWith also touches the destination parent", () => {
+    const ctx = context();
+    assert.deepEqual([...ctx.affectedDirs({ kind: "newFolderWith", replay: "undo", dest: "/net/x/group" })], ["/net/x/group", "/net/x"]);
+    assert.deepEqual([...ctx.affectedDirs({ kind: "newFolderWith", replay: "redo", dest: "/net/x" })], ["/net/x"]);
+});
+
 test("dedupes and handles missing jobs", () => {
     const ctx = context();
     assert.deepEqual([...ctx.affectedDirs({ kind: "move", sources: ["/n/a", "/n/b"], dest: "/n" })], ["/n"]);

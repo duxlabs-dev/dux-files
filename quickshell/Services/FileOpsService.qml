@@ -293,6 +293,8 @@ Singleton {
         for (const created of job.created ?? [])
             addParent(created.path);
         addDir(job.dest);
+        if (job.kind === "newFolderWith" && job.replay === "undo")
+            addParent(job.dest);
         return dirs;
     }
 
