@@ -166,6 +166,22 @@ ShellRoot {
         name: "PdfPreview"
         when: fixture.ready
 
+        // Quickshell prints no QtTest results, so a failed test has to reach the
+        // fixture and say what it compared.
+        function compare(actual, expected, message) {
+            if (qtest_compareInternal(actual, expected))
+                return;
+            fixture.log.error(`${message ?? "compare"}: got ${JSON.stringify(actual)} want ${JSON.stringify(expected)}\n${new Error().stack}`);
+            fail("compare");
+        }
+
+        function cleanup() {
+            if (!qtest_results.failed)
+                return;
+            fixture.failures++;
+            fixture.log.error(`FAIL ${qtest_results.functionName}`);
+        }
+
         function test_optional_pdf() {
             const view = fixture.view;
             view.present({
