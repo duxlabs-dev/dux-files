@@ -23,6 +23,8 @@ make
 sudo make install
 ```
 
+Quick Look (Space) plays video and audio through the optional `QtMultimedia` QML module (`qt6-multimedia` on Arch) and highlights code through the optional `org.kde.syntaxhighlighting` module (`syntax-highlighting` on Arch). Without the first it shows an installation hint, without the second code shows as plain text. The nix package wires both in by default; `withMediaPreview = false` and `withSyntaxHighlighting = false` drop them.
+
 ## Usage
 
 ### CLI
