@@ -348,11 +348,6 @@ FloatingWindow {
         DuxFilesService.reportSelection(paths);
     }
 
-    function editorContains(position) {
-        const local = topbar.mapFromItem(surface, position.x, position.y);
-        return (topbar.searchFocused || activePane.editingPath) && topbar.barContains(local.x, local.y);
-    }
-
     function dismissEditors(position) {
         for (const pane of [primaryPane, secondPane]) {
             if (!pane)
@@ -1051,32 +1046,10 @@ FloatingWindow {
             onTrashRequested: (paths, subject) => window.paneActions.trashPaths(paths, subject)
         }
 
-        Item {
-            readonly property bool editorActive: window.activePane.editingPath || topbar.searchFocused
-
-            anchors.fill: parent
-            z: 1
-
-            HoverHandler {
-                id: hoverTracker
-
-                enabled: parent.editorActive
-            }
-
-            HoverHandler {
-                enabled: parent.editorActive && !window.editorContains(hoverTracker.point.position)
-                blocking: true
-                cursorShape: Qt.ArrowCursor
-            }
-
-            TapHandler {
-                acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
-                enabled: parent.editorActive
-                onPressedChanged: {
-                    if (pressed)
-                        window.dismissEditors(point.position);
-                }
-            }
+        EditorDismissLayer {
+            active: window.activePane.editingPath || topbar.searchFocused
+            target: topbar
+            onDismissed: position => window.dismissEditors(position)
         }
 
         PaneActions {
