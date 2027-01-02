@@ -68,15 +68,13 @@ Item {
     GuardStrip {
         y: Math.max(0, root.cutout.y)
         height: Math.max(0, root.cutout.height)
-        anchors.left: parent.left
         width: Math.max(0, root.cutout.x)
     }
 
     GuardStrip {
+        x: Math.max(0, root.cutout.x + root.cutout.width)
         y: Math.max(0, root.cutout.y)
         height: Math.max(0, root.cutout.height)
-        anchors.left: parent.left
-        anchors.leftMargin: Math.max(0, root.cutout.x + root.cutout.width)
-        anchors.right: parent.right
+        width: Math.max(0, root.width - x)
     }
 }
