@@ -235,8 +235,9 @@ FocusScope {
     function up() {
         if (virtualActive)
             return;
+        const fromPath = browser.path;
         closeSearch();
-        browser.up();
+        browser.reveal([fromPath]);
     }
 
     function reloadListing() {
